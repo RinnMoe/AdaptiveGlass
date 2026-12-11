@@ -17,7 +17,7 @@ For iOS builds, use an Apple silicon Mac with Xcode 26.4.1 and the iOS 26.4 SDK.
 | CI JDK | Temurin 21.0.13.1+2 |
 | Android compile / target / min SDK | 37.0 / 37 / 24 |
 | Android SDK Build Tools | 36.0.0 |
-| iOS deployment target | 14.0 |
+| iOS deployment target | 15.0 |
 | Apple CI | `macos-26` (arm64), Xcode 26.4.1, iOS and Simulator SDK 26.4 |
 
 Kotlin 2.4.21 aligns with the Kotlin version declared by upstream LiquidGlass
@@ -39,6 +39,9 @@ The SwiftUI app uses [KMP direct Xcode integration](https://kotlinlang.org/docs/
 to link the static sample framework. Gradle resolves plugins from Google,
 Maven Central, and the Gradle Plugin Portal, and libraries from Google and
 Maven Central.
+
+The Xcode sample uses iOS 15.0 to match the deployment version of the
+Kotlin/Native objects in the linked framework.
 
 ## Android
 
@@ -71,7 +74,9 @@ an iOS Simulator runtime in Xcode if one is missing.
 Android debug build and counter tests, and builds and links the unsigned iOS
 Simulator app. The jobs record runner and toolchain versions. The named runner
 images and Android SDK package revisions can change, so use the logs to identify
-what a specific run used. The iOS job verifies compilation and linking.
+what a specific run used. Verification covers an Android clean checkout,
+host-side counter tests, and a launch and counter tap on an Android 15
+(API 35) x86_64 emulator. The iOS job verifies compilation and linking.
 Simulator interaction, iOS device behavior, platform glass rendering and
 cross-layer sampling, native dependency distribution, and Maven namespace
 ownership require separate validation.
