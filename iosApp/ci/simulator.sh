@@ -49,14 +49,22 @@ xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl ui "$udid" appearance light
 
-build=(xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass
-  -configuration Debug -derivedDataPath iosApp/build -parallel-testing-enabled NO)
+xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass \
+  -configuration Debug -derivedDataPath iosApp/build \
+  -destination "platform=iOS Simulator,id=$udid" build-for-testing \
+  2>&1 | tee "$evidence/simulator-build.log"
+test_run=$(find iosApp/build/Build/Products -maxdepth 1 -name '*.xctestrun' -print -quit)
+test -n "$test_run"
+test "$(plutil -extract CADisableMinimumFrameDurationOnPhone raw -expect bool -o - \
+  iosApp/build/Build/Products/Debug-iphonesimulator/AdaptiveGlass.app/Info.plist)" = true
+
 run_tests() {
   local name=$1
   shift
   local code=0
-  "${build[@]}" -destination "platform=iOS Simulator,id=$udid" \
-    -resultBundlePath "$evidence/$name.xcresult" "$@" 2>&1 | tee "$evidence/$name.log" || code=$?
+  xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid" \
+    -parallel-testing-enabled NO -resultBundlePath "$evidence/$name.xcresult" \
+    "$@" test-without-building 2>&1 | tee "$evidence/$name.log" || code=$?
   if [[ -d "$evidence/$name.xcresult" ]]; then
     mkdir -p "$evidence/$name-images"
     xcrun xcresulttool export attachments --path "$evidence/$name.xcresult" \
@@ -71,23 +79,21 @@ run_tests() {
 }
 
 result=0
-run_tests simulator-light test || result=$?
-if compgen -G 'iosApp/build/Build/Products/*.xctestrun' > /dev/null; then
-  xcrun simctl ui "$udid" appearance dark
-  run_tests simulator-dark -only-testing:AdaptiveGlassUITests/GlassProbeTests/testSampling \
-    -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference test-without-building || result=$?
-fi
+run_tests simulator-light || result=$?
+xcrun simctl ui "$udid" appearance dark
+run_tests simulator-dark -only-testing:AdaptiveGlassUITests/GlassProbeTests/testSampling \
+  -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference || result=$?
 
 if [[ -z "$legacy" ]]; then
   echo "Requested legacy runtime (${legacy_requested:-any pre-iOS 26}) is unavailable." | tee "$evidence/legacy.txt"
   if [[ -n "$legacy_requested" && $result -eq 0 ]]; then
     result=1
   fi
-elif compgen -G 'iosApp/build/Build/Products/*.xctestrun' > /dev/null; then
+else
   xcrun simctl shutdown "$udid"
   udid=$(xcrun simctl create "AdaptiveGlass legacy" com.apple.CoreSimulator.SimDeviceType.iPhone-13 "$legacy")
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" -b
-  run_tests simulator-legacy test-without-building || result=$?
+  run_tests simulator-legacy || result=$?
 fi
 exit "$result"

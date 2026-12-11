@@ -28,6 +28,7 @@ final class GlassProbeTests: XCTestCase {
         uiKit.tap()
         swift.tap()
         button("Material 3", in: app).tap()
+        capture("cmp-after-first-taps")
         assertCounts("UIKit: 1 | SwiftUI: 1 | Material: 1", in: app)
 
         button("Step 1", in: app).tap()
