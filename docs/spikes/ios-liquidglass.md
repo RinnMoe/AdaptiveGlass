@@ -25,18 +25,21 @@
 | 任意 Compose content slot、通用 Modifier | 当前宿主不支持通用 Modifier 或任意 Compose slot。原生视图由 interop 容器单独放置，原生绘制、遮罩及命中范围由 UIKit 管理 | 当前宿主的 slot 是 SwiftUI View。再嵌入一个 Compose 控制器会引入第二个渲染面，任意 Compose slot 的尺寸、语义和遮挡待测 |
 | 容器融合 | 当前独立宿主缺少共享 `UIGlassContainerEffect`，因此不提供融合。同一 UIKit 容器内的融合待实测 | 当前跨独立 hosting controller 的融合不支持。同一 SwiftUI 层级内的 `GlassEffectContainer` 待实测 |
 | 原生导航 | 部分支持。CMP 文档提供 UIKit 容器承载 ComposeVC 的方案，当前实验仅有页面切换 | 部分支持。CMP 文档提供 SwiftUI 导航及 Compose 内容的方案，原生滚动联动与玻璃效果尚未验证 |
-| 旧 iOS | 部分支持。iOS 18.5 Simulator 已验证启动、`UIBlurEffect(.systemMaterial)` 分支以及交互，15.x 待验证 | 部分支持。iOS 18.5 Simulator 已验证启动、SwiftUI `.regularMaterial` 分支以及交互，15.x 待验证 |
+| 旧 iOS | 部分支持。iOS 17.5 和 18.5 Simulator 已验证启动、`UIBlurEffect(.systemMaterial)` 分支以及交互，15.x 待验证 | 部分支持。iOS 17.5 和 18.5 Simulator 已验证启动、SwiftUI `.regularMaterial` 分支以及交互，15.x 待验证 |
 | 实体设备 | 未验证 | 未验证 |
 
 优先沿用 CMP overlay 加 UIKit 原生控件及薄 Swift availability 工厂，先限定文本、图标、状态与事件。需要 SwiftUI 自身内容时使用独立 hosting。共享原生玻璃容器、任意 Compose slot 和通用 Modifier 需要独立验证。原生导航建议由 UIKit 或 SwiftUI 宿主持有导航容器，Compose 负责页面内容。RIN-44 需从外部消费者验证 Swift 源文件或二进制的引入方式、静态框架链接、宿主组装与重复符号风险。[Compose 的 Liquid Glass 导航示例](https://kotlinlang.org/docs/multiplatform/ios-liquid-glass.html)
 
 ## Simulator 采样证据
 
+`396fd8ea9a2fa5fe1ebb2189bc93945912d2fef1` 是交付构建 SHA。iOS 26.4.1 的 5 项亮色测试与 2 项暗色测试均通过，包括分别直接启动 UIKit 和 SwiftUI 页面。Kotlin/Native Simulator arm64、Swift 宿主编译及链接、device arm64 及 Android 构建和主机测试通过。该 device 二进制是 arm64，`UIGlassEffect` 仍为弱引用。[交付 CI](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48838163885) · [Simulator 截图、测试与日志](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48838163885/artifacts/16555046203) · [未签名 device 产物](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48838163885/artifacts/16552154369)
+
 `f01de597d3d46cb7a76ea8a59859ce7debe189e5` 在 macOS 26.7.2 arm64、Xcode 26.4.1（17E202）、SDK 26.4 上，用 iPhone 17 的 iOS 26.4.1（23E254a）运行。亮色通过 5 项测试，暗色通过 2 项测试。产物包含 PNG、`.xcresult`、编译及启动日志。[运行](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48829211446) · [Simulator 证据](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48829211446/artifacts/16548001101)
 
 - 在亮色 `cmp-phase-a` 和 `cmp-phase-b` 中，固定横坐标 x=430 px 的原始色带从 RGB (37,75,252) 变为 (252,201,47)。UIKit 玻璃内从 (174,194,255) 变为 (255,235,154)，SwiftUI 玻璃内从 (174,195,255) 变为 (255,235,153)。数值取截图中对应区域 9 × 9 像素的中位数。原生背景对照在同样的色带位置得到相同数值。
 - 同一相位下，原始白色分隔线两侧在约 x=468–481 px 之间突变。两条玻璃路径在 x=450–490 px 一带呈连续过渡。两相位均有变色和边缘处理，支持当前场景存在跨渲染层背景采样。`cmp-scroll` 显示水平拖动后色带几何变化，同时两个控件位置保持稳定。
 - 暗色下同样可看到玻璃内色带变色与边界软化。暗色 `cmp-underlay` 的两条玻璃区域丢失色带内容，仍在前景画布的矩形开口中可见。测试范围为本实验使用的 Canvas、层级和运行环境。真机光学效果、系统辅助功能设置、功耗与复杂 Compose 内容覆盖另待验证。
+- `7a6158df773a032784f58a07402be97f0ef8a168` 的复验覆盖亮色 5 项、暗色 2 项及 iOS 18.5 降级 5 项。暗色截图确认标题、计数与 UIKit 标签可读，underlay 截图在切换完成后采集。一轮并行 CI 的 SwiftUI 独立用例停在入口切换，随后将独立用例改为直接启动对应实验页，综合用例继续经过正常入口。[复验证据](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48833192704/artifacts/16554025630)
 
 ## 旧系统与 ICU
 
@@ -46,7 +49,7 @@
 - CMP UI 1.12.2 的 iOS Simulator 变体声明 Skiko 0.150.2。解析该版本 Maven 发布的 arm64 klib 中 `libicu.a` 的 Mach-O `LC_BUILD_VERSION`，Simulator 两个切片的 `libicu.icudtl_dat.o` 为 18.5，其他 444 个对象为 14.0。device arm64 对应数据对象为 12.0，arm64e 为 14.0。两个 arm64 数据对象均只有 6,296,800 字节的 `__const`、零重定位和 `_icudt_skiko74_dat_skiko` 数据符号，`__text` 长度为零。这与 G0.1 的 Simulator 警告一致。旧系统兼容性仍需真实启动和交互验证。上游在后续 Skiko 版本也报告了同类问题。[CMP 变体元数据](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-iossimulatorarm64/1.12.2/ui-iossimulatorarm64-1.12.2.module) · [Skiko Simulator](https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-iossimulatorarm64/0.150.2/) · [Skiko device](https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-iosarm64/0.150.2/) · [SKIKO-1234](https://youtrack.jetbrains.com/issue/SKIKO-1234)
 - 常规 CI 使用已安装的 26.4 runtime，并发现可用的旧 runtime 时执行同一套测试。`workflow_dispatch` 的 `legacy_runtime` 可尝试下载 15.5、17.5 或 18.5。先比较实际 15.x 和一台 iOS 18.x，再决定设备部署目标。如果托管环境缺少可安装 runtime，使用能启动该 runtime 的 Apple silicon runner 安装该 Simulator app，或在真实旧设备上启动并测试。若只在旧 Simulator 上复现，先定位 Skiko 依赖和 runtime，避免把 Simulator 专属警告直接变成设备支持限制。[Apple runtime 下载](https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components)
 - 托管 runner 的 `xcodebuild -downloadPlatform iOS -buildVersion 15.5` 返回 `iOS 15.5 is not available for download.`。15.x 的启动与降级仍需真实环境。[iOS 15.5 下载记录](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48808833689/job/150066448856)
-- 同一份以 SDK 26.4 构建的 app 在 iPhone 13、arm64 **iOS 18.5（22F77）** Simulator 上实际安装并启动，确认 Legacy native material 入口，5 项 XCTest 全部通过。两条路径均走系统旧材质分支。当前编译目标继续为 15.0，实际的 15.x 兼容仍待验证。[真实 18.5 运行](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48829210951/job/150138718461) · [启动日志与降级截图](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48829210951/artifacts/16550462193)
+- 以 SDK 26.4 构建的 `7a6158d` 在 iPhone 13、arm64 **iOS 18.5（22F77）** 和 **iOS 17.5（21F79）** 上实际安装并启动，每个 runtime 的 5 项 XCTest 都通过，包含原生按钮、状态及旧材质入口。17.5 运行对应的链接日志仍有 ICU 的 18.5 警告。后续调整限于独立测试的启动选项和选择器。保留 15.0 编译目标，使用可启动的 Apple silicon 旧 Simulator 或实机补齐 15.x 验收，再确定发布支持范围。[iOS 18.5 启动日志与截图](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48833192704/artifacts/16554025630) · [iOS 17.5 启动日志与截图](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48835242597/artifacts/16552214157)
 
 ## 执行
 
