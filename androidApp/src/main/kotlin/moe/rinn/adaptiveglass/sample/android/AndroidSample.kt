@@ -36,6 +36,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -60,22 +61,24 @@ import com.wexpa.liquidglass.material3.IconButton as UpstreamIconButton
 import moe.rinn.adaptiveglass.sample.SampleApp
 
 @Composable
-internal fun AndroidSample() {
+internal fun AndroidSample(onDarkChanged: (Boolean) -> Unit) {
     var baseline by rememberSaveable { mutableStateOf(false) }
     val stateHolder = rememberSaveableStateHolder()
 
     BackHandler(baseline) { baseline = false }
     if (baseline) {
+        val dark = isSystemInDarkTheme()
+        SideEffect { onDarkChanged(dark) }
         stateHolder.SaveableStateProvider("baseline") { SampleApp() }
     } else {
         stateHolder.SaveableStateProvider("glass") {
-            GlassSpike(openBaseline = { baseline = true })
+            GlassSpike(openBaseline = { baseline = true }, onDarkChanged = onDarkChanged)
         }
     }
 }
 
 @Composable
-private fun GlassSpike(openBaseline: () -> Unit) {
+private fun GlassSpike(openBaseline: () -> Unit, onDarkChanged: (Boolean) -> Unit) {
     var dark by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var enabled by rememberSaveable { mutableStateOf(true) }
     var moving by rememberSaveable { mutableStateOf(false) }
@@ -87,6 +90,7 @@ private fun GlassSpike(openBaseline: () -> Unit) {
     var iconCount by rememberSaveable { mutableIntStateOf(0) }
     val useDark = dark ?: isSystemInDarkTheme()
     val travel = rememberBackdropTravel(moving)
+    SideEffect { onDarkChanged(useDark) }
 
     MaterialTheme(colorScheme = if (useDark) darkColorScheme() else lightColorScheme()) {
         Surface(Modifier.fillMaxSize()) {
@@ -120,7 +124,7 @@ private fun GlassSpike(openBaseline: () -> Unit) {
                                 enabled = enabled,
                                 shape = RoundedCornerShape(16.dp),
                                 glass = if (optics) GlassMaterialDefaults.prominent() else Glass.Identity,
-                                contentColor = ink,
+                                contentColor = if (useDark && optics) MaterialTheme.colorScheme.onPrimary else ink,
                             ) {
                                 Text("Glass +1")
                                 Text(" · $glassButtonCount")
