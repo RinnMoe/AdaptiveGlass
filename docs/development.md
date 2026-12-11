@@ -28,6 +28,8 @@ JetBrains. See the [KMP compatibility matrix](https://kotlinlang.org/docs/multip
 [Compose compatibility guide](https://kotlinlang.org/docs/multiplatform/compose-compatibility-and-versioning.html),
 [AGP release notes](https://developer.android.com/build/releases/agp-9-3-0-release-notes),
 and [macOS runner image](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md).
+The [Ubuntu runner image](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md)
+supplies both configured Android SDK packages.
 
 `:sample` owns the shared Material 3 UI, counter tests, and arm64 iOS framework.
 `:androidApp` owns the Android application and its activity dependency. This
@@ -90,12 +92,15 @@ Material 3 1.9.0, and NavigationEvent Compose 1.1.0. See the published
 [core POM, module metadata, and AAR](https://repo.maven.apache.org/maven2/dev/shayxo/liquidglass/liquidglass-android/1.0.0/)
 and [Material 3 files](https://repo.maven.apache.org/maven2/dev/shayxo/liquidglass/liquidglass-material3-android/1.0.0/).
 
-The AARs declare compile SDK floor 37.0, extension 0, and an AGP metadata
+The AARs declare min SDK 24 in their manifests, use Java 11 class files,
+and record a compile SDK floor of 37.0, extension 0, and an AGP metadata
 floor of 1.0.0. The latter is a metadata field and does not capture the
 transitive toolchain requirements. AndroidX Compose 1.12 requires API 37 at
 compile time and AGP 9 per
 [Android's Compose setup guide](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler).
-The selected baseline is a candidate consumer toolchain for those artifacts.
+In a temporary checkout, adding the Material 3 artifact to the Android host
+resolved both published Android variants without unresolved dependencies.
+`:androidApp:checkDebugAarMetadata` passed on the selected baseline.
 The sample has no LiquidGlass dependency and its build does not exercise
 upstream rendering.
 

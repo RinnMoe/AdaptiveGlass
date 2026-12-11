@@ -24,13 +24,11 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
       - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
-      - name: Install and report the build toolchain
+      - name: Report the build toolchain
         run: |
-          set -o pipefail
           cat /etc/os-release
           uname -m
           java -version
-          sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0'
           cat "$ANDROID_HOME/platforms/android-37.0/source.properties"
           cat "$ANDROID_HOME/build-tools/36.0.0/source.properties"
           ./gradlew --version
