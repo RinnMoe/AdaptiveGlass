@@ -27,10 +27,12 @@ struct AdaptiveGlassApp: App {
                     ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
                 case .compose:
                     ComposeSampleView {
-                        GlassProbeKt.glassProbeViewController(
+                        let arguments = ProcessInfo.processInfo.arguments
+                        return GlassProbeKt.glassProbeViewController(
                             useGlass: supportsGlass,
-                            makeUIKitEffect: makeUIKitEffect
-                        ) { SwiftProbeHost() }
+                            makeUIKitEffect: arguments.contains("--probe-swiftui-only") ? nil : makeUIKitEffect,
+                            makeSwiftHost: arguments.contains("--probe-uikit-only") ? nil : { SwiftProbeHost() }
+                        )
                     }
                 case .native:
                     NativeReference()

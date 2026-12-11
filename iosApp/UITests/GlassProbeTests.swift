@@ -91,12 +91,35 @@ final class GlassProbeTests: XCTestCase {
         capture("cmp-scroll")
         button("Placement: overlay", in: app).tap()
         capture("cmp-underlay")
+    }
 
+    func testNativeReference() {
+        let app = XCUIApplication()
+        app.launch()
         app.buttons["Native control"].tap()
         XCTAssertTrue(app.staticTexts["Native background"].waitForExistence(timeout: 10))
         capture("native-phase-a")
         app.buttons["Shift stripes"].tap()
         capture("native-phase-b")
+    }
+
+    func testUIKitOnly() {
+        assertIsolatedPath("--probe-uikit-only", buttonLabel: "UIKit", imageName: "uikit-only")
+    }
+
+    func testSwiftUIOnly() {
+        assertIsolatedPath("--probe-swiftui-only", buttonLabel: "SwiftUI", imageName: "swiftui-only")
+    }
+
+    private func assertIsolatedPath(_ argument: String, buttonLabel: String, imageName: String) {
+        let app = XCUIApplication()
+        app.launchArguments = [argument]
+        app.launch()
+        app.buttons["CMP glass"].tap()
+        XCTAssertTrue(button(buttonLabel, in: app).waitForExistence(timeout: 15))
+        capture("\(imageName)-phase-a")
+        button("Shift stripes", in: app).tap()
+        capture("\(imageName)-phase-b")
     }
 
     private func button(_ label: String, in app: XCUIApplication) -> XCUIElement {

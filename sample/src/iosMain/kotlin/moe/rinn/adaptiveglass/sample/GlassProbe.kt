@@ -37,9 +37,11 @@ import androidx.compose.ui.viewinterop.UIKitView
 import androidx.compose.ui.viewinterop.UIKitViewController
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.ObjCAction
 import platform.Foundation.NSLog
+import platform.Foundation.NSObject
+import platform.Foundation.NSSelectorFromString
 import platform.UIKit.UIControlEventTouchUpInside
-import platform.UIKit.UIAction
 import platform.UIKit.UIButton
 import platform.UIKit.UIButtonTypeSystem
 import platform.UIKit.UIImage
@@ -60,25 +62,30 @@ fun interface GlassProbeAction {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private class UIKitGlassProbe(effect: UIVisualEffect, useGlass: Boolean) : UIVisualEffectView(effect) {
+private class UIKitGlassProbe(effect: UIVisualEffect) {
+    val view = UIVisualEffectView(effect)
     private val button = UIButton.buttonWithType(UIButtonTypeSystem)
     private val action = ButtonAction()
 
-    private class ButtonAction {
+    private class ButtonAction : NSObject() {
         var callback: (() -> Unit)? = null
+
+        @ObjCAction
+        fun tap() {
+            callback?.invoke()
+        }
     }
 
     init {
-        layer.cornerRadius = 22.0
-        clipsToBounds = true
-        button.setFrame(contentView.bounds)
+        view.layer.cornerRadius = 22.0
+        view.clipsToBounds = true
+        button.setFrame(view.contentView.bounds)
         button.autoresizingMask = UIViewAutoresizingFlexibleWidth or UIViewAutoresizingFlexibleHeight
         button.setTitle("UIKit", platform.UIKit.UIControlStateNormal)
         button.setImage(UIImage.systemImageNamed("drop"), platform.UIKit.UIControlStateNormal)
-        val buttonAction = action
-        button.addAction(UIAction.actionWithHandler { buttonAction.callback?.invoke() }, UIControlEventTouchUpInside)
-        contentView.addSubview(button)
-        NSLog("GlassProbe UIKit created glass=%@", useGlass.toString())
+        button.addTarget(action, NSSelectorFromString("tap"), UIControlEventTouchUpInside)
+        view.contentView.addSubview(button)
+        NSLog("GlassProbe UIKit created")
     }
 
     fun update(enabled: Boolean, onTap: () -> Unit) {
@@ -95,8 +102,8 @@ private class UIKitGlassProbe(effect: UIVisualEffect, useGlass: Boolean) : UIVis
 @OptIn(ExperimentalComposeUiApi::class)
 fun glassProbeViewController(
     useGlass: Boolean,
-    makeUIKitEffect: () -> UIVisualEffect,
-    makeSwiftHost: () -> SwiftGlassHost,
+    makeUIKitEffect: (() -> UIVisualEffect)?,
+    makeSwiftHost: (() -> SwiftGlassHost)?,
 ): UIViewController = ComposeUIViewController {
     var phase by remember { mutableStateOf(false) }
     var enabled by remember { mutableStateOf(true) }
@@ -133,7 +140,6 @@ fun glassProbeViewController(
                 placedAsOverlay = overlay,
             )
             val buttonWidth = if (wide) 226.dp else 166.dp
-            val swiftHost = remember { makeSwiftHost() }
             // Compare both hosts over the same scrolling Compose canvas.
             Box(Modifier.fillMaxWidth().height(210.dp)) {
                 val ink = if (isSystemInDarkTheme()) Color(0xFF171A22) else Color(0xFFF3F5FF)
@@ -148,26 +154,32 @@ fun glassProbeViewController(
                         }
                     }
                 }
-                UIKitView(
-                    factory = { UIKitGlassProbe(makeUIKitEffect(), useGlass) },
-                    modifier = Modifier.align(Alignment.TopCenter).offset(y = 28.dp).width(buttonWidth).height(48.dp),
-                    update = { view ->
-                        val step = multiplier
-                        view.update(enabled) { uiKitCount += step }
-                    },
-                    onRelease = { it.releaseCallback() },
-                    properties = properties,
-                )
-                UIKitViewController(
-                    factory = { swiftHost.controller() },
-                    modifier = Modifier.align(Alignment.TopCenter).offset(y = 106.dp).width(buttonWidth).height(48.dp),
-                    update = {
-                        val step = multiplier
-                        swiftHost.update(enabled) { swiftCount += step }
-                    },
-                    onRelease = { swiftHost.clearCallback() },
-                    properties = properties,
-                )
+                if (makeUIKitEffect != null) {
+                    val probe = remember { UIKitGlassProbe(makeUIKitEffect()) }
+                    UIKitView(
+                        factory = { probe.view },
+                        modifier = Modifier.align(Alignment.TopCenter).offset(y = 28.dp).width(buttonWidth).height(48.dp),
+                        update = {
+                            val step = multiplier
+                            probe.update(enabled) { uiKitCount += step }
+                        },
+                        onRelease = { probe.releaseCallback() },
+                        properties = properties,
+                    )
+                }
+                if (makeSwiftHost != null) {
+                    val swiftHost = remember { makeSwiftHost() }
+                    UIKitViewController(
+                        factory = { swiftHost.controller() },
+                        modifier = Modifier.align(Alignment.TopCenter).offset(y = 106.dp).width(buttonWidth).height(48.dp),
+                        update = {
+                            val step = multiplier
+                            swiftHost.update(enabled) { swiftCount += step }
+                        },
+                        onRelease = { swiftHost.clearCallback() },
+                        properties = properties,
+                    )
+                }
             }
             Button(onClick = { materialCount += multiplier }, enabled = enabled) {
                 Text("Material 3")

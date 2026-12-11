@@ -65,14 +65,17 @@ run_tests() {
   xcrun simctl spawn "$udid" log show --last 20m --info --style compact \
     --predicate 'process == "AdaptiveGlass" OR (process == "SpringBoard" AND eventMessage CONTAINS "moe.rinn.adaptiveglass.sample.ios")' \
     > "$evidence/$name-runtime.log" || true
+  find "$HOME/Library/Logs/DiagnosticReports" -name 'AdaptiveGlass*.ips' -type f \
+    -exec cp {} "$evidence/" \; 2>/dev/null || true
   return "$code"
 }
 
 result=0
 run_tests simulator-light test || result=$?
-if [[ $result -eq 0 ]]; then
+if compgen -G 'iosApp/build/Build/Products/*.xctestrun' > /dev/null; then
   xcrun simctl ui "$udid" appearance dark
-  run_tests simulator-dark -only-testing:AdaptiveGlassUITests/GlassProbeTests/testSampling test-without-building || result=$?
+  run_tests simulator-dark -only-testing:AdaptiveGlassUITests/GlassProbeTests/testSampling \
+    -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference test-without-building || result=$?
 fi
 
 if [[ -z "$legacy" ]]; then
@@ -80,7 +83,7 @@ if [[ -z "$legacy" ]]; then
   if [[ -n "$legacy_requested" && $result -eq 0 ]]; then
     result=1
   fi
-elif [[ $result -eq 0 ]]; then
+elif compgen -G 'iosApp/build/Build/Products/*.xctestrun' > /dev/null; then
   xcrun simctl shutdown "$udid"
   udid=$(xcrun simctl create "AdaptiveGlass legacy" com.apple.CoreSimulator.SimDeviceType.iPhone-13 "$legacy")
   xcrun simctl boot "$udid"
