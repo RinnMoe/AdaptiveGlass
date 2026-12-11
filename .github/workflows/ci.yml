@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  JAVA_VERSION: '21.0.13.1+2'
+  JAVA_VERSION: '21.0.13+9'
 
 jobs:
   android:

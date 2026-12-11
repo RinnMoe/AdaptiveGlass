@@ -14,7 +14,7 @@ For iOS builds, use an Apple silicon Mac with Xcode 26.4.1 and the iOS 26.4 SDK.
 | Official Compose Multiplatform Material 3 | 1.9.0 |
 | Android Gradle Plugin | 9.3.1 |
 | Gradle Wrapper | 9.5.0, with distribution SHA-256 |
-| CI JDK | Temurin 21.0.13.1+2 |
+| CI JDK | Temurin 21.0.13+9 |
 | Android compile / target / min SDK | 37.0 / 37 / 24 |
 | Android SDK Build Tools | 36.0.0 |
 | iOS deployment target | 14.0 |
