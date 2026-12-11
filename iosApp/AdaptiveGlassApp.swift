@@ -7,9 +7,20 @@ private let probeLog = Logger(subsystem: "moe.rinn.adaptiveglass.sample.ios", ca
 
 @main
 struct AdaptiveGlassApp: App {
-    @State private var page = Page.counter
+    @State private var page: Page
+    private let showUIKit: Bool
+    private let showSwiftUI: Bool
 
     private enum Page { case counter, compose, native }
+
+    init() {
+        let arguments = ProcessInfo.processInfo.arguments
+        let showUIKit = !arguments.contains("--probe-swiftui-only")
+        let showSwiftUI = !arguments.contains("--probe-uikit-only")
+        self.showUIKit = showUIKit
+        self.showSwiftUI = showSwiftUI
+        _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -27,11 +38,10 @@ struct AdaptiveGlassApp: App {
                     ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
                 case .compose:
                     ComposeSampleView {
-                        let arguments = ProcessInfo.processInfo.arguments
-                        return GlassProbeKt.glassProbeViewController(
+                        GlassProbeKt.glassProbeViewController(
                             useGlass: supportsGlass,
-                            makeUIKitEffect: arguments.contains("--probe-swiftui-only") ? nil : makeUIKitEffect,
-                            makeSwiftHost: arguments.contains("--probe-uikit-only") ? nil : { SwiftProbeHost() }
+                            makeUIKitEffect: showUIKit ? makeUIKitEffect : nil,
+                            makeSwiftHost: showSwiftUI ? { SwiftProbeHost() } : nil
                         )
                     }
                 case .native:

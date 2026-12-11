@@ -106,19 +106,18 @@ final class GlassProbeTests: XCTestCase {
     }
 
     func testUIKitOnly() {
-        assertIsolatedPath("--probe-uikit-only", buttonLabel: "UIKit", imageName: "uikit-only")
+        assertIsolatedPath("--probe-uikit-only", buttonIdentifier: "UIKit", imageName: "uikit-only")
     }
 
     func testSwiftUIOnly() {
-        assertIsolatedPath("--probe-swiftui-only", buttonLabel: "SwiftUI", imageName: "swiftui-only")
+        assertIsolatedPath("--probe-swiftui-only", buttonIdentifier: "probe.swiftui", imageName: "swiftui-only")
     }
 
-    private func assertIsolatedPath(_ argument: String, buttonLabel: String, imageName: String) {
+    private func assertIsolatedPath(_ argument: String, buttonIdentifier: String, imageName: String) {
         let app = XCUIApplication()
         app.launchArguments = [argument]
         app.launch()
-        app.buttons["CMP glass"].tap()
-        XCTAssertTrue(button(buttonLabel, in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons[buttonIdentifier].waitForExistence(timeout: 20))
         capture("\(imageName)-phase-a")
         button("Shift stripes", in: app).tap()
         capture("\(imageName)-phase-b")
