@@ -54,7 +54,8 @@ Kotlin/Native objects in the linked framework.
 On Windows, use `gradlew.bat`. The APK is under
 `androidApp/build/outputs/apk/debug/`. To run the sample, open the repository in
 Android Studio and run the `androidApp` configuration on an emulator running
-API 24 or later. Tap **Increment** to update the displayed count.
+API 24 or later. The Android host opens the [glass spike](spikes/android-liquidglass.md).
+Choose **Original counter**, then tap **Increment** to exercise the G0.1 baseline.
 
 ## iOS
 
@@ -106,11 +107,10 @@ compile time and AGP 9 per
 In a temporary checkout, adding the Material 3 artifact to the Android host
 resolved both published Android variants without unresolved dependencies.
 `:androidApp:checkDebugAarMetadata` passed on the selected baseline.
-The sample has no LiquidGlass dependency and its build does not exercise
-upstream rendering.
+The G0.1 shared sample has no LiquidGlass dependency. RIN-42 adds it to
+the Android host only.
 
 Upstream declares [Apache-2.0](https://github.com/shayann07/liquidglass/blob/v1.0.0/LICENSE)
 and its [NOTICE](https://github.com/shayann07/liquidglass/blob/v1.0.0/NOTICE)
-contains Shayan's copyright and upstream acknowledgments. AdaptiveGlass
-ships no upstream code or binaries here. Preserve applicable license and
-NOTICE attributions when distributing upstream code or binaries.
+contains Shayan's copyright and upstream acknowledgments. The Android APK
+includes both upstream files under `assets/licenses/liquidglass/`.

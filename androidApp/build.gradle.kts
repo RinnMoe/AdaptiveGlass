@@ -23,4 +23,9 @@ dependencies {
     implementation(project(":sample"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.runtime)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.ui)
+    implementation(libs.compose.material3)
+    implementation("dev.shayxo.liquidglass:liquidglass:1.0.0")
+    implementation("dev.shayxo.liquidglass:liquidglass-material3:1.0.0")
 }
