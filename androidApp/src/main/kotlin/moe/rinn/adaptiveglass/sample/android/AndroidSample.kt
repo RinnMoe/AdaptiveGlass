@@ -118,13 +118,18 @@ private fun GlassSpike(openBaseline: () -> Unit, onDarkChanged: (Boolean) -> Uni
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            val ink = MaterialTheme.colorScheme.onSurface
+                            val scheme = MaterialTheme.colorScheme
+                            val buttonInk = if (optics && (useDark || Build.VERSION.SDK_INT < 33)) {
+                                scheme.onPrimary
+                            } else {
+                                scheme.onSurface
+                            }
                             UpstreamButton(
                                 onClick = { glassButtonCount++ },
                                 enabled = enabled,
                                 shape = RoundedCornerShape(16.dp),
                                 glass = if (optics) GlassMaterialDefaults.prominent() else Glass.Identity,
-                                contentColor = if (useDark && optics) MaterialTheme.colorScheme.onPrimary else ink,
+                                contentColor = buttonInk,
                             ) {
                                 Text("Glass +1")
                                 Text(" · $glassButtonCount")
@@ -134,7 +139,7 @@ private fun GlassSpike(openBaseline: () -> Unit, onDarkChanged: (Boolean) -> Uni
                                 modifier = Modifier.size(48.dp).semantics { contentDescription = "Glass icon add" },
                                 enabled = enabled,
                                 glass = if (optics) GlassMaterialDefaults.regular else Glass.Identity,
-                                contentColor = ink,
+                                contentColor = scheme.onSurface,
                             ) { AddMark() }
                         }
                     }
