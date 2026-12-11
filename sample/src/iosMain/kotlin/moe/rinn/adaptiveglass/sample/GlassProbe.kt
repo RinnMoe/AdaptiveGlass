@@ -43,6 +43,7 @@ import platform.Foundation.NSSelectorFromString
 import platform.UIKit.UIControlEventTouchUpInside
 import platform.UIKit.UIButton
 import platform.UIKit.UIButtonTypeSystem
+import platform.UIKit.UIColor
 import platform.UIKit.UIImage
 import platform.UIKit.UIVisualEffect
 import platform.UIKit.UIVisualEffectView
@@ -88,8 +89,11 @@ private class UIKitGlassProbe(effect: UIVisualEffect) {
         NSLog("GlassProbe UIKit created")
     }
 
-    fun update(enabled: Boolean, onTap: () -> Unit) {
+    fun update(enabled: Boolean, dark: Boolean, onTap: () -> Unit) {
         button.enabled = enabled
+        val foreground = if (dark) UIColor.whiteColor else UIColor.blackColor
+        button.setTitleColor(foreground, platform.UIKit.UIControlStateNormal)
+        button.tintColor = foreground
         action.callback = onTap
     }
 
@@ -114,11 +118,12 @@ fun glassProbeViewController(
     var swiftCount by remember { mutableStateOf(0) }
     var materialCount by remember { mutableStateOf(0) }
 
-    val material = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
+    val dark = isSystemInDarkTheme()
+    val material = if (dark) darkColorScheme() else lightColorScheme()
     MaterialTheme(colorScheme = material) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
-            Text(if (useGlass) "iOS Liquid Glass" else "Legacy native material")
-            Text("UIKit: $uiKitCount | SwiftUI: $swiftCount | Material: $materialCount")
+            Text(if (useGlass) "iOS Liquid Glass" else "Legacy native material", color = material.onBackground)
+            Text("UIKit: $uiKitCount | SwiftUI: $swiftCount | Material: $materialCount", color = material.onBackground)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Button(onClick = { phase = !phase }) { Text("Shift stripes") }
                 Button(onClick = { enabled = !enabled }) { Text(if (enabled) "Disable" else "Enable") }
@@ -142,7 +147,7 @@ fun glassProbeViewController(
             val buttonWidth = if (wide) 226.dp else 166.dp
             // Compare both hosts over the same scrolling Compose canvas.
             Box(Modifier.fillMaxWidth().height(210.dp)) {
-                val ink = if (isSystemInDarkTheme()) Color(0xFF171A22) else Color(0xFFF3F5FF)
+                val ink = if (dark) Color(0xFF171A22) else Color(0xFFF3F5FF)
                 Row(Modifier.fillMaxSize().horizontalScroll(scroll)) {
                     Canvas(Modifier.width(900.dp).height(210.dp)) {
                         val stripe = 48.dp.toPx()
@@ -161,7 +166,7 @@ fun glassProbeViewController(
                         modifier = Modifier.align(Alignment.TopCenter).offset(y = 28.dp).width(buttonWidth).height(48.dp),
                         update = {
                             val step = multiplier
-                            probe.update(enabled) { uiKitCount += step }
+                            probe.update(enabled, dark) { uiKitCount += step }
                         },
                         onRelease = { probe.releaseCallback() },
                         properties = properties,

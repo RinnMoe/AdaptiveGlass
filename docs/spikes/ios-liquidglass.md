@@ -41,10 +41,12 @@
 
 ## 执行
 
-在 Xcode 26.4.1 下选定 arm64 iOS 26.4 Simulator，运行 `bash iosApp/ci/simulator.sh`。它先执行 `:sample:linkDebugFrameworkIosSimulatorArm64`，再运行 `xcodebuild test` 及暗色 `test-without-building` 并导出截图和日志。Device CI 先运行 `:sample:linkDebugFrameworkIosArm64`，再用 `xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass -configuration Debug -destination 'generic/platform=iOS' -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build`，并保存未签名的 arm64 app 和 Mach-O 信息。
+在 Xcode 26.4.1 下运行 `bash iosApp/ci/simulator.sh`。脚本执行 `:sample:linkDebugFrameworkIosSimulatorArm64` 和 `xcodebuild build-for-testing`，验证应用包内的 `CADisableMinimumFrameDurationOnPhone` 为布尔真值，然后通过 `xcodebuild -xctestrun ... test-without-building` 跑亮色、暗色和可用的旧系统，导出截图、录屏、测试结果及日志。Device CI 先运行 `:sample:linkDebugFrameworkIosArm64`，再用 `xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass -configuration Debug -destination 'generic/platform=iOS' -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build`，并保存未签名的 arm64 app 和 Mach-O 信息。
+
+早期 Swift 工厂版进入 CMP glass 发生 SIGSEGV。将 UIKit 宿主改为普通 `UIVisualEffectView` 后，录屏观察到两个原生按钮各自将 Compose 计数从 0 更新到 1。该轮后续发生独立的 SIGABRT，崩溃栈指向 CMP 的 `PlistSanityCheck`。宿主缺少 `CADisableMinimumFrameDurationOnPhone` 布尔项，后续版本补齐并保留 CMP 校验。[SIGSEGV 运行记录](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48811045309/artifacts/16538511266) · [交互录屏和 PlistSanityCheck 堆栈](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48825303100/artifacts/16545278021)
 
 复核时用 **CMP glass** 左右拖过边缘和玻璃区域，再切换 **Placement**。对比 **Native control**，切换系统暗色，旋转并检查安全区和位置。切换 **Wide**、**Step**、**Disable** 后反复点击三个控件，核对计数，再往返 **Counter** 与 **CMP glass**，并做一次前后台切换。VoiceOver 检查焦点顺序、按钮名称和禁用状态。真机记录机型、iOS 版本、构建 SHA、截图或录屏及异常。
 
 ## 合并范围
 
-实验局限在 iOS 宿主、`sample/src/iosMain` 和 Apple CI。未修改 Version Catalog、sample Gradle、共享计数器或 Android CI 步骤。若 RIN-42 同时编辑 `.github/workflows/ci.yml` 或开发说明，合并时复核共享文件并分别保留两个平台的任务。
+实验局限在 iOS 宿主、`sample/src/iosMain`、Apple CI 与说明文档。共享计数器与 Android 构建步骤沿用基线。当前 main 已包含 RIN-42 的 GitHub 集成提交 `06d99a67054f098940e186015fee61c62af61bfa`。两边都修改了 `docs/development.md` 的不同段落，合成检查可自动合并。[Android 集成 PR](https://github.com/RinnMoe/AdaptiveGlass/pull/2)

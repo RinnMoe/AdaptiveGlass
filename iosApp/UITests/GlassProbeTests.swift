@@ -91,6 +91,7 @@ final class GlassProbeTests: XCTestCase {
             .press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: 40, dy: y)))
         capture("cmp-scroll")
         button("Placement: overlay", in: app).tap()
+        XCTAssertTrue(button("Placement: underlay", in: app).waitForExistence(timeout: 5))
         capture("cmp-underlay")
     }
 
