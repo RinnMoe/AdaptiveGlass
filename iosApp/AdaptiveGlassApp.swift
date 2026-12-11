@@ -27,7 +27,10 @@ struct AdaptiveGlassApp: App {
                     ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
                 case .compose:
                     ComposeSampleView {
-                        GlassProbeKt.glassProbeViewController(useGlass: supportsGlass) { SwiftProbeHost() }
+                        GlassProbeKt.glassProbeViewController(
+                            useGlass: supportsGlass,
+                            makeUIKitEffect: makeUIKitEffect
+                        ) { SwiftProbeHost() }
                     }
                 case .native:
                     NativeReference()
@@ -40,6 +43,15 @@ struct AdaptiveGlassApp: App {
 private var supportsGlass: Bool {
     if #available(iOS 26.0, *) { return true }
     return false
+}
+
+private func makeUIKitEffect() -> UIVisualEffect {
+    if #available(iOS 26.0, *) {
+        let effect = UIGlassEffect(style: .regular)
+        effect.isInteractive = true
+        return effect
+    }
+    return UIBlurEffect(style: .systemMaterial)
 }
 
 private struct ComposeSampleView: UIViewControllerRepresentable {
@@ -160,15 +172,7 @@ private struct NativeReference: View {
 
 private struct UIKitReference: UIViewRepresentable {
     func makeUIView(context: Context) -> UIVisualEffectView {
-        let effect: UIVisualEffect
-        if #available(iOS 26.0, *) {
-            let glass = UIGlassEffect(style: .regular)
-            glass.isInteractive = true
-            effect = glass
-        } else {
-            effect = UIBlurEffect(style: .systemMaterial)
-        }
-        let view = UIVisualEffectView(effect: effect)
+        let view = UIVisualEffectView(effect: makeUIKitEffect())
         view.layer.cornerRadius = 22
         view.clipsToBounds = true
         return view

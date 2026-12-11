@@ -39,14 +39,11 @@ import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSLog
 import platform.UIKit.UIControlEventTouchUpInside
-import platform.UIKit.UIGlassEffect
-import platform.UIKit.UIGlassEffectStyle
 import platform.UIKit.UIAction
-import platform.UIKit.UIBlurEffect
-import platform.UIKit.UIBlurEffectStyle
 import platform.UIKit.UIButton
 import platform.UIKit.UIButtonTypeSystem
 import platform.UIKit.UIImage
+import platform.UIKit.UIVisualEffect
 import platform.UIKit.UIVisualEffectView
 import platform.UIKit.UIViewAutoresizingFlexibleHeight
 import platform.UIKit.UIViewAutoresizingFlexibleWidth
@@ -63,13 +60,7 @@ fun interface GlassProbeAction {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private class UIKitGlassProbe(useGlass: Boolean) : UIVisualEffectView(
-    if (useGlass) {
-        UIGlassEffect.effectWithStyle(UIGlassEffectStyle.UIGlassEffectStyleRegular).apply { interactive = true }
-    } else {
-        UIBlurEffect.effectWithStyle(UIBlurEffectStyle.UIBlurEffectStyleSystemMaterial)
-    }
-) {
+private class UIKitGlassProbe(effect: UIVisualEffect, useGlass: Boolean) : UIVisualEffectView(effect) {
     private val button = UIButton.buttonWithType(UIButtonTypeSystem)
     private val action = ButtonAction()
 
@@ -104,6 +95,7 @@ private class UIKitGlassProbe(useGlass: Boolean) : UIVisualEffectView(
 @OptIn(ExperimentalComposeUiApi::class)
 fun glassProbeViewController(
     useGlass: Boolean,
+    makeUIKitEffect: () -> UIVisualEffect,
     makeSwiftHost: () -> SwiftGlassHost,
 ): UIViewController = ComposeUIViewController {
     var phase by remember { mutableStateOf(false) }
@@ -157,7 +149,7 @@ fun glassProbeViewController(
                     }
                 }
                 UIKitView(
-                    factory = { UIKitGlassProbe(useGlass) },
+                    factory = { UIKitGlassProbe(makeUIKitEffect(), useGlass) },
                     modifier = Modifier.align(Alignment.TopCenter).offset(y = 28.dp).width(buttonWidth).height(48.dp),
                     update = { view ->
                         val step = multiplier

@@ -4,7 +4,7 @@
 
 ## 实验
 
-- **CMP glass / UIKit** 由 Kotlin/Native 将 `UIGlassEffect` 应用于 `UIVisualEffectView`，在 `contentView` 放置 `UIButton`。`UIKitView` 提供布局和交互入口。路径本身无 Swift 材质工厂，外层 SwiftUI 应用负责选择页面并通过 `#available(iOS 26.0, *)` 传递可用性。
+- **CMP glass / UIKit** 由 Kotlin/Native 创建 `UIVisualEffectView`，在 `contentView` 放置 `UIButton`。`UIKitView` 管理布局和交互。Kotlin/Native 可直接调用 `UIGlassEffect`，但实测会留下强符号引用。交付版本把材质创建放在 Swift `#available(iOS 26.0, *)` 工厂中。UIKit 视图和交互仍由 Kotlin 管理，此路径无需 `UIHostingController`。
 - **CMP glass / SwiftUI** 通过 Kotlin 静态 framework 导出的工厂创建 `UIHostingController`，以 `UIKitViewController` 建立父子控制器关系。透明宿主中的 SwiftUI 按钮调用 `.glassEffect(.regular.interactive(...))`。工厂作为页面参数传入，按页面生命周期持有，无全局注册。Native control 页面将同一 SwiftUI 按钮直接放进现有 SwiftUI 场景。
 - 两个 CMP 控件叠在同一可横向滚动的 Compose Canvas 上。**Shift stripes** 调换高对比色带的颜色，以固定位置取两帧。**Placement** 切换 interop overlay / underlay。**Wide** 改变原生框宽，**Step** 改变点击回调的增量，**Disable** 同时关闭两条原生路径和 Material 3 对照。**Native control** 按相同位置绘制原生背景上的 UIKit 材质和 SwiftUI 控件。
 - 评估采样时比较固定玻璃中心内外的色条及边缘，并用原生背景对照。透明显示可能只暴露下层原图，因此需要看到玻璃内随相位变化的着色、模糊或边缘变形，并比较玻璃外的原始色带。
@@ -15,7 +15,7 @@
 
 | 能力 | UIKit 路径 A | SwiftUI 路径 B |
 | --- | --- | --- |
-| 原生 API 与必要宿主 | 部分支持。首轮 Kotlin 编译识别类和工厂。UIKit 视图由 `UIKitView` 放置 | 部分支持。实验使用 `UIHostingController` 和实例级工厂。原生背景对照直接位于 SwiftUI 树中 |
+| 原生 API 与必要宿主 | 部分支持。Kotlin 直接路径编译并链接了 device arm64，但带 iOS 26 强符号引用。保留 15.0 部署目标的候选使用 Swift 材质工厂，布局由 `UIKitView` 管理 | 部分支持。实验使用 `UIHostingController` 和实例级工厂。原生背景对照直接位于 SwiftUI 树中 |
 | iOS 26+ 系统材质与动态 CMP 背景 | 未验证。待比对同位置、不同色带相位的截图 | 未验证。同样比对 CMP 与原生背景 |
 | 合成和 z-order | 部分支持。CMP 1.12.2 源码按 `placedAsOverlay` 分到两个原生容器。underlay 在 Compose 绘制中清除矩形区域 | 部分支持。沿用同一 interop 放置机制，控制器内容另有 SwiftUI 合成 |
 | 约束、裁剪、圆角、安全区和旋转 | 未验证。实验传入两组宽度，内部 UIKit 设置 22 pt 圆角 | 未验证。实验传入同样宽度，SwiftUI 通过材质形状定义圆角 |
@@ -33,6 +33,7 @@
 ## 旧系统与 ICU
 
 - Kotlin/Native 2.4 起的默认 iOS 最低版本是 15.0。Xcode 26.4.1 的部署目标和 Simulator 支持表也从 iOS 15 起。项目继续使用 15.0 链接设置，实际兼容范围取决于已验证的二进制与系统。Compose 兼容文档当前为较新版本；本项目版本的实证使用 CMP 1.12.2 发布元数据及对应 Skiko 包。[Kotlin 2.4](https://kotlinlang.org/docs/whatsnew24.html) · [Xcode 支持表](https://developer.apple.com/xcode/system-requirements)
+- 直接路径提交 `1034cd7894d75c5af4bcb07b322e4b3a669911f8` 在 Xcode 26.4.1（17E202）、iOS SDK 26.4 上成功编译并链接 device arm64。分析产物中的 `AdaptiveGlass.debug.dylib`，`_OBJC_CLASS_$_UIGlassEffect` 的 Mach-O `n_desc` 为 `0x0c00`，没有 `N_WEAK_REF`。Swift 传给 Kotlin 的可用性布尔值无法改变该引用。候选将新类访问移入 Swift，并在 CI 检查 device 产物的符号强弱。这个 dyld 风险与 ICU 的 Simulator 构建版本标记独立。[直接路径 CI](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48808690354) · [Kotlin/Native strong linking](https://kotlinlang.org/docs/native-objc-interop.html#strong-linking)
 - CMP UI 1.12.2 的 iOS Simulator 变体声明 Skiko 0.150.2。解析该版本 Maven 发布的 arm64 klib 中 `libicu.a` 的 Mach-O `LC_BUILD_VERSION`，Simulator 两个切片的 `libicu.icudtl_dat.o` 为 18.5，其他 444 个对象为 14.0。device arm64 对应数据对象为 12.0，arm64e 为 14.0。这与 G0.1 的 Simulator 警告一致。最终链接目标与单个依赖对象的最低版本标记是不同层面的证据，旧系统仍需真实启动并操作。上游在后续 Skiko 版本也报告了同类问题。[CMP 变体元数据](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-iossimulatorarm64/1.12.2/ui-iossimulatorarm64-1.12.2.module) · [Skiko Simulator](https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-iossimulatorarm64/0.150.2/) · [Skiko device](https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-iosarm64/0.150.2/) · [SKIKO-1234](https://youtrack.jetbrains.com/issue/SKIKO-1234)
 - 常规 CI 使用已安装的 26.4 runtime，并发现可用的旧 runtime 时执行同一套测试。`workflow_dispatch` 的 `legacy_runtime` 可尝试下载 15.5、17.5 或 18.5。先比较实际 15.x 和一台 iOS 18.x，再决定设备部署目标。如果托管环境缺少可安装 runtime，使用能启动该 runtime 的 Apple silicon runner 安装该 Simulator app，或在真实旧设备上启动并测试。若只在旧 Simulator 上复现，先定位 Skiko 依赖和 runtime，避免把 Simulator 专属警告直接变成设备支持限制。[Apple runtime 下载](https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components)
 

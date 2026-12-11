@@ -99,7 +99,17 @@ jobs:
             -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build \
             2>&1 | tee ios-evidence/device-build.log
           app=iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app
-          xcrun vtool -show-build "$app/AdaptiveGlass" | tee ios-evidence/device-macho.txt
+          file "$app/AdaptiveGlass" | tee ios-evidence/device-macho.txt
+          xcrun vtool -show-build "$app/AdaptiveGlass" | tee -a ios-evidence/device-macho.txt
+          for binary in "$app/AdaptiveGlass" "$app/AdaptiveGlass.debug.dylib"; do
+            if [[ -f "$binary" ]]; then
+              xcrun nm -m "$binary" | awk '/_OBJC_CLASS_[$]_UIGlassEffect[[:space:]]/'
+            fi
+          done | tee ios-evidence/device-glass-import.txt
+          if grep -Ev 'weak external' ios-evidence/device-glass-import.txt; then
+            echo 'Unexpected strong reference to the iOS 26 UIKit glass class.'
+            exit 1
+          fi
           /usr/bin/ditto -c -k --keepParent "$app" ios-evidence/AdaptiveGlass-device-arm64.zip
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: matrix.target == 'Device' && success()
@@ -110,6 +120,7 @@ jobs:
             ios-evidence/AdaptiveGlass-device-arm64.zip
             ios-evidence/toolchain.txt
             ios-evidence/device-macho.txt
+            ios-evidence/device-glass-import.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
