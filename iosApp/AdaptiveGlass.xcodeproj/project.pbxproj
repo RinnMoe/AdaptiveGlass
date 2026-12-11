@@ -7,23 +7,26 @@
 
 /* Begin PBXBuildFile section */
 		AB0000000000000000000001 /* AdaptiveGlassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* AdaptiveGlassApp.swift */; };
+		AB0000000000000000000017 /* GlassProbeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000018 /* GlassProbeTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		AB0000000000000000000002 /* AdaptiveGlassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveGlassApp.swift; sourceTree = "<group>"; };
 		AB0000000000000000000003 /* AdaptiveGlass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = AdaptiveGlass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB0000000000000000000016 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		AB0000000000000000000018 /* GlassProbeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/GlassProbeTests.swift; sourceTree = "<group>"; };
+		AB0000000000000000000019 /* AdaptiveGlassUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = AdaptiveGlassUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		AB0000000000000000000004 = {
 			isa = PBXGroup;
-			children = (AB0000000000000000000002 /* AdaptiveGlassApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000005 /* Products */);
+			children = (AB0000000000000000000002 /* AdaptiveGlassApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000018 /* GlassProbeTests.swift */, AB0000000000000000000005 /* Products */);
 			sourceTree = "<group>";
 		};
 		AB0000000000000000000005 /* Products */ = {
 			isa = PBXGroup;
-			children = (AB0000000000000000000003 /* AdaptiveGlass.app */);
+			children = (AB0000000000000000000003 /* AdaptiveGlass.app */, AB0000000000000000000019 /* AdaptiveGlassUITests.xctest */);
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -43,6 +46,18 @@
 		};
 /* End PBXNativeTarget section */
 
+		AB0000000000000000000020 /* AdaptiveGlassUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000022;
+			buildPhases = (AB0000000000000000000021 /* UI test sources */);
+			buildRules = ();
+			dependencies = (AB0000000000000000000025 /* AdaptiveGlass */);
+			name = AdaptiveGlassUITests;
+			productName = AdaptiveGlassUITests;
+			productReference = AB0000000000000000000019 /* AdaptiveGlassUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+
 /* Begin PBXProject section */
 		AB0000000000000000000007 /* Project object */ = {
 			isa = PBXProject;
@@ -56,7 +71,7 @@
 			productRefGroup = AB0000000000000000000005 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (AB0000000000000000000006 /* AdaptiveGlass */);
+			targets = (AB0000000000000000000006 /* AdaptiveGlass */, AB0000000000000000000020 /* AdaptiveGlassUITests */);
 		};
 /* End PBXProject section */
 
@@ -81,6 +96,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+		AB0000000000000000000021 /* UI test sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AB0000000000000000000017 /* GlassProbeTests.swift in Sources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0000000000000000000025 /* AdaptiveGlass */ = {
+			isa = PBXTargetDependency;
+			target = AB0000000000000000000006 /* AdaptiveGlass */;
+			targetProxy = AB0000000000000000000026;
+		};
+		AB0000000000000000000026 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB0000000000000000000007 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AB0000000000000000000006;
+			remoteInfo = AdaptiveGlass;
+		};
 
 /* Begin XCBuildConfiguration section */
 		AB0000000000000000000012 /* Debug */ = {
@@ -111,6 +145,25 @@
 		};
 /* End XCBuildConfiguration section */
 
+		AB0000000000000000000023 /* Debug UI tests */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			baseConfigurationReference = AB0000000000000000000027 /* UITests.xcconfig */;
+			buildSettings = {};
+		};
+		AB0000000000000000000024 /* Release UI tests */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			baseConfigurationReference = AB0000000000000000000027 /* UITests.xcconfig */;
+			buildSettings = {};
+		};
+		AB0000000000000000000027 /* UITests.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = UITests/UITests.xcconfig;
+			sourceTree = "<group>";
+		};
+
 /* Begin XCConfigurationList section */
 		AB0000000000000000000010 /* Project configurations */ = {
 			isa = XCConfigurationList;
@@ -125,6 +178,12 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+		AB0000000000000000000022 /* UI test configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AB0000000000000000000023, AB0000000000000000000024);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 	};
 	rootObject = AB0000000000000000000007 /* Project object */;
 }

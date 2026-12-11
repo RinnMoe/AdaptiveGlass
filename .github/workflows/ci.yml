@@ -48,9 +48,13 @@ jobs:
             android-dependencies.txt
 
   ios:
-    name: iOS Simulator host compile
+    name: iOS arm64 (${{ matrix.target }})
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [Simulator, Device]
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
     steps:
@@ -62,25 +66,47 @@ jobs:
       - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
       - name: Report the Apple toolchain
         run: |
+          mkdir -p ios-evidence
+          exec > >(tee ios-evidence/toolchain.txt) 2>&1
+          git rev-parse HEAD
           sw_vers
           test "$(uname -m)" = arm64
           uname -m
           xcodebuild -version
           xcodebuild -showsdks
           xcrun --sdk iphonesimulator --show-sdk-version
+          xcrun --sdk iphoneos --show-sdk-version
           xcrun simctl list runtimes
           java -version
           ./gradlew --version
-      - name: Compile and link Kotlin/Native for arm64 Simulator
-        run: ./gradlew :sample:linkDebugFrameworkIosSimulatorArm64 --console=plain
-      - name: Compile and link unsigned Swift host
+      - name: Build and test the Simulator host
+        if: matrix.target == 'Simulator'
+        run: bash iosApp/ci/simulator.sh
+      - name: Compile and link the unsigned device host
+        if: matrix.target == 'Device'
         run: |
           set -o pipefail
+          ./gradlew :sample:linkDebugFrameworkIosArm64 --console=plain | tee ios-evidence/kotlin-device.log
           xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass \
-            -configuration Debug -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build | tee ios-build.log
+            -configuration Debug -destination 'generic/platform=iOS' \
+            -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build \
+            2>&1 | tee ios-evidence/device-build.log
+          app=iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app
+          xcrun vtool -show-build "$app/AdaptiveGlass" | tee ios-evidence/device-macho.txt
+          /usr/bin/ditto -c -k --keepParent "$app" ios-evidence/AdaptiveGlass-device-arm64.zip
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: matrix.target == 'Device' && success()
+        with:
+          name: ios-device-arm64
+          if-no-files-found: error
+          path: |
+            ios-evidence/AdaptiveGlass-device-arm64.zip
+            ios-evidence/toolchain.txt
+            ios-evidence/device-macho.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
-          name: ios-host-build-log
-          path: ios-build.log
+          name: ios-evidence-${{ matrix.target }}
+          path: |
+            ios-evidence/
+            !ios-evidence/AdaptiveGlass-device-arm64.zip
