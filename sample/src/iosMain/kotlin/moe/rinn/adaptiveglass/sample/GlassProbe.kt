@@ -40,11 +40,12 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSLog
 import platform.UIKit.UIControlEventTouchUpInside
 import platform.UIKit.UIGlassEffect
-import platform.UIKit.UIGlassEffectStyleRegular
+import platform.UIKit.UIGlassEffectStyle
 import platform.UIKit.UIAction
 import platform.UIKit.UIBlurEffect
-import platform.UIKit.UIBlurEffectStyleSystemMaterial
+import platform.UIKit.UIBlurEffectStyle
 import platform.UIKit.UIButton
+import platform.UIKit.UIButtonTypeSystem
 import platform.UIKit.UIImage
 import platform.UIKit.UIVisualEffectView
 import platform.UIKit.UIViewAutoresizingFlexibleHeight
@@ -53,44 +54,49 @@ import platform.UIKit.UIViewController
 
 interface SwiftGlassHost {
     fun controller(): UIViewController
-    fun update(enabled: Boolean, onTap: () -> Unit)
+    fun update(enabled: Boolean, onTap: GlassProbeAction)
     fun clearCallback()
+}
+
+fun interface GlassProbeAction {
+    fun invoke()
 }
 
 @OptIn(ExperimentalForeignApi::class)
 private class UIKitGlassProbe(useGlass: Boolean) : UIVisualEffectView(
     if (useGlass) {
-        UIGlassEffect.effectWithStyle(UIGlassEffectStyleRegular).apply { interactive = true }
+        UIGlassEffect.effectWithStyle(UIGlassEffectStyle.UIGlassEffectStyleRegular).apply { interactive = true }
     } else {
-        UIBlurEffect.effectWithStyle(UIBlurEffectStyleSystemMaterial)
+        UIBlurEffect.effectWithStyle(UIBlurEffectStyle.UIBlurEffectStyleSystemMaterial)
     }
 ) {
-    private val button = UIButton()
-    private var onTap: (() -> Unit)? = null
+    private val button = UIButton.buttonWithType(UIButtonTypeSystem)
+    private val action = ButtonAction()
+
+    private class ButtonAction {
+        var callback: (() -> Unit)? = null
+    }
 
     init {
         layer.cornerRadius = 22.0
         clipsToBounds = true
         button.frame = contentView.bounds
         button.autoresizingMask = UIViewAutoresizingFlexibleWidth or UIViewAutoresizingFlexibleHeight
-        button.setTitle(" UIKit", platform.UIKit.UIControlStateNormal)
+        button.setTitle("UIKit", platform.UIKit.UIControlStateNormal)
         button.setImage(UIImage.systemImageNamed("drop"), platform.UIKit.UIControlStateNormal)
-        button.setTitleColor(platform.UIKit.UIColor.labelColor, platform.UIKit.UIControlStateNormal)
-        button.accessibilityLabel = "UIKit"
-        button.accessibilityIdentifier = "probe.uikit"
-        val view = kotlin.native.ref.WeakReference(this)
-        button.addAction(UIAction.actionWithHandler { view.get()?.onTap?.invoke() }, UIControlEventTouchUpInside)
+        val buttonAction = action
+        button.addAction(UIAction.actionWithHandler { buttonAction.callback?.invoke() }, UIControlEventTouchUpInside)
         contentView.addSubview(button)
         NSLog("GlassProbe UIKit created glass=%@", useGlass.toString())
     }
 
     fun update(enabled: Boolean, onTap: () -> Unit) {
         button.enabled = enabled
-        this.onTap = onTap
+        action.callback = onTap
     }
 
     fun releaseCallback() {
-        onTap = null
+        action.callback = null
         NSLog("GlassProbe UIKit callback released")
     }
 }

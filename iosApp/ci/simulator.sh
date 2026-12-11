@@ -19,8 +19,13 @@ framework=sample/build/bin/iosSimulatorArm64/debugFramework/AdaptiveGlassSample.
   fi
 } | tee "$evidence/icu-minimum.txt"
 
-xcrun simctl list runtimes available -j > "$evidence/runtimes.json"
-runtimes=$(python3 - "$evidence/runtimes.json" <<'PY'
+legacy_requested=${LEGACY_RUNTIME:-}
+if [[ -n "$legacy_requested" ]]; then
+  xcodebuild -downloadPlatform iOS -buildVersion "$legacy_requested" \
+    2>&1 | tee "$evidence/legacy-download.txt" || true
+fi
+xcrun simctl list -j runtimes available > "$evidence/runtimes.json"
+runtimes=$(python3 - "$evidence/runtimes.json" "$legacy_requested" <<'PY'
 import json
 import sys
 
@@ -29,7 +34,8 @@ with open(sys.argv[1]) as source:
 ios = [r for r in runtimes if r["isAvailable"] and ".iOS-" in r["identifier"]]
 current = next(r for r in ios if r["version"] == "26.4")
 print(current["identifier"])
-legacy = [r for r in ios if int(r["version"].split(".")[0]) < 26]
+legacy = [r for r in ios if int(r["version"].split(".")[0]) < 26
+          and (not sys.argv[2] or r["version"] == sys.argv[2])]
 if legacy:
     print(min(legacy, key=lambda r: tuple(map(int, r["version"].split("."))))["identifier"])
 PY
@@ -71,10 +77,13 @@ if [[ $result -eq 0 ]]; then
 fi
 
 if [[ -z "$legacy" ]]; then
-  echo 'No pre-iOS 26 runtime installed. Legacy execution remains unverified.' | tee "$evidence/legacy.txt"
+  echo "Requested legacy runtime (${legacy_requested:-any pre-iOS 26}) is unavailable." | tee "$evidence/legacy.txt"
+  if [[ -n "$legacy_requested" && $result -eq 0 ]]; then
+    result=1
+  fi
 elif [[ $result -eq 0 ]]; then
   xcrun simctl shutdown "$udid"
-  udid=$(xcrun simctl create "AdaptiveGlass legacy" com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$legacy")
+  udid=$(xcrun simctl create "AdaptiveGlass legacy" com.apple.CoreSimulator.SimDeviceType.iPhone-13 "$legacy")
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" -b
   run_tests simulator-legacy test-without-building || result=$?

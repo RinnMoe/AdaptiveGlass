@@ -13,13 +13,14 @@ final class GlassProbeTests: XCTestCase {
         let increment = button("Increment", in: app)
         XCTAssertTrue(increment.waitForExistence(timeout: 20))
         increment.tap()
+        XCTAssertTrue(app.staticTexts["Count: 1"].exists)
 
         app.buttons["CMP glass"].tap()
         let heading: String
         if #available(iOS 26, *) { heading = "iOS Liquid Glass" }
         else { heading = "Legacy native material" }
         XCTAssertTrue(app.staticTexts[heading].waitForExistence(timeout: 10))
-        let uiKit = app.buttons["probe.uikit"]
+        let uiKit = button("UIKit", in: app)
         let swift = app.buttons["probe.swiftui"]
         XCTAssertTrue(uiKit.waitForExistence(timeout: 10))
         XCTAssertTrue(swift.waitForExistence(timeout: 10))
@@ -75,8 +76,9 @@ final class GlassProbeTests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         app.buttons["CMP glass"].tap()
-        let uiKit = app.buttons["probe.uikit"]
+        let uiKit = button("UIKit", in: app)
         XCTAssertTrue(uiKit.waitForExistence(timeout: 15))
+        print("GlassProbe screen=\(app.frame) UIKit=\(uiKit.frame) SwiftUI=\(app.buttons["probe.swiftui"].frame)")
         capture("cmp-phase-a")
         button("Shift stripes", in: app).tap()
         capture("cmp-phase-b")

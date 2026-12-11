@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      legacy_runtime:
+        description: 'Optional pre-iOS 26 Simulator runtime to download and test'
+        type: choice
+        options: ['', '15.5', '17.5', '18.5']
 
 permissions:
   contents: read
@@ -81,6 +86,8 @@ jobs:
           ./gradlew --version
       - name: Build and test the Simulator host
         if: matrix.target == 'Simulator'
+        env:
+          LEGACY_RUNTIME: ${{ inputs.legacy_runtime }}
         run: bash iosApp/ci/simulator.sh
       - name: Compile and link the unsigned device host
         if: matrix.target == 'Device'

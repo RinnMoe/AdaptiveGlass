@@ -96,8 +96,8 @@ private final class SwiftProbeHost: NSObject, SwiftGlassHost {
 
     func controller() -> UIViewController { host }
 
-    func update(enabled: Bool, onTap: @escaping () -> Void) {
-        model.onTap = onTap
+    func update(enabled: Bool, onTap: GlassProbeAction) {
+        model.onTap = { onTap.invoke() }
         if model.enabled != enabled { model.enabled = enabled }
     }
 
