@@ -32,7 +32,7 @@ import sys
 with open(sys.argv[1]) as source:
     runtimes = json.load(source)["runtimes"]
 ios = [r for r in runtimes if r["isAvailable"] and ".iOS-" in r["identifier"]]
-current = next(r for r in ios if r["version"] == "26.4")
+current = next(r for r in ios if r["identifier"].endswith(".iOS-26-4"))
 print(current["identifier"])
 legacy = [r for r in ios if int(r["version"].split(".")[0]) < 26
           and (not sys.argv[2] or r["version"] == sys.argv[2])]

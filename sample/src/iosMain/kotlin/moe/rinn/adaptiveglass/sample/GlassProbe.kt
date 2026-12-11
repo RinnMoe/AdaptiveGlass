@@ -80,7 +80,7 @@ private class UIKitGlassProbe(useGlass: Boolean) : UIVisualEffectView(
     init {
         layer.cornerRadius = 22.0
         clipsToBounds = true
-        button.frame = contentView.bounds
+        button.setFrame(contentView.bounds)
         button.autoresizingMask = UIViewAutoresizingFlexibleWidth or UIViewAutoresizingFlexibleHeight
         button.setTitle("UIKit", platform.UIKit.UIControlStateNormal)
         button.setImage(UIImage.systemImageNamed("drop"), platform.UIKit.UIControlStateNormal)
