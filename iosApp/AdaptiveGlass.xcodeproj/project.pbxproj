@@ -1,0 +1,130 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AB0000000000000000000001 /* AdaptiveGlassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* AdaptiveGlassApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AB0000000000000000000002 /* AdaptiveGlassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveGlassApp.swift; sourceTree = "<group>"; };
+		AB0000000000000000000003 /* AdaptiveGlass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = AdaptiveGlass.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000016 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		AB0000000000000000000004 = {
+			isa = PBXGroup;
+			children = (AB0000000000000000000002 /* AdaptiveGlassApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000005 /* Products */);
+			sourceTree = "<group>";
+		};
+		AB0000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (AB0000000000000000000003 /* AdaptiveGlass.app */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AB0000000000000000000006 /* AdaptiveGlass */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000011 /* Target configurations */;
+			buildPhases = (AB0000000000000000000008 /* Build Kotlin framework */, AB0000000000000000000009 /* Sources */);
+			buildRules = ();
+			dependencies = ();
+			name = AdaptiveGlass;
+			productName = AdaptiveGlass;
+			productReference = AB0000000000000000000003 /* AdaptiveGlass.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AB0000000000000000000007 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {LastUpgradeCheck = 2640;};
+			buildConfigurationList = AB0000000000000000000010 /* Project configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = AB0000000000000000000004;
+			productRefGroup = AB0000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AB0000000000000000000006 /* AdaptiveGlass */);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AB0000000000000000000008 /* Build Kotlin framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			name = "Build Kotlin framework";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nif [ \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" = YES ]; then\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :sample:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AB0000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AB0000000000000000000001 /* AdaptiveGlassApp.swift in Sources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AB0000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AB0000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {SDKROOT = iphoneos;};
+			name = Release;
+		};
+		AB0000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB0000000000000000000016 /* App.xcconfig */;
+			buildSettings = {};
+			name = Debug;
+		};
+		AB0000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB0000000000000000000016 /* App.xcconfig */;
+			buildSettings = {};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AB0000000000000000000010 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AB0000000000000000000012 /* Debug */, AB0000000000000000000013 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AB0000000000000000000011 /* Target configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AB0000000000000000000014 /* Debug */, AB0000000000000000000015 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AB0000000000000000000007 /* Project object */;
+}
