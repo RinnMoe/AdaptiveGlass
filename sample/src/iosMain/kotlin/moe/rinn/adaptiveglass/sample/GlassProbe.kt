@@ -39,7 +39,6 @@ import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.ObjCAction
 import platform.Foundation.NSLog
-import platform.Foundation.NSObject
 import platform.Foundation.NSSelectorFromString
 import platform.UIKit.UIControlEventTouchUpInside
 import platform.UIKit.UIButton
@@ -50,6 +49,7 @@ import platform.UIKit.UIVisualEffectView
 import platform.UIKit.UIViewAutoresizingFlexibleHeight
 import platform.UIKit.UIViewAutoresizingFlexibleWidth
 import platform.UIKit.UIViewController
+import platform.darwin.NSObject
 
 interface SwiftGlassHost {
     fun controller(): UIViewController
