@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+**/build/
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.jks
+*.keystore
