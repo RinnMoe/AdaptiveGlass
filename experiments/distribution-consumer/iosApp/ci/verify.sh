@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+evidence=$1
+project=iosApp/DistributionConsumer.xcodeproj
+scheme=DistributionConsumer
+products=iosApp/build/Build/Products
+mkdir -p "$evidence"
+
+./gradlew :shared:compileCommonMainKotlinMetadata :shared:linkDebugFrameworkIosSimulatorArm64 :shared:linkDebugFrameworkIosArm64 \
+  --console=plain 2>&1 | tee "$evidence/consumer-frameworks.txt"
+for target in iosSimulatorArm64 iosArm64; do
+  ./gradlew :shared:dependencies --configuration "${target}CompileKlibraries" --console=plain \
+    | tee "$evidence/$target-dependencies.txt"
+  ! grep -q FAILED "$evidence/$target-dependencies.txt"
+  grep -F 'moe.rinn.adaptiveglass:distribution-spike:0.0.0-rin44.1' "$evidence/$target-dependencies.txt"
+done
+
+inspect() {
+  local app=$1
+  local platform=$2
+  local binary="$app/DistributionConsumer"
+  test "$(plutil -extract MinimumOSVersion raw -o - "$app/Info.plist")" = 17.5
+  test "$(plutil -extract CADisableMinimumFrameDurationOnPhone raw -expect bool -o - "$app/Info.plist")" = true
+  test "$(xcrun lipo -archs "$binary")" = arm64
+  xcrun vtool -show-build "$binary" | tee "$evidence/$platform-macho.txt"
+  grep -E "platform +$platform$" "$evidence/$platform-macho.txt"
+  grep -E 'minos +17\.5$' "$evidence/$platform-macho.txt"
+  xcrun nm -m "$binary" > "$evidence/$platform-symbols.txt"
+  awk '/_OBJC_CLASS_[$]_UIGlassEffect[[:space:]]/' "$evidence/$platform-symbols.txt" \
+    | tee "$evidence/$platform-glass-import.txt"
+  test -s "$evidence/$platform-glass-import.txt"
+  if grep -v 'weak external' "$evidence/$platform-glass-import.txt"; then
+    echo 'Expected a weak import for the iOS 26-only class'
+    return 1
+  fi
+  awk '/_OBJC_CLASS_[$]_AGDistributionEffectFactory$/ && !/undefined/' "$evidence/$platform-symbols.txt" \
+    > "$evidence/$platform-swift-factory.txt"
+  test "$(wc -l < "$evidence/$platform-swift-factory.txt" | tr -d ' ')" = 1
+}
+
+xcodebuild -project "$project" -scheme "$scheme" -configuration Debug \
+  -destination 'generic/platform=iOS' -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build \
+  2>&1 | tee "$evidence/device-build.txt"
+inspect "$products/Debug-iphoneos/DistributionConsumer.app" IOS
+
+if ! xcrun simctl list runtimes available | grep -Fq 'com.apple.CoreSimulator.SimRuntime.iOS-17-5'; then
+  xcodebuild -downloadPlatform iOS -buildVersion 17.5 2>&1 | tee "$evidence/legacy-download.txt"
+fi
+xcrun simctl list runtimes available | tee "$evidence/runtimes.txt"
+current=com.apple.CoreSimulator.SimRuntime.iOS-26-4
+legacy=com.apple.CoreSimulator.SimRuntime.iOS-17-5
+grep -F "$current" "$evidence/runtimes.txt"
+grep -F "$legacy" "$evidence/runtimes.txt"
+current_id=$(xcrun simctl create 'Distribution iOS 26' com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$current")
+legacy_id=$(xcrun simctl create 'Distribution iOS 17.5' com.apple.CoreSimulator.SimDeviceType.iPhone-13 "$legacy")
+trap 'xcrun simctl shutdown "$current_id" || true; xcrun simctl shutdown "$legacy_id" || true' EXIT
+
+boot() {
+  xcrun simctl boot "$1"
+  xcrun simctl bootstatus "$1" -b
+  xcrun simctl ui "$1" appearance light
+}
+
+boot "$current_id"
+xcodebuild -project "$project" -scheme "$scheme" -configuration Debug -derivedDataPath iosApp/build \
+  -destination "platform=iOS Simulator,id=$current_id,arch=arm64" -destination-timeout 120 build-for-testing \
+  2>&1 | tee "$evidence/simulator-build.txt"
+inspect "$products/Debug-iphonesimulator/DistributionConsumer.app" IOSSIMULATOR
+test_run=$(find "$products" -maxdepth 1 -name '*.xctestrun' -print -quit)
+test -n "$test_run"
+
+test_on() {
+  local name=$1
+  local udid=$2
+  local material=$3
+  local result=0
+  xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid,arch=arm64" \
+    -destination-timeout 120 -parallel-testing-enabled NO -resultBundlePath "$evidence/$name.xcresult" \
+    test-without-building 2>&1 | tee "$evidence/$name-tests.txt" || result=$?
+  if [[ -d "$evidence/$name.xcresult" ]]; then
+    xcrun xcresulttool export attachments --path "$evidence/$name.xcresult" --output-path "$evidence/$name-images"
+  fi
+  xcrun simctl spawn "$udid" log show --last 15m --info --style compact \
+    --predicate 'eventMessage CONTAINS "AdaptiveGlass distribution factory:"' > "$evidence/$name-runtime.txt"
+  test "$result" -eq 0
+  grep -F 'Executed 1 test, with 0 failures' "$evidence/$name-tests.txt"
+  grep -F "AdaptiveGlass distribution factory: $material" "$evidence/$name-runtime.txt"
+}
+
+test_on ios26 "$current_id" UIGlassEffect
+xcrun simctl shutdown "$current_id"
+boot "$legacy_id"
+test_on ios17.5 "$legacy_id" UIBlurEffect

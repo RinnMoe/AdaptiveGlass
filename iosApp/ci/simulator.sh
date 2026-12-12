@@ -60,13 +60,29 @@ test "$(plutil -extract MinimumOSVersion raw -o - \
 test "$(plutil -extract CADisableMinimumFrameDurationOnPhone raw -expect bool -o - \
   iosApp/build/Build/Products/Debug-iphonesimulator/AdaptiveGlass.app/Info.plist)" = true
 
+run_xctest() {
+  local name=$1
+  shift
+  xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid,arch=arm64" \
+    -destination-timeout 120 -parallel-testing-enabled NO -resultBundlePath "$evidence/$name.xcresult" \
+    "$@" test-without-building 2>&1 | tee "$evidence/$name.log"
+}
+
 run_tests() {
   local name=$1
   shift
   local code=0
-  xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid" \
-    -parallel-testing-enabled NO -resultBundlePath "$evidence/$name.xcresult" \
-    "$@" test-without-building 2>&1 | tee "$evidence/$name.log" || code=$?
+  run_xctest "$name" "$@" || code=$?
+  # The sample previously lost all concrete Simulator destinations before
+  # XCTest began. Retry only this discovery failure on the same device.
+  if [[ $code -eq 70 ]] && grep -Fq 'Unable to find a device matching the provided destination specifier' "$evidence/$name.log" \
+    && ! grep -Eq '^Test (Suite|Case).*started' "$evidence/$name.log"; then
+    xcrun simctl list devices booted | tee "$evidence/$name-destinations.txt"
+    xcrun simctl bootstatus "$udid" -b || return "$code"
+    name="$name-retry"
+    code=0
+    run_xctest "$name" "$@" || code=$?
+  fi
   if [[ -d "$evidence/$name.xcresult" ]]; then
     mkdir -p "$evidence/$name-images"
     xcrun xcresulttool export attachments --path "$evidence/$name.xcresult" \

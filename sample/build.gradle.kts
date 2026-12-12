@@ -24,6 +24,8 @@ kotlin {
     }
 
     sourceSets {
+        iosMain { kotlin.srcDir(rootProject.file("platform/apple/kotlin")) }
+
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

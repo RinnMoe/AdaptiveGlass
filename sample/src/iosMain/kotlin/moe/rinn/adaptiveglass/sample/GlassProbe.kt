@@ -36,21 +36,9 @@ import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitView
 import androidx.compose.ui.viewinterop.UIKitViewController
 import androidx.compose.ui.window.ComposeUIViewController
-import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.ObjCAction
-import platform.Foundation.NSLog
-import platform.Foundation.NSSelectorFromString
-import platform.UIKit.UIControlEventTouchUpInside
-import platform.UIKit.UIButton
-import platform.UIKit.UIButtonTypeSystem
-import platform.UIKit.UIColor
-import platform.UIKit.UIImage
+import moe.rinn.adaptiveglass.platform.apple.UIKitGlassProbe
 import platform.UIKit.UIVisualEffect
-import platform.UIKit.UIVisualEffectView
-import platform.UIKit.UIViewAutoresizingFlexibleHeight
-import platform.UIKit.UIViewAutoresizingFlexibleWidth
 import platform.UIKit.UIViewController
-import platform.darwin.NSObject
 
 interface SwiftGlassHost {
     fun controller(): UIViewController
@@ -60,47 +48,6 @@ interface SwiftGlassHost {
 
 fun interface GlassProbeAction {
     fun invoke()
-}
-
-@OptIn(ExperimentalForeignApi::class)
-private class UIKitGlassProbe(effect: UIVisualEffect) {
-    val view = UIVisualEffectView(effect)
-    private val button = UIButton.buttonWithType(UIButtonTypeSystem)
-    private val action = ButtonAction()
-
-    private class ButtonAction : NSObject() {
-        var callback: (() -> Unit)? = null
-
-        @ObjCAction
-        fun tap() {
-            callback?.invoke()
-        }
-    }
-
-    init {
-        view.layer.cornerRadius = 22.0
-        view.clipsToBounds = true
-        button.setFrame(view.contentView.bounds)
-        button.autoresizingMask = UIViewAutoresizingFlexibleWidth or UIViewAutoresizingFlexibleHeight
-        button.setTitle("UIKit", platform.UIKit.UIControlStateNormal)
-        button.setImage(UIImage.systemImageNamed("drop"), platform.UIKit.UIControlStateNormal)
-        button.addTarget(action, NSSelectorFromString("tap"), UIControlEventTouchUpInside)
-        view.contentView.addSubview(button)
-        NSLog("GlassProbe UIKit created")
-    }
-
-    fun update(enabled: Boolean, dark: Boolean, onTap: () -> Unit) {
-        button.enabled = enabled
-        val foreground = if (dark) UIColor.whiteColor else UIColor.blackColor
-        button.setTitleColor(foreground, platform.UIKit.UIControlStateNormal)
-        button.tintColor = foreground
-        action.callback = onTap
-    }
-
-    fun releaseCallback() {
-        action.callback = null
-        NSLog("GlassProbe UIKit callback released")
-    }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
