@@ -28,10 +28,12 @@ def publication(artifact, extension):
 
 def module(artifact):
     data = json.loads(publication(artifact, "module").read_bytes())
-    assert data["component"] == {
-        "group": group, "module": artifact, "version": version,
-        **({"attributes": data["component"]["attributes"]} if "attributes" in data["component"] else {}),
-    }, data["component"]
+    component = data["component"]
+    expected = artifact
+    if "url" in component:
+        expected, _, file = component["url"].split("/")[-3:]
+        assert artifact.startswith(expected + "-") and file == f"{expected}-{version}.module", component
+    assert (component["group"], component["module"], component["version"]) == (group, expected, version), component
     return data["variants"]
 
 

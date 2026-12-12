@@ -99,6 +99,19 @@ jobs:
           set -o pipefail
           ./gradlew :adaptiveglass-core:checkKotlinAbi :adaptiveglass-material3:checkKotlinAbi \
             --console=plain 2>&1 | tee ios-evidence/api-check.txt
+      - name: Verify that ABI drift is rejected
+        if: matrix.target == 'Simulator'
+        run: |
+          source=adaptiveglass-core/src/commonMain/kotlin/moe/rinn/adaptiveglass/GlassMaterial.kt
+          cp "$source" "$RUNNER_TEMP/GlassMaterial.kt"
+          trap 'cp "$RUNNER_TEMP/GlassMaterial.kt" "$source"' EXIT
+          printf '\npublic fun unacceptedGlassAbiDeclaration(): Unit = Unit\n' >> "$source"
+          if ./gradlew :adaptiveglass-core:checkKotlinAbi --console=plain > ios-evidence/api-negative.txt 2>&1; then
+            echo 'ABI check accepted an unrecorded public declaration'
+            exit 1
+          fi
+          grep -F 'ABI check failed for project adaptiveglass-core' ios-evidence/api-negative.txt
+          grep -F 'unacceptedGlassAbiDeclaration' ios-evidence/api-negative.txt
       - name: Collect actual ABI after a failed comparison
         if: failure() && matrix.target == 'Simulator' && hashFiles('ios-evidence/api-check.txt') != ''
         run: |

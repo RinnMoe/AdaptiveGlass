@@ -1,4 +1,4 @@
-# Building the samples
+# Building and verifying AdaptiveGlass
 
 Use Temurin JDK 21 and the checked-in Gradle Wrapper. Android builds also
 need the Android SDK with `platforms;android-37.0` and `build-tools;36.0.0`.
@@ -51,7 +51,7 @@ and the distinction between build settings and runtime coverage.
 
 ```sh
 ./gradlew --version
-./gradlew :androidApp:assembleDebug :sample:testAndroidHostTest
+./gradlew :androidApp:assembleDebug :androidApp:checkDebugAarMetadata :sample:testAndroidHostTest :adaptiveglass-core:testAndroidHostTest
 ./gradlew :androidApp:dependencies --configuration debugRuntimeClasspath
 ```
 
@@ -116,10 +116,61 @@ compile time and AGP 9 per
 In a temporary checkout, adding the Material 3 artifact to the Android host
 resolved both published Android variants without unresolved dependencies.
 `:androidApp:checkDebugAarMetadata` passed on the selected baseline.
-The shared sample has no LiquidGlass dependency; the Android host consumes
-the published core and Material 3 artifacts only.
+The formal core and Material 3 modules own their respective Android dependencies.
+The Android probe also imports upstream controls directly to preserve G0 comparisons.
 
 Upstream declares [Apache-2.0](https://github.com/shayann07/liquidglass/blob/v1.0.0/LICENSE)
 and its [NOTICE](https://github.com/shayann07/liquidglass/blob/v1.0.0/NOTICE)
 contains Shayan's copyright and upstream acknowledgments. The Android APK
 includes both upstream files under `assets/licenses/liquidglass/`.
+
+## Local Maven and external consumer
+
+The experimental version is `0.0.0-rin45.1` for both formal modules.
+The commands below use a filesystem Maven repository and a copied consumer
+with a separate Gradle user home. Start with an empty scratch directory.
+
+```sh
+scratch=$(mktemp -d)
+export ORG_GRADLE_PROJECT_distributionRepository="$scratch/maven"
+export GRADLE_USER_HOME="$scratch/producer-gradle"
+./gradlew :adaptiveglass-core:publishKotlinMultiplatformPublicationToDistributionRepository \
+  :adaptiveglass-core:publishAndroidPublicationToDistributionRepository \
+  :adaptiveglass-material3:publishKotlinMultiplatformPublicationToDistributionRepository \
+  :adaptiveglass-material3:publishAndroidPublicationToDistributionRepository
+python3 ci/audit-publication.py "$ORG_GRADLE_PROJECT_distributionRepository" "$PWD" android
+git archive HEAD experiments/distribution-consumer | tar -x -C "$scratch"
+(
+  cd "$scratch/experiments/distribution-consumer"
+  export GRADLE_USER_HOME="$scratch/consumer-gradle"
+  ./gradlew :androidApp:checkDebugAarMetadata :androidApp:assembleDebug
+  ./gradlew :androidApp:dependencies --configuration debugRuntimeClasspath
+)
+```
+
+On Apple silicon use `publishAllPublicationsToDistributionRepository` for both
+modules, pass `apple` to the audit script and run
+`bash iosApp/ci/verify.sh "$scratch/ios-evidence"` from the copied consumer.
+The runner executes the iOS 26 and 17.5 Simulator probes and links the unsigned
+device build. It checks the archive platform, iOS 17.5 minimum, weak import and
+single linked factory symbol. See [G0 distribution](spikes/distribution.md)
+for historical evidence and the repository mirror diagnosis.
+
+Both builds accept an optional `-PcentralRepositoryUrl` or
+`ORG_GRADLE_PROJECT_centralRepositoryUrl`. The clean Linux distribution job
+uses the G0 Google Cloud Maven Central mirror. Direct Central remains the
+default elsewhere.
+
+## Public ABI
+
+On Apple silicon with the Android SDK installed, run:
+
+```sh
+./gradlew :adaptiveglass-core:checkKotlinAbi :adaptiveglass-material3:checkKotlinAbi
+```
+
+The pinned Kotlin Gradle plugin compares the Android and both arm64 KLIB
+public ABI dumps. Use `updateKotlinAbi` on both modules for an intentional API
+change and review the resulting `api/` diffs. CI also adds a temporary public
+declaration, requires the ABI check to reject it and restores the source.
+These are development baselines.

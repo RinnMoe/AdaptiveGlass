@@ -1,0 +1,32 @@
+public abstract interface annotation class moe/rinn/adaptiveglass/ExperimentalAdaptiveGlassApi : java/lang/annotation/Annotation {
+}
+
+public final class moe/rinn/adaptiveglass/GlassHost : java/lang/Enum {
+	public static final field AndroidBackdrop Lmoe/rinn/adaptiveglass/GlassHost;
+	public static final field None Lmoe/rinn/adaptiveglass/GlassHost;
+	public static final field UIKitOverlay Lmoe/rinn/adaptiveglass/GlassHost;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lmoe/rinn/adaptiveglass/GlassHost;
+	public static fun values ()[Lmoe/rinn/adaptiveglass/GlassHost;
+}
+
+public final class moe/rinn/adaptiveglass/GlassMaterial : java/lang/Enum {
+	public static final field AndroidAgsl Lmoe/rinn/adaptiveglass/GlassMaterial;
+	public static final field AndroidVisualFallback Lmoe/rinn/adaptiveglass/GlassMaterial;
+	public static final field AppleLiquidGlass Lmoe/rinn/adaptiveglass/GlassMaterial;
+	public static final field AppleSystemMaterial Lmoe/rinn/adaptiveglass/GlassMaterial;
+	public static final field Unavailable Lmoe/rinn/adaptiveglass/GlassMaterial;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lmoe/rinn/adaptiveglass/GlassMaterial;
+	public static fun values ()[Lmoe/rinn/adaptiveglass/GlassMaterial;
+}
+
+public final class moe/rinn/adaptiveglass/GlassMaterialKt {
+	public static final fun glassMaterialFor (Lmoe/rinn/adaptiveglass/GlassHost;)Lmoe/rinn/adaptiveglass/GlassMaterial;
+	public static final fun platformGlassMaterial ()Lmoe/rinn/adaptiveglass/GlassMaterial;
+}
+
+public final class moe/rinn/adaptiveglass/GlassPlatform_androidKt {
+	public static final fun GlassBackdrop-3J-VO9M (JZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+}
+

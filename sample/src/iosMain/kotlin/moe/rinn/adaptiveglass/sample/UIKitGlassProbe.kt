@@ -9,7 +9,6 @@ import platform.UIKit.UIButton
 import platform.UIKit.UIButtonTypeSystem
 import platform.UIKit.UIColor
 import platform.UIKit.UIImage
-import platform.UIKit.UIVisualEffect
 import platform.UIKit.UIVisualEffectView
 import platform.UIKit.UIViewAutoresizingFlexibleHeight
 import platform.UIKit.UIViewAutoresizingFlexibleWidth
@@ -17,10 +16,9 @@ import platform.darwin.NSObject
 
 @OptIn(ExperimentalForeignApi::class)
 internal class UIKitGlassProbe(
-    effect: UIVisualEffect,
+    val view: UIVisualEffectView,
     label: String = "UIKit",
 ) {
-    val view = UIVisualEffectView(effect)
     private val button = UIButton.buttonWithType(UIButtonTypeSystem)
     private val action = ButtonAction()
 

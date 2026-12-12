@@ -33,10 +33,10 @@ import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
 import moe.rinn.adaptiveglass.GlassBackdrop
 import moe.rinn.adaptiveglass.material3.GlassIcon
 import moe.rinn.adaptiveglass.platformGlassMaterial
-import moe.rinn.adaptiveglass.distribution.DistributionGlassButton
 
 private val stripes = listOf(Color(0xFFFF315B), Color(0xFF00E9BA), Color(0xFF254CFF), Color(0xFFFFCB30))
 
+@OptIn(ExperimentalAdaptiveGlassApi::class)
 @Composable
 fun ConsumerPage() {
     var count by remember { mutableIntStateOf(0) }
@@ -68,11 +68,14 @@ fun ConsumerPage() {
                                 drawRect(Color.White, location, Size(3.dp.toPx(), size.height))
                             }
                         }
-                        DistributionGlassButton(
-                            onClick = { count++ },
-                            modifier = Modifier.size(166.dp, 48.dp),
-                            enabled = enabled,
-                        )
+                        if (showProbe) {
+                            GlassProbe(
+                                icon = GlassIcon.Drop,
+                                onClick = { count++ },
+                                modifier = Modifier.size(166.dp, 48.dp),
+                                enabled = enabled,
+                            )
+                        }
                     }
                 }
             }

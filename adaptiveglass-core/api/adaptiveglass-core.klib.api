@@ -1,0 +1,42 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <moe.rinn.adaptiveglass:adaptiveglass-core>
+open annotation class moe.rinn.adaptiveglass/ExperimentalAdaptiveGlassApi : kotlin/Annotation { // moe.rinn.adaptiveglass/ExperimentalAdaptiveGlassApi|null[0]
+    constructor <init>() // moe.rinn.adaptiveglass/ExperimentalAdaptiveGlassApi.<init>|<init>(){}[0]
+}
+
+final enum class moe.rinn.adaptiveglass/GlassHost : kotlin/Enum<moe.rinn.adaptiveglass/GlassHost> { // moe.rinn.adaptiveglass/GlassHost|null[0]
+    enum entry AndroidBackdrop // moe.rinn.adaptiveglass/GlassHost.AndroidBackdrop|null[0]
+    enum entry None // moe.rinn.adaptiveglass/GlassHost.None|null[0]
+    enum entry UIKitOverlay // moe.rinn.adaptiveglass/GlassHost.UIKitOverlay|null[0]
+
+    final val entries // moe.rinn.adaptiveglass/GlassHost.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<moe.rinn.adaptiveglass/GlassHost> // moe.rinn.adaptiveglass/GlassHost.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): moe.rinn.adaptiveglass/GlassHost // moe.rinn.adaptiveglass/GlassHost.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<moe.rinn.adaptiveglass/GlassHost> // moe.rinn.adaptiveglass/GlassHost.values|values#static(){}[0]
+}
+
+final enum class moe.rinn.adaptiveglass/GlassMaterial : kotlin/Enum<moe.rinn.adaptiveglass/GlassMaterial> { // moe.rinn.adaptiveglass/GlassMaterial|null[0]
+    enum entry AndroidAgsl // moe.rinn.adaptiveglass/GlassMaterial.AndroidAgsl|null[0]
+    enum entry AndroidVisualFallback // moe.rinn.adaptiveglass/GlassMaterial.AndroidVisualFallback|null[0]
+    enum entry AppleLiquidGlass // moe.rinn.adaptiveglass/GlassMaterial.AppleLiquidGlass|null[0]
+    enum entry AppleSystemMaterial // moe.rinn.adaptiveglass/GlassMaterial.AppleSystemMaterial|null[0]
+    enum entry Unavailable // moe.rinn.adaptiveglass/GlassMaterial.Unavailable|null[0]
+
+    final val entries // moe.rinn.adaptiveglass/GlassMaterial.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<moe.rinn.adaptiveglass/GlassMaterial> // moe.rinn.adaptiveglass/GlassMaterial.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): moe.rinn.adaptiveglass/GlassMaterial // moe.rinn.adaptiveglass/GlassMaterial.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<moe.rinn.adaptiveglass/GlassMaterial> // moe.rinn.adaptiveglass/GlassMaterial.values|values#static(){}[0]
+}
+
+final fun moe.rinn.adaptiveglass.uikit/createUIKitGlassEffectView(): platform.UIKit/UIVisualEffectView // moe.rinn.adaptiveglass.uikit/createUIKitGlassEffectView|createUIKitGlassEffectView(){}[0]
+final fun moe.rinn.adaptiveglass/GlassBackdrop(androidx.compose.ui.graphics/Color, kotlin/Boolean, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // moe.rinn.adaptiveglass/GlassBackdrop|GlassBackdrop(androidx.compose.ui.graphics.Color;kotlin.Boolean;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun moe.rinn.adaptiveglass/glassMaterialFor(moe.rinn.adaptiveglass/GlassHost): moe.rinn.adaptiveglass/GlassMaterial // moe.rinn.adaptiveglass/glassMaterialFor|glassMaterialFor(moe.rinn.adaptiveglass.GlassHost){}[0]
+final fun moe.rinn.adaptiveglass/platformGlassMaterial(): moe.rinn.adaptiveglass/GlassMaterial // moe.rinn.adaptiveglass/platformGlassMaterial|platformGlassMaterial(){}[0]
