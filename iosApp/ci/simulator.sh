@@ -100,7 +100,8 @@ result=0
 run_tests simulator-light || result=$?
 xcrun simctl ui "$udid" appearance dark
 run_tests simulator-dark -only-testing:AdaptiveGlassUITests/GlassProbeTests/testSampling \
-  -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference || result=$?
+  -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference \
+  -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
 
 if [[ -z "$legacy" ]]; then
   echo "Requested legacy runtime (${legacy_requested:-any pre-iOS 26}) is unavailable." | tee "$evidence/legacy.txt"

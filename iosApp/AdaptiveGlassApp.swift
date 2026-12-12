@@ -10,6 +10,7 @@ struct AdaptiveGlassApp: App {
     @State private var page: Page
     private let showUIKit: Bool
     private let showSwiftUI: Bool
+    private let showSurface: Bool
 
     private enum Page { case counter, compose, native }
 
@@ -19,37 +20,67 @@ struct AdaptiveGlassApp: App {
         let showSwiftUI = !arguments.contains("--probe-uikit-only")
         self.showUIKit = showUIKit
         self.showSwiftUI = showSwiftUI
+        showSurface = arguments.contains("--surface-probe")
         _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
     }
 
     var body: some Scene {
         WindowGroup {
-            VStack(spacing: 0) {
-                HStack {
-                    Button("Counter") { page = .counter }
-                    Spacer()
-                    Button("CMP glass") { page = .compose }
-                    Spacer()
-                    Button("Native control") { page = .native }
+            if showSurface {
+                ComposeSampleView {
+                    SurfaceProbeControllerKt.surfaceProbeViewController(inspectNative: inspectSurface)
                 }
-                .padding()
-                switch page {
-                case .counter:
-                    ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
-                case .compose:
-                    ComposeSampleView {
-                        GlassProbeKt.glassProbeViewController(
-                            useGlass: supportsGlass,
-                            showUIKit: showUIKit,
-                            makeSwiftHost: showSwiftUI ? { SwiftProbeHost() } : nil
-                        )
-                    }
-                case .native:
-                    NativeReference()
-                }
+            } else {
+                probeNavigation
             }
         }
     }
+
+    private var probeNavigation: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Button("Counter") { page = .counter }
+                Spacer()
+                Button("CMP glass") { page = .compose }
+                Spacer()
+                Button("Native control") { page = .native }
+            }
+            .padding()
+            switch page {
+            case .counter:
+                ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
+            case .compose:
+                ComposeSampleView {
+                    GlassProbeKt.glassProbeViewController(
+                        useGlass: supportsGlass,
+                        showUIKit: showUIKit,
+                        makeSwiftHost: showSwiftUI ? { SwiftProbeHost() } : nil
+                    )
+                }
+            case .native:
+                NativeReference()
+            }
+        }
+    }
+}
+
+@MainActor
+private func inspectSurface() -> String {
+    let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        .flatMap(\.windows).filter(\.isKeyWindow)
+    func panel(in view: UIView) -> UIVisualEffectView? {
+        if let material = view as? UIVisualEffectView, material.layer.cornerRadius == 20 {
+            return material
+        }
+        return view.subviews.lazy.compactMap { panel(in: $0) }.first
+    }
+    guard let view = windows.lazy.compactMap({ panel(in: $0) }).first,
+        let effect = view.effect else { return "No native surface" }
+    let type = String(describing: Swift.type(of: effect))
+    let radius = view.clipsToBounds ? Int(view.layer.cornerRadius) : 0
+    let details = "\(type) \(Int(view.bounds.width.rounded()))脳\(Int(view.bounds.height.rounded())) r\(radius)"
+    probeLog.info("Surface native view: \(details, privacy: .public)")
+    return details
 }
 
 private var supportsGlass: Bool {
