@@ -2,14 +2,8 @@ name: External distribution experiment
 
 on:
   push:
-    branches: [codex/rin-44-distribution-spike]
+    branches: [main, codex/rin-44-distribution-spike]
   pull_request:
-    paths:
-      - '.github/workflows/distribution.yml'
-      - 'distribution-spike/**'
-      - 'experiments/distribution-consumer/**'
-      - 'platform/apple/**'
-      - 'iosApp/GlassEffectFactory.swift'
 
 permissions:
   contents: read

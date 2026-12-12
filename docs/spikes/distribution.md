@@ -82,6 +82,14 @@ Apple consumer 的 `repository.tar.gz` 含完整本地仓库，`publication.txt`
 
 发布审计曾发现写入 `.def` 的绝对搜索路径被 Kotlin/Native 复制到 cinterop manifest。改为从命令行传入 `-libraryPath` 后，全量发布的路径审计通过，消费者在另一目录使用同一批制品完成链接和运行。Skiko Simulator 的 ICU 数据对象仍标为 18.5，链接 17.5 的 ld 警告继续保留。device arm64 只编译和链接，实体运行未验证。
 
+## 最终实验交付证据（ad99b8b4）
+
+以下结果均对应实验交付提交 `ad99b8b4f1ae870a1d236d95c4516a3e7123d5a6`。上面 Android 的 `0c61078` 运行记录及 Apple 的 `ecf9157` 截图与哈希表是历史验证。最终制品的逐文件 SHA-256 以本节 Artifact 内的 `publication.txt` 为准。
+
+- [样本 CI #48924613630](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48924613630) 的 Android、device arm64 和 Simulator 三个 Job 均通过。样本在 iOS 26.4.1 Simulator 上亮色 5/5、暗色 2/2。
+- [独立消费者 CI #48924613534](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48924613534) 的 Android 和 Apple Job 均通过。[Android Artifact](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48924613534/artifacts/16595355805) 包含临时 Maven 仓库、依赖树、APK 和哈希清单。最终 APK 的 SHA-256 为 `bb717727081b799437ef4d3ffbb8ea8a0c843f96802af37fe443ed414258cc5f`。同一 APK 在 API 35 和 32 AVD 上冷启动，验证点按、禁用时计数保持和重新启用。API 35 的 JDB 调用栈命中上游 `createGlassRenderEffect` 调用系统 `createRuntimeShaderEffect`，API 32 命中 `drawGlassFallback`。APK 哈希、截图、UI XML 和 JDB 日志见 [Linear 的最终 Android 运行附件](https://linear.app/rinncode/issue/RIN-44#comment-c681eede-b2e3-4fa7-b9bf-1f079952464d)。
+- [Apple Artifact](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48924613534/artifacts/16596382384) 包含完整 Maven 仓库、逐文件 SHA-256、截图、运行日志和 Mach-O 检查。独立消费者在 iOS 26.4.1 与 17.5 Simulator 上各通过 1 项交互测试。运行日志分别确认 `UIGlassEffect` 和 `UIBlurEffect`。26.4.1 换相截图中，x=478 的背景区域 y=1167 的 RGB 中值从 (36,75,251) 变为 (251,200,47)，玻璃内 y=1284 从 (204,214,255) 变为 (255,234,184)。两种 arm64 App 均成功链接，Mach-O 均为 `minos 17.5`，UIKit `UIGlassEffect` 均为弱导入。
+
 ## 分发路线对照
 
 | 路线 | 消费者的依赖与接入 | 链接和版本 | 生命周期与维护成本 |
