@@ -102,16 +102,22 @@ jobs:
       - name: Verify that ABI drift is rejected
         if: matrix.target == 'Simulator'
         run: |
-          source=adaptiveglass-core/src/commonMain/kotlin/moe/rinn/adaptiveglass/GlassMaterial.kt
-          cp "$source" "$RUNNER_TEMP/GlassMaterial.kt"
-          trap 'cp "$RUNNER_TEMP/GlassMaterial.kt" "$source"' EXIT
-          printf '\npublic fun unacceptedGlassAbiDeclaration(): Unit = Unit\n' >> "$source"
-          if ./gradlew :adaptiveglass-core:checkKotlinAbi --console=plain > ios-evidence/api-negative.txt 2>&1; then
+          core=adaptiveglass-core/src/commonMain/kotlin/moe/rinn/adaptiveglass/GlassMaterial.kt
+          surface=adaptiveglass-material3/src/commonMain/kotlin/moe/rinn/adaptiveglass/material3/GlassSurface.kt
+          cp "$core" "$RUNNER_TEMP/GlassMaterial.kt"
+          cp "$surface" "$RUNNER_TEMP/GlassSurface.kt"
+          trap 'cp "$RUNNER_TEMP/GlassMaterial.kt" "$core"; cp "$RUNNER_TEMP/GlassSurface.kt" "$surface"' EXIT
+          printf '\npublic fun unacceptedGlassAbiDeclaration(): Unit = Unit\n' >> "$core"
+          printf '\npublic fun unacceptedSurfaceAbiDeclaration(): Unit = Unit\n' >> "$surface"
+          if ./gradlew :adaptiveglass-core:checkKotlinAbi :adaptiveglass-material3:checkKotlinAbi \
+            --continue --console=plain > ios-evidence/api-negative.txt 2>&1; then
             echo 'ABI check accepted an unrecorded public declaration'
             exit 1
           fi
           grep -F 'ABI check failed for project adaptiveglass-core' ios-evidence/api-negative.txt
+          grep -F 'ABI check failed for project adaptiveglass-material3' ios-evidence/api-negative.txt
           grep -F 'unacceptedGlassAbiDeclaration' ios-evidence/api-negative.txt
+          grep -F 'unacceptedSurfaceAbiDeclaration' ios-evidence/api-negative.txt
       - name: Collect actual ABI after a failed comparison
         if: failure() && matrix.target == 'Simulator' && hashFiles('ios-evidence/api-check.txt') != ''
         run: |

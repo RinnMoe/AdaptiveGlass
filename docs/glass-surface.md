@@ -36,7 +36,8 @@ or determine whether the renderer can sample a particular layer. Multiple
 windows, Android native surfaces and Apple underlay sampling are outside
 the verified layout. The Apple overlay opts out of interaction and native
 accessibility. Compose removes the interop view when the panel leaves
-composition. The component attaches no actions, delegates or callbacks.
+composition and the release callback clears the native effect. The component
+attaches no actions or delegates.
 
 For UIKit-owned foreground content, the iOS-only core extension
 `createUIKitGlassEffectView()` exposes an effect view with a native
@@ -76,9 +77,10 @@ fun PreviewPanel(host: GlassHost, dark: Boolean, background: Color) {
   and paired screenshots.
 - iOS. Launch with `--surface-probe`. `GlassSurfaceTests` captures the
   backdrop phases, verifies the real effect class and clipping configuration
-  in the UIKit view hierarchy, and exercises resize, removal, restoration
-  and touch. The Simulator workflow includes the Surface test in its dark
-  run. Select `legacy_runtime=17.5` for the explicit legacy Sample run.
+  in the UIKit view hierarchy, and exercises resize, effect release,
+  panel restoration and touch. The Simulator workflow includes the Surface test in its dark
+  run. Select `legacy_runtime=17.5` to run both appearances on the legacy
+  runtime.
 - Compare rows through a stripe edge inside and outside the panel, and
   compare the same positions after removal. A fixed translucent tint over a
   sharp edge preserves two flat colors at the original boundary. A smooth

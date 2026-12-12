@@ -113,6 +113,9 @@ else
   udid=$(xcrun simctl create "AdaptiveGlass legacy" com.apple.CoreSimulator.SimDeviceType.iPhone-13 "$legacy")
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" -b
+  xcrun simctl ui "$udid" appearance light
   run_tests simulator-legacy || result=$?
+  xcrun simctl ui "$udid" appearance dark
+  run_tests simulator-legacy-dark -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
 fi
 exit "$result"

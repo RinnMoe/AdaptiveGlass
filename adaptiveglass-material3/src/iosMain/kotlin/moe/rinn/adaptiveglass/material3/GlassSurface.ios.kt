@@ -21,6 +21,7 @@ internal actual fun PlatformGlassSurface(modifier: Modifier) {
             }
         },
         modifier = modifier,
+        onRelease = { it.effect = null },
         properties = UIKitInteropProperties(
             interactionMode = null,
             isNativeAccessibilityEnabled = false,

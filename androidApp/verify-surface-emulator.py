@@ -23,7 +23,7 @@ def verify(adb, serial, apk, evidence):
     def nodes(label):
         remote = f"/sdcard/ag-surface-{label}.xml"
         for _ in range(5):
-            result = shell("uiautomator", "dump", remote)
+            result = shell("uiautomator", "dump", remote, "2>&1")
             if remote in result:
                 xml = run("exec-out", "cat", remote)
                 (evidence / f"{label}.xml").write_bytes(xml)
@@ -51,7 +51,7 @@ def verify(adb, serial, apk, evidence):
     def launch():
         shell("am", "force-stop", PACKAGE)
         shell("am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity", "--ez", "surface-probe", "true")
-        time.sleep(1)
+        time.sleep(4)
 
     api = int(shell("getprop", "ro.build.version.sdk"))
     path = "AndroidAgsl" if api >= 33 else "AndroidVisualFallback"

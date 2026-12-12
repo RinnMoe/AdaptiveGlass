@@ -64,6 +64,8 @@ struct AdaptiveGlassApp: App {
     }
 }
 
+@MainActor private weak var inspectedSurface: UIVisualEffectView?
+
 @MainActor
 private func inspectSurface() -> String {
     let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
@@ -74,11 +76,16 @@ private func inspectSurface() -> String {
         }
         return view.subviews.lazy.compactMap { panel(in: $0) }.first
     }
-    guard let view = windows.lazy.compactMap({ panel(in: $0) }).first,
-        let effect = view.effect else { return "No native surface" }
+    guard let view = windows.lazy.compactMap({ panel(in: $0) }).first else {
+        return inspectedSurface?.effect == nil ? "No native surface" : "Detached surface still has an effect"
+    }
+    guard let effect = view.effect else { return "Native surface has no effect" }
+    let lifetime = inspectedSurface === view ? "same" : "new"
+    inspectedSurface = view
     let type = String(describing: Swift.type(of: effect))
     let radius = view.clipsToBounds ? Int(view.layer.cornerRadius) : 0
-    let details = "\(type) \(Int(view.bounds.width.rounded()))x\(Int(view.bounds.height.rounded())) r\(radius)"
+    let appearance = view.traitCollection.userInterfaceStyle == .dark ? "dark" : "light"
+    let details = "\(type) \(Int(view.bounds.width.rounded()))x\(Int(view.bounds.height.rounded())) r\(radius) \(appearance) \(lifetime)"
     probeLog.info("Surface native view: \(details, privacy: .public)")
     return details
 }
