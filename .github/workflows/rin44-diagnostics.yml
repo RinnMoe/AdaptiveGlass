@@ -11,59 +11,55 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [1, 2, 3]
+        route: [portal-first, google-central-mirror]
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
         with:
           distribution: temurin
           java-version: '21.0.13+100000002.0.LTS'
-      - name: Compare clean resolution on one runner
+      - name: Test clean publication and consumer routes
+        env:
+          ROUTE: ${{ matrix.route }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/marker-evidence"
-          evidence="$RUNNER_TEMP/marker-evidence"
-          {
-            git rev-parse HEAD
-            cat /etc/os-release
-            java -version
-            for coordinate in \
-              org/jetbrains/kotlin/multiplatform/org.jetbrains.kotlin.multiplatform.gradle.plugin/2.4.21/org.jetbrains.kotlin.multiplatform.gradle.plugin-2.4.21.pom \
-              org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom; do
-              for repo in https://dl.google.com/dl/android/maven2 https://repo.maven.apache.org/maven2 https://plugins.gradle.org/m2; do
-                for method in GET HEAD; do
-                  options=()
-                  if [[ "$method" == HEAD ]]; then options=(--head); fi
-                  curl -sS "${options[@]}" -o /dev/null --location --max-time 15 \
-                    --write-out "$method %{http_code} %{url_effective} %{time_total}s\n" "$repo/$coordinate" || printf 'transport exit %s\n' "$?"
-                done
-              done
+          evidence="$RUNNER_TEMP/route-evidence"
+          mkdir "$evidence"
+          echo "$ROUTE" > "$evidence/route.txt"
+          cat /etc/os-release
+          marker=org/jetbrains/kotlin/multiplatform/org.jetbrains.kotlin.multiplatform.gradle.plugin/2.4.21/org.jetbrains.kotlin.multiplatform.gradle.plugin-2.4.21.pom
+          for coordinate in "$marker" org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom org/jetbrains/compose/compose-gradle-plugin/1.12.2/compose-gradle-plugin-1.12.2.pom; do
+            for url in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://plugins.gradle.org/m2 https://maven-central.storage-download.googleapis.com/maven2; do
+              curl -sSL -o /dev/null --max-time 15 --write-out 'GET %{http_code} %{url_effective}\n' "$url/$coordinate" || printf 'transport exit %s\n' "$?"
             done
-          } 2>&1 | tee "$evidence/http.txt"
-          original_home=$(mktemp -d)
-          candidate_home=$(mktemp -d)
-          printf 'Fresh directories\n'
-          ls -la "$original_home" "$candidate_home"
-          status=0
-          GRADLE_USER_HOME="$original_home" ./gradlew help --console=plain --no-daemon --info --stacktrace > "$evidence/original-gradle.txt" 2>&1 || status=$?
-          printf 'Original exit %s\n' "$status" | tee "$evidence/outcome.txt"
+          done | tee "$evidence/http.txt"
           python3 - <<'PY'
+          import os
           from pathlib import Path
-          p = Path("settings.gradle.kts")
-          text = p.read_text()
-          p.write_text(text.replace("        google()", """        google {
-                      content {
-                          excludeGroupByRegex("org\\\\.jetbrains\\\\.kotlin(\\\\..*)?")
-                          excludeGroup("org.jetbrains.compose")
-                      }
-                  }""", 1))
+          for name in ("settings.gradle.kts", "experiments/distribution-consumer/settings.gradle.kts"):
+              p = Path(name)
+              value = p.read_text()
+              if os.environ["ROUTE"] == "portal-first":
+                  value = value.replace("        mavenCentral()\n        gradlePluginPortal()", "        gradlePluginPortal()\n        mavenCentral()", 1)
+              else:
+                  value = value.replace("mavenCentral()", 'maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }')
+              p.write_text(value)
           PY
+          export ORG_GRADLE_PROJECT_distributionRepository="$RUNNER_TEMP/diagnostic-maven"
+          export GRADLE_USER_HOME="$(mktemp -d)"
           status=0
-          GRADLE_USER_HOME="$candidate_home" ./gradlew help --console=plain --no-daemon --info --stacktrace > "$evidence/filtered-gradle.txt" 2>&1 || status=$?
-          printf 'Filtered exit %s\n' "$status" | tee -a "$evidence/outcome.txt"
+          ./gradlew :distribution-spike:publishKotlinMultiplatformPublicationToDistributionRepository :distribution-spike:publishAndroidPublicationToDistributionRepository --console=plain --no-daemon --info --stacktrace > "$evidence/publish.txt" 2>&1 || status=$?
+          printf 'Publish exit %s\n' "$status" | tee "$evidence/outcome.txt"
+          if [[ "$status" == 0 ]]; then
+            cp -R experiments/distribution-consumer "$RUNNER_TEMP/diagnostic-consumer"
+            cd "$RUNNER_TEMP/diagnostic-consumer"
+            export GRADLE_USER_HOME="$(mktemp -d)"
+            ./gradlew :androidApp:checkDebugAarMetadata :androidApp:assembleDebug --console=plain --no-daemon --info --stacktrace > "$evidence/consumer.txt" 2>&1 || status=$?
+            printf 'Consumer exit %s\n' "$status" | tee -a "$evidence/outcome.txt"
+          fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: marker-evidence-${{ matrix.runner }}
-          path: ${{ runner.temp }}/marker-evidence
+          name: route-evidence-${{ matrix.route }}
+          path: ${{ runner.temp }}/route-evidence
           if-no-files-found: error
