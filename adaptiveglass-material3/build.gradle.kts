@@ -23,8 +23,11 @@ kotlin {
         buildToolsVersion = libs.versions.android.build.tools.get()
     }
 
-    iosArm64()
-    iosSimulatorArm64()
+    for (target in listOf(iosArm64(), iosSimulatorArm64())) {
+        target.compilations.getByName("main").compileTaskProvider.configure {
+            compilerOptions.freeCompilerArgs.add("-Xklib-relative-path-base=${rootProject.projectDir.absolutePath}")
+        }
+    }
 
     sourceSets {
         commonMain.dependencies {
