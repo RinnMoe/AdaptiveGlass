@@ -1,0 +1,69 @@
+name: RIN-44 marker diagnostics
+on:
+  push:
+    branches: [codex/rin-44-ci-resolution]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          distribution: temurin
+          java-version: '21.0.13+100000002.0.LTS'
+      - name: Compare clean resolution on one runner
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/marker-evidence"
+          evidence="$RUNNER_TEMP/marker-evidence"
+          {
+            git rev-parse HEAD
+            cat /etc/os-release
+            java -version
+            for coordinate in \
+              org/jetbrains/kotlin/multiplatform/org.jetbrains.kotlin.multiplatform.gradle.plugin/2.4.21/org.jetbrains.kotlin.multiplatform.gradle.plugin-2.4.21.pom \
+              org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom; do
+              for repo in https://dl.google.com/dl/android/maven2 https://repo.maven.apache.org/maven2 https://plugins.gradle.org/m2; do
+                for method in GET HEAD; do
+                  options=()
+                  if [[ "$method" == HEAD ]]; then options=(--head); fi
+                  curl -sS "${options[@]}" -o /dev/null --location --max-time 15 \
+                    --write-out "$method %{http_code} %{url_effective} %{time_total}s\n" "$repo/$coordinate" || printf 'transport exit %s\n' "$?"
+                done
+              done
+            done
+          } 2>&1 | tee "$evidence/http.txt"
+          original_home=$(mktemp -d)
+          candidate_home=$(mktemp -d)
+          printf 'Fresh directories\n'
+          ls -la "$original_home" "$candidate_home"
+          status=0
+          GRADLE_USER_HOME="$original_home" ./gradlew help --console=plain --no-daemon --info --stacktrace > "$evidence/original-gradle.txt" 2>&1 || status=$?
+          printf 'Original exit %s\n' "$status" | tee "$evidence/outcome.txt"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("settings.gradle.kts")
+          text = p.read_text()
+          p.write_text(text.replace("        google()", """        google {
+                      content {
+                          excludeGroupByRegex("org\\\\.jetbrains\\\\.kotlin(\\\\..*)?")
+                          excludeGroup("org.jetbrains.compose")
+                      }
+                  }""", 1))
+          PY
+          status=0
+          GRADLE_USER_HOME="$candidate_home" ./gradlew help --console=plain --no-daemon --info --stacktrace > "$evidence/filtered-gradle.txt" 2>&1 || status=$?
+          printf 'Filtered exit %s\n' "$status" | tee -a "$evidence/outcome.txt"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: marker-evidence-${{ matrix.runner }}
+          path: ${{ runner.temp }}/marker-evidence
+          if-no-files-found: error
