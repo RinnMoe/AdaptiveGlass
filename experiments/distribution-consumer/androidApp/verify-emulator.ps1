@@ -31,7 +31,7 @@ function Read-Hierarchy([string]$Name) {
 }
 
 function Find-Control($Tree, [string]$Label) {
-    $control = $Tree.SelectSingleNode("//node[@clickable='true' and (@text='$Label' or node/@text='$Label')]")
+    $control = $Tree.SelectSingleNode("//node[@clickable='true' and (@text='$Label' or @content-desc='$Label' or node/@text='$Label')]")
     if (!$control) { throw "Missing control $Label" }
     $control
 }
@@ -63,44 +63,85 @@ Invoke-Target install -r $apkPath
 Invoke-Target shell am force-stop $package
 Invoke-Target shell am start -W -n "$package/.MainActivity" | Tee-Object -FilePath (Join-Path $Evidence 'launch.txt')
 Start-Sleep -Seconds 3
-$initial = Read-Hierarchy 'initial'
-if (!$initial.SelectSingleNode("//node[@text='Taps: 0']")) { throw 'Expected initial count 0' }
-$api = [int](Invoke-Target shell getprop ro.build.version.sdk)
-$material = if ($api -ge 33) { 'AndroidAgsl' } else { 'AndroidVisualFallback' }
-if (!$initial.SelectSingleNode("//node[@text='Glass path: $material']")) { throw "Expected $material on API $api" }
+function Assert-Counts($Tree, [int]$Text, [int]$Icon) {
+    if (!$Tree.SelectSingleNode("//node[@text='Taps: $Text']") -or
+        !$Tree.SelectSingleNode("//node[@text='Icon taps: $Icon']")) {
+        throw "Expected text count $Text and icon count $Icon"
+    }
+}
 
+function Assert-Size($Control, [double]$Density) {
+    $bounds = [regex]::Matches($Control.bounds, '\d+')
+    $width = [int]$bounds[2].Value - [int]$bounds[0].Value
+    $height = [int]$bounds[3].Value - [int]$bounds[1].Value
+    if ($width -lt 47.5 * $Density -or $height -lt 47.5 * $Density) {
+        throw "Control smaller than 48 dp: $($Control.bounds)"
+    }
+}
+
+$initial = Read-Hierarchy 'initial'
+Assert-Counts $initial 0 0
+$api = [int](Invoke-Target shell getprop ro.build.version.sdk)
+$densityLine = (Invoke-Target shell wm density | Select-Object -Last 1)
+$density = [int]([regex]::Match($densityLine, '\d+$').Value) / 160
 $glass = Find-Control $initial 'Glass +1'
-$shift = Find-Control $initial 'Shift stripes'
+$icon = Find-Control $initial 'Add drop'
+Assert-Size $glass $density
+Assert-Size $icon $density
 Save-Screenshot 'phase-a'
 $trace = '/data/local/tmp/adaptiveglass-verify.trace'
 Invoke-Target shell am profile start $package $trace
 try {
-    Tap-Control $shift
+    Tap-Control (Find-Control $initial 'Shift stripes')
     Save-Screenshot 'phase-b'
     Tap-Control $glass
+    Tap-Control $icon
 } finally {
     Invoke-Target shell am profile stop $package
 }
 Invoke-Target pull $trace (Join-Path $Evidence 'render.trace') | Out-Null
 
 $afterTap = Read-Hierarchy 'after-tap'
-if (!$afterTap.SelectSingleNode("//node[@text='Taps: 1']")) { throw 'Expected one callback' }
-Tap-Control (Find-Control $afterTap 'Disable')
-$disabled = Read-Hierarchy 'disabled'
+Assert-Counts $afterTap 1 1
+Tap-Control (Find-Control $afterTap 'Change callback')
 Tap-Control $glass
-$afterDisabledTap = Read-Hierarchy 'after-disabled-tap'
-if (!$afterDisabledTap.SelectSingleNode("//node[@text='Taps: 1']")) { throw 'Disabled button changed count' }
+Tap-Control $icon
+$afterChange = Read-Hierarchy 'callback-changed'
+Assert-Counts $afterChange 11 11
+
+Tap-Control (Find-Control $afterChange 'Disable')
+$disabled = Read-Hierarchy 'disabled'
+foreach ($label in 'Glass +1', 'Add drop') {
+    if (!$disabled.SelectSingleNode("//node[@enabled='false' and (@text='$label' or @content-desc='$label' or node/@text='$label')]")) {
+        throw "Disabled semantics missing for $label"
+    }
+}
+Tap-Control $glass
+Tap-Control $icon
+Assert-Counts (Read-Hierarchy 'after-disabled-tap') 11 11
 Tap-Control (Find-Control $disabled 'Enable')
 Tap-Control $glass
+Tap-Control $icon
 $reenabled = Read-Hierarchy 'reenabled'
-if (!$reenabled.SelectSingleNode("//node[@text='Taps: 2']")) { throw 'Re-enabled button did not invoke callback' }
+Assert-Counts $reenabled 21 21
+
 Tap-Control (Find-Control $reenabled 'Hide probe')
 $hidden = Read-Hierarchy 'hidden'
-if ($hidden.SelectSingleNode("//node[@text='Glass +1']")) { throw 'Hidden probe is still present' }
+if ($hidden.SelectSingleNode("//node[@text='Glass +1' or @content-desc='Add drop']")) { throw 'Hidden controls are still present' }
 Tap-Control (Find-Control $hidden 'Show probe')
 $shown = Read-Hierarchy 'shown'
 Tap-Control (Find-Control $shown 'Glass +1')
+Tap-Control (Find-Control $shown 'Add drop')
 $afterShow = Read-Hierarchy 'after-show'
-if (!$afterShow.SelectSingleNode("//node[@text='Taps: 3']")) { throw 'Recreated probe did not invoke one callback' }
+Assert-Counts $afterShow 31 31
+
+Tap-Control (Find-Control $afterShow 'Dark theme')
+Save-Screenshot 'dark'
+$dark = Read-Hierarchy 'dark'
+Find-Control $dark 'Light theme' | Out-Null
+Tap-Control (Find-Control $dark 'Glass +1')
+Tap-Control (Find-Control $dark 'Add drop')
+Assert-Counts (Read-Hierarchy 'dark-taps') 41 41
+
 Invoke-Target shell logcat -d -b crash | Out-File (Join-Path $Evidence 'crash.txt') -Encoding utf8
-Write-Output "PASS: API $api ($material), background shift, disable, re-enable and recreation."
+Write-Output "PASS: API $api, both buttons, callback replacement, disabled semantics, recreation and dark theme."

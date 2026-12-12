@@ -15,11 +15,11 @@ import platform.Foundation.NSSelectorFromString
 import platform.UIKit.UIButton
 import platform.UIKit.UIButtonConfiguration
 import platform.UIKit.UIButtonTypeSystem
-import platform.UIKit.UIColor
 import platform.UIKit.UIControlEventTouchUpInside
 import platform.UIKit.UIImage
 import platform.UIKit.UIViewAutoresizingFlexibleHeight
 import platform.UIKit.UIViewAutoresizingFlexibleWidth
+import platform.UIKit.setAccessibilityLabel
 import platform.darwin.NSObject
 
 @ExperimentalAdaptiveGlassApi
@@ -59,9 +59,8 @@ internal actual fun PlatformGlassButton(
                 null -> null
             }
             configuration.imagePadding = 8.0
-            configuration.baseForegroundColor = UIColor.labelColor
             button.configuration = configuration
-            button.accessibilityLabel = contentDescription
+            button.setAccessibilityLabel(contentDescription)
             button.enabled = enabled
             action.callback = if (enabled) onClick else null
         },

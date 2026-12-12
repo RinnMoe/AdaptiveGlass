@@ -45,7 +45,8 @@ fun ConsumerPage() {
     var showProbe by remember { mutableStateOf(true) }
     var alternate by remember { mutableStateOf(false) }
     val increment = if (alternate) 10 else 1
-    val dark = isSystemInDarkTheme()
+    var darkOverride by remember { mutableStateOf<Boolean?>(null) }
+    val dark = darkOverride ?: isSystemInDarkTheme()
     MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
         Surface(Modifier.fillMaxSize()) {
             Column(
@@ -56,7 +57,10 @@ fun ConsumerPage() {
                 Text("Taps: $count")
                 Text("Icon taps: $iconCount")
                 Button(onClick = { phase = 1 - phase }) { Text("Shift stripes") }
-                Button(onClick = { alternate = !alternate }) { Text("Change callback") }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { alternate = !alternate }) { Text("Change callback") }
+                    Button(onClick = { darkOverride = !dark }) { Text(if (dark) "Light theme" else "Dark theme") }
+                }
                 Button(onClick = { enabled = !enabled }) { Text(if (enabled) "Disable" else "Enable") }
                 Button(onClick = { showProbe = !showProbe }) { Text(if (showProbe) "Hide probe" else "Show probe") }
 
