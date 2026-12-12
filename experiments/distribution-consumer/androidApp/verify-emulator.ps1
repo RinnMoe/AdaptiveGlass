@@ -18,7 +18,7 @@ function Invoke-Target {
 
 function Read-Hierarchy([string]$Name) {
     $local = Join-Path $Evidence "$Name.xml"
-    $remote = '/data/local/tmp/rin44.xml'
+    $remote = '/data/local/tmp/adaptiveglass-verify.xml'
     for ($attempt = 0; $attempt -lt 3; $attempt++) {
         $status = Invoke-Target shell uiautomator dump $remote
         if ($status -match 'UI hierchary dumped|UI hierarchy dumped') {
@@ -46,7 +46,7 @@ function Tap-Control($Control) {
 
 function Save-Screenshot([string]$Name) {
     Start-Sleep -Milliseconds 700
-    $remote = '/data/local/tmp/rin44.png'
+    $remote = '/data/local/tmp/adaptiveglass-verify.png'
     Invoke-Target shell screencap -p $remote
     Invoke-Target pull $remote (Join-Path $Evidence "$Name.png") | Out-Null
 }
@@ -65,11 +65,14 @@ Invoke-Target shell am start -W -n "$package/.MainActivity" | Tee-Object -FilePa
 Start-Sleep -Seconds 3
 $initial = Read-Hierarchy 'initial'
 if (!$initial.SelectSingleNode("//node[@text='Taps: 0']")) { throw 'Expected initial count 0' }
+$api = [int](Invoke-Target shell getprop ro.build.version.sdk)
+$material = if ($api -ge 33) { 'AndroidAgsl' } else { 'AndroidVisualFallback' }
+if (!$initial.SelectSingleNode("//node[@text='Glass path: $material']")) { throw "Expected $material on API $api" }
 
 $glass = Find-Control $initial 'Glass +1'
 $shift = Find-Control $initial 'Shift stripes'
 Save-Screenshot 'phase-a'
-$trace = '/data/local/tmp/rin44.trace'
+$trace = '/data/local/tmp/adaptiveglass-verify.trace'
 Invoke-Target shell am profile start $package $trace
 try {
     Tap-Control $shift
@@ -91,5 +94,13 @@ Tap-Control (Find-Control $disabled 'Enable')
 Tap-Control $glass
 $reenabled = Read-Hierarchy 'reenabled'
 if (!$reenabled.SelectSingleNode("//node[@text='Taps: 2']")) { throw 'Re-enabled button did not invoke callback' }
+Tap-Control (Find-Control $reenabled 'Hide probe')
+$hidden = Read-Hierarchy 'hidden'
+if ($hidden.SelectSingleNode("//node[@text='Glass +1']")) { throw 'Hidden probe is still present' }
+Tap-Control (Find-Control $hidden 'Show probe')
+$shown = Read-Hierarchy 'shown'
+Tap-Control (Find-Control $shown 'Glass +1')
+$afterShow = Read-Hierarchy 'after-show'
+if (!$afterShow.SelectSingleNode("//node[@text='Taps: 3']")) { throw 'Recreated probe did not invoke one callback' }
 Invoke-Target shell logcat -d -b crash | Out-File (Join-Path $Evidence 'crash.txt') -Encoding utf8
-Write-Output 'PASS: launch, background shift, tap, disable, two callbacks after re-enable.'
+Write-Output "PASS: API $api ($material), background shift, disable, re-enable and recreation."

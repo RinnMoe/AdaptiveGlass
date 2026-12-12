@@ -97,16 +97,20 @@ for name, delegate in ((core, "liquidglass"), (material3, "liquidglass-material3
     else:
         assert not any("material3" in dep[1] for dep in dependencies(android_variants)), android_variants
     assert any(dep[0] == upstream and dep[1] in {delegate, f"{delegate}-android"} for dep in pom(android))
+    upstream_licenses = checkout / "adaptiveglass-core/src/androidMain/assets/licenses/liquidglass"
     with zipfile.ZipFile(publication(android, "aar")) as artifact:
-        assert {"AndroidManifest.xml", "META-INF/com/android/build/gradle/aar-metadata.properties"} <= set(artifact.namelist())
+        assert {"AndroidManifest.xml", "classes.jar", "META-INF/com/android/build/gradle/aar-metadata.properties"} <= set(artifact.namelist())
+        manifest = ET.fromstring(artifact.read("AndroidManifest.xml"))
+        assert manifest.find("uses-sdk").get("{http://schemas.android.com/apk/res/android}minSdkVersion") == "24"
+        if name == core:
+            for entry in ("LICENSE", "NOTICE"):
+                assert artifact.read(f"assets/licenses/liquidglass/{entry}") == (upstream_licenses / entry).read_bytes()
 
     licenses = repo / name / version / f"{name}-{version}-licenses.zip"
     with zipfile.ZipFile(licenses) as artifact:
         assert artifact.read("LICENSE") == (checkout / "LICENSE").read_bytes()
         for entry in ("LICENSE", "NOTICE"):
-            assert artifact.read(f"third-party/liquidglass/{entry}") == (
-                checkout / "androidApp/src/main/assets/licenses/liquidglass" / entry
-            ).read_bytes()
+            assert artifact.read(f"third-party/liquidglass/{entry}") == (upstream_licenses / entry).read_bytes()
 
     if apple:
         assert {f"{name}-{target}" for target in platforms} <= links, links

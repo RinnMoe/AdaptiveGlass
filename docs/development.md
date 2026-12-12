@@ -122,7 +122,7 @@ The Android probe also imports upstream controls directly to preserve G0 compari
 Upstream declares [Apache-2.0](https://github.com/shayann07/liquidglass/blob/v1.0.0/LICENSE)
 and its [NOTICE](https://github.com/shayann07/liquidglass/blob/v1.0.0/NOTICE)
 contains Shayan's copyright and upstream acknowledgments. The Android APK
-includes both upstream files under `assets/licenses/liquidglass/`.
+includes both upstream files from the core AAR under `assets/licenses/liquidglass/`.
 
 ## Local Maven and external consumer
 
@@ -153,7 +153,9 @@ modules, pass `apple` to the audit script and run
 `bash iosApp/ci/verify.sh "$scratch/ios-evidence"` from the copied consumer.
 The runner executes the iOS 26 and 17.5 Simulator probes and links the unsigned
 device build. It checks the archive platform, iOS 17.5 minimum, weak import and
-single linked factory symbol. See [G0 distribution](spikes/distribution.md)
+single linked factory symbol. On Windows, use the copied consumer's
+`androidApp/verify-emulator.ps1` with its APK and a dedicated booted AVD.
+See [G0 distribution](spikes/distribution.md)
 for historical evidence and the repository mirror diagnosis.
 
 Both builds accept an optional `-PcentralRepositoryUrl` or

@@ -24,6 +24,7 @@ kotlin {
         compileSdk = libs.versions.android.compile.sdk.get().toInt()
         minSdk = libs.versions.android.min.sdk.get().toInt()
         buildToolsVersion = libs.versions.android.build.tools.get()
+        androidResources.enable = true
         withHostTest {}
     }
 
@@ -81,9 +82,6 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
-        getByName("androidHostTest").dependencies {
-            runtimeOnly(libs.androidx.activity.compose)
-        }
     }
 }
 
@@ -94,7 +92,7 @@ tasks.withType<Jar>().configureEach {
 val licenses by tasks.registering(Zip::class) {
     archiveClassifier = "licenses"
     from(rootProject.file("LICENSE"))
-    from(rootProject.file("androidApp/src/main/assets/licenses/liquidglass")) {
+    from(rootProject.file("adaptiveglass-core/src/androidMain/assets/licenses/liquidglass")) {
         into("third-party/liquidglass")
     }
 }

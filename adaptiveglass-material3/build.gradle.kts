@@ -31,7 +31,6 @@ kotlin {
             api(project(":adaptiveglass-core"))
         }
         androidMain.dependencies {
-            implementation(libs.compose.foundation)
             implementation("dev.shayxo.liquidglass:liquidglass-material3:1.0.0")
         }
     }
@@ -44,7 +43,7 @@ tasks.withType<Jar>().configureEach {
 val licenses by tasks.registering(Zip::class) {
     archiveClassifier = "licenses"
     from(rootProject.file("LICENSE"))
-    from(rootProject.file("androidApp/src/main/assets/licenses/liquidglass")) {
+    from(rootProject.file("adaptiveglass-core/src/androidMain/assets/licenses/liquidglass")) {
         into("third-party/liquidglass")
     }
 }
