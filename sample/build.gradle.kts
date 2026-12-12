@@ -18,6 +18,7 @@ kotlin {
         target.binaries.framework {
             baseName = "AdaptiveGlassSample"
             isStatic = true
+            freeCompilerArgs += "-Xoverride-konan-properties=minVersion.ios=17.5"
             binaryOption("bundleId", "moe.rinn.adaptiveglass.sample.framework")
         }
     }

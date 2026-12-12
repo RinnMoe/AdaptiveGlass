@@ -34,7 +34,7 @@ with open(sys.argv[1]) as source:
 ios = [r for r in runtimes if r["isAvailable"] and ".iOS-" in r["identifier"]]
 current = next(r for r in ios if r["identifier"].endswith(".iOS-26-4"))
 print(current["identifier"])
-legacy = [r for r in ios if int(r["version"].split(".")[0]) < 26
+legacy = [r for r in ios if (17, 5) <= tuple(map(int, r["version"].split("."))) < (26,)
           and (not sys.argv[2] or r["version"] == sys.argv[2])]
 if legacy:
     print(min(legacy, key=lambda r: tuple(map(int, r["version"].split("."))))["identifier"])
@@ -55,6 +55,8 @@ xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass \
   2>&1 | tee "$evidence/simulator-build.log"
 test_run=$(find iosApp/build/Build/Products -maxdepth 1 -name '*.xctestrun' -print -quit)
 test -n "$test_run"
+test "$(plutil -extract MinimumOSVersion raw -o - \
+  iosApp/build/Build/Products/Debug-iphonesimulator/AdaptiveGlass.app/Info.plist)" = 17.5
 test "$(plutil -extract CADisableMinimumFrameDurationOnPhone raw -expect bool -o - \
   iosApp/build/Build/Products/Debug-iphonesimulator/AdaptiveGlass.app/Info.plist)" = true
 

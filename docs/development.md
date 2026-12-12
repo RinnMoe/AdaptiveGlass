@@ -17,7 +17,7 @@ For iOS builds, use an Apple silicon Mac with Xcode 26.4.1 and the iOS 26.4 SDK.
 | CI JDK | Temurin 21.0.13.1+2 |
 | Android compile / target / min SDK | 37.0 / 37 / 24 |
 | Android SDK Build Tools | 36.0.0 |
-| iOS deployment target | 15.0 |
+| iOS deployment target | 17.5 |
 | Apple CI | `macos-26` (arm64), Xcode 26.4.1, iOS and Simulator SDK 26.4 |
 
 Kotlin 2.4.21 aligns with the Kotlin version declared by upstream LiquidGlass
@@ -40,10 +40,12 @@ to link the static sample framework. Gradle resolves plugins from Google,
 Maven Central, and the Gradle Plugin Portal, and libraries from Google and
 Maven Central.
 
-The Xcode sample declares iOS 15.0, the Kotlin/Native 2.4 default deployment
-target. This is a build setting. The Skiko Simulator ICU object has a newer
-minimum version marker. See the [iOS spike](spikes/ios-liquidglass.md) for
-the warning, actual runtime coverage, and the compatibility investigation.
+The app, UI test target and Kotlin/Native sample framework target iOS 17.5.
+This is the chosen project minimum, based on the oldest successfully tested
+Simulator runtime; iOS versions below 17.5 are out of scope. The prebuilt
+Skiko Simulator ICU object still has an 18.5 minimum-version marker. See the
+[iOS spike](spikes/ios-liquidglass.md) for historical evidence, the warning
+and the distinction between build settings and runtime coverage.
 
 ## Android
 
@@ -74,12 +76,20 @@ For interactive development, open the project in Xcode, select the
 an iOS Simulator runtime in Xcode if one is missing.
 
 [GitHub Actions](https://github.com/RinnMoe/AdaptiveGlass/actions) runs the
-Android debug build and counter tests. The Apple jobs build the arm64 Simulator
-and device apps, run Simulator UI tests, and collect screenshots, logs, and the
-unsigned device build. Use the run logs to identify the actual runner, SDK, and
-Simulator runtime. The [iOS spike](spikes/ios-liquidglass.md) records runtime
+Android debug build and counter tests. The [Android spike](spikes/android-liquidglass.md)
+records emulator coverage on API 24, 32 and 35, upstream shader/fallback
+behavior and the limits of emulator evidence.
+
+The Apple jobs build the arm64 Simulator and device apps, run Simulator UI
+tests, and collect screenshots, logs, and the unsigned device build. The
+Simulator script can also be run with `LEGACY_RUNTIME=17.5` or `18.5` (or
+selected using the workflow dispatch input). An explicitly requested runtime
+must be available and its tests must pass; routine runs may lack a legacy runtime.
+Use the run logs to identify the actual runner, SDK, Simulator runtime and
+commit. The [iOS spike](spikes/ios-liquidglass.md) records historical runtime
 coverage and the status of device, cross-layer sampling, and compatibility
-checks.
+checks. Physical-device acceptance is still pending. The named runner images
+and Android SDK package revisions can change.
 
 ## Android upstream
 
@@ -106,8 +116,8 @@ compile time and AGP 9 per
 In a temporary checkout, adding the Material 3 artifact to the Android host
 resolved both published Android variants without unresolved dependencies.
 `:androidApp:checkDebugAarMetadata` passed on the selected baseline.
-The G0.1 shared sample has no LiquidGlass dependency. RIN-42 adds it to
-the Android host only.
+The shared sample has no LiquidGlass dependency; the Android host consumes
+the published core and Material 3 artifacts only.
 
 Upstream declares [Apache-2.0](https://github.com/shayann07/liquidglass/blob/v1.0.0/LICENSE)
 and its [NOTICE](https://github.com/shayann07/liquidglass/blob/v1.0.0/NOTICE)
