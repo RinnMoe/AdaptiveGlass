@@ -3,9 +3,10 @@
 Platform-adaptive glass components for Compose Multiplatform.
 
 AdaptiveGlass is in technical feasibility evaluation for Android and iOS.
-The current sample runs the same Compose Material 3 counter in an Android
-activity and a SwiftUI iOS app. Glass rendering, reusable components, and
-published artifacts are outside this baseline.
+The baseline sample runs the same Compose Material 3 counter in an Android
+activity and a SwiftUI iOS app. The iOS app also contains a
+[native glass experiment](docs/spikes/ios-liquidglass.md) with UIKit, SwiftUI,
+and Compose controls.
 
 Build the Android sample with `./gradlew :androidApp:assembleDebug`
 (`gradlew.bat` on Windows). See [development](docs/development.md)

@@ -40,8 +40,10 @@ to link the static sample framework. Gradle resolves plugins from Google,
 Maven Central, and the Gradle Plugin Portal, and libraries from Google and
 Maven Central.
 
-The Xcode sample uses iOS 15.0 to match the deployment version of the
-Kotlin/Native objects in the linked framework.
+The Xcode sample declares iOS 15.0, the Kotlin/Native 2.4 default deployment
+target. This is a build setting. The Skiko Simulator ICU object has a newer
+minimum version marker. See the [iOS spike](spikes/ios-liquidglass.md) for
+the warning, actual runtime coverage, and the compatibility investigation.
 
 ## Android
 
@@ -72,15 +74,12 @@ For interactive development, open the project in Xcode, select the
 an iOS Simulator runtime in Xcode if one is missing.
 
 [GitHub Actions](https://github.com/RinnMoe/AdaptiveGlass/actions) runs the
-Android debug build and counter tests, and builds and links the unsigned iOS
-Simulator app. The jobs record runner and toolchain versions. The named runner
-images and Android SDK package revisions can change, so use the logs to identify
-what a specific run used. Verification covers an Android clean checkout,
-host-side counter tests, and a launch and counter tap on an Android 15
-(API 35) x86_64 emulator. The iOS job verifies compilation and linking.
-Simulator interaction, iOS device behavior, platform glass rendering and
-cross-layer sampling, native dependency distribution, and Maven namespace
-ownership require separate validation.
+Android debug build and counter tests. The Apple jobs build the arm64 Simulator
+and device apps, run Simulator UI tests, and collect screenshots, logs, and the
+unsigned device build. Use the run logs to identify the actual runner, SDK, and
+Simulator runtime. The [iOS spike](spikes/ios-liquidglass.md) records runtime
+coverage and the status of device, cross-layer sampling, and compatibility
+checks.
 
 ## Android upstream
 
