@@ -29,15 +29,14 @@ kotlin {
     )) {
         val factory = rootProject.layout.projectDirectory.file("iosApp/GlassEffectFactory.swift")
         val builder = layout.projectDirectory.file("src/native/compile-factory.sh")
-        val header = layout.projectDirectory.file("src/native/GlassEffectFactory.h")
+        val definition = layout.projectDirectory.file("src/native/GlassEffect.def")
+        val headers = layout.projectDirectory.dir("src/native")
         val output = layout.buildDirectory.dir("native/${target.name}")
         val archive = output.map { it.file("libAdaptiveGlassEffect.a") }
-        val definition = output.map { it.file("GlassEffect.def") }
         val compileFactory = tasks.register<Exec>("compileGlassFactory${target.name.replaceFirstChar(Char::uppercaseChar)}") {
             inputs.files(factory, builder)
             inputs.property("developerDir", providers.environmentVariable("DEVELOPER_DIR").orElse(""))
             outputs.file(archive)
-            outputs.file(definition)
             commandLine("bash", builder.asFile, sdk, triple, factory.asFile, output.get().asFile)
         }
 
@@ -47,13 +46,15 @@ kotlin {
         }
         val interop = main.cinterops.create("glassEffect") {
             definitionFile.set(definition)
-            headers(header)
-            includeDirs(header.asFile.parentFile)
+            includeDirs(headers.asFile)
+            // The search path is a build argument. The .def is copied into the KLIB manifest.
+            extraOpts("-libraryPath", output.get().asFile.absolutePath)
         }
         tasks.withType<CInteropProcess>().configureEach {
             if (name == interop.interopProcessingTaskName) {
                 dependsOn(compileFactory)
                 inputs.file(archive)
+                inputs.file(headers.file("GlassEffectFactory.h"))
             }
         }
     }

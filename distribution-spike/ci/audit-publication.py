@@ -53,7 +53,14 @@ for path in files:
             assert not entry.startswith("/") and ".." not in Path(entry).parts, entry
             assert "adaptiveglass/sample" not in entry and "adaptiveglass/consumer" not in entry, entry
             assert not entry.endswith((".jks", ".keystore", "local.properties")), entry
-            assert not any(p in artifact.read(item) for p in paths), (path.name, entry)
+            content = artifact.read(item)
+            if any(p in content for p in paths):
+                keys = [
+                    line.split(b"=", 1)[0].decode("ascii", errors="replace")
+                    for line in content.splitlines()
+                    if entry == "default/manifest" and any(p in line for p in paths)
+                ]
+                raise AssertionError((path.name, entry, keys))
             if entry.endswith("/libAdaptiveGlassEffect.a"):
                 native_archives.add(path.parent.parent.name)
             if entry == "third-party/liquidglass/NOTICE":
