@@ -85,9 +85,12 @@ test_on() {
   xcrun simctl spawn "$udid" log show --last 15m --info --style compact \
     --predicate 'eventMessage CONTAINS "AdaptiveGlass distribution"' > "$evidence/$name-runtime.txt"
   test "$result" -eq 0
-  grep -F 'Executed 1 test, with 0 failures' "$evidence/$name-tests.txt"
-  grep -F "AdaptiveGlass distribution factory: $material" "$evidence/$name-runtime.txt"
-  grep -F 'AdaptiveGlass distribution probe released' "$evidence/$name-runtime.txt"
+  grep -F 'Executed 2 tests, with 0 failures' "$evidence/$name-tests.txt"
+  for label in 'Glass +1' 'Add drop'; do
+    grep -F "AdaptiveGlass distribution factory: $material [$label] light" "$evidence/$name-runtime.txt"
+    grep -F "AdaptiveGlass distribution factory: $material [$label] dark" "$evidence/$name-runtime.txt"
+    grep -F "AdaptiveGlass distribution probe released [$label]" "$evidence/$name-runtime.txt"
+  done
 }
 
 test_on ios26 "$current_id" UIGlassEffect

@@ -59,6 +59,7 @@ import com.wexpa.liquidglass.material3.GlassMaterialDefaults
 import com.wexpa.liquidglass.material3.Button as UpstreamButton
 import com.wexpa.liquidglass.material3.IconButton as UpstreamIconButton
 import moe.rinn.adaptiveglass.sample.SampleApp
+import moe.rinn.adaptiveglass.sample.GlassControlsProbe
 
 @Composable
 internal fun AndroidSample(onDarkChanged: (Boolean) -> Unit) {
@@ -163,6 +164,7 @@ private fun GlassSpike(openBaseline: () -> Unit, onDarkChanged: (Boolean) -> Uni
                 }
                 Text("Material icon count: $iconCount", style = MaterialTheme.typography.bodyMedium)
                 TextButton(onClick = openBaseline) { Text("Original counter") }
+                GlassControlsProbe(useDark, enabled)
             }
         }
     }

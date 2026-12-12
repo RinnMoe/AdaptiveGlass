@@ -21,13 +21,10 @@ kotlin {
         }
     }
 
+    compilerOptions.optIn.add("moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi")
+
     sourceSets {
-        androidMain.dependencies {
-            // The probe calls the upstream API directly; the publication audit checks runtime propagation.
-            implementation("dev.shayxo.liquidglass:liquidglass-material3:1.0.0")
-        }
         commonMain.dependencies {
-            implementation("moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin45.1")
             implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin45.1")
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
