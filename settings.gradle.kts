@@ -19,4 +19,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "AdaptiveGlass"
-include(":sample", ":androidApp", ":distribution-spike")
+include(":sample", ":androidApp", ":adaptiveglass-core", ":adaptiveglass-material3")

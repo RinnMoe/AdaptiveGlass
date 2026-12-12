@@ -38,7 +38,9 @@ jobs:
           cat "$ANDROID_HOME/build-tools/36.0.0/source.properties"
           ./gradlew --version
       - name: Build and test
-        run: ./gradlew :androidApp:assembleDebug :sample:testAndroidHostTest --console=plain
+        run: |
+          ./gradlew :androidApp:assembleDebug :androidApp:checkDebugAarMetadata :sample:testAndroidHostTest \
+            :adaptiveglass-core:testAndroidHostTest --console=plain
       - name: Record Android runtime dependencies
         run: |
           set -o pipefail
@@ -50,6 +52,7 @@ jobs:
           path: |
             androidApp/build/outputs/apk/debug/*.apk
             sample/build/test-results/testAndroidHostTest/*.xml
+            adaptiveglass-core/build/test-results/testAndroidHostTest/*.xml
             android-dependencies.txt
 
   ios:
@@ -84,11 +87,35 @@ jobs:
           xcrun simctl list runtimes
           java -version
           ./gradlew --version
+      - name: Install the pinned Android SDK for the complete ABI check
+        if: matrix.target == 'Simulator'
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-37.0/source.properties" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
+          fi
+      - name: Check the complete public ABI baseline
+        if: matrix.target == 'Simulator'
+        run: |
+          set -o pipefail
+          ./gradlew :adaptiveglass-core:checkKotlinAbi :adaptiveglass-material3:checkKotlinAbi \
+            --console=plain 2>&1 | tee ios-evidence/api-check.txt
+      - name: Collect actual ABI after a failed comparison
+        if: failure() && matrix.target == 'Simulator' && hashFiles('ios-evidence/api-check.txt') != ''
+        run: |
+          ./gradlew :adaptiveglass-core:updateKotlinAbi :adaptiveglass-material3:updateKotlinAbi --console=plain
+          for module in adaptiveglass-core adaptiveglass-material3; do
+            if [[ -d "$module/api" ]]; then
+              mkdir -p "ios-evidence/api/$module"
+              cp -R "$module/api/." "ios-evidence/api/$module/"
+            fi
+          done
       - name: Build and test the Simulator host
         if: matrix.target == 'Simulator'
         env:
           LEGACY_RUNTIME: ${{ inputs.legacy_runtime }}
-        run: bash iosApp/ci/simulator.sh
+        run: |
+          bash iosApp/ci/simulator.sh
+          bash ci/check-factory-symbol.sh iosApp/build/Build/Products/Debug-iphonesimulator/AdaptiveGlass.app ios-evidence/simulator-factory.txt
       - name: Compile and link the unsigned device host
         if: matrix.target == 'Device'
         run: |
@@ -111,6 +138,7 @@ jobs:
             echo 'Expected a nonempty weak reference to the iOS 26 UIKit glass class.'
             exit 1
           fi
+          bash ci/check-factory-symbol.sh "$app" ios-evidence/device-factory.txt
           /usr/bin/ditto -c -k --keepParent "$app" ios-evidence/AdaptiveGlass-device-arm64.zip
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: matrix.target == 'Device' && success()
@@ -122,6 +150,7 @@ jobs:
             ios-evidence/toolchain.txt
             ios-evidence/device-macho.txt
             ios-evidence/device-glass-import.txt
+            ios-evidence/device-factory.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:

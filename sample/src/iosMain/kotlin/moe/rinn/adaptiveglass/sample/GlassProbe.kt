@@ -36,8 +36,9 @@ import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitView
 import androidx.compose.ui.viewinterop.UIKitViewController
 import androidx.compose.ui.window.ComposeUIViewController
-import moe.rinn.adaptiveglass.platform.apple.UIKitGlassProbe
-import platform.UIKit.UIVisualEffect
+import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
+import moe.rinn.adaptiveglass.uikit.createUIKitGlassEffectView
+import platform.UIKit.UIVisualEffectView
 import platform.UIKit.UIViewController
 
 interface SwiftGlassHost {
@@ -50,10 +51,10 @@ fun interface GlassProbeAction {
     fun invoke()
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalAdaptiveGlassApi::class)
 fun glassProbeViewController(
     useGlass: Boolean,
-    makeUIKitEffect: (() -> UIVisualEffect)?,
+    showUIKit: Boolean,
     makeSwiftHost: (() -> SwiftGlassHost)?,
 ): UIViewController = ComposeUIViewController {
     var phase by remember { mutableStateOf(false) }
@@ -106,8 +107,8 @@ fun glassProbeViewController(
                         }
                     }
                 }
-                if (makeUIKitEffect != null) {
-                    val probe = remember { UIKitGlassProbe(makeUIKitEffect()) }
+                if (showUIKit) {
+                    val probe = remember { UIKitGlassProbe(createUIKitGlassEffectView()) }
                     UIKitView(
                         factory = { probe.view },
                         modifier = Modifier.align(Alignment.TopCenter).offset(y = 28.dp).width(buttonWidth).height(48.dp),
@@ -139,3 +140,6 @@ fun glassProbeViewController(
         }
     }
 }
+
+@OptIn(ExperimentalAdaptiveGlassApi::class)
+fun makeUIKitReferenceView(): UIVisualEffectView = createUIKitGlassEffectView()
