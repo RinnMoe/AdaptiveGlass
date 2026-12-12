@@ -55,7 +55,9 @@ public fun SurfaceProbe(host: GlassHost, inspectNative: (() -> String)? = null) 
     var visible by remember { mutableStateOf(true) }
     var taps by remember { mutableIntStateOf(0) }
     var nativeDetails by remember { mutableStateOf("") }
-    val dark = isSystemInDarkTheme()
+    var darkOverride by remember { mutableStateOf<Boolean?>(null) }
+    val systemDark = isSystemInDarkTheme()
+    val dark = darkOverride ?: systemDark
     MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
         Surface(Modifier.fillMaxSize()) {
             Column(
@@ -63,7 +65,7 @@ public fun SurfaceProbe(host: GlassHost, inspectNative: (() -> String)? = null) 
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text("Glass surface probe", style = MaterialTheme.typography.titleLarge)
-                Text("${glassMaterialFor(host)} 路 ${if (dark) "dark" else "light"}")
+                Text("${glassMaterialFor(host)} / ${if (dark) "dark" else "light"}")
                 Row {
                     TextButton(onClick = { shifted = !shifted }) { Text("Shift backdrop") }
                     TextButton(onClick = { wide = !wide }) { Text(if (wide) "Shrink" else "Enlarge") }
@@ -97,6 +99,9 @@ public fun SurfaceProbe(host: GlassHost, inspectNative: (() -> String)? = null) 
                 }
                 Text("Backdrop taps: $taps")
                 TextButton(onClick = { taps++ }) { Text("Adjacent Compose action") }
+                if (host == GlassHost.AndroidBackdrop) {
+                    TextButton(onClick = { darkOverride = !dark }) { Text("Switch sample theme") }
+                }
                 if (inspectNative != null) {
                     TextButton(onClick = { nativeDetails = inspectNative() }) { Text("Inspect native surface") }
                     if (nativeDetails.isNotEmpty()) Text(nativeDetails)

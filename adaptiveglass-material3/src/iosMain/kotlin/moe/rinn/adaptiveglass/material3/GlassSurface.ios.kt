@@ -18,7 +18,6 @@ internal actual fun PlatformGlassSurface(modifier: Modifier) {
                 layer.cornerRadius = GlassSurfaceCornerRadius.toDouble()
                 clipsToBounds = true
                 userInteractionEnabled = false
-                accessibilityElementsHidden = true
             }
         },
         modifier = modifier,

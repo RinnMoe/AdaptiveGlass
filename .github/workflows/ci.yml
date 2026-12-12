@@ -123,7 +123,8 @@ jobs:
             fi
           done
       - name: Build and test the Simulator host
-        if: matrix.target == 'Simulator'
+        # Retain runtime diagnostics even when an ABI comparison fails the job.
+        if: ${{ !cancelled() && matrix.target == 'Simulator' }}
         env:
           LEGACY_RUNTIME: ${{ inputs.legacy_runtime }}
         run: |

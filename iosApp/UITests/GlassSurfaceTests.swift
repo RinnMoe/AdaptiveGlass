@@ -22,16 +22,16 @@ final class GlassSurfaceTests: XCTestCase {
         let material: String
         if #available(iOS 26, *) { material = "UIGlassEffect" }
         else { material = "UIBlurEffect" }
-        inspect(app, expected: "\(material) 160脳76 r20")
+        inspect(app, expected: "\(material) 160x76 r20")
         app.buttons["Enlarge"].tap()
-        inspect(app, expected: "\(material) 216脳108 r20")
+        inspect(app, expected: "\(material) 216x108 r20")
         capture("surface-enlarged")
 
         app.buttons["Remove panel"].tap()
         inspect(app, expected: "No native surface")
         capture("surface-removed")
         app.buttons["Restore panel"].tap()
-        inspect(app, expected: "\(material) 216脳108 r20")
+        inspect(app, expected: "\(material) 216x108 r20")
         backdrop.tap()
         XCTAssertTrue(app.staticTexts["Backdrop taps: 3"].exists)
         capture("surface-recreated")

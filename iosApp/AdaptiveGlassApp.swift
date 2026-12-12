@@ -78,7 +78,7 @@ private func inspectSurface() -> String {
         let effect = view.effect else { return "No native surface" }
     let type = String(describing: Swift.type(of: effect))
     let radius = view.clipsToBounds ? Int(view.layer.cornerRadius) : 0
-    let details = "\(type) \(Int(view.bounds.width.rounded()))脳\(Int(view.bounds.height.rounded())) r\(radius)"
+    let details = "\(type) \(Int(view.bounds.width.rounded()))x\(Int(view.bounds.height.rounded())) r\(radius)"
     probeLog.info("Surface native view: \(details, privacy: .public)")
     return details
 }
