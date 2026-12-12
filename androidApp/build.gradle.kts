@@ -21,6 +21,7 @@ android {
 
 dependencies {
     implementation(project(":sample"))
+    implementation(project(":adaptiveglass-core"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)

@@ -29,16 +29,20 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import moe.rinn.adaptiveglass.distribution.DistributionBackdrop
-import moe.rinn.adaptiveglass.distribution.DistributionGlassButton
+import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
+import moe.rinn.adaptiveglass.GlassBackdrop
+import moe.rinn.adaptiveglass.material3.GlassIcon
+import moe.rinn.adaptiveglass.platformGlassMaterial
 
 private val stripes = listOf(Color(0xFFFF315B), Color(0xFF00E9BA), Color(0xFF254CFF), Color(0xFFFFCB30))
 
+@OptIn(ExperimentalAdaptiveGlassApi::class)
 @Composable
 fun ConsumerPage() {
     var count by remember { mutableIntStateOf(0) }
     var phase by remember { mutableIntStateOf(0) }
     var enabled by remember { mutableStateOf(true) }
+    var showProbe by remember { mutableStateOf(true) }
     val dark = isSystemInDarkTheme()
     MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
         Surface(Modifier.fillMaxSize()) {
@@ -48,9 +52,13 @@ fun ConsumerPage() {
             ) {
                 Text("External consumer", style = MaterialTheme.typography.headlineSmall)
                 Text("Taps: $count")
+                Text("Glass path: ${platformGlassMaterial()}")
                 Button(onClick = { phase = 1 - phase }) { Text("Shift stripes") }
                 Button(onClick = { enabled = !enabled }) { Text(if (enabled) "Disable" else "Enable") }
-                DistributionBackdrop {
+                Button(onClick = { showProbe = !showProbe }) {
+                    Text(if (showProbe) "Hide probe" else "Show probe")
+                }
+                GlassBackdrop(background = MaterialTheme.colorScheme.surface, dark = dark) {
                     Box(Modifier.fillMaxWidth().height(208.dp), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.matchParentSize()) {
                             val stripe = 48.dp.toPx()
@@ -60,11 +68,14 @@ fun ConsumerPage() {
                                 drawRect(Color.White, location, Size(3.dp.toPx(), size.height))
                             }
                         }
-                        DistributionGlassButton(
-                            onClick = { count++ },
-                            modifier = Modifier.size(166.dp, 48.dp),
-                            enabled = enabled,
-                        )
+                        if (showProbe) {
+                            GlassProbe(
+                                icon = GlassIcon.Drop,
+                                onClick = { count++ },
+                                modifier = Modifier.size(166.dp, 48.dp),
+                                enabled = enabled,
+                            )
+                        }
                     }
                 }
             }

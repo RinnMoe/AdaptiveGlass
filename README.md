@@ -2,26 +2,23 @@
 
 Platform-adaptive glass components for Compose Multiplatform.
 
-AdaptiveGlass is in technical feasibility evaluation for Android and iOS.
-Both sample apps retain the shared Compose Material 3 counter and expose
-platform-specific glass experiments:
+The development baseline includes platform capability queries, the Android
+LiquidGlass backdrop and a UIKit native material factory. Android uses
+upstream LiquidGlass on API 24 and later. iOS supports native Liquid Glass on
+iOS 26 and native system material back to iOS 17.5.
 
-- [Android](docs/spikes/android-liquidglass.md): published LiquidGlass 1.0.0
-  artifacts, AGSL rendering on API 33+ and upstream fallback on API 24–32.
-  Emulator evidence covers API 24, 32 and 35.
-- [iOS](docs/spikes/ios-liquidglass.md): UIKit and SwiftUI native glass
-  overlays over Compose on iOS 26+, with native material fallback on older
-  supported systems. The deployment target is iOS 17.5. Simulator evidence
-  covers 17.5, 18.5 and 26.4.1; physical-device acceptance is still pending.
+- `adaptiveglass-core` provides the capability and platform integration APIs.
+- `adaptiveglass-material3` provides the experimental icon contract and owns the
+  Android upstream Material 3 delegate dependency. Glass controls are under
+  development. Use stock Material 3 directly for ordinary controls.
+- Android and iOS samples and the external Maven consumer exercise the platform
+  paths with test probes.
 
-These are feasibility experiments, not released reusable components or a
-guarantee of every supported device/runtime combination.
+[API and architecture](docs/api-foundation.md) ·
+[Build and verify](docs/development.md) ·
+[Android G0](docs/spikes/android-liquidglass.md) ·
+[iOS G0](docs/spikes/ios-liquidglass.md) ·
+[Distribution G0](docs/spikes/distribution.md)
 
-Build the Android sample with `./gradlew :androidApp:assembleDebug`
-(`gradlew.bat` on Windows). See [development](docs/development.md)
-for toolchain requirements, tests, and the iOS Simulator build.
-
-The Android host consumes [LiquidGlass by Shayan](https://github.com/shayann07/liquidglass).
-The shared Compose source set does not depend on the Android-only artifacts.
-
-Licensed under the [Apache License 2.0](LICENSE).
+Licensed under Apache-2.0. The Android distribution carries upstream
+LiquidGlass LICENSE and NOTICE.

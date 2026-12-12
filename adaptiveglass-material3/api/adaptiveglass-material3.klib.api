@@ -1,0 +1,18 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <moe.rinn.adaptiveglass:adaptiveglass-material3>
+final enum class moe.rinn.adaptiveglass.material3/GlassIcon : kotlin/Enum<moe.rinn.adaptiveglass.material3/GlassIcon> { // moe.rinn.adaptiveglass.material3/GlassIcon|null[0]
+    enum entry Add // moe.rinn.adaptiveglass.material3/GlassIcon.Add|null[0]
+    enum entry Drop // moe.rinn.adaptiveglass.material3/GlassIcon.Drop|null[0]
+
+    final val entries // moe.rinn.adaptiveglass.material3/GlassIcon.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<moe.rinn.adaptiveglass.material3/GlassIcon> // moe.rinn.adaptiveglass.material3/GlassIcon.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): moe.rinn.adaptiveglass.material3/GlassIcon // moe.rinn.adaptiveglass.material3/GlassIcon.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<moe.rinn.adaptiveglass.material3/GlassIcon> // moe.rinn.adaptiveglass.material3/GlassIcon.values|values#static(){}[0]
+}

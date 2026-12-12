@@ -2,7 +2,7 @@ name: External distribution experiment
 
 on:
   push:
-    branches: [main, codex/rin-44-distribution-spike]
+    branches: [main, codex/rin-44-distribution-spike, codex/rin-45-api-foundation]
   pull_request:
 
 permissions:
@@ -33,10 +33,12 @@ jobs:
           evidence="$RUNNER_TEMP/distribution-evidence"
           mkdir "$evidence"
           git rev-parse HEAD > "$evidence/revision.txt"
-          ./gradlew :distribution-spike:publishKotlinMultiplatformPublicationToDistributionRepository \
-            :distribution-spike:publishAndroidPublicationToDistributionRepository --console=plain \
+          ./gradlew :adaptiveglass-core:publishKotlinMultiplatformPublicationToDistributionRepository \
+            :adaptiveglass-core:publishAndroidPublicationToDistributionRepository \
+            :adaptiveglass-material3:publishKotlinMultiplatformPublicationToDistributionRepository \
+            :adaptiveglass-material3:publishAndroidPublicationToDistributionRepository --console=plain \
             2>&1 | tee "$evidence/publish.txt"
-          python3 distribution-spike/ci/audit-publication.py "$ORG_GRADLE_PROJECT_distributionRepository" \
+          python3 ci/audit-publication.py "$ORG_GRADLE_PROJECT_distributionRepository" \
             "$PWD" android | tee "$evidence/publication.txt"
           cp -R experiments/distribution-consumer "$RUNNER_TEMP/distribution-consumer"
           cd "$RUNNER_TEMP/distribution-consumer"
@@ -79,9 +81,10 @@ jobs:
           evidence="$RUNNER_TEMP/distribution-evidence"
           mkdir "$evidence"
           { git rev-parse HEAD; sw_vers; xcodebuild -version; xcodebuild -showsdks; } > "$evidence/toolchain.txt"
-          ./gradlew :distribution-spike:publishAllPublicationsToDistributionRepository --console=plain \
+          ./gradlew :adaptiveglass-core:publishAllPublicationsToDistributionRepository \
+            :adaptiveglass-material3:publishAllPublicationsToDistributionRepository --console=plain \
             2>&1 | tee "$evidence/publish.txt"
-          python3 distribution-spike/ci/audit-publication.py "$ORG_GRADLE_PROJECT_distributionRepository" \
+          python3 ci/audit-publication.py "$ORG_GRADLE_PROJECT_distributionRepository" \
             "$PWD" apple | tee "$evidence/publication.txt"
           tar -czf "$evidence/repository.tar.gz" -C "$ORG_GRADLE_PROJECT_distributionRepository" .
           cp -R experiments/distribution-consumer "$RUNNER_TEMP/distribution-consumer"

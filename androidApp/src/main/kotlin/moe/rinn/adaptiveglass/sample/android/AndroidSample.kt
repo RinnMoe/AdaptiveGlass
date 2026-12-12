@@ -54,7 +54,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.wexpa.liquidglass.Glass
-import com.wexpa.liquidglass.LiquidGlassTheme
+import moe.rinn.adaptiveglass.GlassBackdrop
 import com.wexpa.liquidglass.material3.GlassMaterialDefaults
 import com.wexpa.liquidglass.material3.Button as UpstreamButton
 import com.wexpa.liquidglass.material3.IconButton as UpstreamIconButton
@@ -111,7 +111,7 @@ private fun GlassSpike(openBaseline: () -> Unit, onDarkChanged: (Boolean) -> Uni
                 }
 
                 Text("LiquidGlass", style = MaterialTheme.typography.titleMedium)
-                LiquidGlassTheme(dark = useDark, background = MaterialTheme.colorScheme.surface) {
+                GlassBackdrop(dark = useDark, background = MaterialTheme.colorScheme.surface) {
                     Box(Modifier.fillMaxWidth().height(146.dp), contentAlignment = Alignment.Center) {
                         SpikeBackdrop(travel, phase, useDark, Modifier.matchParentSize())
                         Row(

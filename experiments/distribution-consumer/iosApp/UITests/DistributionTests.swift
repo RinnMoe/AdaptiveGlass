@@ -28,6 +28,13 @@ final class DistributionTests: XCTestCase {
         geometry.name = "geometry"
         geometry.lifetime = .keepAlways
         add(geometry)
+
+        app.buttons["Hide probe"].tap()
+        XCTAssertFalse(glass.exists)
+        app.buttons["Show probe"].tap()
+        XCTAssertTrue(glass.waitForExistence(timeout: 5))
+        glass.tap()
+        XCTAssertTrue(app.staticTexts["Taps: 3"].waitForExistence(timeout: 5))
     }
 
     private func attach(_ app: XCUIApplication, name: String) {

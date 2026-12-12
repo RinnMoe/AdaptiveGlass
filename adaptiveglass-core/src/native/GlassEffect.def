@@ -1,0 +1,5 @@
+language = Objective-C
+headers = GlassEffectFactory.h
+package = moe.rinn.adaptiveglass.internal.interop
+headerFilter = GlassEffectFactory.h
+staticLibraries = libAdaptiveGlassEffect.a

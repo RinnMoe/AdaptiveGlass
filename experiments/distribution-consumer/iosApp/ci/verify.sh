@@ -13,7 +13,8 @@ for target in iosSimulatorArm64 iosArm64; do
   ./gradlew :shared:dependencies --configuration "${target}CompileKlibraries" --console=plain \
     | tee "$evidence/$target-dependencies.txt"
   ! grep -q FAILED "$evidence/$target-dependencies.txt"
-  grep -F 'moe.rinn.adaptiveglass:distribution-spike:0.0.0-rin44.1' "$evidence/$target-dependencies.txt"
+  grep -F 'moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin45.1' "$evidence/$target-dependencies.txt"
+  grep -F 'moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin45.1' "$evidence/$target-dependencies.txt"
 done
 
 inspect() {
@@ -34,7 +35,7 @@ inspect() {
     echo 'Expected a weak import for the iOS 26-only class'
     return 1
   fi
-  awk '/_OBJC_CLASS_[$]_AGDistributionEffectFactory$/ && !/undefined/' "$evidence/$platform-symbols.txt" \
+  awk '/_OBJC_CLASS_[$]_AGGlassEffectFactory$/ && !/undefined/' "$evidence/$platform-symbols.txt" \
     > "$evidence/$platform-swift-factory.txt"
   test "$(wc -l < "$evidence/$platform-swift-factory.txt" | tr -d ' ')" = 1
 }
@@ -82,10 +83,11 @@ test_on() {
     xcrun xcresulttool export attachments --path "$evidence/$name.xcresult" --output-path "$evidence/$name-images"
   fi
   xcrun simctl spawn "$udid" log show --last 15m --info --style compact \
-    --predicate 'eventMessage CONTAINS "AdaptiveGlass distribution factory:"' > "$evidence/$name-runtime.txt"
+    --predicate 'eventMessage CONTAINS "AdaptiveGlass distribution"' > "$evidence/$name-runtime.txt"
   test "$result" -eq 0
   grep -F 'Executed 1 test, with 0 failures' "$evidence/$name-tests.txt"
   grep -F "AdaptiveGlass distribution factory: $material" "$evidence/$name-runtime.txt"
+  grep -F 'AdaptiveGlass distribution probe released' "$evidence/$name-runtime.txt"
 }
 
 test_on ios26 "$current_id" UIGlassEffect

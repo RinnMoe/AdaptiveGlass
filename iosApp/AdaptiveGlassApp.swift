@@ -40,7 +40,7 @@ struct AdaptiveGlassApp: App {
                     ComposeSampleView {
                         GlassProbeKt.glassProbeViewController(
                             useGlass: supportsGlass,
-                            makeUIKitEffect: showUIKit ? { GlassEffectFactory.makeEffect() } : nil,
+                            showUIKit: showUIKit,
                             makeSwiftHost: showSwiftUI ? { SwiftProbeHost() } : nil
                         )
                     }
@@ -175,7 +175,7 @@ private struct NativeReference: View {
 
 private struct UIKitReference: UIViewRepresentable {
     func makeUIView(context: Context) -> UIVisualEffectView {
-        let view = UIVisualEffectView(effect: GlassEffectFactory.makeEffect())
+        let view = GlassProbeKt.makeUIKitReferenceView()
         view.layer.cornerRadius = 22
         view.clipsToBounds = true
         return view
