@@ -94,6 +94,12 @@ Invoke-Target shell am profile start $package $trace
 try {
     Tap-Control (Find-Control $initial 'Shift stripes')
     Save-Screenshot 'phase-b'
+    # Force a fresh effect while the profiler is active.
+    $visibility = Find-Control $initial 'Hide probe'
+    Tap-Control $visibility
+    Start-Sleep -Milliseconds 350
+    Tap-Control $visibility
+    Start-Sleep -Milliseconds 700
     Tap-Control $glass
     Tap-Control $icon
 } finally {

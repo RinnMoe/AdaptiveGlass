@@ -1,3 +1,12 @@
+public final class moe/rinn/adaptiveglass/material3/GlassButtonKt {
+	public static final fun GlassButton (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLmoe/rinn/adaptiveglass/material3/GlassIcon;Landroidx/compose/runtime/Composer;II)V
+	public static final fun GlassIconButton (Lmoe/rinn/adaptiveglass/material3/GlassIcon;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class moe/rinn/adaptiveglass/material3/GlassControlsBackdropKt {
+	public static final fun GlassControlsBackdrop-3J-VO9M (JZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+}
+
 public final class moe/rinn/adaptiveglass/material3/GlassIcon : java/lang/Enum {
 	public static final field Add Lmoe/rinn/adaptiveglass/material3/GlassIcon;
 	public static final field Drop Lmoe/rinn/adaptiveglass/material3/GlassIcon;

@@ -161,8 +161,8 @@ See [G0 distribution](spikes/distribution.md)
 for historical evidence and the repository mirror diagnosis.
 
 Both builds accept an optional `-PcentralRepositoryUrl` or
-`ORG_GRADLE_PROJECT_centralRepositoryUrl`. The clean Linux distribution job
-uses the G0 Google Cloud Maven Central mirror. Direct Central remains the
+`ORG_GRADLE_PROJECT_centralRepositoryUrl`. The Linux Sample and distribution jobs
+use the G0 Google Cloud Maven Central mirror. Direct Central remains the
 default elsewhere.
 
 ## Public ABI
