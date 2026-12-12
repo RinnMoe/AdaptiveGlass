@@ -6,11 +6,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AB0000000000000000000029 /* GlassEffectFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000030 /* GlassEffectFactory.swift */; };
 		AB0000000000000000000001 /* AdaptiveGlassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* AdaptiveGlassApp.swift */; };
 		AB0000000000000000000017 /* GlassProbeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000018 /* GlassProbeTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AB0000000000000000000030 /* GlassEffectFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassEffectFactory.swift; sourceTree = "<group>"; };
 		AB0000000000000000000002 /* AdaptiveGlassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveGlassApp.swift; sourceTree = "<group>"; };
 		AB0000000000000000000003 /* AdaptiveGlass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = AdaptiveGlass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB0000000000000000000016 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
@@ -22,7 +24,7 @@
 /* Begin PBXGroup section */
 		AB0000000000000000000004 = {
 			isa = PBXGroup;
-			children = (AB0000000000000000000002 /* AdaptiveGlassApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000028 /* Info.plist */, AB0000000000000000000018 /* GlassProbeTests.swift */, AB0000000000000000000005 /* Products */);
+			children = (AB0000000000000000000030 /* GlassEffectFactory.swift */, AB0000000000000000000002 /* AdaptiveGlassApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000028 /* Info.plist */, AB0000000000000000000018 /* GlassProbeTests.swift */, AB0000000000000000000005 /* Products */);
 			sourceTree = "<group>";
 		};
 		AB0000000000000000000005 /* Products */ = {
@@ -93,7 +95,7 @@
 		AB0000000000000000000009 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (AB0000000000000000000001 /* AdaptiveGlassApp.swift in Sources */);
+			files = (AB0000000000000000000029 /* GlassEffectFactory.swift in Sources */, AB0000000000000000000001 /* AdaptiveGlassApp.swift in Sources */);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */

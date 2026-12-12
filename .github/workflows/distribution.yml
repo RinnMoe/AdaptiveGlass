@@ -1,0 +1,99 @@
+name: External distribution experiment
+
+on:
+  push:
+    branches: [codex/rin-44-distribution-spike]
+  pull_request:
+    paths:
+      - '.github/workflows/distribution.yml'
+      - 'distribution-spike/**'
+      - 'experiments/distribution-consumer/**'
+      - 'platform/apple/**'
+      - 'iosApp/GlassEffectFactory.swift'
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: '21.0.13+100000002.0.LTS'
+
+jobs:
+  android:
+    name: Clean Maven publication and Android consumer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - name: Publish root and Android, then build the copied consumer
+        run: |
+          set -euo pipefail
+          export ORG_GRADLE_PROJECT_distributionRepository="$RUNNER_TEMP/distribution-maven"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/distribution-producer-gradle"
+          evidence="$RUNNER_TEMP/distribution-evidence"
+          mkdir "$evidence"
+          git rev-parse HEAD > "$evidence/revision.txt"
+          ./gradlew :distribution-spike:publishKotlinMultiplatformPublicationToDistributionRepository \
+            :distribution-spike:publishAndroidPublicationToDistributionRepository --console=plain \
+            2>&1 | tee "$evidence/publish.txt"
+          python3 distribution-spike/ci/audit-publication.py "$ORG_GRADLE_PROJECT_distributionRepository" \
+            "$PWD" android | tee "$evidence/publication.txt"
+          cp -R experiments/distribution-consumer "$RUNNER_TEMP/distribution-consumer"
+          cd "$RUNNER_TEMP/distribution-consumer"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/distribution-consumer-gradle"
+          ./gradlew :androidApp:checkDebugAarMetadata \
+            :androidApp:assembleDebug --console=plain 2>&1 | tee "$evidence/consumer.txt"
+          ./gradlew :androidApp:dependencies --configuration debugRuntimeClasspath --console=plain \
+            | tee "$evidence/android-dependencies.txt"
+          ! grep -q FAILED "$evidence/android-dependencies.txt"
+          grep -F 'dev.shayxo.liquidglass:liquidglass-android:1.0.0' "$evidence/android-dependencies.txt"
+          grep -F 'dev.shayxo.liquidglass:liquidglass-material3-android:1.0.0' "$evidence/android-dependencies.txt"
+          cp androidApp/build/outputs/apk/debug/*.apk "$evidence/"
+          (cd "$evidence" && sha256sum ./*.apk > apk.sha256)
+          tar -czf "$evidence/repository.tar.gz" -C "$ORG_GRADLE_PROJECT_distributionRepository" .
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: android-distribution
+          if-no-files-found: error
+          path: ${{ runner.temp }}/distribution-evidence/
+
+  apple:
+    name: Clean Maven publication and iOS consumer
+    runs-on: macos-26
+    timeout-minutes: 55
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - name: Publish all variants and run the copied iOS consumer
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          export ORG_GRADLE_PROJECT_distributionRepository="$RUNNER_TEMP/distribution-maven"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/distribution-producer-gradle"
+          evidence="$RUNNER_TEMP/distribution-evidence"
+          mkdir "$evidence"
+          { git rev-parse HEAD; sw_vers; xcodebuild -version; xcodebuild -showsdks; } > "$evidence/toolchain.txt"
+          ./gradlew :distribution-spike:publishAllPublicationsToDistributionRepository --console=plain \
+            2>&1 | tee "$evidence/publish.txt"
+          python3 distribution-spike/ci/audit-publication.py "$ORG_GRADLE_PROJECT_distributionRepository" \
+            "$PWD" apple | tee "$evidence/publication.txt"
+          tar -czf "$evidence/repository.tar.gz" -C "$ORG_GRADLE_PROJECT_distributionRepository" .
+          cp -R experiments/distribution-consumer "$RUNNER_TEMP/distribution-consumer"
+          cd "$RUNNER_TEMP/distribution-consumer"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/distribution-consumer-gradle"
+          bash iosApp/ci/verify.sh "$evidence"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: apple-distribution
+          if-no-files-found: error
+          path: ${{ runner.temp }}/distribution-evidence/

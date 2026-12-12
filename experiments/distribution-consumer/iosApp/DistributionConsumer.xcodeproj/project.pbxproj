@@ -1,0 +1,190 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AB0000000000000000000001 /* DistributionConsumerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* DistributionConsumerApp.swift */; };
+		AB0000000000000000000017 /* DistributionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000018 /* DistributionTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AB0000000000000000000002 /* DistributionConsumerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistributionConsumerApp.swift; sourceTree = "<group>"; };
+		AB0000000000000000000003 /* DistributionConsumer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DistributionConsumer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000016 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		AB0000000000000000000028 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AB0000000000000000000018 /* DistributionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/DistributionTests.swift; sourceTree = "<group>"; };
+		AB0000000000000000000019 /* DistributionConsumerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = DistributionConsumerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		AB0000000000000000000004 = {
+			isa = PBXGroup;
+			children = (AB0000000000000000000002 /* DistributionConsumerApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000028 /* Info.plist */, AB0000000000000000000018 /* DistributionTests.swift */, AB0000000000000000000005 /* Products */);
+			sourceTree = "<group>";
+		};
+		AB0000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (AB0000000000000000000003 /* DistributionConsumer.app */, AB0000000000000000000019 /* DistributionConsumerUITests.xctest */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AB0000000000000000000006 /* DistributionConsumer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000011 /* Target configurations */;
+			buildPhases = (AB0000000000000000000008 /* Build Kotlin framework */, AB0000000000000000000009 /* Sources */);
+			buildRules = ();
+			dependencies = ();
+			name = DistributionConsumer;
+			productName = DistributionConsumer;
+			productReference = AB0000000000000000000003 /* DistributionConsumer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+		AB0000000000000000000020 /* DistributionConsumerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000022;
+			buildPhases = (AB0000000000000000000021 /* UI test sources */);
+			buildRules = ();
+			dependencies = (AB0000000000000000000025 /* DistributionConsumer */);
+			name = DistributionConsumerUITests;
+			productName = DistributionConsumerUITests;
+			productReference = AB0000000000000000000019 /* DistributionConsumerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+
+/* Begin PBXProject section */
+		AB0000000000000000000007 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {LastUpgradeCheck = 2640;};
+			buildConfigurationList = AB0000000000000000000010 /* Project configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = AB0000000000000000000004;
+			productRefGroup = AB0000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AB0000000000000000000006 /* DistributionConsumer */, AB0000000000000000000020 /* DistributionConsumerUITests */);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AB0000000000000000000008 /* Build Kotlin framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			name = "Build Kotlin framework";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nif [ \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" = YES ]; then\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AB0000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AB0000000000000000000001 /* DistributionConsumerApp.swift in Sources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+		AB0000000000000000000021 /* UI test sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AB0000000000000000000017 /* DistributionTests.swift in Sources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0000000000000000000025 /* DistributionConsumer */ = {
+			isa = PBXTargetDependency;
+			target = AB0000000000000000000006 /* DistributionConsumer */;
+			targetProxy = AB0000000000000000000026;
+		};
+		AB0000000000000000000026 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB0000000000000000000007 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AB0000000000000000000006;
+			remoteInfo = DistributionConsumer;
+		};
+
+/* Begin XCBuildConfiguration section */
+		AB0000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AB0000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {SDKROOT = iphoneos;};
+			name = Release;
+		};
+		AB0000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB0000000000000000000016 /* App.xcconfig */;
+			buildSettings = {};
+			name = Debug;
+		};
+		AB0000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB0000000000000000000016 /* App.xcconfig */;
+			buildSettings = {};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+		AB0000000000000000000023 /* Debug UI tests */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			baseConfigurationReference = AB0000000000000000000027 /* UITests.xcconfig */;
+			buildSettings = {};
+		};
+		AB0000000000000000000024 /* Release UI tests */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			baseConfigurationReference = AB0000000000000000000027 /* UITests.xcconfig */;
+			buildSettings = {};
+		};
+		AB0000000000000000000027 /* UITests.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = UITests/UITests.xcconfig;
+			sourceTree = "<group>";
+		};
+
+/* Begin XCConfigurationList section */
+		AB0000000000000000000010 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AB0000000000000000000012 /* Debug */, AB0000000000000000000013 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AB0000000000000000000011 /* Target configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AB0000000000000000000014 /* Debug */, AB0000000000000000000015 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+		AB0000000000000000000022 /* UI test configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AB0000000000000000000023, AB0000000000000000000024);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+	};
+	rootObject = AB0000000000000000000007 /* Project object */;
+}
