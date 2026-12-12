@@ -1,8 +1,18 @@
+public final class moe/rinn/adaptiveglass/material3/ComposableSingletons$GlassSurface_androidKt {
+	public static final field INSTANCE Lmoe/rinn/adaptiveglass/material3/ComposableSingletons$GlassSurface_androidKt;
+	public fun <init> ()V
+	public final fun getLambda$-1101316223$moe_rinn_adaptiveglass_adaptiveglass_material3 ()Lkotlin/jvm/functions/Function2;
+}
+
 public final class moe/rinn/adaptiveglass/material3/GlassIcon : java/lang/Enum {
 	public static final field Add Lmoe/rinn/adaptiveglass/material3/GlassIcon;
 	public static final field Drop Lmoe/rinn/adaptiveglass/material3/GlassIcon;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lmoe/rinn/adaptiveglass/material3/GlassIcon;
 	public static fun values ()[Lmoe/rinn/adaptiveglass/material3/GlassIcon;
+}
+
+public final class moe/rinn/adaptiveglass/material3/GlassSurfaceKt {
+	public static final fun GlassSurface (Lmoe/rinn/adaptiveglass/GlassHost;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
