@@ -5,7 +5,7 @@ final class DistributionTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
-        let glass = app.buttons["distribution.glass"]
+        let glass = app.buttons["Glass +1"]
         XCTAssertTrue(glass.waitForExistence(timeout: 30))
         XCTAssertTrue(app.staticTexts["Taps: 0"].exists)
 

@@ -48,6 +48,7 @@ kotlin {
         val interop = main.cinterops.create("glassEffect") {
             definitionFile.set(definition)
             headers(header)
+            includeDirs(header.asFile.parentFile)
         }
         tasks.withType<CInteropProcess>().configureEach {
             if (name == interop.interopProcessingTaskName) {

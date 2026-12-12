@@ -14,7 +14,7 @@ ZERO_AR_DATE=1 xcrun --sdk "$sdk" libtool -static -o "$output/libAdaptiveGlassEf
 cat > "$output/GlassEffect.def" <<EOF
 language = Objective-C
 package = moe.rinn.adaptiveglass.distribution.interop
-headerFilter = GlassEffectFactory.h
+headerFilter = GlassEffectFactory.h **/GlassEffectFactory.h
 staticLibraries = libAdaptiveGlassEffect.a
 libraryPaths = "$output"
 EOF

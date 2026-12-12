@@ -19,7 +19,6 @@ import platform.darwin.NSObject
 internal class UIKitGlassProbe(
     effect: UIVisualEffect,
     label: String = "UIKit",
-    accessibilityId: String? = null,
 ) {
     val view = UIVisualEffectView(effect)
     private val button = UIButton.buttonWithType(UIButtonTypeSystem)
@@ -39,7 +38,6 @@ internal class UIKitGlassProbe(
         view.clipsToBounds = true
         button.setFrame(view.contentView.bounds)
         button.autoresizingMask = UIViewAutoresizingFlexibleWidth or UIViewAutoresizingFlexibleHeight
-        button.accessibilityIdentifier = accessibilityId
         button.setTitle(label, platform.UIKit.UIControlStateNormal)
         button.setImage(UIImage.systemImageNamed("drop"), platform.UIKit.UIControlStateNormal)
         button.addTarget(action, NSSelectorFromString("tap"), UIControlEventTouchUpInside)

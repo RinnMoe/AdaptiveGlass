@@ -25,7 +25,7 @@ actual fun DistributionGlassButton(onClick: () -> Unit, modifier: Modifier, enab
         val effect = AGDistributionEffectFactory.makeEffect()
         val material = if (effect is UIBlurEffect) "UIBlurEffect" else "UIGlassEffect"
         NSLog("AdaptiveGlass distribution factory: " + material)
-        UIKitGlassProbe(effect, label = "Glass +1", accessibilityId = "distribution.glass")
+        UIKitGlassProbe(effect, label = "Glass +1")
     }
     UIKitView(
         factory = { probe.view },
