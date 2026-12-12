@@ -14,7 +14,7 @@
 
 [17.5 runtime 证据](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48915994103/artifacts/16592377616) 在 iPhone 13、Simulator arm64 的 17.5 runtime 通过 5 项测试。该次运行也通过 26.4.1 的亮色 5 项、暗色 2 项、Android 和 device arm64 构建。17.5 使用有 ICU 18.5 对象链接警告的同一构建，成功运行样本的旧材质与点击场景。
 
-[18.5 runtime 证据](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48915994107/artifacts/16593071606) 在 iPhone 13、Simulator arm64 的 18.5 runtime 通过 5 项旧材质与交互测试。该次 CI 同时通过常规 26.4.1 明暗测试、Android 和 device arm64 构建。现有结果支持首次 destination 错误为间歇性环境失败，三个后续运行无复现。
+[18.5 runtime 证据](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48915994107/artifacts/16593071606) 在 iPhone 13、Simulator arm64 的 18.5 runtime 通过 5 项旧材质与交互测试。该次 CI 同时通过常规 26.4.1 明暗测试、Android 和 device arm64 构建。main 的三次复验未复现首次 destination 错误。后续[实验分支样本 CI](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48921139849/job/150460363028) 再次出现同类亮色 destination 枚举失败，而同一设备的暗色 2 项通过。样本脚本明确选择 arm64、延长枚举等待，并仅在测试尚未开始且错误确为找不到指定 destination 时，记录诊断后对同一 UUID 重试一次。实际测试失败仍返回错误。
 
 ## 发布模型
 
@@ -51,6 +51,37 @@ Windows 可在已启动的验证 AVD 上调用消费者目录中的 `androidApp/
 
 审计脚本打印 Maven 仓库相对路径与逐文件 SHA-256，检查 Android runtime GMM 和完整发布的两套原生归档，抽查实验工程路径、示例或消费者包名、签名文件与 `local.properties`。同时用独立消费构建验证归档被实际读取。完整证据由 CI 按构建提交保存。根发布的 `-licenses.zip` 包含仓库 Apache-2.0 LICENSE 及原样保留的 LiquidGlass LICENSE 和 NOTICE，POM 声明 Apache-2.0。再分发含上游实现的应用时应随分发保留其 LICENSE 和 NOTICE。签名和正式发布打包不属于此实验。
 
+## Android 独立消费
+
+- 将消费者复制到生产者仓库外后，Windows 通过 `:androidApp:assembleDebug` 和 `:androidApp:checkDebugAarMetadata`。临时发布库置空后，消费者按预期报找不到根实验坐标。Linux CI 在两个独立 Gradle user home 中完成发布与消费。[CI 发布、依赖树及 APK](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48920501031/artifacts/16593650216)
+- `debugRuntimeClasspath` 解析根坐标到 `distribution-spike-android:0.0.0-rin44.1`，传递选择 `liquidglass-android:1.0.0` 与 `liquidglass-material3-android:1.0.0`。Gradle 依赖解析与 AAR metadata 检查通过。
+- 下载并核验 `0c61078c15899b2a421595aaafa1e0fee02ebdb1` 的 CI APK（SHA-256 `2a067fd64deb4d71e58c71ebf7130b25803bb6d3cb087043061e413cd7209ff6`）。沿用 RIN-42 的 API 35 与 API 32 AVD，两者均冷启动并改变背景，点击计数 0→1、禁用时保持 1、重新启用后点按至 2。API 35 调试器捕获上游 `createGlassRenderEffect` 调用系统 `RenderEffect.createRuntimeShaderEffect`，API 32 捕获上游 `drawGlassFallback`。截图观察到 API 35 按钮内根据背景变色，API 32 的变化远小于原始背景色差。该证据覆盖模拟器路径，实体 GPU 未验证。
+
+
+## Apple 独立消费
+
+[完整 CI 产物与截图](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/48921139879/artifacts/16595480011) 对应 `ecf915768c391b30047f3dee71692bbab65e5739`。Apple silicon runner 用干净的 Gradle user home 完成全量 Maven 发布，随后在另一个目录及独立 Gradle user home 解析共同 metadata，生成两个静态 Kotlin framework。Xcode 26.4.1 链接 Swift 宿主、device arm64 和 Simulator arm64。宿主仅创建 Compose 控制器，Swift 工厂通过 cinterop KLIB 内携带的静态归档进入最终 App。两个最终二进制各定义一次 `_OBJC_CLASS_$_AGDistributionEffectFactory`，`_OBJC_CLASS_$_UIGlassEffect` 均为未定义弱导入。两个 Mach-O 分别标为 `IOS` 和 `IOSSIMULATOR`，均为 arm64、`minos 17.5`、`sdk 26.4`。App 的 Info.plist、App/UI tests 的 xcconfig 和 Kotlin framework 的最小系统版本一致。
+
+| Simulator | App 实际材质 | 运行与视觉证据 |
+| --- | --- | --- |
+| 26.4.1，iPhone 17 | `UIGlassEffect` | XCTest 1/1，换相后标签可点、禁用、再启用，Compose 计数 0→1→2。两张 PNG 在 x=478 的对应 7×7 区域取中值。背景 y=1167 RGB (36,75,251)→(251,200,47)，玻璃内 y=1284 (204,214,255)→(255,234,184)。相位 A 横跨原始色条边界的 21 像素区域，玻璃外 2 级 RGB 值，玻璃内 21 级，边缘得到平滑处理。运行日志确认创建系统类 |
+| 17.5，iPhone 13 | `UIBlurEffect` | XCTest 1/1，重复同一组交互。背景与玻璃内均随换相而变化，x=460 的玻璃内 RGB (223,225,227)→(252,226,200)。运行日志确认回退类，并验证存在 ICU 18.5 警告的 17.5 构建可启动 |
+
+Apple consumer 的 `repository.tar.gz` 含完整本地仓库，`publication.txt` 含每个实际发布文件的目录与 SHA-256。以下是同次构建的核心制品，路径前缀为 `moe/rinn/adaptiveglass/`，每个坐标目录下均有 `0.0.0-rin44.1/`、POM 和 GMM。
+
+| 制品 | SHA-256 |
+| --- | --- |
+| 根 metadata JAR | `4b9608648c910efd8dfb7521df68c298efb6f12e5dbdaafe3c8974d4e5607b6e` |
+| 根 GMM | `78e2d5fe332932723e90f70baf72deb4cea63faa7a25c06dd25b8ddce7009cd6` |
+| Android AAR | `9f09a07b3974abe837d5af1d9ad0799390cc6a4e7ee7dde241174cdddd10119c` |
+| iosArm64 KLIB | `7da44ee400e07cd2a4b5097ec7f3b0e8080aa1928013c6509f44379a5552ff86` |
+| iosArm64 cinterop KLIB | `4a55ae8be34d3e916b21f87fc827acd0a4db9601da6a3ab669fd5202f2cb76ef` |
+| iosSimulatorArm64 KLIB | `da225f0e9ad57b86f63ec9ddee65cf7ee0a2bb3a112e4e638af9b307473ac13b` |
+| iosSimulatorArm64 cinterop KLIB | `d1b4365d136d86bdc87213bbfffba87e83b27b949e3e7e1b69c192b32e4a300d` |
+| 许可证 ZIP | `b82d80567ef54ab8f6a486e2ceb729c484b3fdca1fafc3864ca9a2a5d80f7fd9` |
+
+发布审计曾发现写入 `.def` 的绝对搜索路径被 Kotlin/Native 复制到 cinterop manifest。改为从命令行传入 `-libraryPath` 后，全量发布的路径审计通过，消费者在另一目录使用同一批制品完成链接和运行。Skiko Simulator 的 ICU 数据对象仍标为 18.5，链接 17.5 的 ld 警告继续保留。device arm64 只编译和链接，实体运行未验证。
+
 ## 分发路线对照
 
 | 路线 | 消费者的依赖与接入 | 链接和版本 | 生命周期与维护成本 |
@@ -61,6 +92,9 @@ Windows 可在已启动的验证 AVD 上调用消费者目录中的 `androidApp/
 | D · 显式宿主工厂 | 1 个 Maven 坐标和一处 Swift 工厂注入。优先用每个控制器传参 | 工厂用 Swift availability 编译，Kotlin framework 以协议或闭包接收，宿主决定链接。分发仍需在独立消费者复验。漏传由入口在创建前报告或显式降级 | 无全局安装状态，不存在跨控制器重复注册。新控制器使用传入的新实例，页面释放时断开回调。消费者需维护工厂版本 |
 
 B、C、D 在此表列出成本和适用条件。历史 RIN-43 的 Swift closure 注入在样本中成立，D 的独立 Maven 消费需要单独证明。现有 Kotlin/Native cinterop 可以打包静态归档，但消费者不能替换已嵌入的实现。纯 Swift 模块也不能直接作为普通 cinterop 库导入。 [Kotlin 原生依赖兼容说明](https://kotlinlang.org/docs/native-lib-import-stability.html) · [SwiftPM import](https://kotlinlang.org/docs/multiplatform/multiplatform-spm-import.html) · [SwiftPM export / XCFramework](https://kotlinlang.org/docs/multiplatform/multiplatform-spm-export.html) · [Swift export](https://kotlinlang.org/docs/native-swift-export-setup.html)
+
+
+推荐 A 作为 G1 的默认 Kotlin/CMP 分发候选。这个结论覆盖经验证的静态 Kotlin framework、两个 arm64 target、UIKit overlay 和 17.5 部署目标。它把 Swift 调用限制在一个不持有页面状态的工厂，维持单 Maven 版本，并保留弱引用。若后续公开 Swift API、要求替换嵌入归档、引入 SwiftUI 专属模块，或动态 framework 无法通过同等兼容测试，再用 B/C 验证不同交付形态。D 是需要宿主提供能力时的最小备选，沿用 RIN-43 的实例注入方式。正式方案由统筹 Agent 独立审查确认。
 
 ## G0 能力矩阵
 
