@@ -3,6 +3,8 @@ import org.gradle.jvm.tasks.Jar
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.compiler)
     `maven-publish`
 }
 
@@ -32,8 +34,10 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":adaptiveglass-core"))
+            implementation(libs.compose.foundation)
         }
         androidMain.dependencies {
+            implementation(libs.compose.material3)
             implementation("dev.shayxo.liquidglass:liquidglass-material3:1.0.0")
         }
     }

@@ -5,12 +5,12 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -29,20 +29,22 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
-import moe.rinn.adaptiveglass.GlassBackdrop
+import moe.rinn.adaptiveglass.material3.GlassButton
+import moe.rinn.adaptiveglass.material3.GlassControlsBackdrop
 import moe.rinn.adaptiveglass.material3.GlassIcon
-import moe.rinn.adaptiveglass.platformGlassMaterial
+import moe.rinn.adaptiveglass.material3.GlassIconButton
 
 private val stripes = listOf(Color(0xFFFF315B), Color(0xFF00E9BA), Color(0xFF254CFF), Color(0xFFFFCB30))
 
-@OptIn(ExperimentalAdaptiveGlassApi::class)
 @Composable
 fun ConsumerPage() {
     var count by remember { mutableIntStateOf(0) }
+    var iconCount by remember { mutableIntStateOf(0) }
     var phase by remember { mutableIntStateOf(0) }
     var enabled by remember { mutableStateOf(true) }
     var showProbe by remember { mutableStateOf(true) }
+    var alternate by remember { mutableStateOf(false) }
+    val increment = if (alternate) 10 else 1
     val dark = isSystemInDarkTheme()
     MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
         Surface(Modifier.fillMaxSize()) {
@@ -52,14 +54,14 @@ fun ConsumerPage() {
             ) {
                 Text("External consumer", style = MaterialTheme.typography.headlineSmall)
                 Text("Taps: $count")
-                Text("Glass path: ${platformGlassMaterial()}")
+                Text("Icon taps: $iconCount")
                 Button(onClick = { phase = 1 - phase }) { Text("Shift stripes") }
+                Button(onClick = { alternate = !alternate }) { Text("Change callback") }
                 Button(onClick = { enabled = !enabled }) { Text(if (enabled) "Disable" else "Enable") }
-                Button(onClick = { showProbe = !showProbe }) {
-                    Text(if (showProbe) "Hide probe" else "Show probe")
-                }
-                GlassBackdrop(background = MaterialTheme.colorScheme.surface, dark = dark) {
-                    Box(Modifier.fillMaxWidth().height(208.dp), contentAlignment = Alignment.Center) {
+                Button(onClick = { showProbe = !showProbe }) { Text(if (showProbe) "Hide probe" else "Show probe") }
+
+                GlassControlsBackdrop(background = MaterialTheme.colorScheme.surface, dark = dark) {
+                    Box(Modifier.fillMaxWidth().height(160.dp), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.matchParentSize()) {
                             val stripe = 48.dp.toPx()
                             for (i in 0..(size.width / stripe).toInt()) {
@@ -69,12 +71,20 @@ fun ConsumerPage() {
                             }
                         }
                         if (showProbe) {
-                            GlassProbe(
-                                icon = GlassIcon.Drop,
-                                onClick = { count++ },
-                                modifier = Modifier.size(166.dp, 48.dp),
-                                enabled = enabled,
-                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                GlassButton(
+                                    label = "Glass +1",
+                                    icon = GlassIcon.Drop,
+                                    onClick = { count += increment },
+                                    enabled = enabled,
+                                )
+                                GlassIconButton(
+                                    icon = GlassIcon.Add,
+                                    contentDescription = "Add drop",
+                                    onClick = { iconCount += increment },
+                                    enabled = enabled,
+                                )
+                            }
                         }
                     }
                 }

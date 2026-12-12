@@ -137,6 +137,8 @@ fun glassProbeViewController(
             Button(onClick = { materialCount += multiplier }, enabled = enabled) {
                 Text("Material 3")
             }
+            GlassControlsProbe(dark, enabled)
+
         }
     }
 }
