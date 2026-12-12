@@ -1,7 +1,9 @@
 pluginManagement {
     repositories {
         google()
-        mavenCentral()
+        mavenCentral {
+            providers.gradleProperty("centralRepositoryUrl").orNull?.let { url = uri(it) }
+        }
         gradlePluginPortal()
     }
 }
@@ -23,7 +25,9 @@ dependencyResolutionManagement {
             filter { includeGroup("moe.rinn.adaptiveglass") }
         }
         google()
-        mavenCentral()
+        mavenCentral {
+            providers.gradleProperty("centralRepositoryUrl").orNull?.let { url = uri(it) }
+        }
     }
 }
 
