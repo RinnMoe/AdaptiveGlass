@@ -7,6 +7,7 @@
 
 /* Begin PBXBuildFile section */
 		AB0000000000000000000001 /* AdaptiveGlassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* AdaptiveGlassApp.swift */; };
+		AB0000000000000000000029 /* GlassSurfaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000030 /* GlassSurfaceTests.swift */; };
 		AB0000000000000000000017 /* GlassProbeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000018 /* GlassProbeTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -15,6 +16,7 @@
 		AB0000000000000000000003 /* AdaptiveGlass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = AdaptiveGlass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB0000000000000000000016 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		AB0000000000000000000028 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AB0000000000000000000030 /* GlassSurfaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/GlassSurfaceTests.swift; sourceTree = "<group>"; };
 		AB0000000000000000000018 /* GlassProbeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/GlassProbeTests.swift; sourceTree = "<group>"; };
 		AB0000000000000000000019 /* AdaptiveGlassUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = AdaptiveGlassUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -22,7 +24,7 @@
 /* Begin PBXGroup section */
 		AB0000000000000000000004 = {
 			isa = PBXGroup;
-			children = (AB0000000000000000000002 /* AdaptiveGlassApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000028 /* Info.plist */, AB0000000000000000000018 /* GlassProbeTests.swift */, AB0000000000000000000005 /* Products */);
+			children = (AB0000000000000000000002 /* AdaptiveGlassApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000028 /* Info.plist */, AB0000000000000000000018 /* GlassProbeTests.swift */, AB0000000000000000000030 /* GlassSurfaceTests.swift */, AB0000000000000000000005 /* Products */);
 			sourceTree = "<group>";
 		};
 		AB0000000000000000000005 /* Products */ = {
@@ -101,7 +103,7 @@
 		AB0000000000000000000021 /* UI test sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (AB0000000000000000000017 /* GlassProbeTests.swift in Sources */);
+			files = (AB0000000000000000000017 /* GlassProbeTests.swift in Sources */, AB0000000000000000000029 /* GlassSurfaceTests.swift in Sources */);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AB0000000000000000000025 /* AdaptiveGlass */ = {

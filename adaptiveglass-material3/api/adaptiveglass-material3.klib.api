@@ -16,3 +16,5 @@ final enum class moe.rinn.adaptiveglass.material3/GlassIcon : kotlin/Enum<moe.ri
     final fun valueOf(kotlin/String): moe.rinn.adaptiveglass.material3/GlassIcon // moe.rinn.adaptiveglass.material3/GlassIcon.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<moe.rinn.adaptiveglass.material3/GlassIcon> // moe.rinn.adaptiveglass.material3/GlassIcon.values|values#static(){}[0]
 }
+
+final fun moe.rinn.adaptiveglass.material3/GlassSurface(moe.rinn.adaptiveglass/GlassHost, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // moe.rinn.adaptiveglass.material3/GlassSurface|GlassSurface(moe.rinn.adaptiveglass.GlassHost;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
