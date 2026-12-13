@@ -7,12 +7,102 @@ import re
 import statistics
 import struct
 import subprocess
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
 PACKAGE = "moe.rinn.adaptiveglass.sample.android"
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def sha256_file(path: Path) -> str:
+    """Compute lowercase SHA-256 hex digest of a local file."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest().lower()
+
+
+def verify_installed_apk_sha256(expected_sha: str, installed_sha: str) -> None:
+    """Fail closed unless both digests are valid 64-hex SHA-256 strings and identical."""
+    if not _SHA256_RE.fullmatch(expected_sha):
+        raise AssertionError(f"Invalid expected APK SHA-256: {expected_sha!r}")
+    if not _SHA256_RE.fullmatch(installed_sha):
+        raise AssertionError(f"Missing or invalid installed APK SHA-256: {installed_sha!r}")
+    if installed_sha != expected_sha:
+        raise AssertionError(f"Installed APK SHA-256 mismatch: {installed_sha} != {expected_sha}")
+
+
+def read_installed_apk_sha256(
+    adb: str,
+    serial: str,
+    package: str,
+    run_cmd=subprocess.run,
+) -> tuple[str, str, str, str]:
+    """Pull the installed APK onto the host and hash it locally; fail closed on any error."""
+
+    def exec_adb(*args: str, timeout: int = 60):
+        return run_cmd(
+            [adb, "-s", serial, *args],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+
+    pm_proc = exec_adb("shell", "pm", "path", package)
+    if pm_proc.returncode != 0:
+        raise RuntimeError(f"pm path failed on {serial}: {pm_proc.stderr.strip() or pm_proc.stdout.strip()}")
+    installed_path = ""
+    for line in pm_proc.stdout.splitlines():
+        line = line.strip()
+        if line.startswith("package:"):
+            installed_path = line.removeprefix("package:").strip()
+            break
+    if not installed_path:
+        raise RuntimeError(f"Empty pm path output for {package} on {serial}: {pm_proc.stdout!r}")
+
+    build_type_proc = exec_adb("shell", "getprop", "ro.build.type")
+    build_type = build_type_proc.stdout.strip() if build_type_proc.returncode == 0 else ""
+
+    with tempfile.TemporaryDirectory(prefix="ag-apk-readback-") as tmp_dir:
+        local_apk = Path(tmp_dir) / "installed.apk"
+        readback_method = "adb-pull"
+        pull_proc = exec_adb("pull", installed_path, str(local_apk), timeout=120)
+
+        def pulled_ok(proc) -> bool:
+            return proc.returncode == 0 and local_apk.is_file() and local_apk.stat().st_size > 0
+
+        if not pulled_ok(pull_proc):
+            if re.fullmatch(r"emulator-\d+", serial) and build_type == "userdebug":
+                # API 24 userdebug blocks non-root shell read of /data/app/<pkg>/base.apk; elevate only on dedicated emulator.
+                root_proc = exec_adb("root", timeout=30)
+                exec_adb("wait-for-device", timeout=30)
+                if root_proc.returncode != 0:
+                    raise RuntimeError(
+                        f"adb root failed on {serial} ({build_type}): {root_proc.stderr.strip() or root_proc.stdout.strip()}"
+                    )
+                pull_proc = exec_adb("pull", installed_path, str(local_apk), timeout=120)
+                readback_method = "adb-pull-root"
+            else:
+                raise RuntimeError(
+                    f"adb pull failed on {serial} (build_type={build_type!r}): "
+                    f"{pull_proc.stderr.strip() or pull_proc.stdout.strip()}"
+                )
+
+        if not pulled_ok(pull_proc):
+            raise RuntimeError(
+                f"Failed to read back non-empty APK from {installed_path} on {serial} via {readback_method}: "
+                f"{pull_proc.stderr.strip() or pull_proc.stdout.strip()}"
+            )
+
+        installed_sha = sha256_file(local_apk)
+        if not _SHA256_RE.fullmatch(installed_sha):
+            raise RuntimeError(f"Computed invalid SHA-256 for pulled APK: {installed_sha!r}")
+        return installed_sha, installed_path, readback_method, build_type
 
 
 def decode_png(path: Path):
@@ -292,22 +382,13 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
     if PACKAGE in crash_log or "moe.rinn.adaptiveglass" in crash_log:
         raise AssertionError("Process crash detected in logcat crash buffer")
 
-    installed_path = shell("pm", "path", PACKAGE).removeprefix("package:").strip()
-    installed_sha = ""
-    if installed_path:
-        sha_out = shell("sha256sum", installed_path)
-        if not re.match(r"^[0-9a-fA-F]{64}\b", sha_out) and api <= 25:
-            # API 24 userdebug blocks non-root shell read of /data/app/<pkg>/base.apk; read back after UI verification.
-            run("root")
-            time.sleep(2)
-            sha_out = shell("sha256sum", installed_path)
-        match = re.match(r"^([0-9a-fA-F]{64})\b", sha_out)
-        if match:
-            installed_sha = match.group(1).lower()
-
-    expected_sha = hashlib.sha256(apk.read_bytes()).hexdigest().lower()
-    if installed_sha and installed_sha != expected_sha:
-        raise AssertionError(f"Installed APK SHA-256 mismatch: {installed_sha} != {expected_sha}")
+    expected_sha = sha256_file(apk)
+    installed_sha, installed_path, readback_method, build_type = read_installed_apk_sha256(adb, serial, PACKAGE)
+    verify_installed_apk_sha256(expected_sha, installed_sha)
+    (evidence / "apk.sha256").write_text(
+        f"{expected_sha}  expected:{apk.name}\n{installed_sha}  installed:{installed_path} ({readback_method})\n",
+        encoding="utf-8",
+    )
 
     img_s0 = decode_png(evidence / "light-scene0.png")
     img_s1 = decode_png(evidence / "light-scene1.png")
@@ -339,12 +420,15 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
         "api": api,
         "serial": serial,
         "avdName": shell("getprop", "ro.boot.qemu.avd_name") or shell("getprop", "ro.kernel.qemu.avd_name"),
+        "buildType": build_type,
         "fingerprint": shell("getprop", "ro.build.fingerprint"),
         "gpu": shell("getprop", "ro.hardware.egl"),
         "density": density_line,
         "path": path,
         "apkSha256": expected_sha,
         "installedApkSha256": installed_sha,
+        "installedApkPath": installed_path,
+        "installedApkReadbackMethod": readback_method,
         "backdropBoundsCompactPx": list(bounds(backdrop)),
         "collectBoundsCompactPx": list(initial_collect_bounds),
         "collectBoundsExpandedPx": list(expanded_bounds),

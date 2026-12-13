@@ -3,7 +3,7 @@
 This document prepares the `0.1.0` preview acceptance package for AdaptiveGlass (RIN-48 / G1.4).
 **Status:** Development candidate `0.0.0-rin45.1` only. `0.1.0` has **not** been released, tagged, or published to Maven Central; publishing requires explicit maintainer authorization and `moe.rinn` namespace verification.
 
-All public glass component and interop APIs carry `@ExperimentalAdaptiveGlassApi` (`RequiresOptIn.Level.WARNING`). **No stable binary or source ABI is promised for `0.1.0`.**
+`adaptiveglass-material3` APIs and the iOS-only `createUIKitGlassEffectView()` extension carry `@ExperimentalAdaptiveGlassApi` (`RequiresOptIn.Level.WARNING`). `adaptiveglass-core`'s common capability queries (`GlassHost`, `GlassMaterial`, `platformGlassMaterial`, `glassMaterialFor`) and `GlassBackdrop` are unannotated. **Regardless of annotation, no stable binary or source ABI is promised prior to `1.0.0`.**
 
 ---
 
@@ -12,11 +12,11 @@ All public glass component and interop APIs carry `@ExperimentalAdaptiveGlassApi
 ### `moe.rinn.adaptiveglass:adaptiveglass-core`
 
 - `moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi` (`@RequiresOptIn(WARNING)`)
-- `moe.rinn.adaptiveglass.GlassHost` (`enum`: `None`, `AndroidBackdrop`, `UIKitOverlay`)
-- `moe.rinn.adaptiveglass.GlassMaterial` (`enum`: `AndroidAgsl`, `AppleLiquidGlass`, `AppleSystemMaterial`, `AndroidVisualFallback`, `Unavailable`)
-- `moe.rinn.adaptiveglass.platformGlassMaterial(): GlassMaterial`
-- `moe.rinn.adaptiveglass.glassMaterialFor(host: GlassHost): GlassMaterial`
-- `@Composable moe.rinn.adaptiveglass.GlassBackdrop(background: Color, dark: Boolean, content: @Composable () -> Unit)`
+- `moe.rinn.adaptiveglass.GlassHost` (`enum`: `None`, `AndroidBackdrop`, `UIKitOverlay` — unannotated)
+- `moe.rinn.adaptiveglass.GlassMaterial` (`enum`: `AndroidAgsl`, `AppleLiquidGlass`, `AppleSystemMaterial`, `AndroidVisualFallback`, `Unavailable` — unannotated)
+- `moe.rinn.adaptiveglass.platformGlassMaterial(): GlassMaterial` *(unannotated)*
+- `moe.rinn.adaptiveglass.glassMaterialFor(host: GlassHost): GlassMaterial` *(unannotated)*
+- `@Composable moe.rinn.adaptiveglass.GlassBackdrop(background: Color, dark: Boolean, content: @Composable () -> Unit)` *(unannotated)*
 - *(iOS-only)* `@ExperimentalAdaptiveGlassApi moe.rinn.adaptiveglass.uikit.createUIKitGlassEffectView(): UIVisualEffectView`
 
 ### `moe.rinn.adaptiveglass:adaptiveglass-material3`
@@ -33,11 +33,16 @@ Ordinary UI (`Button`, `Card`, `Text`, `Surface`, etc.) is used directly from of
 
 ## 2. Minimal Integration Example
 
-Add only the `adaptiveglass-material3` coordinate in `commonMain` (it transitively provides `adaptiveglass-core` and Android `liquidglass` dependencies via Gradle Module Metadata):
+Add only the `adaptiveglass-material3` coordinate in `commonMain` (it transitively provides `adaptiveglass-core` and Android `liquidglass` dependencies via Gradle Module Metadata).
+
+> **Note on coordinates and repository:** `0.1.0` is **not** published on Maven Central yet. The verified external consumer uses the fixed internal development candidate `0.0.0-rin45.1` resolved from a local filesystem Maven repository (`distributionRepository`, configured via `exclusiveContent` in `experiments/distribution-consumer/settings.gradle.kts`).
 
 ```kotlin
+// settings.gradle.kts (isolated local verification repository)
+// exclusiveContent { forRepository { maven { url = uri(distributionRepository); metadataSources { gradleMetadata() } } }; filter { includeGroup("moe.rinn.adaptiveglass") } }
+
 commonMain.dependencies {
-    implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:<version>")
+    implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin45.1")
     implementation(compose.material3)
 }
 ```
@@ -145,7 +150,8 @@ Pass `GlassHost.AndroidBackdrop` on Android and `GlassHost.UIKitOverlay` on iOS.
 
 ### 4.5 Known Incompatible or Out-of-Scope Combinations
 
-- **Android `compileSdk < 37` or AGP `< 9`**: Rejected by AAR metadata (`minCompileSdk=37`) and AndroidX Compose `1.12` toolchain requirements.
+- **Android `compileSdk < 37`**: Rejected directly by AAR metadata (`minCompileSdk=37`).
+- **Android `AGP < 9`**: The AAR metadata field `minAndroidGradlePluginVersion=1.0.0` does not itself enforce AGP 9; however, compiling against `compileSdk 37` with AndroidX Compose `1.12.x` requires AGP 9.x in practice, and older AGP versions are unverified.
 - **Android `minSdk < 24` without override**: Rejected by manifest merger (`minSdkVersion="24"`).
 - **iOS `< 17.5`**: Below `minos 17.5` and deployment target; unsupported.
 - **Dynamic Kotlin/Native frameworks (`isStatic = false`), SwiftPM-only consumers, pure Swift consumers without Kotlin framework, and non-Apple/non-Android targets (JVM desktop, JS, Wasm)**: Outside the validated distribution scope (no publications or cinterop verification exist for these targets).
@@ -183,8 +189,10 @@ Pass `GlassHost.AndroidBackdrop` on Android and `GlassHost.UIKitOverlay` on iOS.
 > - `adaptiveglass-core`: platform capability queries (`platformGlassMaterial`, `glassMaterialFor`), `GlassBackdrop`, and iOS UIKit `createUIKitGlassEffectView()` factory.
 > - `adaptiveglass-material3`: experimental `GlassControlsBackdrop`, `GlassButton`, `GlassIconButton`, `GlassIcon`, and passive `GlassSurface` designed to coexist with stock Compose Material 3 UI.
 > - Platform paths: upstream LiquidGlass (`RuntimeShader` on API 33+, visual gradient fallback on API 24–32) on Android; weak-linked `UIGlassEffect` (iOS 26+) and `UIBlurEffect(.systemMaterial)` (iOS 17.5–25) on iOS.
-> - All public APIs require `@OptIn(ExperimentalAdaptiveGlassApi::class)`. No ABI stability is guaranteed prior to `1.0.0`.
-> - Requires Kotlin `2.4.21`, Compose Multiplatform `1.12.2`, Compose Material 3 `1.9.0`, AGP `9.3.1`, Android `compileSdk 37`, and iOS deployment target `17.5`+.
+> - Experimental API opt-in: all `adaptiveglass-material3` symbols and iOS `createUIKitGlassEffectView()` require `@ExperimentalAdaptiveGlassApi` (`WARNING` level); `adaptiveglass-core` capability/backdrop APIs (`GlassHost`, `GlassMaterial`, `platformGlassMaterial`, `glassMaterialFor`, `GlassBackdrop`) are unannotated. No stable binary or source ABI is promised prior to `1.0.0`.
+> - Tested producer/consumer configuration: Kotlin `2.4.21`, Compose Multiplatform `1.12.2`, Compose Material 3 `1.9.0`, AGP `9.3.1`, Gradle `9.5.0`, JDK `21`, Android `compileSdk 37` / `minSdk 24`, iOS deployment target `17.5` (Xcode `26.4.1`, static Kotlin/Native framework).
+> - Metadata-declared dependency floors: Android manifest `minSdkVersion=24`, AAR `minCompileSdk=37`, AAR `minAndroidGradlePluginVersion=1.0.0` (AGP 9.x required by Compose `1.12` / API 37 toolchain), `kotlin-stdlib:2.4.21`, `compose.*:1.12.2`, `material3:1.9.0`, `dev.shayxo.liquidglass:liquidglass*:1.0.0`, and Apple `minos 17.5`.
+> - Unverified combinations: other Kotlin/AGP/Gradle/CMP versions, dynamic Kotlin/Native frameworks (`isStatic = false`), SwiftPM-only/pure-Swift consumers, and physical Android/iOS devices.
 
 ### Pre-Release Checklist (Requires Maintainer Authorization)
 
