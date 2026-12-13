@@ -58,28 +58,52 @@ import moe.rinn.adaptiveglass.GlassBackdrop
 import com.wexpa.liquidglass.material3.GlassMaterialDefaults
 import com.wexpa.liquidglass.material3.Button as UpstreamButton
 import com.wexpa.liquidglass.material3.IconButton as UpstreamIconButton
+import moe.rinn.adaptiveglass.GlassHost
+import moe.rinn.adaptiveglass.sample.AdaptiveGlassShowcase
 import moe.rinn.adaptiveglass.sample.SampleApp
 import moe.rinn.adaptiveglass.sample.GlassControlsProbe
 
 @Composable
 internal fun AndroidSample(onDarkChanged: (Boolean) -> Unit) {
-    var baseline by rememberSaveable { mutableStateOf(false) }
+    var mode by rememberSaveable { mutableStateOf("glass") }
     val stateHolder = rememberSaveableStateHolder()
 
-    BackHandler(baseline) { baseline = false }
-    if (baseline) {
-        val dark = isSystemInDarkTheme()
-        SideEffect { onDarkChanged(dark) }
-        stateHolder.SaveableStateProvider("baseline") { SampleApp() }
-    } else {
-        stateHolder.SaveableStateProvider("glass") {
-            GlassSpike(openBaseline = { baseline = true }, onDarkChanged = onDarkChanged)
+    BackHandler(mode != "glass") { mode = "glass" }
+    when (mode) {
+        "baseline" -> {
+            val dark = isSystemInDarkTheme()
+            SideEffect { onDarkChanged(dark) }
+            stateHolder.SaveableStateProvider("baseline") { SampleApp() }
+        }
+
+        "showcase" -> {
+            stateHolder.SaveableStateProvider("showcase") {
+                AdaptiveGlassShowcase(
+                    host = GlassHost.AndroidBackdrop,
+                    onDarkChanged = onDarkChanged,
+                    onBackToProbes = { mode = "glass" },
+                )
+            }
+        }
+
+        else -> {
+            stateHolder.SaveableStateProvider("glass") {
+                GlassSpike(
+                    openBaseline = { mode = "baseline" },
+                    openShowcase = { mode = "showcase" },
+                    onDarkChanged = onDarkChanged,
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun GlassSpike(openBaseline: () -> Unit, onDarkChanged: (Boolean) -> Unit) {
+private fun GlassSpike(
+    openBaseline: () -> Unit,
+    openShowcase: () -> Unit,
+    onDarkChanged: (Boolean) -> Unit,
+) {
     var dark by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var enabled by rememberSaveable { mutableStateOf(true) }
     var moving by rememberSaveable { mutableStateOf(false) }
@@ -101,6 +125,7 @@ private fun GlassSpike(openBaseline: () -> Unit, onDarkChanged: (Boolean) -> Uni
             ) {
                 Text("Android glass spike", style = MaterialTheme.typography.headlineSmall)
                 Text("Android API ${Build.VERSION.SDK_INT}", style = MaterialTheme.typography.bodyMedium)
+                Button(onClick = openShowcase) { Text("Open Showcase") }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(useDark, { dark = !useDark }, { Text("Dark theme") })
                     FilterChip(!enabled, { enabled = !enabled }, { Text("Disable actions") })

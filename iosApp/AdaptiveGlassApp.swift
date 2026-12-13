@@ -11,8 +11,9 @@ struct AdaptiveGlassApp: App {
     private let showUIKit: Bool
     private let showSwiftUI: Bool
     private let showSurface: Bool
+    private let showShowcase: Bool
 
-    private enum Page { case counter, compose, native }
+    private enum Page { case counter, showcase, compose, native }
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
@@ -21,12 +22,17 @@ struct AdaptiveGlassApp: App {
         self.showUIKit = showUIKit
         self.showSwiftUI = showSwiftUI
         showSurface = arguments.contains("--surface-probe")
+        showShowcase = arguments.contains("--showcase")
         _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
     }
 
     var body: some Scene {
         WindowGroup {
-            if showSurface {
+            if showShowcase {
+                ComposeSampleView {
+                    ShowcaseControllerKt.showcaseViewController(inspectNative: inspectShowcase)
+                }
+            } else if showSurface {
                 ComposeSampleView {
                     SurfaceProbeControllerKt.surfaceProbeViewController(inspectNative: inspectSurface)
                 }
@@ -41,6 +47,8 @@ struct AdaptiveGlassApp: App {
             HStack {
                 Button("Counter") { page = .counter }
                 Spacer()
+                Button("Showcase") { page = .showcase }
+                Spacer()
                 Button("CMP glass") { page = .compose }
                 Spacer()
                 Button("Native control") { page = .native }
@@ -49,6 +57,10 @@ struct AdaptiveGlassApp: App {
             switch page {
             case .counter:
                 ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
+            case .showcase:
+                ComposeSampleView {
+                    ShowcaseControllerKt.showcaseViewController(inspectNative: inspectShowcase)
+                }
             case .compose:
                 ComposeSampleView {
                     GlassProbeKt.glassProbeViewController(
@@ -88,6 +100,90 @@ private func inspectSurface() -> String {
     let details = "\(type) \(Int(view.bounds.width.rounded()))x\(Int(view.bounds.height.rounded())) r\(radius) \(appearance) \(lifetime)"
     probeLog.info("Surface native view: \(details, privacy: .public)")
     return details
+}
+
+@MainActor private var inspectedShowcaseSurface: WeakRef<UIVisualEffectView> = WeakRef()
+@MainActor private var inspectedShowcaseButton: WeakRef<UIVisualEffectView> = WeakRef()
+@MainActor private var inspectedShowcaseButtonControl: WeakRef<UIButton> = WeakRef()
+@MainActor private var inspectedShowcaseIcon: WeakRef<UIVisualEffectView> = WeakRef()
+@MainActor private var inspectedShowcaseIconControl: WeakRef<UIButton> = WeakRef()
+
+private final class WeakRef<T: AnyObject> {
+    weak var value: T?
+}
+
+@MainActor
+private func inspectShowcase() -> String {
+    let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        .flatMap(\.windows).filter(\.isKeyWindow)
+    var surfaceView: UIVisualEffectView?
+    var buttonView: UIVisualEffectView?
+    var buttonControl: UIButton?
+    var iconView: UIVisualEffectView?
+    var iconControl: UIButton?
+
+    func visit(_ view: UIView) {
+        if let effectView = view as? UIVisualEffectView {
+            if Int(effectView.layer.cornerRadius.rounded()) == 20,
+               !effectView.isUserInteractionEnabled,
+               effectView.contentView.subviews.isEmpty {
+                surfaceView = effectView
+            } else {
+                for case let btn as UIButton in effectView.contentView.subviews {
+                    if btn.accessibilityLabel == "Collect" {
+                        buttonView = effectView
+                        buttonControl = btn
+                    } else if btn.accessibilityLabel == "Quick add" {
+                        iconView = effectView
+                        iconControl = btn
+                    }
+                }
+            }
+        }
+        view.subviews.forEach(visit)
+    }
+
+    windows.forEach(visit)
+    let mounted = [surfaceView, buttonView, iconView].compactMap { $0 }.count
+    if mounted == 0 {
+        let surfaceReleased = inspectedShowcaseSurface.value == nil || inspectedShowcaseSurface.value?.effect == nil
+        let buttonReleased = inspectedShowcaseButtonControl.value == nil || (inspectedShowcaseButtonControl.value?.allTargets.isEmpty ?? true)
+        let iconReleased = inspectedShowcaseIconControl.value == nil || (inspectedShowcaseIconControl.value?.allTargets.isEmpty ?? true)
+        let summary = "mounted=0 surfaceReleased=\(surfaceReleased) buttonReleased=\(buttonReleased) iconReleased=\(iconReleased)"
+        probeLog.info("Showcase native: \(summary, privacy: .public)")
+        return summary
+    }
+
+    guard let sView = surfaceView, let sEffect = sView.effect,
+          let bView = buttonView, let bEffect = bView.effect, let bBtn = buttonControl,
+          let iView = iconView, let iEffect = iView.effect, let iBtn = iconControl else {
+        let summary = "mounted=\(mounted) incomplete surface=\(surfaceView != nil) button=\(buttonView != nil) icon=\(iconView != nil)"
+        probeLog.info("Showcase native: \(summary, privacy: .public)")
+        return summary
+    }
+
+    func describe(_ view: UIVisualEffectView, _ effect: UIVisualEffect, previous: WeakRef<UIVisualEffectView>, includeRadius: Bool) -> String {
+        let life = previous.value === view ? "same" : "new"
+        previous.value = view
+        let type = String(describing: Swift.type(of: effect))
+        let w = Int(view.bounds.width.rounded())
+        let h = Int(view.bounds.height.rounded())
+        let app = view.traitCollection.userInterfaceStyle == .dark ? "dark" : "light"
+        if includeRadius {
+            let r = view.clipsToBounds ? Int(view.layer.cornerRadius.rounded()) : 0
+            return "\(type) \(w)x\(h) r\(r) \(app) \(life)"
+        }
+        return "\(type) \(w)x\(h) \(app) \(life)"
+    }
+
+    let sDesc = describe(sView, sEffect, previous: inspectedShowcaseSurface, includeRadius: true)
+    let bDesc = describe(bView, bEffect, previous: inspectedShowcaseButton, includeRadius: false)
+    let iDesc = describe(iView, iEffect, previous: inspectedShowcaseIcon, includeRadius: false)
+    inspectedShowcaseButtonControl.value = bBtn
+    inspectedShowcaseIconControl.value = iBtn
+    let summary = "mounted=3 surface=\(sDesc) button=\(bDesc) icon=\(iDesc)"
+    probeLog.info("Showcase native: \(summary, privacy: .public)")
+    return summary
 }
 
 private var supportsGlass: Bool {

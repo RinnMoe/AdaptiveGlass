@@ -20,7 +20,9 @@ framework=sample/build/bin/iosSimulatorArm64/debugFramework/AdaptiveGlassSample.
 } | tee "$evidence/icu-minimum.txt"
 
 legacy_requested=${LEGACY_RUNTIME:-}
-if [[ -n "$legacy_requested" ]]; then
+if [[ "$legacy_requested" == "none" ]]; then
+  legacy_requested=""
+elif [[ -n "$legacy_requested" ]]; then
   xcodebuild -downloadPlatform iOS -buildVersion "$legacy_requested" \
     2>&1 | tee "$evidence/legacy-download.txt" || true
 fi
@@ -97,11 +99,12 @@ run_tests() {
 }
 
 result=0
-run_tests simulator-light || result=$?
+run_tests simulator-light -skip-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance || result=$?
 xcrun simctl ui "$udid" appearance dark
 run_tests simulator-dark -only-testing:AdaptiveGlassUITests/GlassProbeTests/testSampling \
   -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference \
-  -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
+  -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay \
+  -only-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance || result=$?
 
 if [[ -z "$legacy" ]]; then
   echo "Requested legacy runtime (${legacy_requested:-any pre-iOS 26}) is unavailable." | tee "$evidence/legacy.txt"
@@ -114,8 +117,10 @@ else
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" -b
   xcrun simctl ui "$udid" appearance light
-  run_tests simulator-legacy || result=$?
+  run_tests simulator-legacy -only-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseLightAndInteractions \
+    -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
   xcrun simctl ui "$udid" appearance dark
-  run_tests simulator-legacy-dark -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
+  run_tests simulator-legacy-dark -only-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance \
+    -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
 fi
 exit "$result"

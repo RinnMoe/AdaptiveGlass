@@ -60,6 +60,9 @@ On Windows, use `gradlew.bat`. The APK is under
 Android Studio and run the `androidApp` configuration on an emulator running
 API 24 or later. The Android host opens the [glass spike](spikes/android-liquidglass.md).
 Choose **Original counter**, then tap **Increment** to exercise the G0.1 baseline.
+Select **Open Showcase** (or launch `MainActivity` with `--ez showcase true`) to
+run the combined Material 3 + glass Showcase; `androidApp/verify-showcase-emulator.py`
+automates the Showcase verification sequence on a dedicated emulator.
 Select **Try glass controls** in the Android or iOS probe to exercise the two published controls.
 
 ## iOS
@@ -82,9 +85,10 @@ records emulator coverage on API 24, 32 and 35, upstream shader/fallback
 behavior and the limits of emulator evidence.
 
 The Apple jobs build the arm64 Simulator and device apps, run Simulator UI
-tests, and collect screenshots, logs, and the unsigned device build. The
-Simulator script can also be run with `LEGACY_RUNTIME=17.5` or `18.5` (or
-selected using the workflow dispatch input). An explicitly requested runtime
+tests (including `--showcase` via `ShowcaseTests` on both iOS 26.4 and iOS 17.5),
+and collect screenshots, logs, and the unsigned device build. The Simulator
+script defaults to `17.5` in CI when `LEGACY_RUNTIME` is unset, or can be run
+with `LEGACY_RUNTIME=17.5`, `18.5`, or `none`. An explicitly requested runtime
 must be available and its tests must pass; routine runs may lack a legacy runtime.
 Use the run logs to identify the actual runner, SDK, Simulator runtime and
 commit. The [iOS spike](spikes/ios-liquidglass.md) records historical runtime
