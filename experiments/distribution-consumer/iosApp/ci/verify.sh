@@ -99,7 +99,7 @@ test_on() {
     --predicate 'eventMessage CONTAINS "AdaptiveGlass distribution"' > "$evidence/$name-runtime.txt"
   test "$result" -eq 0
   grep -F 'Executed 1 test, with 0 failures' "$evidence/$name-tests.txt"
-  for label in 'Glass +1' 'Add drop'; do
+  for label in 'Glass +1' 'Add drop' 'GlassSurface'; do
     grep -F "AdaptiveGlass distribution factory: $material [$label] $appearance" "$evidence/$name-runtime.txt"
     if [[ "$appearance" == light ]]; then
       grep -F "AdaptiveGlass distribution probe released [$label]" "$evidence/$name-runtime.txt"

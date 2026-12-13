@@ -8,7 +8,7 @@ on:
       legacy_runtime:
         description: 'Optional pre-iOS 26 Simulator runtime to download and test'
         type: choice
-        options: ['', '17.5', '18.5']
+        options: ['', '17.5', '18.5', 'none']
 
 permissions:
   contents: read
@@ -61,7 +61,7 @@ jobs:
   ios:
     name: iOS arm64 (${{ matrix.target }})
     runs-on: macos-26
-    timeout-minutes: 50
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
@@ -135,7 +135,7 @@ jobs:
         # Retain runtime diagnostics even when an ABI comparison fails the job.
         if: ${{ !cancelled() && matrix.target == 'Simulator' }}
         env:
-          LEGACY_RUNTIME: ${{ inputs.legacy_runtime }}
+          LEGACY_RUNTIME: ${{ inputs.legacy_runtime || '17.5' }}
         run: |
           bash iosApp/ci/simulator.sh
           app=iosApp/build/Build/Products/Debug-iphonesimulator/AdaptiveGlass.app
