@@ -100,7 +100,8 @@ result=0
 run_tests simulator-light || result=$?
 xcrun simctl ui "$udid" appearance dark
 run_tests simulator-dark -only-testing:AdaptiveGlassUITests/GlassProbeTests/testSampling \
-  -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference || result=$?
+  -only-testing:AdaptiveGlassUITests/GlassProbeTests/testNativeReference \
+  -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
 
 if [[ -z "$legacy" ]]; then
   echo "Requested legacy runtime (${legacy_requested:-any pre-iOS 26}) is unavailable." | tee "$evidence/legacy.txt"
@@ -112,6 +113,9 @@ else
   udid=$(xcrun simctl create "AdaptiveGlass legacy" com.apple.CoreSimulator.SimDeviceType.iPhone-13 "$legacy")
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" -b
+  xcrun simctl ui "$udid" appearance light
   run_tests simulator-legacy || result=$?
+  xcrun simctl ui "$udid" appearance dark
+  run_tests simulator-legacy-dark -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
 fi
 exit "$result"

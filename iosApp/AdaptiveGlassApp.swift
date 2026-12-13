@@ -10,6 +10,7 @@ struct AdaptiveGlassApp: App {
     @State private var page: Page
     private let showUIKit: Bool
     private let showSwiftUI: Bool
+    private let showSurface: Bool
 
     private enum Page { case counter, compose, native }
 
@@ -19,37 +20,74 @@ struct AdaptiveGlassApp: App {
         let showSwiftUI = !arguments.contains("--probe-uikit-only")
         self.showUIKit = showUIKit
         self.showSwiftUI = showSwiftUI
+        showSurface = arguments.contains("--surface-probe")
         _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
     }
 
     var body: some Scene {
         WindowGroup {
-            VStack(spacing: 0) {
-                HStack {
-                    Button("Counter") { page = .counter }
-                    Spacer()
-                    Button("CMP glass") { page = .compose }
-                    Spacer()
-                    Button("Native control") { page = .native }
+            if showSurface {
+                ComposeSampleView {
+                    SurfaceProbeControllerKt.surfaceProbeViewController(inspectNative: inspectSurface)
                 }
-                .padding()
-                switch page {
-                case .counter:
-                    ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
-                case .compose:
-                    ComposeSampleView {
-                        GlassProbeKt.glassProbeViewController(
-                            useGlass: supportsGlass,
-                            showUIKit: showUIKit,
-                            makeSwiftHost: showSwiftUI ? { SwiftProbeHost() } : nil
-                        )
-                    }
-                case .native:
-                    NativeReference()
-                }
+            } else {
+                probeNavigation
             }
         }
     }
+
+    private var probeNavigation: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Button("Counter") { page = .counter }
+                Spacer()
+                Button("CMP glass") { page = .compose }
+                Spacer()
+                Button("Native control") { page = .native }
+            }
+            .padding()
+            switch page {
+            case .counter:
+                ComposeSampleView(makeController: SampleViewControllerKt.sampleViewController)
+            case .compose:
+                ComposeSampleView {
+                    GlassProbeKt.glassProbeViewController(
+                        useGlass: supportsGlass,
+                        showUIKit: showUIKit,
+                        makeSwiftHost: showSwiftUI ? { SwiftProbeHost() } : nil
+                    )
+                }
+            case .native:
+                NativeReference()
+            }
+        }
+    }
+}
+
+@MainActor private weak var inspectedSurface: UIVisualEffectView?
+
+@MainActor
+private func inspectSurface() -> String {
+    let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        .flatMap(\.windows).filter(\.isKeyWindow)
+    func panel(in view: UIView) -> UIVisualEffectView? {
+        if let material = view as? UIVisualEffectView, material.layer.cornerRadius == 20 {
+            return material
+        }
+        return view.subviews.lazy.compactMap { panel(in: $0) }.first
+    }
+    guard let view = windows.lazy.compactMap({ panel(in: $0) }).first else {
+        return inspectedSurface?.effect == nil ? "No native surface" : "Detached surface still has an effect"
+    }
+    guard let effect = view.effect else { return "Native surface has no effect" }
+    let lifetime = inspectedSurface === view ? "same" : "new"
+    inspectedSurface = view
+    let type = String(describing: Swift.type(of: effect))
+    let radius = view.clipsToBounds ? Int(view.layer.cornerRadius) : 0
+    let appearance = view.traitCollection.userInterfaceStyle == .dark ? "dark" : "light"
+    let details = "\(type) \(Int(view.bounds.width.rounded()))x\(Int(view.bounds.height.rounded())) r\(radius) \(appearance) \(lifetime)"
+    probeLog.info("Surface native view: \(details, privacy: .public)")
+    return details
 }
 
 private var supportsGlass: Bool {

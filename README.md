@@ -8,8 +8,9 @@ upstream LiquidGlass on API 24 and later. iOS supports native Liquid Glass on
 iOS 26 and native system material back to iOS 17.5.
 
 - `adaptiveglass-core` provides the capability and platform integration APIs.
-- `adaptiveglass-material3` provides experimental `GlassButton`, `GlassIconButton`
-  and `GlassIcon` APIs. Use stock Material 3 directly for ordinary controls.
+- `adaptiveglass-material3` provides experimental `GlassButton`, `GlassIconButton`,
+  `GlassIcon` and [passive GlassSurface](docs/glass-surface.md) APIs. Use stock
+  Material 3 directly for ordinary controls.
 - Android and iOS samples and the external Maven consumer exercise the platform
   paths with test probes.
 
