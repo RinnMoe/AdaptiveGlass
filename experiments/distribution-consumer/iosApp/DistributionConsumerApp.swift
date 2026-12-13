@@ -12,11 +12,7 @@ struct DistributionConsumerApp: App {
 private struct ComposePage: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
         let controller = ConsumerViewControllerKt.consumerViewController()
-        let arguments = ProcessInfo.processInfo.arguments
-        if arguments.contains("--dark-glass") {
-            controller.overrideUserInterfaceStyle = .dark
-        }
-        if arguments.contains("--inspect-glass") {
+        if ProcessInfo.processInfo.arguments.contains("--inspect-glass") {
             context.coordinator.inspect(controller)
         }
         return controller

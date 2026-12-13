@@ -64,7 +64,7 @@ final class DistributionTests: XCTestCase {
 
     func testDarkAppearance() {
         let app = XCUIApplication()
-        app.launchArguments = ["--inspect-glass", "--dark-glass"]
+        app.launchArguments = ["--inspect-glass"]
         app.launch()
         let glass = app.buttons["Glass +1"]
         XCTAssertTrue(glass.waitForExistence(timeout: 30))
