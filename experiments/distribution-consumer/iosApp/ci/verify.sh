@@ -55,12 +55,18 @@ grep -F "$current" "$evidence/runtimes.txt"
 grep -F "$legacy" "$evidence/runtimes.txt"
 current_id=$(xcrun simctl create 'Distribution iOS 26' com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$current")
 legacy_id=$(xcrun simctl create 'Distribution iOS 17.5' com.apple.CoreSimulator.SimDeviceType.iPhone-13 "$legacy")
-trap 'xcrun simctl shutdown "$current_id" || true; xcrun simctl shutdown "$legacy_id" || true' EXIT
+shutdown() {
+  local udid=$1
+  # Xcode may already have shut down a device after the test run.
+  if xcrun simctl list devices booted | grep -F "($udid)" >/dev/null; then
+    xcrun simctl shutdown "$udid"
+  fi
+}
+trap 'shutdown "$current_id"; shutdown "$legacy_id"' EXIT
 
 boot() {
   xcrun simctl boot "$1"
   xcrun simctl bootstatus "$1" -b
-  xcrun simctl ui "$1" appearance light
 }
 
 boot "$current_id"
@@ -72,13 +78,20 @@ test_run=$(find "$products" -maxdepth 1 -name '*.xctestrun' -print -quit)
 test -n "$test_run"
 
 test_on() {
-  local name=$1
+  local runtime=$1
   local udid=$2
   local material=$3
+  local appearance=$4
+  local test_case=$5
+  local name="$runtime-$appearance"
   local result=0
+  local test_suite="DistributionConsumerUITests/DistributionTests"
+
+  xcrun simctl ui "$udid" appearance "$appearance"
   xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid,arch=arm64" \
-    -destination-timeout 120 -parallel-testing-enabled NO -resultBundlePath "$evidence/$name.xcresult" \
-    test-without-building 2>&1 | tee "$evidence/$name-tests.txt" || result=$?
+    -destination-timeout 120 -parallel-testing-enabled NO -only-testing:"$test_suite/$test_case" \
+    -resultBundlePath "$evidence/$name.xcresult" test-without-building \
+    2>&1 | tee "$evidence/$name-tests.txt" || result=$?
   if [[ -d "$evidence/$name.xcresult" ]]; then
     xcrun xcresulttool export attachments --path "$evidence/$name.xcresult" --output-path "$evidence/$name-images"
   fi
@@ -86,11 +99,20 @@ test_on() {
     --predicate 'eventMessage CONTAINS "AdaptiveGlass distribution"' > "$evidence/$name-runtime.txt"
   test "$result" -eq 0
   grep -F 'Executed 1 test, with 0 failures' "$evidence/$name-tests.txt"
-  grep -F "AdaptiveGlass distribution factory: $material" "$evidence/$name-runtime.txt"
-  grep -F 'AdaptiveGlass distribution probe released' "$evidence/$name-runtime.txt"
+  for label in 'Glass +1' 'Add drop'; do
+    grep -F "AdaptiveGlass distribution factory: $material [$label] $appearance" "$evidence/$name-runtime.txt"
+    if [[ "$appearance" == light ]]; then
+      grep -F "AdaptiveGlass distribution probe released [$label]" "$evidence/$name-runtime.txt"
+    fi
+  done
 }
 
-test_on ios26 "$current_id" UIGlassEffect
-xcrun simctl shutdown "$current_id"
+test_runtime() {
+  test_on "$1" "$2" "$3" light testGlassOverChangingComposeContent
+  test_on "$1" "$2" "$3" dark testDarkAppearance
+}
+
+test_runtime ios26 "$current_id" UIGlassEffect
+shutdown "$current_id"
 boot "$legacy_id"
-test_on ios17.5 "$legacy_id" UIBlurEffect
+test_runtime ios17.5 "$legacy_id" UIBlurEffect

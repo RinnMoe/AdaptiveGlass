@@ -37,6 +37,7 @@ kotlin {
             implementation(libs.compose.foundation)
         }
         androidMain.dependencies {
+            implementation(libs.compose.material3)
             implementation("dev.shayxo.liquidglass:liquidglass-material3:1.0.0")
         }
     }

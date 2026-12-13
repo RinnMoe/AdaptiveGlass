@@ -60,6 +60,7 @@ On Windows, use `gradlew.bat`. The APK is under
 Android Studio and run the `androidApp` configuration on an emulator running
 API 24 or later. The Android host opens the [glass spike](spikes/android-liquidglass.md).
 Choose **Original counter**, then tap **Increment** to exercise the G0.1 baseline.
+Select **Try glass controls** in the Android or iOS probe to exercise the two published controls.
 
 ## iOS
 
@@ -151,6 +152,7 @@ git archive HEAD experiments/distribution-consumer | tar -x -C "$scratch"
 On Apple silicon use `publishAllPublicationsToDistributionRepository` for both
 modules, pass `apple` to the audit script and run
 `bash iosApp/ci/verify.sh "$scratch/ios-evidence"` from the copied consumer.
+The copied consumer uses only the material3 AdaptiveGlass coordinate. Its tests cover both published controls, callback replacement, theme changes and view recreation.
 The runner executes the iOS 26 and 17.5 Simulator probes and links the unsigned
 device build. It checks the archive platform, iOS 17.5 minimum, weak import and
 single linked factory symbol. On Windows, use the copied consumer's
@@ -159,8 +161,8 @@ See [G0 distribution](spikes/distribution.md)
 for historical evidence and the repository mirror diagnosis.
 
 Both builds accept an optional `-PcentralRepositoryUrl` or
-`ORG_GRADLE_PROJECT_centralRepositoryUrl`. The clean Linux distribution job
-uses the G0 Google Cloud Maven Central mirror. Direct Central remains the
+`ORG_GRADLE_PROJECT_centralRepositoryUrl`. The Linux Sample and distribution jobs
+use the G0 Google Cloud Maven Central mirror. Direct Central remains the
 default elsewhere.
 
 ## Public ABI

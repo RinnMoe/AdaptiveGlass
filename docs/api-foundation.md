@@ -8,8 +8,8 @@ framework. SwiftPM, a separate app-side factory and global registration are
 unnecessary for this path.
 
 `adaptiveglass-material3` depends on core and owns the portable icon vocabulary
-and the Android upstream Material 3 dependency. The library publishes no glass
-controls in G1.1. Stock Material 3 remains available directly from Compose.
+and the Android upstream Material 3 dependency. The first glass controls are
+documented below. Stock Material 3 remains available directly from Compose.
 
 ## Common API
 
@@ -38,26 +38,54 @@ Physical device and graphics behavior remain unverified.
 Use the experimental `moe.rinn.adaptiveglass.uikit.createUIKitGlassEffectView()`
 on the UI thread to create the native view for an overlay. UIKit children go
 into its `contentView`. The embedding host owns geometry, accessibility,
-interaction and cleanup of callbacks. The consumer probe detaches its target
-and callback on release. The existing Sample keeps its UIKit placement
+interaction and cleanup of callbacks. The existing Sample keeps its UIKit placement
 comparison and SwiftUI hosting probe and links the same core factory. Native
 factory and cinterop declarations are platform implementation details.
 
-## Component handoff
+## Glass controls
 
-RIN-46 can implement buttons with text, an optional semantic `GlassIcon` (a
-required icon and localized content description for icon-only buttons), an
-`onClick` callback, default-enabled state, and ordinary size and placement
-constraints. Map the icon to native artwork per platform and keep the native
-callback current across recomposition. The supported layout portion of
-`Modifier` should be documented by each component. Test minimum touch size,
-disabled semantics, accessibility and callback cleanup before offering
-additional parameters.
+Use the experimental material3 API from a Compose Material 3 theme. A
+single material3 dependency brings core and the Android LiquidGlass runtime.
+Opt in to `moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi` at the call
+site or with the Kotlin compiler's opt-in setting.
+
+```kotlin
+import moe.rinn.adaptiveglass.material3.GlassButton
+import moe.rinn.adaptiveglass.material3.GlassControlsBackdrop
+import moe.rinn.adaptiveglass.material3.GlassIcon
+import moe.rinn.adaptiveglass.material3.GlassIconButton
+
+GlassControlsBackdrop(background = MaterialTheme.colorScheme.surface, dark = dark) {
+    Box {
+        // Place visible Compose backdrop content behind the controls in this scope.
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            GlassButton("Add drop", onClick = ::addDrop, icon = GlassIcon.Drop)
+            GlassIconButton(GlassIcon.Add, "Add item", onClick = ::addItem)
+        }
+    }
+}
+```
+
+Supply localized text. For a text button the visible label also names the
+action for accessibility, and its optional icon is decorative. For an icon
+button, provide the localized description of the action. Both buttons accept
+enabled state and dispatch one callback per activation.
+
+Use `Modifier` for external sizing, padding and placement. Both controls reserve
+48 dp when constraints allow. Text buttons start at 160 dp wide. Allow extra
+width for larger fonts and longer labels, especially on iOS where the wrapper
+uses the size allotted by Compose. The native overlay owns drawing and
+accessibility on iOS. Custom content slots, drawing or pointer-input modifiers,
+and platform-specific styling are outside the portable controls contract.
+
+Android delegates directly to the upstream Material 3 glass controls.
+`GlassControlsBackdrop` forwards to the existing `GlassBackdrop`, wrapping the
+drawable backdrop and both controls in one scope. iOS uses its existing UIKit
+overlay and material factory, with native button layout, semantic SF Symbols
+and system appearance. The sampled area depends on the host and placement.
 
 RIN-47 can independently use the capability and host APIs. Its supported
 content, placement and shape need component-specific verification.
-Universal Compose slots, drawing modifiers, native shape equivalence, unified
-shader parameters, fusion and native navigation are outside this API.
 
 ## Distribution decision
 
