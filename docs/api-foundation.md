@@ -80,7 +80,26 @@ and platform-specific styling are outside the portable controls contract.
 
 Android delegates directly to the upstream Material 3 glass controls.
 `GlassControlsBackdrop` forwards to the existing `GlassBackdrop`, wrapping the
-drawable backdrop and both controls in one scope. iOS uses its existing UIKit
+drawable backdrop and both controls in one scope. For `GlassButton`, Android sets
+`contentColor = MaterialTheme.colorScheme.onPrimary` and `glass =
+GlassMaterialDefaults.regular.tint(colors.primary.copy(alpha = 0.86f))` when
+enabled (`GlassMaterialDefaults.regular` when disabled), ensuring enabled text
+contrast across light and dark palettes on both AGSL (API 33+) and visual
+fallback (API 24–32) without altering consumer themes. `GlassIconButton` uses
+untinted `GlassMaterialDefaults.regular` with `onSurface`; its contrast tracks
+the sampled backdrop behind the host, so untinted dark-theme icon buttons must
+be paired with mid/dark backdrops (dark `GlassIconButton` over `solid-light`
+measures ~`1.69:1` on AGSL, whereas mid/dark and all light combinations pass
+`>= 3.0:1`).
+
+On Android API 33+, `platformGlassMaterial()` and `glassMaterialFor()` report
+OS AGSL capability, not first-frame completion. Upstream `GlassRegion` records
+foreground content and registers `GlassOverlay` across composition/`DisposableEffect`
+passes while `RuntimeShader` compiles on first use; mount `GlassBackdrop` /
+`GlassControlsBackdrop` with all sampled content on initial composition and do
+not equate enum return values with visible pixel completion.
+
+iOS uses its existing UIKit
 overlay and material factory, with native button layout, semantic SF Symbols
 and system appearance. The sampled area depends on the host and placement.
 

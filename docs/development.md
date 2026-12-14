@@ -62,7 +62,12 @@ API 24 or later. The Android host opens the [glass spike](spikes/android-liquidg
 Choose **Original counter**, then tap **Increment** to exercise the G0.1 baseline.
 Select **Open Showcase** (or launch `MainActivity` with `--ez showcase true`) to
 run the combined Material 3 + glass Showcase; `androidApp/verify-showcase-emulator.py`
-automates the Showcase verification sequence on a dedicated emulator.
+automates the Showcase verification sequence on a dedicated emulator. Launch
+`MainActivity` with `--ez hardening-probe true` (and run
+`androidApp/verify-hardening-emulator.py`) to exercise dark/light/palette/backdrop
+WCAG contrast, cold-start AGSL first-frame timing, `recreate`/re-entry lifecycle,
+`gfxinfo framestats`, and ART `RuntimeShader` tracing; host unit tests for both
+scripts live in `androidApp/test_verify_*.py`.
 Select **Try glass controls** in the Android or iOS probe to exercise the two published controls.
 
 ## iOS

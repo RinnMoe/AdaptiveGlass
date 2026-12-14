@@ -1,6 +1,6 @@
 # AdaptiveGlass `0.1.0` Preview Readiness
 
-This document prepares the `0.1.0` preview acceptance package for AdaptiveGlass (RIN-48 / G1.4).
+This document prepares the `0.1.0` preview acceptance package for AdaptiveGlass (RIN-48 / G1.4, updated in RIN-67 / G1.5 hardening).
 **Status:** Development candidate `0.0.0-rin67.1` only. `0.1.0` has **not** been released, tagged, or published to Maven Central; publishing requires explicit maintainer authorization and `moe.rinn` namespace verification.
 
 `adaptiveglass-material3` APIs and the iOS-only `createUIKitGlassEffectView()` extension carry `@ExperimentalAdaptiveGlassApi` (`RequiresOptIn.Level.WARNING`). `adaptiveglass-core`'s common capability queries (`GlassHost`, `GlassMaterial`, `platformGlassMaterial`, `glassMaterialFor`) and `GlassBackdrop` are unannotated. **Regardless of annotation, no stable binary or source ABI is promised prior to `1.0.0`.**
@@ -161,9 +161,11 @@ Pass `GlassHost.AndroidBackdrop` on Android and `GlassHost.UIKitOverlay` on iOS.
 
 ## 5. Known Limitations & Unverified Scope
 
-- **No physical device execution**: Neither Android nor iOS physical devices have been run; all runtime measurements are from Android emulators and iOS Simulators. No simulator metric may be presented as physical-device GPU performance.
+- **No physical device execution**: Neither Android nor iOS physical devices have been run; all runtime measurements are from Android emulators (x86_64 host GPU `gfxstream`) and iOS Simulators. Physical ARM64 GPU shader performance and full TalkBack/VoiceOver accessibility compliance remain pending for `RIN-68` / `RIN-51`.
+- **Tested contrast & backdrop contract (RIN-67)**: Enabled `GlassButton` on Android AGSL (API 33/35) and fallback (API 24/32) uses tinted regular glass (`primary` @ `0.86f`) paired with `onPrimary`, reaching `>= 4.65:1` median across tested light/dark/pastel/deep themes and 4 backdrop patterns (`stripes`, `solid-light`, `solid-dark`, `mid-gradient`), plus `5.61–9.90:1` in isolated MyCHU U4 baseline (`229ceb4eb922db22aae51fa4a28cf607a692d061`). Untinted `GlassIconButton` (`regular` glass + `onSurface`) and `GlassSurface` remain backdrop-dependent: dark untinted icon buttons over pure bright `solid-light` backdrops measure ~`1.69:1` on AGSL, so consumers must pair untinted dark glass with dark/mid backdrops.
+- **AGSL capability vs first-frame lifecycle (RIN-67)**: `GlassMaterial.AndroidAgsl` reflects OS API level (`>= 33`), not rendered completion. Upstream `GlassRegion` composites through `DisposableEffect` and `GlassOverlay`, returning early if `region.root == null`, and compiles `RuntimeShader` on first draw. Keep the backdrop host mounted at initial composition; `0.0.0-rin67.1` passed 10/10 cold starts (`94–154 ms`) and 3/3 U4 cold re-entries without missing frames on API 33/35 emulators.
 - **Deferred G2 scope (RIN-49 / RIN-50 / RIN-51)**:
-  - `GlassToolbar`, `GlassFloatingActionButton`, glass containers, and morphing/blending effects are not part of G1.
+  - `GlassToolbar`, `GlassFloatingActionButton`, glass containers, and morphing/blending effects are not part of G1/G1.5.
   - Full TalkBack and VoiceOver traversal, dynamic font-scaling stress, animation/gesture stress, real GPU frame pacing, and sustained memory/resource pressure remain for RIN-51.
 - **iOS overlay constraint**: `GlassSurface` and controls use `UIKitView(placedAsOverlay = true)`. Arbitrary Compose foreground content inside `GlassSurface` bounds is unsupported; use `createUIKitGlassEffectView()` with UIKit subviews if native foreground children are needed.
 - **Historical test observations**: Prior PR CI observed a transient `GlassProbeTests.testGlassInterop` hit-point `{-1, -1}` failure after background/reactivation and an isolated Android API 32 ANR during concurrent `am profile` tracing (tracked for RIN-51 stability review).
@@ -175,7 +177,7 @@ Pass `GlassHost.AndroidBackdrop` on Android and `GlassHost.UIKitOverlay` on iOS.
 
 - **Candidate coordinate**: `moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin67.1` and `moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1`.
 - **Audit checks (`ci/audit-publication.py`)**: Verifies POM/GMM structure, no leaked upstream dependencies in root/Apple variants, Android AAR `minSdk 24`, upstream `LICENSE`/`NOTICE` embedding, root `-licenses.zip`, `iosArm64` / `iosSimulatorArm64` KLIB `libAdaptiveGlassEffect.a` (`arm64`, `minos 17.5`, single `AGGlassEffectFactory`, weak `UIGlassEffect`), and zero workspace path leaks.
-- **Final RIN-48 commit SHA, CI artifact URLs, and SHA-256 digests**: Recorded in the RIN-48 Draft PR and Linear delivery record after PR CI completion.
+- **Final RIN-48 / RIN-67 commit SHAs, CI artifact URLs, and SHA-256 digests**: Recorded in the RIN-48 / RIN-67 PRs and Linear delivery records after PR CI completion.
 
 ---
 
