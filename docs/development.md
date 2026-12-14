@@ -131,7 +131,7 @@ includes both upstream files from the core AAR under `assets/licenses/liquidglas
 
 ## Local Maven and external consumer
 
-The experimental version is `0.0.0-rin45.1` for both formal modules.
+The experimental version is `0.0.0-rin67.1` for both formal modules.
 The commands below use a filesystem Maven repository and a copied consumer
 with a separate Gradle user home. Start with an empty scratch directory.
 

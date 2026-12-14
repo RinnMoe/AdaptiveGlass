@@ -1,7 +1,7 @@
 # AdaptiveGlass `0.1.0` Preview Readiness
 
 This document prepares the `0.1.0` preview acceptance package for AdaptiveGlass (RIN-48 / G1.4).
-**Status:** Development candidate `0.0.0-rin45.1` only. `0.1.0` has **not** been released, tagged, or published to Maven Central; publishing requires explicit maintainer authorization and `moe.rinn` namespace verification.
+**Status:** Development candidate `0.0.0-rin67.1` only. `0.1.0` has **not** been released, tagged, or published to Maven Central; publishing requires explicit maintainer authorization and `moe.rinn` namespace verification.
 
 `adaptiveglass-material3` APIs and the iOS-only `createUIKitGlassEffectView()` extension carry `@ExperimentalAdaptiveGlassApi` (`RequiresOptIn.Level.WARNING`). `adaptiveglass-core`'s common capability queries (`GlassHost`, `GlassMaterial`, `platformGlassMaterial`, `glassMaterialFor`) and `GlassBackdrop` are unannotated. **Regardless of annotation, no stable binary or source ABI is promised prior to `1.0.0`.**
 
@@ -35,14 +35,14 @@ Ordinary UI (`Button`, `Card`, `Text`, `Surface`, etc.) is used directly from of
 
 Add only the `adaptiveglass-material3` coordinate in `commonMain` (it transitively provides `adaptiveglass-core` and Android `liquidglass` dependencies via Gradle Module Metadata).
 
-> **Note on coordinates and repository:** `0.1.0` is **not** published on Maven Central yet. The verified external consumer uses the fixed internal development candidate `0.0.0-rin45.1` resolved from a local filesystem Maven repository (`distributionRepository`, configured via `exclusiveContent` in `experiments/distribution-consumer/settings.gradle.kts`).
+> **Note on coordinates and repository:** `0.1.0` is **not** published on Maven Central yet. The verified external consumer uses the fixed internal development candidate `0.0.0-rin67.1` resolved from a local filesystem Maven repository (`distributionRepository`, configured via `exclusiveContent` in `experiments/distribution-consumer/settings.gradle.kts`).
 
 ```kotlin
 // settings.gradle.kts (isolated local verification repository)
 // exclusiveContent { forRepository { maven { url = uri(distributionRepository); metadataSources { gradleMetadata() } } }; filter { includeGroup("moe.rinn.adaptiveglass") } }
 
 commonMain.dependencies {
-    implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin45.1")
+    implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1")
     implementation(compose.material3)
 }
 ```
@@ -126,7 +126,7 @@ Pass `GlassHost.AndroidBackdrop` on Android and `GlassHost.UIKitOverlay` on iOS.
 
 | Consumer Setup | Result | Scope |
 |---|---|---|
-| `experiments/distribution-consumer` using Kotlin `2.4.21`, CMP `1.12.2`, CMP Material 3 `1.9.0`, AGP `9.3.1`, Gradle `9.5.0`, JDK 21, `compileSdk 37`, `minSdk 24`, `iOS 17.5` (`isStatic = true`) consuming `moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin45.1` from isolated filesystem Maven | **Verified (Android + Apple)** | Resolves `adaptiveglass-core` and upstream Android `liquidglass` / `liquidglass-material3` `1.0.0` transitively; builds debug Android APK and static `iosArm64` / `iosSimulatorArm64` frameworks; passes emulator and iOS 26.4.1 / 17.5 Simulator UI tests. |
+| `experiments/distribution-consumer` using Kotlin `2.4.21`, CMP `1.12.2`, CMP Material 3 `1.9.0`, AGP `9.3.1`, Gradle `9.5.0`, JDK 21, `compileSdk 37`, `minSdk 24`, `iOS 17.5` (`isStatic = true`) consuming `moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1` from isolated filesystem Maven | **Verified (Android + Apple)** | Resolves `adaptiveglass-core` and upstream Android `liquidglass` / `liquidglass-material3` `1.0.0` transitively; builds debug Android APK and static `iosArm64` / `iosSimulatorArm64` frameworks; passes emulator and iOS 26.4.1 / 17.5 Simulator UI tests. |
 
 ### 4.3 Dependency Metadata-Declared Floors (Directly Observed from Generated Artifacts)
 
@@ -137,7 +137,7 @@ Pass `GlassHost.AndroidBackdrop` on Android and `GlassHost.UIKitOverlay` on iOS.
   - `coreLibraryDesugaringEnabled=false`
 - **POM & Gradle Module Metadata (`.pom` / `.module`)**:
   - `adaptiveglass-core`: `org.jetbrains.kotlin:kotlin-stdlib:2.4.21`, `org.jetbrains.compose.runtime:runtime:1.12.2`, `org.jetbrains.compose.ui:ui:1.12.2`; `-android` adds `dev.shayxo.liquidglass:liquidglass:1.0.0`.
-  - `adaptiveglass-material3`: `moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin45.1`, `org.jetbrains.kotlin:kotlin-stdlib:2.4.21`, `org.jetbrains.compose.foundation:foundation:1.12.2`; `-android` adds `org.jetbrains.compose.material3:material3:1.9.0`, `dev.shayxo.liquidglass:liquidglass-material3:1.0.0`.
+  - `adaptiveglass-material3`: `moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin67.1`, `org.jetbrains.kotlin:kotlin-stdlib:2.4.21`, `org.jetbrains.compose.foundation:foundation:1.12.2`; `-android` adds `org.jetbrains.compose.material3:material3:1.9.0`, `dev.shayxo.liquidglass:liquidglass-material3:1.0.0`.
   - Transitive Android resolution on consumer `debugRuntimeClasspath`: `androidx.compose.*:1.12.1`, `androidx.compose.material3:material3:1.4.0`.
 - **Apple KLIB & Binary**:
   - `iosArm64` and `iosSimulatorArm64` KLIBs carry `libAdaptiveGlassEffect.a` built with `arm64`, `minos 17.5`, single `_OBJC_CLASS_$_AGGlassEffectFactory` symbol, and `weak external` `_OBJC_CLASS_$_UIGlassEffect`.
@@ -173,7 +173,7 @@ Pass `GlassHost.AndroidBackdrop` on Android and `GlassHost.UIKitOverlay` on iOS.
 
 ## 6. Fixed-Version Artifact Verification Record
 
-- **Candidate coordinate**: `moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin45.1` and `moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin45.1`.
+- **Candidate coordinate**: `moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin67.1` and `moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1`.
 - **Audit checks (`ci/audit-publication.py`)**: Verifies POM/GMM structure, no leaked upstream dependencies in root/Apple variants, Android AAR `minSdk 24`, upstream `LICENSE`/`NOTICE` embedding, root `-licenses.zip`, `iosArm64` / `iosSimulatorArm64` KLIB `libAdaptiveGlassEffect.a` (`arm64`, `minos 17.5`, single `AGGlassEffectFactory`, weak `UIGlassEffect`), and zero workspace path leaks.
 - **Final RIN-48 commit SHA, CI artifact URLs, and SHA-256 digests**: Recorded in the RIN-48 Draft PR and Linear delivery record after PR CI completion.
 

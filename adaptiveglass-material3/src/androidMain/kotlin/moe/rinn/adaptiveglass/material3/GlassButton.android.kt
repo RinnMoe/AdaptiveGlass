@@ -17,11 +17,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.wexpa.liquidglass.material3.Button as UpstreamButton
+import com.wexpa.liquidglass.material3.GlassMaterialDefaults
 import com.wexpa.liquidglass.material3.IconButton as UpstreamIconButton
 import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
-import moe.rinn.adaptiveglass.GlassHost
-import moe.rinn.adaptiveglass.GlassMaterial
-import moe.rinn.adaptiveglass.glassMaterialFor
 
 @ExperimentalAdaptiveGlassApi
 @Composable
@@ -43,12 +41,17 @@ internal actual fun PlatformGlassButton(
         }
     } else {
         val colors = MaterialTheme.colorScheme
-        val fallback = glassMaterialFor(GlassHost.AndroidBackdrop) == GlassMaterial.AndroidVisualFallback
+        val buttonGlass = if (enabled) {
+            GlassMaterialDefaults.regular.tint(colors.primary.copy(alpha = 0.86f))
+        } else {
+            GlassMaterialDefaults.regular
+        }
         UpstreamButton(
             onClick = onClick,
             modifier = modifier,
             enabled = enabled,
-            contentColor = if (fallback) colors.onPrimary else colors.onSurface,
+            glass = buttonGlass,
+            contentColor = colors.onPrimary,
         ) {
             if (icon != null) {
                 ButtonIcon(icon)
