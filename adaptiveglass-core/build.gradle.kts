@@ -9,7 +9,7 @@ plugins {
     `maven-publish`
 }
 
-version = "0.0.0-rin45.1"
+version = "0.0.0-rin67.1"
 
 kotlin {
     explicitApi()

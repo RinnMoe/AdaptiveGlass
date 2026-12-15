@@ -11,7 +11,7 @@ import zipfile
 repository, checkout = map(Path, sys.argv[1:3])
 apple = sys.argv[3] == "apple"
 group = "moe.rinn.adaptiveglass"
-version = "0.0.0-rin45.1"
+version = "0.0.0-rin67.1"
 repo = repository / "moe/rinn/adaptiveglass"
 core = "adaptiveglass-core"
 material3 = "adaptiveglass-material3"

@@ -1,12 +1,15 @@
 package moe.rinn.adaptiveglass.sample.android
 
 import android.os.Bundle
+import android.os.SystemClock
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
 import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.sample.AdaptiveGlassShowcase
+import moe.rinn.adaptiveglass.sample.HardeningProbe
 import moe.rinn.adaptiveglass.sample.SurfaceProbe
 
 class MainActivity : ComponentActivity() {
@@ -16,8 +19,25 @@ class MainActivity : ComponentActivity() {
         val bars = WindowCompat.getInsetsController(window, window.decorView)
         val surfaceProbe = intent.getBooleanExtra("surface-probe", false)
         val showcase = intent.getBooleanExtra("showcase", false)
+        val hardeningProbe = intent.getBooleanExtra("hardening-probe", false)
+        if (hardeningProbe) {
+            Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host created restored=${savedInstanceState != null}")
+        }
         setContent {
-            if (showcase) {
+            if (hardeningProbe) {
+                HardeningProbe(
+                    host = GlassHost.AndroidBackdrop,
+                    initialThemeKey = intent.getStringExtra("hardening-theme"),
+                    initialBackdropKey = intent.getStringExtra("hardening-bg"),
+                    initialEnabled = intent.getBooleanExtra("hardening-enabled", true),
+                    onDarkChanged = { dark ->
+                        bars.isAppearanceLightStatusBars = !dark
+                        bars.isAppearanceLightNavigationBars = !dark
+                    },
+                    onRequestRecreate = { recreate() },
+                    onLog = { msg -> Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} $msg") },
+                )
+            } else if (showcase) {
                 AdaptiveGlassShowcase(
                     host = GlassHost.AndroidBackdrop,
                     onDarkChanged = { dark ->
@@ -32,5 +52,26 @@ class MainActivity : ComponentActivity() {
                 bars.isAppearanceLightNavigationBars = !dark
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (intent.getBooleanExtra("hardening-probe", false)) {
+            Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host started")
+        }
+    }
+
+    override fun onStop() {
+        if (intent.getBooleanExtra("hardening-probe", false)) {
+            Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host stopped")
+        }
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (intent.getBooleanExtra("hardening-probe", false)) {
+            Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host destroyed finishing=$isFinishing")
+        }
+        super.onDestroy()
     }
 }

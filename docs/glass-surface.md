@@ -88,5 +88,10 @@ fun PreviewPanel(host: GlassHost, dark: Boolean, background: Color) {
 
 See the [Android spike](spikes/android-liquidglass.md),
 [iOS spike](spikes/ios-liquidglass.md) and [G0 matrix](spikes/distribution.md#g0-能力矩阵)
-for the earlier evidence. Physical devices and GPUs, sustained memory behavior,
+for the earlier evidence. `GlassHost.AndroidBackdrop` reports AGSL capability
+rather than visible paint completion (upstream `GlassRegion` records child
+content into `GlassOverlay` via `DisposableEffect` and compiles `RuntimeShader`
+on first use; any transient initial-frame race in external reports remains
+unconfirmed), and untinted `GlassSurface` contrast depends on the underlying
+backdrop luminance. Physical devices and GPUs, sustained memory behavior,
 TalkBack and VoiceOver traversal require separate testing.

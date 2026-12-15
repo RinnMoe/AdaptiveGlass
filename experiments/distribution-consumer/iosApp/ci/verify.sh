@@ -13,8 +13,8 @@ for target in iosSimulatorArm64 iosArm64; do
   ./gradlew :shared:dependencies --configuration "${target}CompileKlibraries" --console=plain \
     | tee "$evidence/$target-dependencies.txt"
   ! grep -q FAILED "$evidence/$target-dependencies.txt"
-  grep -F 'moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin45.1' "$evidence/$target-dependencies.txt"
-  grep -F 'moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin45.1' "$evidence/$target-dependencies.txt"
+  grep -F 'moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin67.1' "$evidence/$target-dependencies.txt"
+  grep -F 'moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1' "$evidence/$target-dependencies.txt"
 done
 
 inspect() {
