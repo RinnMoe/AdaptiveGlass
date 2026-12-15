@@ -1,38 +1,32 @@
 """Verify AdaptiveGlass H-01 contrast and H-02 AGSL first-frame behavior on an isolated Android emulator."""
 
 import argparse
-import hashlib
+import importlib.util
 import json
 import math
+import os
 import re
 import statistics
 import struct
 import subprocess
-import tempfile
+import sys
 import time
 import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
 PACKAGE = "moe.rinn.adaptiveglass.sample.android"
-_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
+# Reuse APK hashing/readback helpers from verify-showcase-emulator.py without modifying it;
+# only inject ANDROID_ADB_SERVER_PORT when an isolated ADB port is requested.
+_SHOWCASE_PATH = Path(__file__).with_name("verify-showcase-emulator.py")
+_SHOWCASE_SPEC = importlib.util.spec_from_file_location("_verify_showcase_emulator", _SHOWCASE_PATH)
+assert _SHOWCASE_SPEC is not None and _SHOWCASE_SPEC.loader is not None
+_SHOWCASE_MOD = importlib.util.module_from_spec(_SHOWCASE_SPEC)
+_SHOWCASE_SPEC.loader.exec_module(_SHOWCASE_MOD)
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest().lower()
-
-
-def verify_installed_apk_sha256(expected_sha: str, installed_sha: str) -> None:
-    if not _SHA256_RE.fullmatch(expected_sha):
-        raise AssertionError(f"Invalid expected APK SHA-256: {expected_sha!r}")
-    if not _SHA256_RE.fullmatch(installed_sha):
-        raise AssertionError(f"Missing or invalid installed APK SHA-256: {installed_sha!r}")
-    if installed_sha != expected_sha:
-        raise AssertionError(f"Installed APK SHA-256 mismatch: {installed_sha} != {expected_sha}")
+sha256_file = _SHOWCASE_MOD.sha256_file
+verify_installed_apk_sha256 = _SHOWCASE_MOD.verify_installed_apk_sha256
 
 
 def read_installed_apk_sha256(
@@ -42,48 +36,14 @@ def read_installed_apk_sha256(
     adb_port: int | None = None,
     run_cmd=subprocess.run,
 ) -> tuple[str, str, str, str]:
-    prefix = [adb] + (["-P", str(adb_port)] if adb_port else []) + ["-s", serial]
+    def _run_scoped(cmd, **kwargs):
+        if adb_port is not None:
+            env = dict(kwargs.pop("env", None) or os.environ)
+            env["ANDROID_ADB_SERVER_PORT"] = str(adb_port)
+            kwargs["env"] = env
+        return run_cmd(cmd, **kwargs)
 
-    def exec_adb(*args: str, timeout: int = 60):
-        return run_cmd([*prefix, *args], check=False, capture_output=True, text=True, timeout=timeout)
-
-    pm_proc = exec_adb("shell", "pm", "path", package)
-    if pm_proc.returncode != 0:
-        raise RuntimeError(f"pm path failed on {serial}: {pm_proc.stderr.strip() or pm_proc.stdout.strip()}")
-    installed_path = ""
-    for line in pm_proc.stdout.splitlines():
-        line = line.strip()
-        if line.startswith("package:"):
-            installed_path = line.removeprefix("package:").strip()
-            break
-    if not installed_path:
-        raise RuntimeError(f"Empty pm path output for {package} on {serial}: {pm_proc.stdout!r}")
-
-    build_type_proc = exec_adb("shell", "getprop", "ro.build.type")
-    build_type = build_type_proc.stdout.strip() if build_type_proc.returncode == 0 else ""
-
-    with tempfile.TemporaryDirectory(prefix="ag-apk-readback-") as tmp_dir:
-        local_apk = Path(tmp_dir) / "installed.apk"
-        readback_method = "adb-pull"
-        pull_proc = exec_adb("pull", installed_path, str(local_apk), timeout=120)
-
-        def pulled_ok(proc) -> bool:
-            return proc.returncode == 0 and local_apk.is_file() and local_apk.stat().st_size > 0
-
-        if not pulled_ok(pull_proc):
-            if re.fullmatch(r"emulator-\d+", serial) and build_type == "userdebug":
-                root_proc = exec_adb("root", timeout=30)
-                exec_adb("wait-for-device", timeout=30)
-                if root_proc.returncode != 0:
-                    raise RuntimeError(f"adb root failed on {serial}: {root_proc.stderr.strip() or root_proc.stdout.strip()}")
-                pull_proc = exec_adb("pull", installed_path, str(local_apk), timeout=120)
-                readback_method = "adb-pull-root"
-            else:
-                raise RuntimeError(f"adb pull failed on {serial}: {pull_proc.stderr.strip() or pull_proc.stdout.strip()}")
-
-        if not pulled_ok(pull_proc):
-            raise RuntimeError(f"Failed to read back non-empty APK from {installed_path} on {serial}")
-        return sha256_file(local_apk), installed_path, readback_method, build_type
+    return _SHOWCASE_MOD.read_installed_apk_sha256(adb, serial, package, run_cmd=_run_scoped)
 
 
 def decode_png_bytes(data: bytes):
@@ -341,6 +301,297 @@ def scan_art_trace_symbols(
     }
 
 
+def _rects_overlap(a: tuple[int, int, int, int], b: tuple[int, int, int, int], pad: int = 4) -> bool:
+    return not (
+        a[2] <= b[0] - pad
+        or a[0] >= b[2] + pad
+        or a[3] <= b[1] - pad
+        or a[1] >= b[3] + pad
+    )
+
+
+def compute_backdrop_check_patches(rects: dict) -> list[tuple[int, int, int, int]]:
+    """Return unobstructed canvas corner patches strictly outside all glass component bounds."""
+    cl, ct, cr, cb = rects["canvas"]
+    pw = max(12, min(48, (cr - cl) // 10))
+    ph = max(12, min(40, (cb - ct) // 8))
+    candidates = [
+        (cl + 8, ct + 8, cl + 8 + pw, ct + 8 + ph),
+        (cr - 8 - pw, ct + 8, cr - 8, ct + 8 + ph),
+        (cl + 8, cb - 8 - ph, cl + 8 + pw, cb - 8),
+        (cr - 8 - pw, cb - 8 - ph, cr - 8, cb - 8),
+    ]
+    occluders = [rects[k] for k in ("surface", "count", "drop", "icon") if k in rects]
+    patches = [
+        p for p in candidates
+        if p[2] > p[0] and p[3] > p[1] and not any(_rects_overlap(p, occ) for occ in occluders)
+    ]
+    if len(patches) < 2:
+        raise ValueError(f"Insufficient unobstructed backdrop corner patches inside {rects['canvas']}: {patches}")
+    return patches
+
+
+def _inset_rect(rect: tuple[int, int, int, int], dx: int, dy: int) -> tuple[int, int, int, int]:
+    l, t, r, b = rect
+    if (r - l) <= dx * 2 or (b - t) <= dy * 2:
+        return rect
+    return (l + dx, t + dy, r - dx, b - dy)
+
+
+def _state_matches_identity(state: dict | None, expected_identity: dict) -> bool:
+    if not state:
+        return False
+    return (
+        state.get("host") == expected_identity["host"]
+        and state.get("theme") == expected_identity["theme"]
+        and state.get("bg") == expected_identity["bg"]
+        and state.get("actual") == expected_identity["actual"]
+    )
+
+
+def evaluate_sampled_frame(
+    img,
+    none_ref_img,
+    current_rects: dict,
+    expected_identity: dict,
+    state_before: dict | None,
+    state_after: dict | None,
+    focus_before_ok: bool,
+    focus_after_ok: bool,
+    *,
+    first_frame_before_ok: bool = True,
+    require_state_match: bool = True,
+    lifecycle_ready_before: bool = True,
+    t_before_ms: float = 0.0,
+    t_after_ms: float = 0.0,
+    mae_panel_threshold: float = 8.0,
+    backdrop_max_mae: float = 5.0,
+) -> dict:
+    """
+    Validate a host-polled screenshot using bracketed before/after state + window focus,
+    unobstructed backdrop + Surface stability against a theme/bg-matched Host=None reference,
+    and glass component MAE deltas.
+    """
+    rects_ok = all(k in current_rects for k in ("canvas", "surface", "count")) and all(
+        current_rects[k][2] > current_rects[k][0] and current_rects[k][3] > current_rects[k][1]
+        for k in ("canvas", "surface", "count")
+    )
+    state_before_ok = _state_matches_identity(state_before, expected_identity) if require_state_match else True
+    state_after_ok = _state_matches_identity(state_after, expected_identity) if require_state_match else True
+    identity_ok = bool(
+        rects_ok
+        and state_before_ok
+        and state_after_ok
+        and lifecycle_ready_before
+        and first_frame_before_ok
+        and focus_before_ok
+        and focus_after_ok
+    )
+
+    if rects_ok and img[0] == none_ref_img[0] and img[1] == none_ref_img[1]:
+        patches = compute_backdrop_check_patches(current_rects)
+        corner_maes = [round(region_mae(img, none_ref_img, patch), 2) for patch in patches]
+        backdrop_corner_max_mae = max(corner_maes)
+        cl, ct, _, cb = current_rects["canvas"]
+        if cl >= 24 and (cb - ct) >= 48:
+            strip = (max(2, cl - 24), ct + 8, cl - 4, ct + 48)
+            surface_strip_mae = round(region_mae(img, none_ref_img, strip), 2)
+        else:
+            surface_strip_mae = 0.0
+        backdrop_match_ok = (backdrop_corner_max_mae < backdrop_max_mae) and (surface_strip_mae < backdrop_max_mae)
+        panel_mae = round(region_mae(img, none_ref_img, _inset_rect(current_rects["surface"], 16, 12)), 2)
+        count_mae = round(region_mae(img, none_ref_img, _inset_rect(current_rects["count"], 20, 12)), 2)
+    else:
+        corner_maes = []
+        backdrop_corner_max_mae = 999.0
+        surface_strip_mae = 999.0
+        backdrop_match_ok = False
+        panel_mae = 0.0
+        count_mae = 0.0
+
+    panel_drawn = bool(identity_ok and backdrop_match_ok and panel_mae >= mae_panel_threshold)
+    button_drawn = bool(identity_ok and backdrop_match_ok and count_mae >= mae_panel_threshold)
+    valid_frame = bool(identity_ok and backdrop_match_ok and panel_drawn and button_drawn)
+    enum_ready_without_panel = bool(identity_ok and backdrop_match_ok and (not panel_drawn or not button_drawn))
+
+    return {
+        "tBeforeCaptureMs": round(t_before_ms, 1),
+        "tAfterCaptureMs": round(t_after_ms, 1),
+        "identityOk": identity_ok,
+        "stateBeforeOk": state_before_ok,
+        "stateAfterOk": state_after_ok,
+        "firstFrameBeforeOk": first_frame_before_ok,
+        "lifecycleReadyBefore": lifecycle_ready_before,
+        "focusBeforeOk": focus_before_ok,
+        "focusAfterOk": focus_after_ok,
+        "rectsOk": rects_ok,
+        "backdropMatchOk": backdrop_match_ok,
+        "backdropCornerMaxMae": backdrop_corner_max_mae,
+        "backdropCornerMaes": corner_maes,
+        "surfaceStripMae": surface_strip_mae,
+        "panelMaeVsNone": panel_mae,
+        "countMaeVsNone": count_mae,
+        "panelDrawn": panel_drawn,
+        "buttonDrawn": button_drawn,
+        "validFrame": valid_frame,
+        "enumReadyWithoutPanel": enum_ready_without_panel,
+        "measurementMethod": "host-polled-screencap-interval (not per-frame VSYNC or GPU presentation timing)",
+    }
+
+
+def _is_known_untinted_icon_boundary(entry: dict) -> bool:
+    return (
+        entry.get("material") == "AndroidAgsl"
+        and entry.get("theme") in ("default-dark", "pastel-dark")
+        and entry.get("backdrop") == "solid-light"
+    )
+
+
+def evaluate_hardening_gate(
+    summary: dict,
+    *,
+    min_button_contrast: float = 4.5,
+    min_icon_contrast: float = 3.0,
+    min_cold_runs: int | None = None,
+    require_contrast_matrix: bool = True,
+    require_trace: bool = True,
+) -> dict:
+    """Fail-closed acceptance gate across contrast, cold-start, recreate, reentry, and ART trace evidence."""
+    api = int(summary.get("api", 0))
+    if min_cold_runs is None:
+        min_cold_runs = 10 if api >= 33 else 2
+
+    failures: list[str] = []
+    known_boundaries: list[dict] = []
+    checks: dict = {}
+
+    if require_contrast_matrix:
+        matrix = summary.get("contrastMatrix", [])
+        enabled = [c for c in matrix if c.get("enabled") is True]
+        disabled = [c for c in matrix if c.get("enabled") is False]
+        if len(enabled) != 16 or len(disabled) != 4:
+            failures.append(f"contrastMatrix expected 16 enabled + 4 disabled, got {len(enabled)} enabled + {len(disabled)} disabled")
+        btn_failures = []
+        icon_failures = []
+        for entry in enabled:
+            tag = f"{entry.get('theme')}/{entry.get('backdrop')}"
+            for comp_key, comp_name in (("countGlyphVsInterior", "Count"), ("dropGlyphVsInterior", "Drop")):
+                m = entry.get(comp_key, {})
+                med = m.get("contrastMedian")
+                adj = m.get("contrastConservativeAdjacent")
+                if med is None or adj is None or med < min_button_contrast or adj < min_button_contrast:
+                    btn_failures.append(f"{tag} {comp_name}: median={med}, adj={adj} (< {min_button_contrast})")
+            icon_m = entry.get("iconGlyphVsInterior", {})
+            icon_med = icon_m.get("contrastMedian")
+            if icon_med is None or icon_med < min_icon_contrast:
+                if _is_known_untinted_icon_boundary(entry):
+                    known_boundaries.append({
+                        "theme": entry.get("theme"),
+                        "backdrop": entry.get("backdrop"),
+                        "material": entry.get("material"),
+                        "contrastMedian": icon_med,
+                        "reason": "Untinted GlassIconButton (regular + onSurface) over solid-light in dark theme drops below 3.0:1; documented backdrop contract limit.",
+                    })
+                else:
+                    icon_failures.append(f"{tag} Icon: median={icon_med} (< {min_icon_contrast})")
+        failures.extend(btn_failures)
+        failures.extend(icon_failures)
+        checks["contrast"] = {
+            "enabledCases": len(enabled),
+            "disabledCases": len(disabled),
+            "buttonFailures": len(btn_failures),
+            "iconFailures": len(icon_failures),
+        }
+    else:
+        checks["contrast"] = {"skipped": True}
+
+    cold_samples = summary.get("coldStartSamples", [])
+    if len(cold_samples) < min_cold_runs:
+        failures.append(f"coldStartSamples count {len(cold_samples)} < required {min_cold_runs}")
+    cold_bad = []
+    for sample in cold_samples:
+        rid = sample.get("run")
+        if not sample.get("validFrameObserved"):
+            cold_bad.append(f"cold run {rid}: validFrameObserved is False")
+        if sample.get("firstValidSampleIntervalMs") is None:
+            cold_bad.append(f"cold run {rid}: missing firstValidSampleIntervalMs")
+        if sample.get("sawEnumReadyWithoutPanel"):
+            cold_bad.append(f"cold run {rid}: sawEnumReadyWithoutPanel=True")
+    failures.extend(cold_bad)
+    checks["coldStarts"] = {
+        "samples": len(cold_samples),
+        "required": min_cold_runs,
+        "validCount": sum(1 for s in cold_samples if s.get("validFrameObserved")),
+    }
+
+    rec = summary.get("recreateSample") or {}
+    rec_ok = (
+        rec.get("restoredObserved") is True
+        and rec.get("disposedObserved") is True
+        and rec.get("freshRectsUsed") is True
+        and rec.get("matchedReference") == "pastel-dark/stripes"
+        and rec.get("validFrameObserved") is True
+        and rec.get("sawMissing") is False
+    )
+    if not rec_ok:
+        failures.append(
+            "recreateSample failed gate: "
+            f"restored={rec.get('restoredObserved')} disposed={rec.get('disposedObserved')} "
+            f"freshRects={rec.get('freshRectsUsed')} ref={rec.get('matchedReference')} "
+            f"valid={rec.get('validFrameObserved')} sawMissing={rec.get('sawMissing')}"
+        )
+    checks["recreate"] = {"passed": rec_ok}
+
+    reentry = summary.get("reentrySample") or {}
+    reentry_ev = reentry.get("backLifecycleEvent")
+    reentry_loc_ok = (
+        reentry.get("freshRectsUsed") is True
+        if reentry_ev == "destroyed"
+        else (reentry.get("uiBoundsVerified") is True)
+    )
+    reentry_ok = (
+        reentry_ev in ("stopped", "destroyed")
+        and reentry.get("matchedReference") == "pastel-dark/stripes"
+        and reentry.get("validFrameObserved") is True
+        and reentry.get("sawMissing") is False
+        and reentry_loc_ok
+    )
+    if not reentry_ok:
+        failures.append(
+            "reentrySample failed gate: "
+            f"event={reentry_ev} ref={reentry.get('matchedReference')} "
+            f"valid={reentry.get('validFrameObserved')} sawMissing={reentry.get('sawMissing')} "
+            f"freshRects={reentry.get('freshRectsUsed')} uiBounds={reentry.get('uiBoundsVerified')}"
+        )
+    checks["reentry"] = {"passed": reentry_ok, "backLifecycleEvent": reentry_ev}
+
+    if api >= 33 and require_trace:
+        tr = summary.get("creationTrace") or {}
+        hits = tr.get("hits") or {}
+        tr_ok = (
+            tr.get("magicOk") is True
+            and hits.get("createGlassRenderEffect", 0) >= 1
+            and hits.get("RuntimeShader", 0) >= 1
+            and hits.get("RenderEffect", 0) >= 1
+        )
+        if not tr_ok:
+            failures.append(f"creationTrace failed gate on API {api}: {tr}")
+        checks["creationTrace"] = {"passed": tr_ok}
+    else:
+        checks["creationTrace"] = {"skipped": True}
+
+    return {
+        "passed": len(failures) == 0,
+        "failures": failures,
+        "knownUntintedIconBoundaries": known_boundaries,
+        "checks": checks,
+        "measurementCaveat": (
+            "Contrast uses screenshot pixel segmentation proxies (not full WCAG/TalkBack compliance); "
+            "timing uses host-polled screencap intervals (not per-frame VSYNC or GPU presentation latency)."
+        ),
+    }
+
+
 def verify(
     adb: str,
     serial: str,
@@ -349,7 +600,9 @@ def verify(
     expected_avd: str | None = None,
     adb_port: int | None = None,
     cold_runs: int = 10,
+    min_cold_runs: int | None = None,
     skip_install: bool = False,
+    skip_contrast: bool = False,
 ):
     prefix = [adb] + (["-P", str(adb_port)] if adb_port else []) + ["-s", serial]
 
@@ -370,6 +623,13 @@ def verify(
 
     def dump_logcat() -> str:
         return shell("logcat", "-d", "-v", "threadtime", "-s", "AGProbe:I", "ActivityTaskManager:I", "OpenGLRenderer:W", "HWUI:W", "AndroidRuntime:E", timeout=30)
+
+    def is_probe_focused() -> bool:
+        win = shell("dumpsys", "window", timeout=20)
+        for line in win.splitlines():
+            if ("mCurrentFocus" in line or "mFocusedApp" in line) and f"{PACKAGE}/.MainActivity" in line:
+                return True
+        return False
 
     def tap_rect(rect: tuple[int, int, int, int], wait_s: float = 0.7):
         l, t, r, b = rect
@@ -471,72 +731,75 @@ def verify(
     )
     verify_installed_apk_sha256(expected_sha, installed_sha)
 
-    # 1. Capture Host=None reference for panel/button presence check
-    start_probe("default-light", "stripes", clear_data=False)
-    states, rects = wait_for_probe_ready("default-light", "stripes")
-    tap_and_wait_state(rects["btnHost"], lambda s: s.get("host") == "None", "host=None")
-    none_light_png = evidence / "ref-none-light-stripes.png"
-    none_light_img = decode_png_bytes(screencap(none_light_png))
+    # 1. Capture Host=None references matching every theme/bg used in recreate, reentry, and cold starts
+    none_refs: dict[tuple[str, str], tuple] = {}
+    for ref_theme, ref_bg in (("default-light", "stripes"), ("pastel-dark", "stripes")):
+        start_probe(ref_theme, ref_bg, clear_data=False)
+        _, ref_rects = wait_for_probe_ready(ref_theme, ref_bg)
+        tap_and_wait_state(ref_rects["btnHost"], lambda s: s.get("host") == "None", f"host=None ({ref_theme}/{ref_bg})")
+        ref_png = evidence / f"ref-none-{ref_theme}-{ref_bg}.png"
+        none_refs[(ref_theme, ref_bg)] = decode_png_bytes(screencap(ref_png))
 
-    # Collect H-01 Contrast Matrix
+    # Collect H-01 Contrast Matrix (unless --skip-contrast when reusing verified H1 contrast evidence)
     contrast_matrix = []
     themes = ["default-light", "default-dark", "pastel-dark", "deep-light"]
     backdrops = ["stripes", "solid-light", "solid-dark", "mid-gradient"]
 
-    for theme_key in themes:
-        for bg_key in backdrops:
-            start_probe(theme_key, bg_key, clear_data=False)
-            states, rects = wait_for_probe_ready(theme_key, bg_key)
-            st = states[-1]
-            assert st["actual"] == expected_material, f"Expected {expected_material}, got {st}"
-            png_path = evidence / f"h01-{theme_key}-{bg_key}.png"
-            img = decode_png_bytes(screencap(png_path))
+    if not skip_contrast:
+        for theme_key in themes:
+            for bg_key in backdrops:
+                start_probe(theme_key, bg_key, clear_data=False)
+                states, rects = wait_for_probe_ready(theme_key, bg_key)
+                st = states[-1]
+                assert st["actual"] == expected_material, f"Expected {expected_material}, got {st}"
+                png_path = evidence / f"h01-{theme_key}-{bg_key}.png"
+                img = decode_png_bytes(screencap(png_path))
 
-            p_rgb = hex_to_rgb(st["primary"])
-            op_rgb = hex_to_rgb(st["onPrimary"])
-            os_rgb = hex_to_rgb(st["onSurface"])
+                p_rgb = hex_to_rgb(st["primary"])
+                op_rgb = hex_to_rgb(st["onPrimary"])
+                os_rgb = hex_to_rgb(st["onSurface"])
 
-            count_rect = rects["count"]
-            drop_rect = rects["drop"]
-            icon_rect = rects["icon"]
-            ref_rect = rects["btnRef"]
+                count_rect = rects["count"]
+                drop_rect = rects["drop"]
+                icon_rect = rects["icon"]
+                ref_rect = rects["btnRef"]
 
-            entry = {
+                entry = {
+                    "theme": theme_key,
+                    "backdrop": bg_key,
+                    "enabled": True,
+                    "material": st["actual"],
+                    "theoreticalOnPrimaryVsPrimary": round(rgb_contrast(op_rgb, p_rgb), 2),
+                    "theoreticalOnSurfaceVsPrimary": round(rgb_contrast(os_rgb, p_rgb), 2),
+                    "countExtremaProxy": measure_extrema_proxy(img, count_rect),
+                    "countGlyphVsInterior": measure_glyph_vs_interior(img, count_rect),
+                    "dropGlyphVsInterior": measure_glyph_vs_interior(img, drop_rect),
+                    "iconGlyphVsInterior": measure_glyph_vs_interior(img, icon_rect),
+                    "m3RefGlyphVsInterior": measure_glyph_vs_interior(img, ref_rect),
+                }
+                contrast_matrix.append(entry)
+
+            # Disabled state check on stripes
+            start_probe(theme_key, "stripes", clear_data=False)
+            _, rects = wait_for_probe_ready(theme_key, "stripes")
+            dis_states, dis_rects = tap_and_wait_state(
+                rects["btnEnable"], lambda s: s.get("enabled") == "false", "enabled=false"
+            )
+            dis_png = evidence / f"h01-{theme_key}-stripes-disabled.png"
+            dis_img = decode_png_bytes(screencap(dis_png))
+            contrast_matrix.append({
                 "theme": theme_key,
-                "backdrop": bg_key,
-                "enabled": True,
-                "material": st["actual"],
-                "theoreticalOnPrimaryVsPrimary": round(rgb_contrast(op_rgb, p_rgb), 2),
-                "theoreticalOnSurfaceVsPrimary": round(rgb_contrast(os_rgb, p_rgb), 2),
-                "countExtremaProxy": measure_extrema_proxy(img, count_rect),
-                "countGlyphVsInterior": measure_glyph_vs_interior(img, count_rect),
-                "dropGlyphVsInterior": measure_glyph_vs_interior(img, drop_rect),
-                "iconGlyphVsInterior": measure_glyph_vs_interior(img, icon_rect),
-                "m3RefGlyphVsInterior": measure_glyph_vs_interior(img, ref_rect),
-            }
-            contrast_matrix.append(entry)
+                "backdrop": "stripes",
+                "enabled": False,
+                "material": dis_states[-1]["actual"],
+                "countExtremaProxy": measure_extrema_proxy(dis_img, dis_rects["count"]),
+                "countGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["count"]),
+                "dropGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["drop"]),
+                "iconGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["icon"]),
+                "m3RefGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["btnRef"]),
+            })
 
-        # Disabled state check on last backdrop (mid-gradient) and stripes
-        start_probe(theme_key, "stripes", clear_data=False)
-        _, rects = wait_for_probe_ready(theme_key, "stripes")
-        dis_states, dis_rects = tap_and_wait_state(
-            rects["btnEnable"], lambda s: s.get("enabled") == "false", "enabled=false"
-        )
-        dis_png = evidence / f"h01-{theme_key}-stripes-disabled.png"
-        dis_img = decode_png_bytes(screencap(dis_png))
-        contrast_matrix.append({
-            "theme": theme_key,
-            "backdrop": "stripes",
-            "enabled": False,
-            "material": dis_states[-1]["actual"],
-            "countExtremaProxy": measure_extrema_proxy(dis_img, dis_rects["count"]),
-            "countGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["count"]),
-            "dropGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["drop"]),
-            "iconGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["icon"]),
-            "m3RefGlyphVsInterior": measure_glyph_vs_interior(dis_img, dis_rects["btnRef"]),
-        })
-
-    # Verify interaction + semantics + recreate
+    # Verify interaction + semantics + recreate (starting from pastel-dark/stripes)
     start_probe("pastel-dark", "stripes", clear_data=False)
     _, rects = wait_for_probe_ready("pastel-dark", "stripes")
     nodes_active = ui_dump("active")
@@ -552,36 +815,75 @@ def verify(
     st_after_disabled, _ = parse_agprobe_lines(dump_logcat())
     assert st_after_disabled[-1]["enabled"] == "false" and st_after_disabled[-1]["counts"] == st_after_taps[-1]["counts"]
 
-    # Recreate check (also capture frames right after recreate)
+    # Recreate check: evaluate against matched pastel-dark/stripes Host=None reference with fresh post-recreate rects
+    pastel_none_img = none_refs[("pastel-dark", "stripes")]
+    rec_expected_id = {
+        "host": "AndroidBackdrop",
+        "theme": "pastel-dark",
+        "bg": "stripes",
+        "actual": expected_material,
+    }
     shell("logcat", "-c")
     t_rec = time.monotonic()
     tap_rect(rects["btnRecreate"], wait_s=0.1)
     rec_frames = []
     rec_saw_missing = False
-    rec_visible_ms = None
-    for s_i in range(25):
-        elapsed_ms = round((time.monotonic() - t_rec) * 1000.0, 1)
+    rec_valid_interval_ms = None
+    rec_fresh_rects = None
+    rec_restored_ok = False
+    rec_disposed_ok = False
+    for s_i in range(30):
+        t_before_ms = round((time.monotonic() - t_rec) * 1000.0, 1)
+        r_log_before = dump_logcat()
+        r_states_before, r_rects_before = parse_agprobe_lines(r_log_before)
+        focus_before = is_probe_focused()
+        restored_before = "host created restored=true" in r_log_before
+        disposed_before = "disposed" in r_log_before
+        ff_before = "firstFrameNanos=" in r_log_before
+
         f_bytes = run("exec-out", "screencap", "-p", timeout=25).stdout
         f_img = decode_png_bytes(f_bytes)
-        r_log = dump_logcat()
-        r_states, _ = parse_agprobe_lines(r_log)
-        restored_ok = "host created restored=true" in r_log
-        p_mae = round(region_mae(f_img, none_light_img, (
-            rects["surface"][0] + 16, rects["surface"][1] + 12, rects["surface"][2] - 16, rects["surface"][3] - 12
-        )), 2)
-        if restored_ok and r_states and p_mae < 8.0:
+
+        t_after_ms = round((time.monotonic() - t_rec) * 1000.0, 1)
+        r_log_after = dump_logcat()
+        r_states_after, _ = parse_agprobe_lines(r_log_after)
+        focus_after = is_probe_focused()
+
+        rec_restored_ok = rec_restored_ok or ("host created restored=true" in r_log_after)
+        rec_disposed_ok = rec_disposed_ok or ("disposed" in r_log_after)
+        if r_rects_before:
+            rec_fresh_rects = r_rects_before
+
+        frame_eval = evaluate_sampled_frame(
+            f_img,
+            pastel_none_img,
+            r_rects_before,
+            rec_expected_id,
+            r_states_before[-1] if r_states_before else None,
+            r_states_after[-1] if r_states_after else None,
+            focus_before,
+            focus_after,
+            first_frame_before_ok=ff_before,
+            lifecycle_ready_before=restored_before and disposed_before,
+            t_before_ms=t_before_ms,
+            t_after_ms=t_after_ms,
+        )
+        if frame_eval["enumReadyWithoutPanel"]:
             rec_saw_missing = True
-        if restored_ok and r_states and p_mae >= 8.0 and rec_visible_ms is None:
-            rec_visible_ms = elapsed_ms
-        rec_frames.append({"step": s_i, "tMs": elapsed_ms, "restored": restored_ok, "panelMaeVsNone": p_mae})
-        if rec_visible_ms is not None and s_i >= 3:
+            (evidence / f"h02-recreate-missing-{s_i:02d}.png").write_bytes(f_bytes)
+        if frame_eval["validFrame"] and rec_valid_interval_ms is None:
+            rec_valid_interval_ms = [t_before_ms, t_after_ms]
+        rec_frames.append({"step": s_i, **frame_eval})
+        if rec_valid_interval_ms is not None and s_i >= 3:
             (evidence / "h02-recreate-settled.png").write_bytes(f_bytes)
             break
         time.sleep(0.15)
     recreate_log = dump_logcat()
-    assert "host created restored=true" in recreate_log and "disposed" in recreate_log, "Missing recreate/dispose logs"
+    rec_restored_ok = rec_restored_ok or ("host created restored=true" in recreate_log)
+    rec_disposed_ok = rec_disposed_ok or ("disposed" in recreate_log)
 
-    # Activity back + re-entry without force-stop (API 24 finishes -> destroyed; API 31+ moves task to back -> stopped)
+    # Activity back + re-entry without force-stop in pastel-dark/stripes matching current layout bounds
+    pre_back_rects = rec_fresh_rects or rects
     shell("logcat", "-c")
     shell("input", "keyevent", "KEYCODE_BACK")
     back_deadline = time.monotonic() + 5.0
@@ -601,54 +903,88 @@ def verify(
     shell(
         "am", "start", "-n", f"{PACKAGE}/.MainActivity",
         "--ez", "hardening-probe", "true",
-        "--es", "hardening-theme", "default-light",
+        "--es", "hardening-theme", "pastel-dark",
         "--es", "hardening-bg", "stripes",
         timeout=20,
     )
     reentry_frames = []
-    reentry_visible_ms = None
+    reentry_valid_interval_ms = None
     reentry_saw_missing = False
+    reentry_fresh_rects = None
+    reentry_ui_bounds_ok = False
     for s_i in range(30):
-        elapsed_ms = round((time.monotonic() - t_reentry) * 1000.0, 1)
+        t_before_ms = round((time.monotonic() - t_reentry) * 1000.0, 1)
+        e_log_before = dump_logcat()
+        e_states_before, e_rects_before = parse_agprobe_lines(e_log_before)
+        focus_before = is_probe_focused()
+
         f_bytes = run("exec-out", "screencap", "-p", timeout=25).stdout
         f_img = decode_png_bytes(f_bytes)
-        e_log = dump_logcat()
-        e_states, _ = parse_agprobe_lines(e_log)
-        e_ready = (
-            bool(e_states and e_states[-1].get("actual") == expected_material)
-            if back_event == "destroyed"
-            else ("host started" in e_log or bool(e_states and e_states[-1].get("actual") == expected_material))
+
+        t_after_ms = round((time.monotonic() - t_reentry) * 1000.0, 1)
+        e_log_after = dump_logcat()
+        e_states_after, _ = parse_agprobe_lines(e_log_after)
+        focus_after = is_probe_focused()
+
+        if back_event == "destroyed":
+            if e_rects_before:
+                reentry_fresh_rects = e_rects_before
+            eval_rects = e_rects_before
+            req_state = True
+            ff_before = "firstFrameNanos=" in e_log_before
+            life_before = "host created" in e_log_before
+        else:
+            eval_rects = e_rects_before if e_rects_before else pre_back_rects
+            req_state = bool(e_states_before or e_states_after)
+            ff_before = True
+            life_before = ("host started" in e_log_before) or bool(e_states_before)
+
+        frame_eval = evaluate_sampled_frame(
+            f_img,
+            pastel_none_img,
+            eval_rects,
+            rec_expected_id,
+            e_states_before[-1] if e_states_before else None,
+            e_states_after[-1] if e_states_after else None,
+            focus_before,
+            focus_after,
+            first_frame_before_ok=ff_before,
+            require_state_match=req_state,
+            lifecycle_ready_before=life_before,
+            t_before_ms=t_before_ms,
+            t_after_ms=t_after_ms,
         )
-        p_mae = round(region_mae(f_img, none_light_img, (
-            rects["surface"][0] + 16, rects["surface"][1] + 12, rects["surface"][2] - 16, rects["surface"][3] - 12
-        )), 2)
-        if e_ready and p_mae < 8.0:
+        if frame_eval["enumReadyWithoutPanel"]:
             reentry_saw_missing = True
             (evidence / f"h02-reentry-missing-{s_i:02d}.png").write_bytes(f_bytes)
-        if e_ready and p_mae >= 8.0 and reentry_visible_ms is None:
-            reentry_visible_ms = elapsed_ms
-        reentry_frames.append({"step": s_i, "tMs": elapsed_ms, "enumReady": e_ready, "panelMaeVsNone": p_mae})
-        if reentry_visible_ms is not None and s_i >= 3:
+        if frame_eval["validFrame"] and reentry_valid_interval_ms is None:
+            reentry_valid_interval_ms = [t_before_ms, t_after_ms]
+        reentry_frames.append({"step": s_i, **frame_eval})
+        if reentry_valid_interval_ms is not None and s_i >= 3:
             (evidence / "h02-reentry-settled.png").write_bytes(f_bytes)
+            reentry_nodes = ui_dump("reentry-settled")
+            count_nodes = [n for n in reentry_nodes if n.attrib.get("text") == "Count"]
+            icon_nodes = [n for n in reentry_nodes if n.attrib.get("content-desc") == "Add item"]
+            if count_nodes and icon_nodes:
+                c_b = tuple(map(int, re.findall(r"\d+", count_nodes[0].attrib["bounds"])))
+                i_b = tuple(map(int, re.findall(r"\d+", icon_nodes[0].attrib["bounds"])))
+                cb_rect = eval_rects["count"]
+                ib_rect = eval_rects["icon"]
+                reentry_ui_bounds_ok = (
+                    c_b[0] >= cb_rect[0] - 4 and c_b[1] >= cb_rect[1] - 4 and c_b[2] <= cb_rect[2] + 4 and c_b[3] <= cb_rect[3] + 4
+                    and i_b[0] >= ib_rect[0] - 4 and i_b[1] >= ib_rect[1] - 4 and i_b[2] <= ib_rect[2] + 4 and i_b[3] <= ib_rect[3] + 4
+                )
             break
         time.sleep(0.15)
 
-    # 2. H-02 First-frame independent cold starts (API 33 & API 35, and baseline on 24/32)
-    surface_rect = rects["surface"]
-    inset_surface = (
-        surface_rect[0] + 16,
-        surface_rect[1] + 12,
-        surface_rect[2] - 16,
-        surface_rect[3] - 12,
-    )
-    count_rect = rects["count"]
-    inset_count = (
-        count_rect[0] + 20,
-        count_rect[1] + 12,
-        count_rect[2] - 20,
-        count_rect[3] - 12,
-    )
-
+    # 2. H-02 Independent cold starts evaluated strictly with bracketed state, focus, and backdrop match
+    light_none_img = none_refs[("default-light", "stripes")]
+    cold_expected_id = {
+        "host": "AndroidBackdrop",
+        "theme": "default-light",
+        "bg": "stripes",
+        "actual": expected_material,
+    }
     cold_start_samples = []
     if api >= 33 or cold_runs > 0:
         for run_idx in range(cold_runs):
@@ -657,53 +993,52 @@ def verify(
             frames = []
             saw_agsl_enum_without_panel = False
             first_probe_state_ms = None
-            first_visible_panel_ms = None
-            first_visible_button_ms = None
+            first_valid_interval_ms = None
+            valid_frame_observed = False
             deadline = t0 + 14.0
             step_i = 0
             while time.monotonic() < deadline:
-                elapsed_ms = round((time.monotonic() - t0) * 1000.0, 1)
+                t_before_ms = round((time.monotonic() - t0) * 1000.0, 1)
+                log_before = dump_logcat()
+                st_before, rects_before = parse_agprobe_lines(log_before)
+                focus_before = is_probe_focused()
+                ff_before = "firstFrameNanos=" in log_before
+
                 frame_bytes = run("exec-out", "screencap", "-p", timeout=25).stdout
                 img = decode_png_bytes(frame_bytes)
-                log_now = dump_logcat()
-                st_now, _ = parse_agprobe_lines(log_now)
-                enum_ready = bool(st_now and st_now[-1].get("actual") == expected_material)
-                if enum_ready and first_probe_state_ms is None:
-                    first_probe_state_ms = elapsed_ms
 
-                # Check whether HardeningProbe is on screen (check title/state area or surface vs Host=None reference)
-                p_mae = round(region_mae(img, none_light_img, inset_surface), 2)
-                c_mae = round(region_mae(img, none_light_img, inset_count), 2)
-                # Panel drawn when MAE vs Host=None backdrop > 8.0 and backdrop itself has settled
-                panel_visible = p_mae >= 8.0
-                button_visible = c_mae >= 8.0
+                t_after_ms = round((time.monotonic() - t0) * 1000.0, 1)
+                log_after = dump_logcat()
+                st_after, _ = parse_agprobe_lines(log_after)
+                focus_after = is_probe_focused()
 
-                if enum_ready and not panel_visible:
-                    # Also confirm the backdrop canvas is actually on screen (not still launcher/splash)
-                    canvas_rect = rects["canvas"]
-                    canvas_edge = (canvas_rect[0] + 4, canvas_rect[1] + 4, canvas_rect[0] + 40, canvas_rect[1] + 40)
-                    canvas_mae_vs_none = region_mae(img, none_light_img, canvas_edge)
-                    if canvas_mae_vs_none < 5.0:
-                        saw_agsl_enum_without_panel = True
-                        (evidence / f"h02-run{run_idx:02d}-enum-no-panel-{step_i:02d}.png").write_bytes(frame_bytes)
+                if st_after and st_after[-1].get("actual") == expected_material and first_probe_state_ms is None:
+                    first_probe_state_ms = t_after_ms
 
-                if enum_ready and panel_visible and first_visible_panel_ms is None:
-                    first_visible_panel_ms = elapsed_ms
-                if enum_ready and button_visible and first_visible_button_ms is None:
-                    first_visible_button_ms = elapsed_ms
+                frame_eval = evaluate_sampled_frame(
+                    img,
+                    light_none_img,
+                    rects_before,
+                    cold_expected_id,
+                    st_before[-1] if st_before else None,
+                    st_after[-1] if st_after else None,
+                    focus_before,
+                    focus_after,
+                    first_frame_before_ok=ff_before,
+                    t_before_ms=t_before_ms,
+                    t_after_ms=t_after_ms,
+                )
+                if frame_eval["enumReadyWithoutPanel"]:
+                    saw_agsl_enum_without_panel = True
+                    (evidence / f"h02-run{run_idx:02d}-enum-no-panel-{step_i:02d}.png").write_bytes(frame_bytes)
+                if frame_eval["validFrame"]:
+                    valid_frame_observed = True
+                    if first_valid_interval_ms is None:
+                        first_valid_interval_ms = [t_before_ms, t_after_ms]
 
-                frames.append({
-                    "step": step_i,
-                    "tMs": elapsed_ms,
-                    "enumReady": enum_ready,
-                    "panelMaeVsNone": p_mae,
-                    "countMaeVsNone": c_mae,
-                    "panelVisible": panel_visible,
-                    "buttonVisible": button_visible,
-                })
+                frames.append({"step": step_i, **frame_eval})
                 step_i += 1
-                if first_visible_panel_ms is not None and first_visible_button_ms is not None and step_i >= 3:
-                    # Capture one more settled frame and stop
+                if valid_frame_observed and step_i >= 3:
                     (evidence / f"h02-run{run_idx:02d}-settled.png").write_bytes(frame_bytes)
                     break
                 time.sleep(0.15)
@@ -717,8 +1052,8 @@ def verify(
                 "run": run_idx,
                 "mode": "cold-pm-clear" if clear_cache else "cold-force-stop",
                 "firstProbeStateMs": first_probe_state_ms,
-                "firstVisiblePanelMs": first_visible_panel_ms,
-                "firstVisibleButtonMs": first_visible_button_ms,
+                "firstValidSampleIntervalMs": first_valid_interval_ms,
+                "validFrameObserved": valid_frame_observed,
                 "sawEnumReadyWithoutPanel": saw_agsl_enum_without_panel,
                 "daveyLines": davey,
                 "frames": frames,
@@ -786,24 +1121,44 @@ def verify(
         "expectedMaterial": expected_material,
         "rects": {k: list(v) for k, v in rects.items()},
         "contrastMatrix": contrast_matrix,
+        "contrastMatrixSkipped": skip_contrast,
         "coldStartRuns": cold_runs,
         "coldStartSamples": cold_start_samples,
         "coldRun0Gfxinfo": gfx_cold_summary,
         "creationTrace": creation_trace_summary,
         "recreateSample": {
-            "visibleMs": rec_visible_ms,
+            "matchedReference": "pastel-dark/stripes",
+            "restoredObserved": rec_restored_ok,
+            "disposedObserved": rec_disposed_ok,
+            "freshRectsUsed": rec_fresh_rects is not None,
+            "validFrameObserved": rec_valid_interval_ms is not None,
+            "validFrameIntervalMs": rec_valid_interval_ms,
             "sawMissing": rec_saw_missing,
             "frames": rec_frames,
         },
         "reentrySample": {
             "backLifecycleEvent": back_event,
-            "visibleMs": reentry_visible_ms,
+            "matchedReference": "pastel-dark/stripes",
+            "freshRectsUsed": reentry_fresh_rects is not None,
+            "uiBoundsVerified": reentry_ui_bounds_ok,
+            "validFrameObserved": reentry_valid_interval_ms is not None,
+            "validFrameIntervalMs": reentry_valid_interval_ms,
             "sawMissing": reentry_saw_missing,
             "frames": reentry_frames,
         },
     }
+    gate = evaluate_hardening_gate(
+        summary,
+        min_cold_runs=min_cold_runs,
+        require_contrast_matrix=not skip_contrast,
+        require_trace=(api >= 33),
+    )
+    summary["gate"] = gate
     (evidence / "hardening-run.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"DONE API {api} ({expected_material}): {len(contrast_matrix)} contrast cases, {len(cold_start_samples)} cold starts")
+    verdict = "PASS" if gate["passed"] else "FAIL"
+    print(f"{verdict} API {api} ({expected_material}): {len(contrast_matrix)} contrast cases, {len(cold_start_samples)} cold starts, failures={gate['failures']}")
+    if not gate["passed"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
@@ -815,7 +1170,9 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--expected-avd", default=None)
     parser.add_argument("--cold-runs", type=int, default=10)
+    parser.add_argument("--min-cold-runs", type=int, default=None)
     parser.add_argument("--skip-install", action="store_true")
+    parser.add_argument("--skip-contrast", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.serial):
         parser.error("select a dedicated Android emulator")
@@ -827,5 +1184,7 @@ if __name__ == "__main__":
         expected_avd=args.expected_avd,
         adb_port=args.adb_port,
         cold_runs=args.cold_runs,
+        min_cold_runs=args.min_cold_runs,
         skip_install=args.skip_install,
+        skip_contrast=args.skip_contrast,
     )

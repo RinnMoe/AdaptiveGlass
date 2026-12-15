@@ -64,10 +64,11 @@ Select **Open Showcase** (or launch `MainActivity` with `--ez showcase true`) to
 run the combined Material 3 + glass Showcase; `androidApp/verify-showcase-emulator.py`
 automates the Showcase verification sequence on a dedicated emulator. Launch
 `MainActivity` with `--ez hardening-probe true` (and run
-`androidApp/verify-hardening-emulator.py`) to exercise dark/light/palette/backdrop
-WCAG contrast, cold-start AGSL first-frame timing, `recreate`/re-entry lifecycle,
-`gfxinfo framestats`, and ART `RuntimeShader` tracing; host unit tests for both
-scripts live in `androidApp/test_verify_*.py`.
+`androidApp/verify-hardening-emulator.py`) to run the fail-closed `PASS`/`FAIL`
+verification gate covering screenshot pixel contrast proxies (`glyph-vs-interior`),
+host-polled cold-start/recreate/re-entry panel visibility intervals (not VSYNC or
+GPU presentation timing), `gfxinfo framestats`, and ART `RuntimeShader` tracing;
+host unit tests for both scripts live in `androidApp/test_verify_*.py`.
 Select **Try glass controls** in the Android or iOS probe to exercise the two published controls.
 
 ## iOS
