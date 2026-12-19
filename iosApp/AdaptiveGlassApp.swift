@@ -197,7 +197,11 @@ private func inspectContainer() -> String {
     if #available(iOS 26.0, *) {
         container = effectViews.first { $0.effect is UIGlassContainerEffect }
     }
-    let children = container?.contentView.subviews.compactMap { $0 as? UIVisualEffectView } ?? []
+    let children = (container?.contentView.subviews.compactMap { $0 as? UIVisualEffectView } ?? [])
+        .sorted {
+            if $0.frame.minX != $1.frame.minX { return $0.frame.minX < $1.frame.minX }
+            return $0.frame.minY < $1.frame.minY
+        }
     let standalone = effectViews.filter { view in
         guard view !== container, !children.contains(where: { $0 === view }) else { return false }
         return Int(view.layer.cornerRadius.rounded()) == 20
