@@ -1,0 +1,5 @@
+RIN-50 native: container=none standalone=2 standaloneTypes=UIBlurEffect
+RIN-50 native: container=none standalone=2 standaloneTypes=UIBlurEffect
+RIN-50 native: container=none standalone=2 standaloneTypes=UIBlurEffect
+RIN-50 native: container=none standalone=0
+RIN-50 native: container=none standalone=2 standaloneTypes=UIBlurEffect

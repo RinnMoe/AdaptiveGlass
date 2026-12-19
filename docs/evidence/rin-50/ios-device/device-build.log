@@ -29,8 +29,8 @@ ExecuteExternalTool /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains
 
 ExecuteExternalTool /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: a32a763a2918b494a73041b91be74a4d
-Build description path: /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/XCBuildData/a32a763a2918b494a73041b91be74a4d.xcbuilddata
+Build description signature: d949b9f03fcf1eae60036659b9a01d79
+Build description path: /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/XCBuildData/d949b9f03fcf1eae60036659b9a01d79.xcbuilddata
 CreateBuildDirectory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
     builtin-create-build-directory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products
@@ -43,13 +43,13 @@ ClangStatCache /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/Xcod
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
     /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk -o /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.4-23E252-688ef53f1462e2c8f657fdc38a81448f6e70970f05e16cb7e6fb17842fe40e84.sdkstatcache
 
-CreateBuildDirectory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
-    cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
-    builtin-create-build-directory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
-
 WriteAuxiliaryFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass-37de947ec20de538cb4de9875d9bfc39-VFS-iphoneos/all-product-headers.yaml
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
     write-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass-37de947ec20de538cb4de9875d9bfc39-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
+    cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    builtin-create-build-directory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
 
 CreateBuildDirectory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
@@ -87,13 +87,13 @@ WriteAuxiliaryFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/B
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
     write-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-OutputFileMap.json
 
-WriteAuxiliaryFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
-    cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
-    write-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.hmap
-
 WriteAuxiliaryFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyStaticMetadataFileList (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
     write-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
+    write-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.hmap
 
 WriteAuxiliaryFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
@@ -178,8 +178,8 @@ PhaseScriptExecution Build\ Kotlin\ framework /Users/runner/work/AdaptiveGlass/A
     export BUNDLE_PLUGINS_FOLDER_PATH\=PlugIns
     export BUNDLE_PRIVATE_HEADERS_FOLDER_PATH\=PrivateHeaders
     export BUNDLE_PUBLIC_HEADERS_FOLDER_PATH\=Headers
-    export CACHE_ROOT\=/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/C/com.apple.DeveloperTools/26.4.1-17E202/Xcode
-    export CCHROOT\=/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/C/com.apple.DeveloperTools/26.4.1-17E202/Xcode
+    export CACHE_ROOT\=/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.4.1-17E202/Xcode
+    export CCHROOT\=/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.4.1-17E202/Xcode
     export CHMOD\=/bin/chmod
     export CHOWN\=chown
     export CLANG_CACHE_FINE_GRAINED_OUTPUTS\=YES
@@ -456,7 +456,7 @@ PhaseScriptExecution Build\ Kotlin\ framework /Users/runner/work/AdaptiveGlass/A
     export OTHER_LDFLAGS\=\ -framework\ AdaptiveGlassSample
     export PACKAGE_TYPE\=com.apple.package-type.wrapper.application
     export PASCAL_STRINGS\=YES
-    export PATH\=/Applications/Xcode_26.4.1.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.uSXwVM/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.uSXwVM/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.uSXwVM/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/arm64/Contents/Home/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+    export PATH\=/Applications/Xcode_26.4.1.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.4u2KJt/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.4u2KJt/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.4u2KJt/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/usr/bin:/Applications/Xcode_26.4.1.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/arm64/Contents/Home/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
     export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_26.4.1.app/Contents/Developer/Headers\ /Applications/Xcode_26.4.1.app/Contents/Developer/SDKs\ /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms
     export PBDEVELOPMENTPLIST_PATH\=AdaptiveGlass.app/pbdevelopment.plist
     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/undefined_arch
@@ -630,7 +630,7 @@ PhaseScriptExecution Build\ Kotlin\ framework /Users/runner/work/AdaptiveGlass/A
     export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk/Developer/Library/Frameworks
     export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
     export TOOLCHAINS\=com.apple.dt.toolchain.Metal.32023.883\ com.apple.dt.toolchain.XcodeDefault
-    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.uSXwVM/Metal.xctoolchain
+    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.4u2KJt/Metal.xctoolchain
     export TOOLCHAIN_VERSION\=32023.883
     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
@@ -812,7 +812,7 @@ PhaseScriptExecution Build\ Kotlin\ framework /Users/runner/work/AdaptiveGlass/A
 > Task :sample:validateArchitecturesForEmbedAndSignAppleFrameworkForXcode
 > Task :sample:embedAndSignAppleFrameworkForXcode SKIPPED
 
-BUILD SUCCESSFUL in 10s
+BUILD SUCCESSFUL in 8s
 44 actionable tasks: 34 executed, 10 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
 
@@ -820,67 +820,67 @@ ProcessInfoPlistFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
     builtin-infoPlistUtility /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -requiredArchitecture arm64 -o /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Info.plist
 
-Ld /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/__preview.dylib normal (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
-    cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
-    /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.5 -dynamiclib -isysroot /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk -Os -L/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/runner/work/AdaptiveGlass/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.4 -install_name @rpath/AdaptiveGlass.debug.dylib -Xlinker -dead_strip -Xlinker -dependency_info -Xlinker /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_dependency_info.dat -o /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/__preview.dylib
-
 SwiftDriver AdaptiveGlass normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
     builtin-SwiftDriver -- /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AdaptiveGlass -Onone @/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk -target arm64-apple-ios17.5 -g -module-cache-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/runner/work/AdaptiveGlass/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.4 -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.4-23E252-688ef53f1462e2c8f657fdc38a81448f6e70970f05e16cb7e6fb17842fe40e84.sdkstatcache -output-file-map /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-generated-files.hmap -Xcc -I/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-own-target-headers.hmap -Xcc -I/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-project-headers.hmap -Xcc -I/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-Swift.h -working-directory /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp -experimental-emit-module-separately -disable-cmo
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdarg-N6MBIYJB3TKR6O1XGE67B9ZA.pcm
+Ld /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/__preview.dylib normal (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
+    /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.5 -dynamiclib -isysroot /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk -Os -L/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/runner/work/AdaptiveGlass/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.4 -install_name @rpath/AdaptiveGlass.debug.dylib -Xlinker -dead_strip -Xlinker -dependency_info -Xlinker /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_dependency_info.dat -o /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/__preview.dylib
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_AvailabilityInternal-EGXUVFPM9N1ZAL3CFX1MHU18Z.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/SwiftShims-ALSMI8IT1UEIMOMNZQ9OJXERZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdarg-N6MBIYJB3TKR6O1XGE67B9ZA.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ptrauth-E6Y9LF0DO5XM4BXE4MWH3L6YB.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ptrcheck-9WDJIYIL3U4UYF0AEZAW61W81.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/DeveloperToolsSupport-7Z9DEN4PZF1C5PT9EI3XVNUII.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_AvailabilityInternal-EGXUVFPM9N1ZAL3CFX1MHU18Z.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stddef-6V5NLMZ9YW3BIUXFX8XTXA8IE.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/DeveloperToolsSupport-7Z9DEN4PZF1C5PT9EI3XVNUII.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_float-BHMABLQGK8I1FIQ02L354B67K.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/SwiftShims-ALSMI8IT1UEIMOMNZQ9OJXERZ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stddef-6V5NLMZ9YW3BIUXFX8XTXA8IE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdbool-3LN8ZI10BCHFM71J6FVSKA5OF.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_DarwinFoundation1-D24VYMBQVAC9BXHI7J2LC8MB8.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_SwiftConcurrencyShims-E4D03Z8K0P6BYUMAS7VQX15YD.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdbool-3LN8ZI10BCHFM71J6FVSKA5OF.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_DarwinFoundation2-E1OM1XE77P7FGULCCTRE8ARTM.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_limits-EJ4BWRXXRE8VVR90FIJ5E2TKK.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdint-13TBQIP4YZDM26TH6HUXSX5Z3.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/sys_types-3FYCBEH92XXPT5JA5K1AVCW5C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdint-13TBQIP4YZDM26TH6HUXSX5Z3.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_tgmath-5VZQPNA3G55S46R3TDN4KFXM7.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_intrinsics-1OUOFS3KVDIQKWDV4ZXEKKSGK.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_DarwinFoundation3-34D8EBTR50Q4JRPUASVO7Y7ST.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdatomic-3RPNC1EUHI9CBEF38ZS66U1G9.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_DarwinFoundation3-34D8EBTR50Q4JRPUASVO7Y7ST.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_intrinsics-1OUOFS3KVDIQKWDV4ZXEKKSGK.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_inttypes-8XKXUCPE7GEQH6T1JS7GKDM9M.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/simd-CUEJK7PCGAPRHRXHAQWH31MM.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Darwin-DNM50TRFZVENU52KHGDO4WD95.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Spatial-BD3AOC5YTLY5ETYPMF4B0L4WD.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/MachO-88RE9N29BGJWYK9OYVOK0OPGT.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/simd-CUEJK7PCGAPRHRXHAQWH31MM.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ObjectiveC-DCS2QLW0ODAV0RIVNWI1NU2MN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/MachO-88RE9N29BGJWYK9OYVOK0OPGT.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/os_object-4L0ZKCRMQK7NQQ5UDUYNHA7JY.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/os_workgroup-47RQF156U0TMVMXMWTGVFMEPC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Spatial-BD3AOC5YTLY5ETYPMF4B0L4WD.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Dispatch-30MOVLRLKA7RGZACXICFVU44P.pcm
 
@@ -892,39 +892,39 @@ SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/Adapti
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Security-55S05YG00H0866REN2IXD1LQQ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreGraphics-5LUNTQXRAICY10G2PT0Y2JWIM.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CFNetwork-AZE16P8H7HDYEG63WTFLRGVGM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreGraphics-5LUNTQXRAICY10G2PT0Y2JWIM.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Foundation-9I4FUU712KW5QFID58R9MTJL9.pcm
 
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreText-YEM30ZA527TSUJ93438P5SIO.pcm
+
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ImageIO-26EAOJ8MVRN8YL1XXI3RICVXO.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreText-YEM30ZA527TSUJ93438P5SIO.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Accessibility-22KJK18RW91G6QNUJ5ZE8VU1T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/OSLog-T4V34AIRIIZK7HCBMHUG5CHD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/DataDetection-5GFBE6XWMF6HPBPL85LO0PRGD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Symbols-EF338UB7W0P86YAQ8PAGCOAWN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UserNotifications-8EE90V4JXNRYJTNJSP3JH1DKZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/FileProvider-35O1WG3ZM1TGTD5K856QCYRCE.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreData-2UW0UQ47YCP0RQR7MQACSPFCX.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/AdaptiveGlassSample-12N3SSBCVDKX8Y80DRHEJXI2F.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/OSLog-T4V34AIRIIZK7HCBMHUG5CHD.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UniformTypeIdentifiers-2SOLSSZBLMMH794VUX9ZSLK0Y.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UserNotifications-8EE90V4JXNRYJTNJSP3JH1DKZ.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Accessibility-22KJK18RW91G6QNUJ5ZE8VU1T.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreTransferable-7BVWRMD77A1QG2BE6RYCC3Z5E.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UIUtilities-9JE7D16J9W71NXYZTCYTSA8AV.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/DataDetection-5GFBE6XWMF6HPBPL85LO0PRGD.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/IOSurface-E21Y0NQY85CMLCZGFZPGYHO7Z.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/FileProvider-35O1WG3ZM1TGTD5K856QCYRCE.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Symbols-EF338UB7W0P86YAQ8PAGCOAWN.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreTransferable-7BVWRMD77A1QG2BE6RYCC3Z5E.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UniformTypeIdentifiers-2SOLSSZBLMMH794VUX9ZSLK0Y.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/OpenGLES-C7XIQGEJRXK10IC9ZO1M86F8H.pcm
 
@@ -932,13 +932,13 @@ SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/Adapti
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreVideo-EMMACHI6XK1VVPP0UVRHWXTKP.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreImage-5Q2FGEY8M6PPL5GCB7EVYXHFC.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/QuartzCore-4YXLVF6NZVRQD8B2ZYSVPTWED.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UIKit-F12G38SYJ4DD58EQX7QK7J0BN.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreImage-5Q2FGEY8M6PPL5GCB7EVYXHFC.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/SwiftUICore-B9D7LA7I5F3GTBIHA2IBLIX8R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UIKit-F12G38SYJ4DD58EQX7QK7J0BN.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/ModuleCache.noindex/SwiftUI-A01BDLP1ZWZ2YYYYBEF8IW844.pcm
 
@@ -1008,21 +1008,21 @@ GenerateDSYMFile /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Bui
 
 ExtractAppIntentsMetadata (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
-    /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.uSXwVM/Metal.xctoolchain --module-name AdaptiveGlass --sdk-root /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk --xcode-version 17E202 --platform-family iOS --deployment-target 17.5 --bundle-identifier moe.rinn.adaptiveglass.sample.ios --output /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app --target-triple arm64-apple-ios17.5 --binary-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass --dependency-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_dependency_info.dat --stringsdata-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList --metadata-file-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-19 07:28:51.851 appintentsmetadataprocessor[17014:48132] Starting appintentsmetadataprocessor export
-2026-12-19 07:28:51.866 appintentsmetadataprocessor[17014:48132] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+    /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.4u2KJt/Metal.xctoolchain --module-name AdaptiveGlass --sdk-root /Applications/Xcode_26.4.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk --xcode-version 17E202 --platform-family iOS --deployment-target 17.5 --bundle-identifier moe.rinn.adaptiveglass.sample.ios --output /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app --target-triple arm64-apple-ios17.5 --binary-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass --dependency-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_dependency_info.dat --stringsdata-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList --metadata-file-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-19 08:58:53.738 appintentsmetadataprocessor[14484:42501] Starting appintentsmetadataprocessor export
+2026-12-19 08:58:53.760 appintentsmetadataprocessor[14484:42501] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 CopySwiftLibs /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Frameworks --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/PlugIns --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/SystemExtensions --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.uSXwVM/Metal.xctoolchain --toolchain /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Frameworks --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/PlugIns --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/SystemExtensions --scan-folder /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.5.188.0.4u2KJt/Metal.xctoolchain --toolchain /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
 Ignoring --strip-bitcode because --sign was not passed
 
 AppIntentsSSUTraining (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
     /Applications/Xcode_26.4.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Info.plist --temp-dir-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/ssu --bundle-id moe.rinn.adaptiveglass.sample.ios --product-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app --extracted-metadata-path /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Metadata.appintents --metadata-file-list /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList --source-file /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Info.plist --archive-ssu-assets
-2026-12-19 07:28:51.936 appintentsnltrainingprocessor[17015:48137] Parsing options for appintentsnltrainingprocessor
-2026-12-19 07:28:51.937 appintentsnltrainingprocessor[17015:48137] Starting AppIntents SSU YAML Generation
-2026-12-19 07:28:51.943 appintentsnltrainingprocessor[17015:48137] No AppShortcuts found - Skipping.
+2026-12-19 08:58:53.843 appintentsnltrainingprocessor[14485:42510] Parsing options for appintentsnltrainingprocessor
+2026-12-19 08:58:53.847 appintentsnltrainingprocessor[14485:42510] Starting AppIntents SSU YAML Generation
+2026-12-19 08:58:53.861 appintentsnltrainingprocessor[14485:42510] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
     cd /Users/runner/work/AdaptiveGlass/AdaptiveGlass/iosApp
