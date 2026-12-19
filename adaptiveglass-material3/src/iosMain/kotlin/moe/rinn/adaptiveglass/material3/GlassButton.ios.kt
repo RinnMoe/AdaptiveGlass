@@ -16,7 +16,6 @@ import platform.UIKit.UIButton
 import platform.UIKit.UIButtonConfiguration
 import platform.UIKit.UIButtonTypeSystem
 import platform.UIKit.UIControlEventTouchUpInside
-import platform.UIKit.UIImage
 import platform.UIKit.UIViewAutoresizingFlexibleHeight
 import platform.UIKit.UIViewAutoresizingFlexibleWidth
 import platform.UIKit.setAccessibilityLabel
@@ -53,11 +52,7 @@ internal actual fun PlatformGlassButton(
             val button = checkNotNull(action.button)
             val configuration = UIButtonConfiguration.plainButtonConfiguration()
             configuration.title = label
-            configuration.image = when (icon) {
-                GlassIcon.Add -> UIImage.systemImageNamed("plus")
-                GlassIcon.Drop -> UIImage.systemImageNamed("drop")
-                null -> null
-            }
+            configuration.image = icon?.uiImage()
             configuration.imagePadding = 8.0
             button.configuration = configuration
             button.setAccessibilityLabel(contentDescription)

@@ -10,4 +10,7 @@ public enum class GlassIcon {
 
     /** A droplet symbol. */
     Drop,
+
+    /** Return to the previous location. Navigation ownership remains with the caller. */
+    Back,
 }
