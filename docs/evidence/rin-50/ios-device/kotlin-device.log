@@ -5,12 +5,6 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 Kotlin/Native bundle directory /Users/runner/.konan/kotlin-native-prebuilt-macos-aarch64-2.4.21 is not empty. Native bundle files will be overwritten.
 Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
 Downloading dependency https://download.jetbrains.com/kotlin/native/resources/llvm/21-aarch64-macos/llvm-21-aarch64-macos-essentials-97.tar.gz to /Users/runner/.konan/dependencies/cache/llvm-21-aarch64-macos-essentials-97.tar.gz
-Cannot download a dependency https://download.jetbrains.com/kotlin/native/resources/llvm/21-aarch64-macos/llvm-21-aarch64-macos-essentials-97.tar.gz: java.net.UnknownHostException: download.jetbrains.com
-Waiting 3.0 sec and trying again (attempt: 2/10).
-Cannot download a dependency https://download.jetbrains.com/kotlin/native/resources/llvm/21-aarch64-macos/llvm-21-aarch64-macos-essentials-97.tar.gz: java.net.UnknownHostException: download.jetbrains.com
-Waiting 6.0 sec and trying again (attempt: 3/10).
-Cannot download a dependency https://download.jetbrains.com/kotlin/native/resources/llvm/21-aarch64-macos/llvm-21-aarch64-macos-essentials-97.tar.gz: java.net.UnknownHostException: download.jetbrains.com
-Waiting 9.0 sec and trying again (attempt: 4/10).
 Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-21-aarch64-macos-essentials-97.tar.gz into /Users/runner/.konan/dependencies
 Downloading dependency https://download.jetbrains.com/kotlin/native/libffi-3.3-1-macos-arm64.tar.gz to /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz
@@ -47,6 +41,7 @@ Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-maco
 > Task :adaptiveglass-core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :adaptiveglass-material3:checkIosArm64MainComposeLibrariesCompatibility
 > Task :adaptiveglass-material3:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-core:compileKotlinIosArm64
 > Task :adaptiveglass-material3:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :adaptiveglass-material3:downloadKotlinNativeDistribution
 > Task :adaptiveglass-material3:convertXmlValueResourcesForAppleMain NO-SOURCE
@@ -72,6 +67,9 @@ Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-maco
 > Task :adaptiveglass-material3:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :adaptiveglass-material3:generateComposeResClass SKIPPED
 > Task :adaptiveglass-material3:generateExpectResourceCollectorsForCommonMain SKIPPED
+
+> Task :adaptiveglass-material3:compileKotlinIosArm64
+
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :adaptiveglass-material3:exportCrossCompilationMetadataForIosArm64ApiElements
@@ -100,14 +98,11 @@ Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-maco
 > Task :sample:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :sample:generateComposeResClass SKIPPED
 > Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :adaptiveglass-core:compileKotlinIosArm64
-
-> Task :adaptiveglass-material3:compileKotlinIosArm64
 
 > Task :sample:compileKotlinIosArm64
 
 > Task :sample:linkDebugFrameworkIosArm64
 
-BUILD SUCCESSFUL in 6m 14s
+BUILD SUCCESSFUL in 6m 16s
 17 actionable tasks: 17 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
