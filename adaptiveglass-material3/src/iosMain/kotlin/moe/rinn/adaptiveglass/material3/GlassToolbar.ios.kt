@@ -140,6 +140,7 @@ private class ToolbarHost {
         density: Float,
     ) {
         val view = effect ?: return
+        view.userInteractionEnabled = enabled
         titleLabel.text = title
         titleLabel.setAccessibilityLabel(title)
         titleLabel.alpha = if (enabled) 1.0 else 0.38

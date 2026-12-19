@@ -48,6 +48,8 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew :androidApp:dependencies --configuration debugRuntimeClasspath --console=plain | tee android-dependencies.txt
+      - name: Run emulator evidence helper unit tests
+        run: python3 -m unittest discover -s androidApp -p 'test_verify_*.py' -v
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: android-build-evidence

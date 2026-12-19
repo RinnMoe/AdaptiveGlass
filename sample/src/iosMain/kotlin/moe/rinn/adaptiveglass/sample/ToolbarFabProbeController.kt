@@ -12,11 +12,14 @@ fun toolbarFabProbeViewController(inspectNative: (() -> String)? = null): UIView
             host = GlassHost.UIKitOverlay,
             inspectNative = inspectNative,
             onDarkChanged = { dark ->
-                controller.overrideUserInterfaceStyle = if (dark) {
+                val style = if (dark) {
                     UIUserInterfaceStyle.UIUserInterfaceStyleDark
                 } else {
                     UIUserInterfaceStyle.UIUserInterfaceStyleLight
                 }
+                controller.overrideUserInterfaceStyle = style
+                controller.view?.overrideUserInterfaceStyle = style
+                controller.view?.window?.overrideUserInterfaceStyle = style
             },
         )
     }

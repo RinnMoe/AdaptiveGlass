@@ -61,6 +61,7 @@ internal actual fun PlatformGlassFloatingActionButton(
         update = {
             val button = checkNotNull(action.button)
             it.layer.cornerRadius = minSideDp / 2.0
+            it.userInteractionEnabled = enabled
             val configuration = UIButtonConfiguration.plainButtonConfiguration()
             configuration.image = icon.uiImage()
             button.configuration = configuration

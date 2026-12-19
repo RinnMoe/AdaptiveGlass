@@ -8,6 +8,7 @@
 // Library unique name: <moe.rinn.adaptiveglass:adaptiveglass-material3>
 final enum class moe.rinn.adaptiveglass.material3/GlassIcon : kotlin/Enum<moe.rinn.adaptiveglass.material3/GlassIcon> { // moe.rinn.adaptiveglass.material3/GlassIcon|null[0]
     enum entry Add // moe.rinn.adaptiveglass.material3/GlassIcon.Add|null[0]
+    enum entry Back // moe.rinn.adaptiveglass.material3/GlassIcon.Back|null[0]
     enum entry Drop // moe.rinn.adaptiveglass.material3/GlassIcon.Drop|null[0]
 
     final val entries // moe.rinn.adaptiveglass.material3/GlassIcon.entries|#static{}entries[0]
@@ -17,7 +18,23 @@ final enum class moe.rinn.adaptiveglass.material3/GlassIcon : kotlin/Enum<moe.ri
     final fun values(): kotlin/Array<moe.rinn.adaptiveglass.material3/GlassIcon> // moe.rinn.adaptiveglass.material3/GlassIcon.values|values#static(){}[0]
 }
 
+final class moe.rinn.adaptiveglass.material3/GlassToolbarAction { // moe.rinn.adaptiveglass.material3/GlassToolbarAction|null[0]
+    constructor <init>(moe.rinn.adaptiveglass.material3/GlassIcon, kotlin/String, kotlin/Function0<kotlin/Unit>) // moe.rinn.adaptiveglass.material3/GlassToolbarAction.<init>|<init>(moe.rinn.adaptiveglass.material3.GlassIcon;kotlin.String;kotlin.Function0<kotlin.Unit>){}[0]
+
+    final val contentDescription // moe.rinn.adaptiveglass.material3/GlassToolbarAction.contentDescription|{}contentDescription[0]
+        final fun <get-contentDescription>(): kotlin/String // moe.rinn.adaptiveglass.material3/GlassToolbarAction.contentDescription.<get-contentDescription>|<get-contentDescription>(){}[0]
+    final val icon // moe.rinn.adaptiveglass.material3/GlassToolbarAction.icon|{}icon[0]
+        final fun <get-icon>(): moe.rinn.adaptiveglass.material3/GlassIcon // moe.rinn.adaptiveglass.material3/GlassToolbarAction.icon.<get-icon>|<get-icon>(){}[0]
+    final val onClick // moe.rinn.adaptiveglass.material3/GlassToolbarAction.onClick|{}onClick[0]
+        final fun <get-onClick>(): kotlin/Function0<kotlin/Unit> // moe.rinn.adaptiveglass.material3/GlassToolbarAction.onClick.<get-onClick>|<get-onClick>(){}[0]
+}
+
+final val moe.rinn.adaptiveglass.material3/moe_rinn_adaptiveglass_material3_GlassToolbarAction$stableprop // moe.rinn.adaptiveglass.material3/moe_rinn_adaptiveglass_material3_GlassToolbarAction$stableprop|#static{}moe_rinn_adaptiveglass_material3_GlassToolbarAction$stableprop[0]
+
 final fun moe.rinn.adaptiveglass.material3/GlassButton(kotlin/String, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Boolean, moe.rinn.adaptiveglass.material3/GlassIcon?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // moe.rinn.adaptiveglass.material3/GlassButton|GlassButton(kotlin.String;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Boolean;moe.rinn.adaptiveglass.material3.GlassIcon?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun moe.rinn.adaptiveglass.material3/GlassControlsBackdrop(androidx.compose.ui.graphics/Color, kotlin/Boolean, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // moe.rinn.adaptiveglass.material3/GlassControlsBackdrop|GlassControlsBackdrop(androidx.compose.ui.graphics.Color;kotlin.Boolean;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun moe.rinn.adaptiveglass.material3/GlassFloatingActionButton(moe.rinn.adaptiveglass.material3/GlassIcon, kotlin/String, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // moe.rinn.adaptiveglass.material3/GlassFloatingActionButton|GlassFloatingActionButton(moe.rinn.adaptiveglass.material3.GlassIcon;kotlin.String;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun moe.rinn.adaptiveglass.material3/GlassIconButton(moe.rinn.adaptiveglass.material3/GlassIcon, kotlin/String, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // moe.rinn.adaptiveglass.material3/GlassIconButton|GlassIconButton(moe.rinn.adaptiveglass.material3.GlassIcon;kotlin.String;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun moe.rinn.adaptiveglass.material3/GlassSurface(moe.rinn.adaptiveglass/GlassHost, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // moe.rinn.adaptiveglass.material3/GlassSurface|GlassSurface(moe.rinn.adaptiveglass.GlassHost;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun moe.rinn.adaptiveglass.material3/GlassToolbar(kotlin/String, androidx.compose.ui/Modifier?, moe.rinn.adaptiveglass.material3/GlassToolbarAction?, kotlin.collections/List<moe.rinn.adaptiveglass.material3/GlassToolbarAction>?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // moe.rinn.adaptiveglass.material3/GlassToolbar|GlassToolbar(kotlin.String;androidx.compose.ui.Modifier?;moe.rinn.adaptiveglass.material3.GlassToolbarAction?;kotlin.collections.List<moe.rinn.adaptiveglass.material3.GlassToolbarAction>?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun moe.rinn.adaptiveglass.material3/moe_rinn_adaptiveglass_material3_GlassToolbarAction$stableprop_getter(): kotlin/Int // moe.rinn.adaptiveglass.material3/moe_rinn_adaptiveglass_material3_GlassToolbarAction$stableprop_getter|moe_rinn_adaptiveglass_material3_GlassToolbarAction$stableprop_getter(){}[0]

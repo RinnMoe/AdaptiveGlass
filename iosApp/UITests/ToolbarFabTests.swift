@@ -168,7 +168,7 @@ final class ToolbarFabTests: XCTestCase {
     }
 
     private func inspect(_ app: XCUIApplication, fragments: [String]) {
-        RunLoop.current.run(until: Date().addingTimeInterval(0.4))
+        RunLoop.current.run(until: Date().addingTimeInterval(0.6))
         button("Inspect native", in: app).tap()
         for fragment in fragments {
             let match = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", fragment)).firstMatch
