@@ -1,0 +1,1367 @@
+--------- beginning of main
+12-19 07:12:50.551  2434  4103 I UpdateIcingCorporaServi: UpdateCorporaTask done [took 25 ms] updated apps [took 25 ms] 
+12-19 07:12:50.659  2434  4106 I UpdateIcingCorporaServi: Updating corpora: APPS=com.android.vending, CONTACTS=MAYBE
+12-19 07:12:50.677  2434  4106 I UpdateIcingCorporaServi: UpdateCorporaTask done [took 17 ms] updated apps [took 17 ms] 
+--------- beginning of system
+12-19 07:12:50.881  1680  2272 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-19 07:12:50.882  1680  2863 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@6636d58
+12-19 07:12:50.882  2369  2554 I chatty  : uid=10014(com.google.android.gms) GoogleApiHandle expire 1 line
+12-19 07:12:51.164  2434  4109 I UpdateIcingCorporaServi: Updating corpora: APPS=moe.rinn.adaptiveglass.sample.android, CONTACTS=MAYBE
+12-19 07:12:51.241  2434  4109 I UpdateIcingCorporaServi: UpdateCorporaTask done [took 77 ms] updated apps [took 77 ms] 
+12-19 07:12:51.369  1819  2656 I chatty  : uid=10014(com.google.android.gms) lowpool[3] expire 3 lines
+12-19 07:12:51.393  3441  3474 W Babel   : bcq TOOK TOO LONG! (15034ms > 10000ms)
+12-19 07:12:51.542  2980  2980 D MusicLifecycle: com.google.android.music.store.MediaStoreImportService$Receiver generated event: Broadcast received with context android.app.ReceiverRestrictedContext@68dfacb and intent Intent { act=android.intent.action.MEDIA_SCANNER_FINISHED dat=file:///system/media flg=0x10 cmp=com.google.android.music/.store.MediaStoreImportService$Receiver }
+12-19 07:12:51.544  2980  2980 D MusicLifecycle: com.google.android.music.store.MediaStoreImportService$Receiver generated event: Broadcast received with context android.app.ReceiverRestrictedContext@68dfacb and intent Intent { act=android.intent.action.MEDIA_SCANNER_STARTED dat=file:///storage/emulated/0 flg=0x10 cmp=com.google.android.music/.store.MediaStoreImportService$Receiver }
+12-19 07:12:51.550  2980  2980 D MusicLifecycle: com.google.android.music.store.MediaStoreImportService generated event: Service created
+12-19 07:12:51.551  2980  2980 D MusicLifecycle: com.google.android.music.store.MediaStoreImportService generated event: Service destroyed
+12-19 07:12:51.638  2980  2980 D MusicLifecycle: com.google.android.music.store.MediaStoreImportService$Receiver generated event: Broadcast received with context android.app.ReceiverRestrictedContext@68dfacb and intent Intent { act=android.intent.action.MEDIA_SCANNER_FINISHED dat=file:///storage/emulated/0 flg=0x10 cmp=com.google.android.music/.store.MediaStoreImportService$Receiver }
+12-19 07:12:51.641  2980  2980 D MusicLifecycle: com.google.android.music.store.MediaStoreImportService generated event: Service created
+12-19 07:12:51.770  3980  4122 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x10 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService } isPeriodic:false
+12-19 07:12:51.774  2867  2867 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/Android/media/com.google.android.talk/Notifications/hangouts_message.ogg
+12-19 07:12:51.775  2980  4121 I MediaStoreImporter: Update: incremental Added music: 0 Updated music: 0 Deleted music: 0 Created playlists: 0 Updated playlists: 0 Deleted playlists: 0 Inserted playlist items: 0 Deleted playlist items: 0 Removed orphaned playlist items: 0
+12-19 07:12:51.785  2980  2980 D MusicLifecycle: com.google.android.music.store.MediaStoreImportService generated event: Service destroyed
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:12:51.785  3980  4122 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:12:51.785  3980  4122 E ProviderInstaller: Failed to install provider: null
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: Google play services not available
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: fux
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:12:51.789  3980  4122 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:12:51.918  2867  2867 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/Android/media/com.google.android.talk/Ringtones/hangouts_incoming_call.ogg
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: Error registering for GCM
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: java.io.IOException: DEPRECATED_ENDPOINT
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at gpx.a(Unknown Source)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at hso.a(SourceFile:38)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at eih.a(SourceFile:366)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at eih.doInBackground(SourceFile:361)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at android.os.AsyncTask$2.call(AsyncTask.java:304)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:243)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-19 07:12:52.002  3441  3476 W BabelGcmRegistration: 	at java.lang.Thread.run(Thread.java:761)
+12-19 07:12:52.021  1680  2862 I Telecom : PhoneAccountRegistrar: SimCallManager queried, returning: null: TSI.gSCM@AEw
+12-19 07:12:52.023  3441  3441 I Babel_telephony: TeleModule.updateConnectionManagerRegistration, registration preference changed from false to false
+12-19 07:12:52.023  3441  3441 W Babel   : BAM#gBA: invalid account id: -1
+12-19 07:12:52.024  3441  3441 W Babel   : BAM#gBA: invalid account id: -1
+12-19 07:12:52.024  3441  3441 I Babel_telephony: TeleModule.updateIncomingCallRegistration, preferred account for incoming calls changed from: null to null
+12-19 07:12:52.024  3441  3898 D Babel   : Idle: Shutdown runnable posted in release with a delay of 5000 ms.
+12-19 07:12:52.025  1433  1452 E MetadataRetrieverClient: failed to extract an album art
+12-19 07:12:52.027  3441  3441 D Babel   : Idle: Shutdown runnable posted in release with a delay of 5000 ms.
+12-19 07:12:52.091  1433  2152 E MetadataRetrieverClient: failed to extract an album art
+12-19 07:12:52.270  1819  4127 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.360  3980  4130 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x14 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService (has extras) } isPeriodic:false
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:12:52.366  3980  4130 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:12:52.366  3980  4130 E ProviderInstaller: Failed to install provider: null
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: Google play services not available
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: fux
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:12:52.367  3980  4130 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:12:52.378  3980  4130 W MS_WakeLockHelper: Call to release wakelock: register_service_start_wakelock, but not held.
+12-19 07:12:52.409  2980  2980 D MusicLifecycle: com.google.android.music.wear.WearBroadcastReceiver generated event: Broadcast received with context android.app.ReceiverRestrictedContext@68dfacb and intent Intent { act=com.google.android.music.IMPORT_COMPLETE flg=0x10 cmp=com.google.android.music/.wear.WearBroadcastReceiver }
+12-19 07:12:52.435  1819  3671 I chatty  : uid=10014 com.google.android.gms.persistent expire 2 lines
+12-19 07:12:52.443  1819  1819 I chatty  : uid=10014 com.google.android.gms.persistent expire 2 lines
+12-19 07:12:52.449  1819  1842 I chatty  : uid=10014(com.google.android.gms) Binder:1819_2 expire 1 line
+12-19 07:12:52.450  2980  4131 E GmsUtils: Failed to connect to Google API client: ConnectionResult{statusCode=API_UNAVAILABLE, resolution=null, message=null}
+12-19 07:12:52.450  1819  4054 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.461  2369  3604 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.464  2369  4027 I chatty  : uid=10014(com.google.android.gms) expire 3 lines
+12-19 07:12:52.474  2369  2542 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.474  2369  4024 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.476  1819  4017 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.480  1819  4054 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.480  1819  4020 I chatty  : uid=10014 com.google.android.gms.persistent expire 3 lines
+12-19 07:12:52.482  2369  3602 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.484  2369  4027 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.487  2369  3604 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.494  1819  3499 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.500  2369  4018 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.502  2369  4024 I chatty  : uid=10014(com.google.android.gms) expire 3 lines
+12-19 07:12:52.511  2369  3533 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.516  2369  4019 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.522  1819  4022 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.527  2369  4027 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.527  1819  4021 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.530  2369  3533 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.531  2369  4024 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.534  1819  3596 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.542  2369  4027 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.545  2369  2542 I chatty  : uid=10014(com.google.android.gms) expire 2 lines
+12-19 07:12:52.554  1819  3596 I chatty  : uid=10014 com.google.android.gms.persistent expire 3 lines
+12-19 07:12:52.555  1819  4132 I chatty  : uid=10014 com.google.android.gms.persistent expire 2 lines
+12-19 07:12:52.563  2369  2542 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.565  2369  4027 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.567  2369  4019 I chatty  : uid=10014(com.google.android.gms) expire 2 lines
+12-19 07:12:52.576  2369  3533 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.577  2369  4026 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.598  1819  4022 I chatty  : uid=10014 com.google.android.gms.persistent expire 3 lines
+12-19 07:12:52.600  1819  4076 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.602  2369  4019 I chatty  : uid=10014(com.google.android.gms) expire 2 lines
+12-19 07:12:52.605  2369  4024 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.615  1819  4132 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.619  2369  3533 I chatty  : uid=10014(com.google.android.gms) expire 3 lines
+12-19 07:12:52.619  2369  4026 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.624  1819  4132 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.632  2369  3602 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.632  2369  3533 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.639  1819  4054 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.640  1819  3596 I chatty  : uid=10014 com.google.android.gms.persistent expire 3 lines
+12-19 07:12:52.642  2369  4024 I chatty  : uid=10014(com.google.android.gms) expire 2 lines
+12-19 07:12:52.644  2369  4027 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.669  1819  4054 I chatty  : uid=10014 com.google.android.gms.persistent expire 3 lines
+12-19 07:12:52.671  1819  4021 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.681  2369  3602 I chatty  : uid=10014(com.google.android.gms) expire 2 lines
+12-19 07:12:52.684  2369  3533 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.688  1819  4076 I chatty  : uid=10014 com.google.android.gms.persistent expire 1 line
+12-19 07:12:52.691  2369  4026 I chatty  : uid=10014(com.google.android.gms) expire 2 lines
+12-19 07:12:52.692  2369  4025 I chatty  : uid=10014(com.google.android.gms) expire 1 line
+12-19 07:12:52.695  1819  4054 I chatty  : uid=10014 com.google.android.gms.persistent expire 4 lines
+12-19 07:12:52.699  2369  4025 I chatty  : uid=10014(com.google.android.gms) expire 2 lines
+12-19 07:12:52.701  2369  3533 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.702  1819  1819 E BluetoothAdapter: Bluetooth binder is null
+12-19 07:12:52.718  1819  3620 W EasyUnlock: [EasyUnlockSupportReporterIntentOperation] Invalid account list.
+12-19 07:12:52.720  1819  4054 I PTCommittedOperation: Receive new configuration for com.google.android.gms.contactinteractions
+12-19 07:12:52.728  2369  4026 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.731  1819  3596 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.731  1819  3596 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.732  1819  3596 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.733  2369  4027 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.737  2369  3602 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.738  1819  3620 I PTCommittedOperation: Receive new configuration for com.google.android.gms.checkin
+12-19 07:12:52.741  2369  3533 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.743  2369  4019 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.744  2369  3602 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.744  2369  3602 I TelephonySpam: SettingsChangedIntentOp - telephonyspam phenotype flag changed
+12-19 07:12:52.744  2369  3602 I TelephonySpam: SpamListSync - schedulePeriodicTask
+12-19 07:12:52.752  1819  4054 I PTCommittedOperation: Receive new configuration for com.google.android.gms.telephonyspam
+12-19 07:12:52.758  1819  3620 I PTCommittedOperation: Receive new configuration for com.google.android.gms.reachability
+12-19 07:12:52.768  1819  4021 I PTCommittedOperation: Receive new configuration for com.google.android.gms.mdisync
+12-19 07:12:52.770  1819  3596 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.770  1819  3596 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.771  1819  3596 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.786  1819  3596 I PTCommittedOperation: Receive new configuration for com.google.android.gms.admob
+12-19 07:12:52.793  2369  3533 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.793  2369  4019 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.794  2369  3533 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.801  2369  3602 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.802  2369  3533 I MdiSyncModule: handling relevant flag change...
+12-19 07:12:52.804  2369  4019 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.808  2369  2664 I GmsSyncPolicyEngine: Periodic sync 3 disabled
+12-19 07:12:52.808  2369  3533 I MdiSyncModule: flag handling completed
+12-19 07:12:52.809  2369  3602 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.809  2369  3602 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.810  2369  3602 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.817  1819  4021 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.817  1819  4021 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.817  1819  4021 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.822  1819  3620 I PTCommittedOperation: Receive new configuration for com.google.android.gms.audit
+12-19 07:12:52.825  2369  4026 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.825  2369  4026 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.826  2369  3602 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.850  1819  4021 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.850  1819  4021 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.850  1819  4021 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.852  2369  4025 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.852  1819  4021 I PTCommittedOperation: Receive new configuration for com.google.android.gms.drive
+12-19 07:12:52.857  2369  3533 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.859  2369  3602 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.877  2369  2542 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.879  2369  4024 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.880  1819  4029 I PTCommittedOperation: Receive new configuration for com.google.android.gms.fonts
+12-19 07:12:52.881  2369  3668 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.883  1819  3499 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.883  1819  3499 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.883  1819  3499 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.907  1819  3499 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.907  1819  3499 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.907  1819  3499 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.909  2369  4026 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.910  1819  4076 I PTCommittedOperation: Receive new configuration for com.google.android.gms.games
+12-19 07:12:52.911  2369  4026 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.914  2369  4026 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.932  1819  3620 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.932  1819  3620 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.932  1819  3620 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.936  2369  4018 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.936  2369  4026 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.939  2369  3668 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:52.941  2369  2542 I MobileDataHub: Scheduling periodic tasks
+12-19 07:12:52.941  2369  2542 W MobileDataHub: [Service] appsupload-periodic periodic task disabled
+12-19 07:12:52.944  1819  4029 I PTCommittedOperation: Receive new configuration for com.google.android.gms.icing
+12-19 07:12:52.976  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:52.976  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:52.976  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:52.978  1819  3499 I PTCommittedOperation: Receive new configuration for com.google.android.gms.payse
+12-19 07:12:52.981  2369  4027 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:52.982  2369  4133 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:52.986  2369  4133 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:53.014  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.014  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.014  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.018  2369  3533 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:53.019  2369  4025 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:53.021  2369  3616 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:53.022  1819  4132 I PTCommittedOperation: Receive new configuration for com.google.android.gms.droidguard
+12-19 07:12:53.059  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.059  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.059  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.060  1819  4076 I PTCommittedOperation: Receive new configuration for com.google.android.gms.recaptcha
+12-19 07:12:53.061  2369  3616 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:53.061  2369  3616 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:53.063  2369  4018 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:53.091  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.091  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.091  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.093  2369  2536 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:53.093  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.093  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.093  1819  4029 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth.api.credentials
+12-19 07:12:53.094  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.095  2369  4018 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:53.096  2369  2542 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:53.116  1819  4075 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.116  1819  4075 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.116  1819  4075 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.117  2369  3604 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:53.118  2369  3602 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:53.118  1819  3620 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.118  1819  3620 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.118  1819  3620 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.119  2369  4133 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:53.123  1819  4132 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.123  1819  4132 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.123  1819  4132 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.126  1819  4132 I PTCommittedOperation: Receive new configuration for com.google.android.gms.smartdevice
+12-19 07:12:53.127  1819  4020 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.127  1819  4020 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.127  1819  4020 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.148  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.148  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.148  1819  4076 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.150  1819  4132 I PTCommittedOperation: Receive new configuration for com.google.android.gms
+12-19 07:12:53.150  1819  4132 I PTCommittedOperation: Running Fixer Framework for com.google.android.gms
+12-19 07:12:53.151  2369  3533 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:53.151  2369  3604 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:53.153  2369  3602 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:53.157  1819  4017 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.157  1819  4017 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.157  1819  4017 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.159  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.160  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.160  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.166  1819  4017 I aorp    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-19 07:12:53.217  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.217  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.217  1819  4022 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.218  2369  2536 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:12:53.218  1819  4017 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:12:53.218  1819  4017 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:12:53.218  1819  4017 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:12:53.220  2369  3604 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:12:53.221  2369  2536 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:12:53.222  1819  4020 I PTCommittedOperation: Receive new configuration for com.google.android.gms.clearcut.public
+12-19 07:12:53.929  4139  4139 I chatty  : uid=0(root) app_process expire 9 lines
+12-19 07:12:53.994  1680  3622 I ActivityManager: Force stopping moe.rinn.adaptiveglass.sample.android appid=10078 user=0: from pid 4139
+12-19 07:12:54.000  1952  1952 D CarrierSvcBindHelper: No carrier app for: 0
+12-19 07:12:54.169  4149  4149 I chatty  : uid=0(root) app_process expire 9 lines
+12-19 07:12:54.236  1680  3626 I ActivityManager: START u0 {flg=0x10000000 cmp=moe.rinn.adaptiveglass.sample.android/.MainActivity (has extras)} from uid 0 on display 0
+12-19 07:12:54.272  4159  4159 I art     : Late-enabling -Xcheck:jni
+12-19 07:12:54.278  1680  3613 I ActivityManager: Start proc 4159:moe.rinn.adaptiveglass.sample.android/u0a78 for activity moe.rinn.adaptiveglass.sample.android/.MainActivity
+12-19 07:12:54.285  4159  4159 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:12:54.324  1339  2139 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:12:54.384  2498  2532 D EGL_emulation: eglMakeCurrent: 0x7de52304a5e0: ver 2 0 (tinfo 0x7de52300ca60)
+12-19 07:12:54.450  1339  2232 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:12:54.458  4159  4159 D         : HostConnection::get() New Host Connection established 0x7de5205ae880, tid 4159
+12-19 07:12:54.878  4159  4164 I art     : Do partial code cache collection, code=26KB, data=30KB
+12-19 07:12:54.879  4159  4164 I art     : After code cache collection, code=26KB, data=30KB
+12-19 07:12:54.879  4159  4164 I art     : Increasing code cache capacity to 128KB
+12-19 07:12:54.985  4159  4164 I art     : Do partial code cache collection, code=49KB, data=56KB
+12-19 07:12:54.986  4159  4164 I art     : After code cache collection, code=49KB, data=56KB
+12-19 07:12:54.986  4159  4164 I art     : Increasing code cache capacity to 256KB
+12-19 07:12:55.138  4159  4174 D         : HostConnection::get() New Host Connection established 0x7de523012780, tid 4174
+12-19 07:12:55.138  4159  4174 I OpenGLRenderer: Initialized EGL, version 1.4
+12-19 07:12:55.138  4159  4174 D OpenGLRenderer: Swap behavior 1
+12-19 07:12:55.141  4159  4174 D EGL_emulation: eglCreateContext: 0x7de523049140: maj 2 min 0 rcv 2
+12-19 07:12:55.143  4159  4174 D EGL_emulation: eglMakeCurrent: 0x7de523049140: ver 2 0 (tinfo 0x7de52300c680)
+12-19 07:12:55.168  4159  4164 I art     : Do full code cache collection, code=107KB, data=117KB
+12-19 07:12:55.170  4159  4164 I art     : After code cache collection, code=64KB, data=59KB
+12-19 07:12:55.192  4159  4159 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-19 07:12:55.225  4159  4174 D EGL_emulation: eglMakeCurrent: 0x7de523049140: ver 2 0 (tinfo 0x7de52300c680)
+12-19 07:12:55.254  4159  4164 I art     : Do partial code cache collection, code=111KB, data=123KB
+12-19 07:12:55.254  4159  4164 I art     : After code cache collection, code=99KB, data=113KB
+12-19 07:12:55.254  4159  4164 I art     : Increasing code cache capacity to 512KB
+12-19 07:12:55.631  1680  1701 I ActivityManager: Displayed moe.rinn.adaptiveglass.sample.android/.MainActivity: +1s365ms
+12-19 07:12:55.728  1680  2272 I WindowManager: Destroying surface Surface(name=com.android.launcher3/com.android.launcher3.Launcher) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.AppWindowToken.notifyAppStopped:389 com.android.server.wm.WindowManagerService.notifyAppStopped:4463 com.android.server.am.ActivityStack.activityStoppedLocked:1252 com.android.server.am.ActivityManagerService.activityStopped:6903 
+12-19 07:12:55.819  1680  1701 I WindowManager: Destroying surface Surface(name=Starting moe.rinn.adaptiveglass.sample.android) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-19 07:12:57.071  3441  3441 D Babel   : RefCountedService(com.google.android.apps.hangouts.requestwriter.RequestWriter) onDestroy (count=0, startId=3 stopped=true)
+12-19 07:12:57.126  1680  1694 I ActivityManager: Waited long enough for: ServiceRecord{7942bb8 u0 com.google.android.calendar/com.android.calendar.alerts.InitAlarmsService}
+12-19 07:12:57.246  1680  1803 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-19 07:12:58.756  4185  4185 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:12:59.281  1680  1721 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-19 07:12:59.281  1680  1721 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-19 07:12:59.282  1680  1721 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-19 07:12:59.284  1952  1952 D CarrierSvcBindHelper: No carrier app for: 0
+12-19 07:12:59.291  1952  1952 D CarrierSvcBindHelper: No carrier app for: 0
+12-19 07:12:59.298  1952  1952 D CarrierSvcBindHelper: No carrier app for: 0
+12-19 07:12:59.927  4159  4199 D ProfileInstaller: Installing profile for moe.rinn.adaptiveglass.sample.android
+12-19 07:12:59.945  1680  2863 W WindowManager: Attempted to remove non-existing token: android.os.Binder@bef39f4
+12-19 07:12:59.956  4159  4164 I art     : Compiler allocated 10MB to compile void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)
+12-19 07:13:00.255  4202  4202 I chatty  : uid=0(root) app_process expire 9 lines
+12-19 07:13:02.269  2369  4212 I Authzen : [DeviceStateSyncManager] Skipping sync since last one was 18579ms ago.
+12-19 07:13:02.269  2369  4213 I Vision  : Requesting optional module download of ocr.
+12-19 07:13:02.269  2369  4213 I Vision  : Exceeded maximum feature download tries for ocr
+12-19 07:13:02.269  2369  4213 W Vision  : Request of optional module download of ocr failed.
+12-19 07:13:02.285  2369  4213 I Vision  : Checking for download completion for 104952 -- ocr
+12-19 07:13:02.806  1819  2745 W Nearby  : Failed attempt #3 out of 3 for RestoreDeviceName [CONTEXT service_id=49 ]
+12-19 07:13:02.806  1819  2745 W Nearby  : java.lang.IllegalStateException: BluetoothAdapter not ready yet!
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at ajpy.d(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at ajpx.run(Unknown Source)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at bwuj.call(Unknown Source)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at ajpw.run(Unknown Source)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at java.lang.Thread.run(Thread.java:761)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at sow.run(Unknown Source)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:13:02.806  1819  2745 W Nearby  : 	at java.lang.Thread.run(Thread.java:761)
+12-19 07:13:03.156  1339  2139 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:13:03.157  1339  2232 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:13:03.157  1339  2232 D         : HostConnection::get() New Host Connection established 0x78121702f940, tid 2232
+12-19 07:13:03.177  4217  4217 I chatty  : uid=0(root) screencap expire 1 line
+12-19 07:13:03.481  4220  4220 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:04.341  1680  3627 I ActivityManager: Killing 3053:com.android.managedprovisioning/u0a21 (adj 906): empty #17
+12-19 07:13:04.341  1680  3627 I ActivityManager: Killing 2888:com.google.android.gms.ui/u0a14 (adj 906): empty #18
+12-19 07:13:04.374  1680  2513 D ActivityManager: cleanUpApplicationRecord -- 3053
+12-19 07:13:04.414  1680  1692 D ActivityManager: cleanUpApplicationRecord -- 2888
+12-19 07:13:04.566  1680  2513 W WindowManager: Attempted to remove non-existing token: android.os.Binder@b8925f8
+12-19 07:13:04.807  4234  4234 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:05.883  1680  3622 W WindowManager: Attempted to remove non-existing token: android.os.Binder@6e3d936
+12-19 07:13:06.113  4247  4247 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:06.257  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 288 , only wrote 0
+12-19 07:13:07.994  4259  4259 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:09.089  1680  3627 W WindowManager: Attempted to remove non-existing token: android.os.Binder@826a9a4
+12-19 07:13:09.274  1819  2618 W Nearby  : Failed attempt #3 out of 3 for RestoreDeviceName [CONTEXT service_id=49 ]
+12-19 07:13:09.274  1819  2618 W Nearby  : java.lang.IllegalStateException: BluetoothAdapter not ready yet!
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at ajpy.d(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at ajpx.run(Unknown Source)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at bwuj.call(Unknown Source)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at ajpw.run(Unknown Source)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at java.lang.Thread.run(Thread.java:761)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at sow.run(Unknown Source)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:13:09.274  1819  2618 W Nearby  : 	at java.lang.Thread.run(Thread.java:761)
+12-19 07:13:09.483  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 307747 , only wrote 154800
+12-19 07:13:10.032  1339  2232 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:13:10.034  1339  1801 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:13:10.036  4274  4274 I chatty  : uid=0(root) screencap expire 1 line
+12-19 07:13:10.328  4277  4277 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:11.405  4159  4164 I art     : Do full code cache collection, code=216KB, data=247KB
+12-19 07:13:11.406  4159  4164 I art     : After code cache collection, code=137KB, data=138KB
+12-19 07:13:11.420  1680  2497 W WindowManager: Attempted to remove non-existing token: android.os.Binder@f8c52c2
+12-19 07:13:11.676  4290  4290 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:11.746  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 155099 , only wrote 154800
+12-19 07:13:12.024  4301  4301 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:12.197  1680  2512 I ActivityManager: Killing 3785:com.google.android.apps.photos:CameraShortcut/u0a62 (adj 906): empty #17
+12-19 07:13:12.258  1680  3627 D ActivityManager: cleanUpApplicationRecord -- 3785
+12-19 07:13:12.291  3980  4314 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x14 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService (has extras) } isPeriodic:false
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:13:12.307  3980  4314 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:13:12.307  3980  4314 E ProviderInstaller: Failed to install provider: null
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: Google play services not available
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: fux
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:13:12.307  3980  4314 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:13:12.308  2369  4315 I Vision  : Requesting optional module download of ocr.
+12-19 07:13:12.309  3980  4314 W MS_WakeLockHelper: Call to release wakelock: register_service_start_wakelock, but not held.
+12-19 07:13:12.319  2369  4315 I Vision  : Checking for download completion for 114986 -- ocr
+12-19 07:13:12.534  2369  2378 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.google.android.gms/databases/lighter_registration.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-19 07:13:12.575  1680  2202 I ActivityManager: Killing 2802:com.google.android.calendar/u0a33 (adj 906): empty #17
+12-19 07:13:12.588  2369  4312 I LT_StubFactory: tachyonHostName = instantmessaging-pa.googleapis.com and tachyonPortNumber = 443
+12-19 07:13:12.589  2369  4312 D LT_OkHttpChannelBuilder: Using Spatula header keyless authentication.
+12-19 07:13:12.602  2369  4312 D LT_Lighter: finalizing
+12-19 07:13:12.602  2369  4312 D LT_LiMsgController: No accounts with open bind channel
+12-19 07:13:12.603  2369  4319 I LT_PhenotypeApiImplV12: Retrieve experiment configurations for: 
+12-19 07:13:12.626  1680  2513 D ActivityManager: cleanUpApplicationRecord -- 2802
+12-19 07:13:12.643  1819  2601 W GLSUser : [DeviceKeyStore] Cannot load key: Device key file not found.
+12-19 07:13:12.643  1819  2601 W GLSUser : [DeviceKeyStore] Cannot load key: Device key file not found.
+12-19 07:13:12.650  2369  2369 D LT_ClntIntrcptrFctryV12: Spatula header: CjYKFmNvbS5nb29nbGUuYW5kcm9pZC5nbXMaHFdPSEVFejkwUWV3OUxDY0NjS0ZJQXRwSHVnND0YlsGj95DzqeUy
+12-19 07:13:12.651  2369  2369 I LT_PhenotypeApiImplV12: Phenotype registration succeeded
+12-19 07:13:13.164  1680  3613 W WindowManager: Attempted to remove non-existing token: android.os.Binder@f6bc10
+12-19 07:13:13.488  4326  4326 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:14.568  1680  2272 W WindowManager: Attempted to remove non-existing token: android.os.Binder@d75e079
+12-19 07:13:14.879  4340  4340 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:14.972  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 462411 , only wrote 309600
+12-19 07:13:15.971  1680  2512 W WindowManager: Attempted to remove non-existing token: android.os.Binder@749b96c
+12-19 07:13:16.218  4353  4353 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:16.274  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 309688 , only wrote 309600
+12-19 07:13:16.496  4364  4364 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:17.190  1680  1694 I ActivityManager: Killing 3815:com.google.android.deskclock/u0a64 (adj 906): empty #17
+12-19 07:13:17.244  1680  2005 D ActivityManager: cleanUpApplicationRecord -- 3815
+12-19 07:13:17.638  1680  2103 W WindowManager: Attempted to remove non-existing token: android.os.Binder@5cf0058
+12-19 07:13:19.198  1339  1355 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:13:19.200  1339  2139 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:13:19.202  4380  4380 I chatty  : uid=0(root) screencap expire 1 line
+12-19 07:13:19.484  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 615730 , only wrote 463680
+12-19 07:13:19.516  4383  4383 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:19.905  2369  3667 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-19 07:13:19.905  2369  3667 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-19 07:13:19.909  2369  3667 I ChmraDebugLogger: [52] null
+12-19 07:13:19.925  2369  3667 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43200] seconds from now (1797664399924)
+12-19 07:13:19.934  2369  3667 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-19 07:13:20.594  4159  4164 I art     : Do partial code cache collection, code=235KB, data=247KB
+12-19 07:13:20.594  4159  4164 I art     : After code cache collection, code=231KB, data=245KB
+12-19 07:13:20.594  4159  4164 I art     : Increasing code cache capacity to 1024KB
+12-19 07:13:20.612  1680  2272 W WindowManager: Attempted to remove non-existing token: android.os.Binder@1980617
+12-19 07:13:20.889  4398  4398 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:20.947  2369  4394 I GmscoreIpa: how are you::
+12-19 07:13:20.959  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 463791 , only wrote 463680
+12-19 07:13:21.131  4159  4164 I art     : Compiler allocated 4MB to compile boolean androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.recordInvalidation(java.util.Set)
+12-19 07:13:21.149  4410  4410 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:21.162  4159  4164 I art     : Compiler allocated 6MB to compile androidx.compose.ui.Modifier com.wexpa.liquidglass.LiquidGlassKt.liquidGlassCore$lambda$0(com.wexpa.liquidglass.GlassInteraction, com.wexpa.liquidglass.GlassPressSource, androidx.compose.ui.graphics.Shape, com.wexpa.liquidglass.GlassMaterialDrawingState, com.wexpa.liquidglass.GlassStyle, com.wexpa.liquidglass.GlassFuse, com.wexpa.liquidglass.LiquidGlassState, com.wexpa.liquidglass.GlassBody, com.wexpa.liquidglass.GlassPoseRender, boolean, boolean, com.wexpa.liquidglass.GlassMaterialDrawingState, com.wexpa.liquidglass.LiquidGlassState, com.wexpa.liquidglass.GlassLight, float, float, boolean, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int)
+12-19 07:13:21.763  2369  2698 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.music componentName=null serviceId=36
+12-19 07:13:21.772  2369  4409 I Icing   : updateResources: need to parse acek{com.google.android.music}
+12-19 07:13:21.916  2369  4409 W Icing   : No valid account for uploading user actions
+12-19 07:13:21.949  2369  2698 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-19 07:13:21.988  2369  4409 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0
+12-19 07:13:21.994  2369  4409 I Icing   : Indexing com.google.android.music-songs from com.google.android.music
+12-19 07:13:22.013  2369  2698 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.music componentName=null serviceId=36
+12-19 07:13:22.048  2369  2698 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.music componentName=null serviceId=36
+12-19 07:13:22.066  2369  4409 I Icing   : Indexing done com.google.android.music-songs
+12-19 07:13:22.066  2369  4409 I Icing   : Indexing com.google.android.music-albums from com.google.android.music
+12-19 07:13:22.069  2369  2698 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.music componentName=null serviceId=36
+12-19 07:13:22.099  2369  4409 I Icing   : Indexing done com.google.android.music-albums
+12-19 07:13:22.099  2369  4409 I Icing   : Indexing com.google.android.music-artists from com.google.android.music
+12-19 07:13:22.120  2369  4409 I Icing   : Indexing done com.google.android.music-artists
+12-19 07:13:22.120  2369  4409 I Icing   : Indexing com.google.android.music-playlists from com.google.android.music
+12-19 07:13:22.144  2369  4409 I Icing   : Indexing done com.google.android.music-playlists
+12-19 07:13:22.147  2369  4409 W Icing   : No valid account for uploading user actions
+12-19 07:13:22.153  2369  4409 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-19 07:13:22.155  2369  4409 W Icing   : No valid account for uploading user actions
+12-19 07:13:22.161  2369  4394 I GmscoreIpa: how are you::
+12-19 07:13:22.161  2369  4409 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-19 07:13:22.164  2369  4409 W Icing   : No valid account for uploading user actions
+12-19 07:13:22.169  2369  4409 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-19 07:13:22.171  2369  4409 W Icing   : No valid account for uploading user actions
+12-19 07:13:22.177  2369  4409 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-19 07:13:22.276  1680  3626 W WindowManager: Attempted to remove non-existing token: android.os.Binder@5345a22
+12-19 07:13:22.324  2369  4394 I Vision  : Requesting optional module download of ocr.
+12-19 07:13:22.324  2369  4394 I Vision  : Checking for download completion for 124991 -- ocr
+12-19 07:13:23.910  1339  1355 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:13:23.911  1339  2232 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:13:23.916  4426  4426 I chatty  : uid=0(root) screencap expire 1 line
+12-19 07:13:24.184  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 771355 , only wrote 618480
+12-19 07:13:24.200  4429  4429 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:25.268  1680  2863 W WindowManager: Attempted to remove non-existing token: android.os.Binder@5518ab8
+12-19 07:13:25.556  4442  4442 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:25.619  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 618683 , only wrote 618480
+12-19 07:13:25.646  4159  4164 I art     : Compiler allocated 5MB to compile kotlin.Unit moe.rinn.adaptiveglass.sample.GlassContainerProbeKt.GlassContainerProbe$lambda$28$0$0$0(float, androidx.compose.foundation.ScrollState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableIntState, androidx.compose.runtime.MutableState, moe.rinn.adaptiveglass.GlassHost, float, float, float, float, float, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.Composer, int)
+12-19 07:13:25.744  4159  4164 I art     : Compiler allocated 4MB to compile kotlin.Unit androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2(androidx.compose.runtime.Recomposer, androidx.collection.MutableScatterSet, androidx.collection.MutableScatterSet, java.util.List, java.util.List, androidx.collection.MutableScatterSet, java.util.List, androidx.collection.MutableScatterSet, java.util.Set, long)
+12-19 07:13:25.872  4453  4453 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:26.996  1680  2497 W WindowManager: Attempted to remove non-existing token: android.os.Binder@830abf6
+12-19 07:13:27.960  4466  4466 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:28.847  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 926455 , only wrote 773280
+12-19 07:13:29.258  1680  2513 W WindowManager: Attempted to remove non-existing token: android.os.Binder@4f09a64
+12-19 07:13:29.552  4479  4479 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:29.614  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 773621 , only wrote 773280
+12-19 07:13:29.626  4159  4164 I art     : Do full code cache collection, code=463KB, data=498KB
+12-19 07:13:29.627  4159  4164 I art     : After code cache collection, code=453KB, data=446KB
+12-19 07:13:29.871  4490  4490 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:30.990  1680  2202 W WindowManager: Attempted to remove non-existing token: android.os.Binder@d4ef8d0
+12-19 07:13:32.330  2369  4503 I Vision  : Requesting optional module download of ocr.
+12-19 07:13:32.330  2369  4503 I Vision  : Checking for download completion for 134997 -- ocr
+12-19 07:13:32.647  1339  1357 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:13:32.648  1339  1355 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:13:32.650  4506  4506 I chatty  : uid=0(root) screencap expire 1 line
+12-19 07:13:32.810  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 1078045 , only wrote 926640
+12-19 07:13:32.913  4509  4509 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:34.047  1680  2863 W WindowManager: Attempted to remove non-existing token: android.os.Binder@e8d43ce
+12-19 07:13:34.301  4522  4522 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:34.364  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 926967 , only wrote 926640
+12-19 07:13:34.376  4159  4164 I art     : Do partial code cache collection, code=466KB, data=489KB
+12-19 07:13:34.381  4159  4164 I art     : After code cache collection, code=465KB, data=492KB
+12-19 07:13:34.381  4159  4164 I art     : Increasing code cache capacity to 2MB
+12-19 07:13:34.588  4533  4533 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:35.295  1680  1715 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-19 07:13:35.301  3980  4544 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x14 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService (has extras) } isPeriodic:false
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:13:35.318  3980  4544 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:13:35.319  3980  4544 E ProviderInstaller: Failed to install provider: null
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: Google play services not available
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: fux
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:13:35.319  3980  4544 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:13:35.324  3980  4544 W MS_WakeLockHelper: Call to release wakelock: register_service_start_wakelock, but not held.
+12-19 07:13:35.744  1680  1692 W WindowManager: Attempted to remove non-existing token: android.os.Binder@af2d1fc
+12-19 07:13:35.835  1819  4546 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:13:35.839  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:35.839  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:13:35.984  1819  4546 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:13:35.984  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:35.984  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:13:36.674  4557  4557 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:36.746  1819  4546 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:13:36.746  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:36.746  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:13:36.868  1819  4546 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:13:36.869  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:13:36.869  1819  4546 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:13:37.575  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 1232920 , only wrote 1080720
+12-19 07:13:37.761  1680  3613 W WindowManager: Attempted to remove non-existing token: android.os.Binder@46917a9
+12-19 07:13:38.047  4570  4570 I chatty  : uid=0(root) app_process expire 11 lines
+12-19 07:13:38.118  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 1080906 , only wrote 1080720
+12-19 07:13:39.007  4581  4581 I chatty  : uid=0(root) app_process expire 10 lines
+12-19 07:13:40.173  1680  3622 W WindowManager: Attempted to remove non-existing token: android.os.Binder@62474cf
+12-19 07:13:41.244  1339  1801 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:13:41.246  1339  2232 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:13:41.249  4596  4596 I chatty  : uid=0(root) screencap expire 1 line
+12-19 07:13:41.329  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 1388510 , only wrote 1234800
+12-19 07:13:41.598  4599  4599 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:41.599  4599  4599 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:41.618  4599  4599 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:41.622  4599  4599 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:41.646  4599  4599 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:41.646  4599  4599 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:41.647  4599  4599 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:41.652  4599  4599 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:42.334  1680  1694 I ActivityManager: Killing 3848:com.google.android.onetimeinitializer/u0a17 (adj 906): empty #17
+12-19 07:13:42.348  2369  4611 I Vision  : Requesting optional module download of ocr.
+12-19 07:13:42.348  2369  4611 I Vision  : Checking for download completion for 145015 -- ocr
+12-19 07:13:42.394  1680  3627 D ActivityManager: cleanUpApplicationRecord -- 3848
+12-19 07:13:42.695  4599  4599 W AccessibilityNodeInfoDumper: Fetch time: 10ms
+12-19 07:13:42.696  1680  2513 W WindowManager: Attempted to remove non-existing token: android.os.Binder@128565
+12-19 07:13:42.705  4599  4599 D AndroidRuntime: Shutting down VM
+12-19 07:13:43.021  4614  4614 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:43.022  4614  4614 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:43.042  4614  4614 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:43.046  4614  4614 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:43.065  4614  4614 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:43.066  4614  4614 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:43.066  4614  4614 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:43.072  4614  4614 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:44.105  4614  4614 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:13:44.105  1680  3626 W WindowManager: Attempted to remove non-existing token: android.os.Binder@e2b12e1
+12-19 07:13:44.109  4614  4614 D AndroidRuntime: Shutting down VM
+12-19 07:13:44.371  4627  4627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:44.372  4627  4627 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:44.390  4627  4627 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:44.395  4627  4627 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:44.408  4627  4627 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:44.408  4627  4627 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:44.408  4627  4627 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:44.415  4627  4627 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:13:44.419  4627  4627 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=498.0, y[0]=833.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=137085, downTime=137085, deviceId=0, source=0x1002 }
+12-19 07:13:44.424  4627  4627 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=498.0, y[0]=833.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=137085, downTime=137085, deviceId=0, source=0x1002 }
+12-19 07:13:44.426  4627  4627 D AndroidRuntime: Shutting down VM
+12-19 07:13:44.430  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 1234893 , only wrote 1234800
+12-19 07:13:45.352  4638  4638 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:45.354  4638  4638 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:45.374  4638  4638 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:45.379  4638  4638 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:45.399  4638  4638 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:45.399  4638  4638 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:45.399  4638  4638 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:45.404  4638  4638 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:46.453  4638  4638 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-19 07:13:46.453  1680  3627 W WindowManager: Attempted to remove non-existing token: android.os.Binder@1442ec7
+12-19 07:13:46.457  4638  4638 D AndroidRuntime: Shutting down VM
+12-19 07:13:46.873  4651  4651 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:46.874  4651  4651 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:46.895  4651  4651 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:46.901  4651  4651 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:46.928  4651  4651 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:46.928  4651  4651 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:46.930  4651  4651 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:46.937  4651  4651 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:47.671  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 1544214 , only wrote 1390320
+12-19 07:13:47.968  4651  4651 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 07:13:47.969  1680  3626 W WindowManager: Attempted to remove non-existing token: android.os.Binder@4e4fc1d
+12-19 07:13:47.973  4651  4651 D AndroidRuntime: Shutting down VM
+12-19 07:13:48.218  4665  4665 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:48.219  4665  4665 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:48.243  4665  4665 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:48.247  4665  4665 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:48.264  4665  4665 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:48.264  4665  4665 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:48.264  4665  4665 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:48.269  4665  4665 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:13:48.273  4665  4665 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=345.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=140939, downTime=140939, deviceId=0, source=0x1002 }
+12-19 07:13:48.276  4665  4665 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=345.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=140939, downTime=140939, deviceId=0, source=0x1002 }
+12-19 07:13:48.281  4665  4665 D AndroidRuntime: Shutting down VM
+12-19 07:13:48.283  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 1390434 , only wrote 1390320
+12-19 07:13:48.556  4676  4676 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:48.559  4676  4676 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:48.605  4676  4676 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:48.609  4676  4676 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:48.638  4676  4676 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:48.638  4676  4676 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:48.639  4676  4676 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:48.642  4676  4676 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:49.678  4676  4676 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-19 07:13:49.679  1680  2005 W WindowManager: Attempted to remove non-existing token: android.os.Binder@9caf063
+12-19 07:13:49.684  4676  4676 D AndroidRuntime: Shutting down VM
+12-19 07:13:51.241  1339  2139 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:13:51.243  1339  1801 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:13:51.245  4691  4691 D         : HostConnection::get() New Host Connection established 0x7b96a802d4e0, tid 4691
+12-19 07:13:51.494  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 1696579 , only wrote 1544400
+12-19 07:13:51.514  4694  4694 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:51.515  4694  4694 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:51.531  4694  4694 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:51.534  4694  4694 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:51.551  4694  4694 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:51.551  4694  4694 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:51.551  4694  4694 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:51.556  4694  4694 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:52.352  2369  4706 I Vision  : Requesting optional module download of ocr.
+12-19 07:13:52.352  2369  4706 I Vision  : Checking for download completion for 155019 -- ocr
+12-19 07:13:52.582  4694  4694 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 07:13:52.584  1680  2005 W WindowManager: Attempted to remove non-existing token: android.os.Binder@15a3d19
+12-19 07:13:52.588  4694  4694 D AndroidRuntime: Shutting down VM
+12-19 07:13:52.821  4709  4709 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:52.822  4709  4709 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:52.840  4709  4709 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:52.842  4709  4709 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:52.858  4709  4709 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:52.858  4709  4709 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:52.858  4709  4709 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:52.863  4709  4709 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:13:52.867  4709  4709 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=364.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=145532, downTime=145532, deviceId=0, source=0x1002 }
+12-19 07:13:52.869  4709  4709 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=364.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=145532, downTime=145532, deviceId=0, source=0x1002 }
+12-19 07:13:52.871  4709  4709 D AndroidRuntime: Shutting down VM
+12-19 07:13:52.876  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 1544598 , only wrote 1544400
+12-19 07:13:53.093  4720  4720 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:53.095  4720  4720 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:53.119  4720  4720 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:53.123  4720  4720 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:53.148  4720  4720 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:53.148  4720  4720 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:53.148  4720  4720 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:53.154  4720  4720 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:54.181  4720  4720 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:13:54.182  1680  2513 W WindowManager: Attempted to remove non-existing token: android.os.Binder@6722fbf
+12-19 07:13:54.187  4720  4720 D AndroidRuntime: Shutting down VM
+12-19 07:13:55.088  4733  4733 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:55.088  4733  4733 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:55.107  4733  4733 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:55.109  4733  4733 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:55.127  4733  4733 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:55.127  4733  4733 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:55.128  4733  4733 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:55.132  4733  4733 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:56.103  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 1852149 , only wrote 1699200
+12-19 07:13:56.162  4733  4733 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:13:56.164  1680  2202 W WindowManager: Attempted to remove non-existing token: android.os.Binder@e4891d5
+12-19 07:13:56.168  4733  4733 D AndroidRuntime: Shutting down VM
+12-19 07:13:56.435  4746  4746 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:56.436  4746  4746 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:56.452  4746  4746 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:56.455  4746  4746 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:56.469  4746  4746 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:56.469  4746  4746 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:56.470  4746  4746 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:56.476  4746  4746 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:13:56.481  4746  4746 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=345.0, y[0]=970.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=149145, downTime=149145, deviceId=0, source=0x1002 }
+12-19 07:13:56.483  4746  4746 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=345.0, y[0]=970.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=149145, downTime=149145, deviceId=0, source=0x1002 }
+12-19 07:13:56.486  4746  4746 D AndroidRuntime: Shutting down VM
+12-19 07:13:56.493  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 1699465 , only wrote 1699200
+12-19 07:13:56.680  4757  4757 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:56.682  4757  4757 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:56.705  4757  4757 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:56.709  4757  4757 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:56.742  4757  4757 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:56.742  4757  4757 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:56.742  4757  4757 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:56.748  4757  4757 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:57.769  4757  4757 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-19 07:13:57.770  1680  2863 W WindowManager: Attempted to remove non-existing token: android.os.Binder@a2408db
+12-19 07:13:57.774  4757  4757 D AndroidRuntime: Shutting down VM
+12-19 07:13:58.643  4770  4770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:58.644  4770  4770 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:58.659  4770  4770 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:58.662  4770  4770 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:58.677  4770  4770 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:58.677  4770  4770 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:58.677  4770  4770 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:58.681  4770  4770 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:13:59.703  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 2005279 , only wrote 1853280
+12-19 07:13:59.708  4770  4770 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 07:13:59.709  1680  1691 W WindowManager: Attempted to remove non-existing token: android.os.Binder@a8d7651
+12-19 07:13:59.714  4770  4770 D AndroidRuntime: Shutting down VM
+12-19 07:13:59.937  4783  4783 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:13:59.938  4783  4783 D AndroidRuntime: CheckJNI is OFF
+12-19 07:13:59.952  4783  4783 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:13:59.955  4783  4783 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:13:59.969  4783  4783 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:13:59.969  4783  4783 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:13:59.969  4783  4783 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:13:59.973  4783  4783 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:13:59.977  4783  4783 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=597.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=152642, downTime=152642, deviceId=0, source=0x1002 }
+12-19 07:13:59.980  4783  4783 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=597.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=152642, downTime=152642, deviceId=0, source=0x1002 }
+12-19 07:13:59.981  4783  4783 D AndroidRuntime: Shutting down VM
+12-19 07:13:59.987  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 1853482 , only wrote 1853280
+12-19 07:14:00.112  4159  4164 I art     : JIT allocated 150KB for stack maps of kotlin.Unit com.wexpa.liquidglass.LiquidGlassKt.liquidGlassCore$lambda$0$31$0(boolean, float, float, com.wexpa.liquidglass.LiquidGlassState, androidx.compose.ui.graphics.Shape, com.wexpa.liquidglass.GlassPoseRender, com.wexpa.liquidglass.GlassBody, com.wexpa.liquidglass.GlassStyle, com.wexpa.liquidglass.GlassFuse, boolean, boolean, com.wexpa.liquidglass.GlassMaterialDrawingState, com.wexpa.liquidglass.LiquidGlassState, com.wexpa.liquidglass.GlassPullDeformation, boolean, float, com.wexpa.liquidglass.GlassPress, com.wexpa.liquidglass.GlassInteraction, com.wexpa.liquidglass.GlassPathField, float, com.wexpa.liquidglass.GlassLight, com.wexpa.liquidglass.GlassEffectCache, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, boolean, 
+12-19 07:14:00.115  4159  4164 I art     : Compiler allocated 35MB to compile kotlin.Unit com.wexpa.liquidglass.LiquidGlassKt.liquidGlassCore$lambda$0$31$0(boolean, float, float, com.wexpa.liquidglass.LiquidGlassState, androidx.compose.ui.graphics.Shape, com.wexpa.liquidglass.GlassPoseRender, com.wexpa.liquidglass.GlassBody, com.wexpa.liquidglass.GlassStyle, com.wexpa.liquidglass.GlassFuse, boolean, boolean, com.wexpa.liquidglass.GlassMaterialDrawingState, com.wexpa.liquidglass.LiquidGlassState, com.wexpa.liquidglass.GlassPullDeformation, boolean, float, com.wexpa.liquidglass.GlassPress, com.wexpa.liquidglass.GlassInteraction, com.wexpa.liquidglass.GlassPathField, float, com.wexpa.liquidglass.GlassLight, com.wexpa.liquidglass.GlassEffectCache, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, androidx.compose.ui.graphics.layer.GraphicsLayer, boolean, and
+12-19 07:14:00.123  2369  3667 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-19 07:14:00.123  2369  3667 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-19 07:14:00.130  2369  3667 I ChmraDebugLogger: [52] null
+12-19 07:14:00.153  2369  3667 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43200] seconds from now (1797664440153)
+12-19 07:14:00.160  2369  2662 W art     : Long monitor contention with owner [com.google.android.gms.chimera.GmsIntentOperationService$ChimeraService-Executor] processing qlx for action com.google.android.chimera.container.REQUESTED_FEATURES_CHANGED (3667) at void java.lang.Thread.sleep!(java.lang.Object, long, int)(Thread.java:-2) waiters=0 in boolean qmo.a(int, qmh, java.util.List, qmn) for 23.754s
+12-19 07:14:00.160  2369  2662 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-19 07:14:00.190  2369  2662 I ChmraDebugLogger: [52] null
+12-19 07:14:00.191  2369  2662 W ChimeraConfigService: Retry attempt was throttled.
+12-19 07:14:00.203  2369  2662 I ChimeraConfigService: Scheduling checkin every 43200 seconds, with flex of 1800 seconds
+12-19 07:14:00.211  4794  4794 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:00.216  4794  4794 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:00.254  4794  4794 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:00.261  4794  4794 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:00.305  4794  4794 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:00.305  4794  4794 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:00.306  4794  4794 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:00.315  4794  4794 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:00.326  2369  4409 I TelephonySpam: TelephonySpamChimeraService - Running Telephony Spam Chimera Service
+12-19 07:14:01.356  4794  4794 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:01.356  1680  3613 W WindowManager: Attempted to remove non-existing token: android.os.Binder@c4ae59a
+12-19 07:14:01.360  4794  4794 D AndroidRuntime: Shutting down VM
+12-19 07:14:02.357  2369  3667 I Vision  : Requesting optional module download of ocr.
+12-19 07:14:02.357  2369  3667 I Vision  : Exceeded maximum feature download tries for ocr
+12-19 07:14:02.357  2369  3667 W Vision  : Request of optional module download of ocr failed.
+12-19 07:14:02.357  2369  3667 I Vision  : Checking for download completion for 165024 -- ocr
+12-19 07:14:02.915  1339  2139 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:14:02.918  1339  1801 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:14:02.920  4810  4810 D         : HostConnection::get() New Host Connection established 0x764a9182d4e0, tid 4810
+12-19 07:14:03.165  4813  4813 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:03.166  4813  4813 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:03.184  4813  4813 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:03.187  4813  4813 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:03.204  4813  4813 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:03.204  4813  4813 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:03.205  4813  4813 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:03.208  4813  4813 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:03.214  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 2160860 , only wrote 2008080
+12-19 07:14:04.235  4813  4813 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:04.236  1680  2272 W WindowManager: Attempted to remove non-existing token: android.os.Binder@c26e6a8
+12-19 07:14:04.242  4813  4813 D AndroidRuntime: Shutting down VM
+12-19 07:14:04.495  4826  4826 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:04.496  4826  4826 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:04.516  4826  4826 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:04.519  4826  4826 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:04.538  4826  4826 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:04.538  4826  4826 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:04.539  4826  4826 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:04.543  4826  4826 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:05.573  4826  4826 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-19 07:14:05.574  1680  3622 W WindowManager: Attempted to remove non-existing token: android.os.Binder@ce1c166
+12-19 07:14:05.582  4826  4826 D AndroidRuntime: Shutting down VM
+12-19 07:14:05.837  4839  4839 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:05.838  4839  4839 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:05.855  4839  4839 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:05.858  4839  4839 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:05.871  4839  4839 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:05.871  4839  4839 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:05.871  4839  4839 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:05.876  4839  4839 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:05.881  4839  4839 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=574.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=158545, downTime=158545, deviceId=0, source=0x1002 }
+12-19 07:14:05.884  4839  4839 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=574.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=158545, downTime=158545, deviceId=0, source=0x1002 }
+12-19 07:14:05.886  4839  4839 D AndroidRuntime: Shutting down VM
+12-19 07:14:05.894  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2008421 , only wrote 2008080
+12-19 07:14:06.071  4850  4850 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:06.072  4850  4850 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:06.109  4850  4850 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:06.113  4850  4850 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:06.136  4850  4850 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:06.136  4850  4850 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:06.136  4850  4850 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:06.148  4850  4850 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:07.173  2369  2664 I CastDatabase: Saving the database
+12-19 07:14:07.179  2369  2664 I SQLiteCastStore: [CastNetworkInfo] saved: 0, skipped: 0, [CastDeviceInfo]: saved 0, skipped 0, [Paired Guest Mode DeviceInfo] saved: 0, skipped: 0. [ProbedNetworks]: saved 0, skipped: 0, [ProbedSocketAddress]: saved 0, skipped: 0, [Network-Device pairs]: saved: 0
+12-19 07:14:07.181  4850  4850 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-19 07:14:07.182  1680  2512 W WindowManager: Attempted to remove non-existing token: android.os.Binder@957c554
+12-19 07:14:07.186  4850  4850 D AndroidRuntime: Shutting down VM
+12-19 07:14:08.777  1339  1801 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:14:08.779  1339  2232 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:14:08.782  4865  4865 D         : HostConnection::get() New Host Connection established 0x76501562d4e0, tid 4865
+12-19 07:14:09.095  4868  4868 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:09.096  4868  4868 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:09.114  4868  4868 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:09.117  4868  4868 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:09.121  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 2315649 , only wrote 2162880
+12-19 07:14:09.135  4868  4868 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:09.135  4868  4868 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:09.136  4868  4868 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:09.141  4868  4868 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:09.400  1680  2512 I ActivityManager: Killing 2958:com.google.process.gapps/u0a47 (adj 906): empty #17
+12-19 07:14:09.404  1680  2497 D ActivityManager: cleanUpApplicationRecord -- 2958
+12-19 07:14:10.168  4868  4868 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:10.169  1680  3613 W WindowManager: Attempted to remove non-existing token: android.os.Binder@cb88df2
+12-19 07:14:10.174  4868  4868 D AndroidRuntime: Shutting down VM
+12-19 07:14:10.424  4881  4881 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:10.425  4881  4881 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:10.440  4881  4881 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:10.442  4881  4881 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:10.459  4881  4881 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:10.459  4881  4881 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:10.460  4881  4881 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:10.465  4881  4881 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:11.488  4881  4881 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 07:14:11.488  1680  2103 W WindowManager: Attempted to remove non-existing token: android.os.Binder@815e2c0
+12-19 07:14:11.493  4881  4881 D AndroidRuntime: Shutting down VM
+12-19 07:14:11.704  4894  4894 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:11.705  4894  4894 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:11.723  4894  4894 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:11.726  4894  4894 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:11.741  4894  4894 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:11.741  4894  4894 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:11.742  4894  4894 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:11.747  4894  4894 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:11.751  4894  4894 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=136.0, y[0]=970.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=164416, downTime=164416, deviceId=0, source=0x1002 }
+12-19 07:14:11.753  4894  4894 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=136.0, y[0]=970.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=164416, downTime=164416, deviceId=0, source=0x1002 }
+12-19 07:14:11.756  4894  4894 D AndroidRuntime: Shutting down VM
+12-19 07:14:11.761  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2163049 , only wrote 2162880
+12-19 07:14:12.002  4905  4905 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:12.005  4905  4905 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:12.030  4905  4905 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:12.036  4905  4905 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:12.059  4905  4905 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:12.059  4905  4905 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:12.059  4905  4905 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:12.064  4905  4905 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:12.373  2369  4917 I Vision  : Requesting optional module download of ocr.
+12-19 07:14:12.376  2369  4917 I Vision  : Checking for download completion for 175044 -- ocr
+12-19 07:14:12.380  2369  4917 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-19 07:14:12.527  1819  2720 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:14:12.529  1819  2720 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:14:12.529  1819  2720 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:12.669  1819  2720 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:14:12.669  1819  2720 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:14:12.669  1819  2720 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:13.095  4905  4905 W AccessibilityNodeInfoDumper: Fetch time: 9ms
+12-19 07:14:13.096  1680  2497 W WindowManager: Attempted to remove non-existing token: android.os.Binder@cbd973e
+12-19 07:14:13.099  4905  4905 D AndroidRuntime: Shutting down VM
+12-19 07:14:13.215  1819  2720 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(13, com.google.android.gms) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-19 07:14:13.219  4923  4923 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:13.224  1680  2202 I ActivityManager: Start proc 4923:com.google.android.gms.ui/u0a14 for service com.google.android.gms/.chimera.UiIntentOperationService
+12-19 07:14:13.241  1819  4937 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:14:13.241  1819  4937 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:14:13.242  1819  4937 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:14:13.251  1819  4942 I aorp    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-19 07:14:13.258  4923  4923 W System  : ClassLoader referenced unknown path: /system/priv-app/PrebuiltGmsCore/lib/x86_64
+12-19 07:14:13.317  1819  4942 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:14:13.317  1819  4942 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:14:13.319  1819  4942 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:14:13.323  1819  4939 I PTCommittedOperation: Receive new configuration for com.google.android.gms.clearcut.public
+12-19 07:14:13.324  1819  4942 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-19 07:14:13.324  1819  4942 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-19 07:14:13.325  1819  4942 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-19 07:14:13.331  4923  4923 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-19 07:14:13.334  2369  4947 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-19 07:14:13.335  1680  2103 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-19 07:14:13.336  2369  4918 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-19 07:14:13.336  1680  2863 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@e531569
+12-19 07:14:13.336  2369  2554 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-19 07:14:13.340  4923  4923 W ProviderHelper: Unknown dynamite feature providerinstaller
+12-19 07:14:13.342  2369  4918 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 07:14:13.343  4923  4923 I DynamiteModule: Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-19 07:14:13.343  4923  4923 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-19 07:14:13.351  4923  4923 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-19 07:14:13.359  4923  4923 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-19 07:14:13.361  4923  4923 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-19 07:14:13.367  4923  4923 I Safeboot: Checking safeboot...
+12-19 07:14:13.368  4923  4923 I Safeboot: Not entering safeboot; wrong process.
+12-19 07:14:13.402  4923  4923 I bezb    : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-19 07:14:13.925  4159  4171 I art     : Starting a blocking GC Explicit
+12-19 07:14:13.936  4159  4171 I art     : Explicit concurrent mark sweep GC freed 50773(1282KB) AllocSpace objects, 0(0B) LOS objects, 33% free, 7MB/11MB, paused 1.296ms total 10.067ms
+12-19 07:14:14.119  4975  4975 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:14.120  4975  4975 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:14.138  4975  4975 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:14.141  4975  4975 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:14.158  4975  4975 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:14.158  4975  4975 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:14.158  4975  4975 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:14.161  4975  4975 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:14.973  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 2469292 , only wrote 2316960
+12-19 07:14:15.191  4975  4975 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:15.192  1680  3627 W WindowManager: Attempted to remove non-existing token: android.os.Binder@75deac6
+12-19 07:14:15.198  4975  4975 D AndroidRuntime: Shutting down VM
+12-19 07:14:15.463  4988  4988 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:15.464  4988  4988 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:15.484  4988  4988 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:15.488  4988  4988 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:15.510  4988  4988 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:15.510  4988  4988 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:15.511  4988  4988 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:15.517  4988  4988 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:15.522  4988  4988 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=877.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=168186, downTime=168186, deviceId=0, source=0x1002 }
+12-19 07:14:15.527  4988  4988 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=877.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=168186, downTime=168186, deviceId=0, source=0x1002 }
+12-19 07:14:15.534  4988  4988 D AndroidRuntime: Shutting down VM
+12-19 07:14:15.538  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2317148 , only wrote 2316960
+12-19 07:14:15.806  4999  4999 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:15.808  4999  4999 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:15.838  4999  4999 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:15.848  4999  4999 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:15.885  4999  4999 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:15.885  4999  4999 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:15.885  4999  4999 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:15.890  4999  4999 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:16.924  4999  4999 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:16.924  1680  2512 W WindowManager: Attempted to remove non-existing token: android.os.Binder@fbded52
+12-19 07:14:16.928  4999  4999 D AndroidRuntime: Shutting down VM
+12-19 07:14:18.612  1339  1801 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:14:18.614  1339  2232 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:14:18.618  5015  5015 D         : HostConnection::get() New Host Connection established 0x7daa3f82d4e0, tid 5015
+12-19 07:14:18.634  1819  2630 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:14:18.635  1819  2630 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:14:18.635  1819  2630 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:18.756  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 2623677 , only wrote 2471040
+12-19 07:14:18.834  1819  2630 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:14:18.834  1819  2630 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:14:18.834  1819  2630 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:19.328  5018  5018 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:19.329  5018  5018 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:19.369  5018  5018 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:19.372  5018  5018 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:19.416  5018  5018 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:19.416  5018  5018 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:19.417  5018  5018 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:19.422  5018  5018 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:19.479  1819  2630 I aopq    : Scheduling adaptive one off task with window [14400, 604800] in seconds [CONTEXT service_id=51 ]
+12-19 07:14:20.549  5018  5018 W AccessibilityNodeInfoDumper: Fetch time: 15ms
+12-19 07:14:20.549  1680  2103 W WindowManager: Attempted to remove non-existing token: android.os.Binder@41dd4aa
+12-19 07:14:20.555  5018  5018 D AndroidRuntime: Shutting down VM
+12-19 07:14:20.916  5031  5031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:20.917  5031  5031 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:20.942  5031  5031 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:20.945  5031  5031 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:20.968  5031  5031 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:20.969  5031  5031 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:20.969  5031  5031 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:20.981  5031  5031 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:22.031  5031  5031 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:22.031  1680  2512 W WindowManager: Attempted to remove non-existing token: android.os.Binder@d9a9438
+12-19 07:14:22.040  5031  5031 D AndroidRuntime: Shutting down VM
+12-19 07:14:22.444  3980  5046 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x14 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService (has extras) } isPeriodic:false
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:14:22.455  3980  5046 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:14:22.456  3980  5046 E ProviderInstaller: Failed to install provider: null
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: Google play services not available
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: fux
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-19 07:14:22.456  3980  5046 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-19 07:14:22.459  3980  5046 W MS_WakeLockHelper: Call to release wakelock: register_service_start_wakelock, but not held.
+12-19 07:14:22.465  2369  5047 I Vision  : Requesting optional module download of ocr.
+12-19 07:14:22.465  2369  5047 I Vision  : Checking for download completion for 185132 -- ocr
+12-19 07:14:22.670  5044  5044 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:22.672  5044  5044 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:22.717  5044  5044 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:22.734  5044  5044 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:22.756  5044  5044 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:22.756  5044  5044 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:22.757  5044  5044 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:22.761  5044  5044 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:22.766  5044  5044 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=175430, downTime=175430, deviceId=0, source=0x1002 }
+12-19 07:14:22.768  5044  5044 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=175430, downTime=175430, deviceId=0, source=0x1002 }
+12-19 07:14:22.772  5044  5044 D AndroidRuntime: Shutting down VM
+12-19 07:14:22.779  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2471339 , only wrote 2471040
+12-19 07:14:22.789  4159  4164 I art     : Do full code cache collection, code=898KB, data=1000KB
+12-19 07:14:22.790  4159  4164 I art     : After code cache collection, code=879KB, data=932KB
+12-19 07:14:23.112  5057  5057 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:23.114  5057  5057 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:23.195  5057  5057 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:23.198  5057  5057 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:23.228  5057  5057 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:23.228  5057  5057 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:23.229  5057  5057 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:23.243  5057  5057 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:24.290  5057  5057 W AccessibilityNodeInfoDumper: Fetch time: 12ms
+12-19 07:14:24.290  1680  3626 W WindowManager: Attempted to remove non-existing token: android.os.Binder@9801377
+12-19 07:14:24.296  5057  5057 D AndroidRuntime: Shutting down VM
+12-19 07:14:25.840  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2617993 , only wrote 2617920
+12-19 07:14:25.840  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2617925 , only wrote 2617920
+12-19 07:14:26.067  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 2638546 , only wrote 2628720
+12-19 07:14:27.004  1339  1801 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:14:27.006  1339  1357 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:14:27.008  5072  5072 D         : HostConnection::get() New Host Connection established 0x7ab083a2d4e0, tid 5072
+12-19 07:14:27.419  5075  5075 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:27.420  5075  5075 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:27.438  5075  5075 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:27.441  5075  5075 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:27.472  5075  5075 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:27.472  5075  5075 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:27.472  5075  5075 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:27.477  5075  5075 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:28.527  5075  5075 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:28.527  1680  2103 W WindowManager: Attempted to remove non-existing token: android.os.Binder@467a84d
+12-19 07:14:28.533  5075  5075 D AndroidRuntime: Shutting down VM
+12-19 07:14:28.874  5088  5088 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:28.875  5088  5088 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:28.894  5088  5088 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:28.898  5088  5088 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:28.916  5088  5088 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:28.916  5088  5088 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:28.916  5088  5088 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:28.921  5088  5088 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:29.946  5088  5088 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 07:14:29.946  1680  2272 W WindowManager: Attempted to remove non-existing token: android.os.Binder@8587013
+12-19 07:14:29.950  5088  5088 D AndroidRuntime: Shutting down VM
+12-19 07:14:30.300  5102  5102 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:30.301  5102  5102 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:30.323  5102  5102 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:30.326  5102  5102 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:30.343  5102  5102 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:30.343  5102  5102 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:30.343  5102  5102 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:30.347  5102  5102 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:30.351  5102  5102 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=877.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183016, downTime=183016, deviceId=0, source=0x1002 }
+12-19 07:14:30.357  5102  5102 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=877.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183016, downTime=183016, deviceId=0, source=0x1002 }
+12-19 07:14:30.361  5102  5102 D AndroidRuntime: Shutting down VM
+12-19 07:14:30.369  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2628929 , only wrote 2628720
+12-19 07:14:30.638  5113  5113 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:30.639  5113  5113 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:30.675  5113  5113 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:30.684  5113  5113 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:30.726  5113  5113 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:30.726  5113  5113 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:30.726  5113  5113 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:30.735  5113  5113 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:31.790  4159  4164 I art     : Do partial code cache collection, code=880KB, data=937KB
+12-19 07:14:31.790  4159  4164 I art     : After code cache collection, code=880KB, data=937KB
+12-19 07:14:31.790  4159  4164 I art     : Increasing code cache capacity to 3MB
+12-19 07:14:31.815  5113  5113 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-19 07:14:31.816  1680  2512 W WindowManager: Attempted to remove non-existing token: android.os.Binder@5937c49
+12-19 07:14:31.823  5113  5113 D AndroidRuntime: Shutting down VM
+12-19 07:14:32.519  2369  5126 I Vision  : Requesting optional module download of ocr.
+12-19 07:14:32.520  2369  5126 I Vision  : Checking for download completion for 195187 -- ocr
+12-19 07:14:32.819  5127  5127 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:32.822  5127  5127 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:32.899  5127  5127 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:32.908  5127  5127 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:32.937  5127  5127 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:32.937  5127  5127 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:32.938  5127  5127 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:32.941  5127  5127 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:33.135  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2761498 , only wrote 2761200
+12-19 07:14:33.135  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2761204 , only wrote 2761200
+12-19 07:14:33.151  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2761964 , only wrote 2761920
+12-19 07:14:33.586  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 2802454 , only wrote 2782800
+12-19 07:14:34.002  5127  5127 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:34.003  1680  1790 W WindowManager: Attempted to remove non-existing token: android.os.Binder@78e9405
+12-19 07:14:34.008  5127  5127 D AndroidRuntime: Shutting down VM
+12-19 07:14:34.361  5140  5140 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:34.362  5140  5140 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:34.381  5140  5140 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:34.386  5140  5140 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:34.407  5140  5140 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:34.407  5140  5140 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:34.407  5140  5140 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:34.413  5140  5140 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:34.418  5140  5140 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=187082, downTime=187082, deviceId=0, source=0x1002 }
+12-19 07:14:34.420  5140  5140 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=187082, downTime=187082, deviceId=0, source=0x1002 }
+12-19 07:14:34.422  5140  5140 D AndroidRuntime: Shutting down VM
+12-19 07:14:34.430  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2783062 , only wrote 2782800
+12-19 07:14:34.664  5151  5151 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:34.666  5151  5151 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:34.717  5151  5151 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:34.726  5151  5151 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:34.761  5151  5151 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:34.761  5151  5151 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:34.761  5151  5151 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:34.815  5151  5151 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:35.182  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2818888 , only wrote 2818080
+12-19 07:14:35.182  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2818085 , only wrote 2818080
+12-19 07:14:35.198  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2818850 , only wrote 2818800
+12-19 07:14:35.841  5151  5151 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-19 07:14:35.843  1680  2005 W WindowManager: Attempted to remove non-existing token: android.os.Binder@78bce8b
+12-19 07:14:35.848  5151  5151 D AndroidRuntime: Shutting down VM
+12-19 07:14:37.422  5164  5164 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:37.423  5164  5164 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:37.449  5164  5164 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:37.455  5164  5164 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:37.485  5164  5164 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:37.485  5164  5164 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:37.485  5164  5164 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:37.510  5164  5164 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:37.614  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 3049792 , only wrote 2934720
+12-19 07:14:38.551  5164  5164 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:38.551  1680  3626 W WindowManager: Attempted to remove non-existing token: android.os.Binder@696b81
+12-19 07:14:38.558  5164  5164 D AndroidRuntime: Shutting down VM
+12-19 07:14:39.110  5177  5177 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:39.111  5177  5177 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:39.157  5177  5177 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:39.160  5177  5177 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:39.205  5177  5177 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:39.205  5177  5177 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:39.206  5177  5177 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:39.210  5177  5177 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:39.214  5177  5177 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=877.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=191879, downTime=191879, deviceId=0, source=0x1002 }
+12-19 07:14:39.218  5177  5177 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=877.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=191879, downTime=191879, deviceId=0, source=0x1002 }
+12-19 07:14:39.224  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 2934875 , only wrote 2934720
+12-19 07:14:39.227  5177  5177 D AndroidRuntime: Shutting down VM
+12-19 07:14:39.512  5188  5188 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:39.513  5188  5188 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:39.538  5188  5188 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:39.540  5188  5188 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:39.588  5188  5188 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:39.588  5188  5188 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:39.588  5188  5188 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:39.592  5188  5188 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:40.640  5188  5188 W AccessibilityNodeInfoDumper: Fetch time: 9ms
+12-19 07:14:40.641  1680  1691 W WindowManager: Attempted to remove non-existing token: android.os.Binder@366c867
+12-19 07:14:40.668  5188  5188 D AndroidRuntime: Shutting down VM
+12-19 07:14:41.360  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3037243 , only wrote 3036960
+12-19 07:14:41.991  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3067245 , only wrote 3064320
+12-19 07:14:41.991  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3064324 , only wrote 3064320
+12-19 07:14:42.008  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3065128 , only wrote 3065040
+12-19 07:14:42.273  5201  5201 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:42.274  5201  5201 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:42.312  5201  5201 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:42.318  5201  5201 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:42.423  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3084981 , only wrote 3084480
+12-19 07:14:42.423  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 3084497 , only wrote 3084480
+12-19 07:14:42.446  5201  5201 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:42.446  5201  5201 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:42.448  5201  5201 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:42.488  5201  5201 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:42.521  1680  1694 I ActivityManager: Killing 3759:com.google.android.apps.messaging/u0a63 (adj 906): empty #17
+12-19 07:14:42.682  2369  5212 I Vision  : Requesting optional module download of ocr.
+12-19 07:14:42.683  2369  5212 I Vision  : Checking for download completion for 205350 -- ocr
+12-19 07:14:42.791  1872  1891 I art     : Background partial concurrent mark sweep GC freed 22507(1520KB) AllocSpace objects, 9(4MB) LOS objects, 32% free, 8MB/12MB, paused 3.515ms total 221.105ms
+12-19 07:14:42.820  1680  2862 D ActivityManager: cleanUpApplicationRecord -- 3759
+12-19 07:14:43.683  5201  5201 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-19 07:14:43.684  1680  2863 W WindowManager: Attempted to remove non-existing token: android.os.Binder@cc03ebd
+12-19 07:14:43.687  5201  5201 D AndroidRuntime: Shutting down VM
+12-19 07:14:43.817  1819  2618 W GLSUser : [AppCertManager] Failed to get security token.
+12-19 07:14:43.817  1819  2618 W GLSUser : java.io.IOException: Invalid scope
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:43.817  1819  2618 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-19 07:14:43.821  1819  2618 I Auth    : [ReflectiveChannelBinder] Successfully bound channel!
+12-19 07:14:43.909  1819  2618 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:14:43.909  1819  2618 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:14:43.909  1819  2618 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:44.217  1819  2618 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 07:14:44.219  1819  2618 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-19 07:14:44.219  1819  2618 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:44.449  1819  2618 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-19 07:14:44.449  1819  2618 W GLSUser : java.io.IOException: Invalid device key response.
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-19 07:14:44.449  1819  2618 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-19 07:14:44.684  5220  5220 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:44.685  5220  5220 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:44.731  5220  5220 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:44.741  5220  5220 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:44.770  5220  5220 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:44.770  5220  5220 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:44.771  5220  5220 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:44.774  5220  5220 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:44.780  5220  5220 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197442, downTime=197442, deviceId=0, source=0x1002 }
+12-19 07:14:44.782  5220  5220 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1107.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197442, downTime=197442, deviceId=0, source=0x1002 }
+12-19 07:14:44.786  5220  5220 D AndroidRuntime: Shutting down VM
+12-19 07:14:44.792  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3084555 , only wrote 3084480
+12-19 07:14:44.976  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3093328 , only wrote 3090240
+12-19 07:14:45.011  1425  1451 D AudioFlinger: mixer(0xf5d03380) throttle end: throttle time(12)
+12-19 07:14:45.164  5231  5231 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:45.165  5231  5231 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:45.210  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3101468 , only wrote 3099600
+12-19 07:14:45.323  5231  5231 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:45.327  5231  5231 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:45.391  5231  5231 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:45.391  5231  5231 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:45.392  5231  5231 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:45.420  5231  5231 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:45.858  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3130706 , only wrote 3129840
+12-19 07:14:45.858  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3129847 , only wrote 3129840
+12-19 07:14:45.881  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3130914 , only wrote 3130560
+12-19 07:14:46.011  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3136826 , only wrote 3136320
+12-19 07:14:46.046  1425  1450 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 720 frames
+12-19 07:14:46.059  1425  1450 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 720 frames
+12-19 07:14:46.421  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3155987 , only wrote 3155040
+12-19 07:14:46.421  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3155047 , only wrote 3155040
+12-19 07:14:46.436  1425  1450 W audio_hw_generic: Not supplying enough data to HAL, expected position 3155767 , only wrote 3155760
+12-19 07:14:46.472  1425  1450 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 720 frames
+12-19 07:14:46.525  5231  5231 W AccessibilityNodeInfoDumper: Fetch time: 30ms
+12-19 07:14:46.525  1680  1790 W WindowManager: Attempted to remove non-existing token: android.os.Binder@150d329
+12-19 07:14:46.533  5231  5231 D AndroidRuntime: Shutting down VM
+12-19 07:14:46.861  1425  1450 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 720 frames
+12-19 07:14:47.866  1425  1450 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 720 frames
+12-19 07:14:47.985  4159  4172 I art     : Starting a blocking GC Explicit
+12-19 07:14:48.010  4159  4172 I art     : Explicit concurrent mark sweep GC freed 79882(2035KB) AllocSpace objects, 1(20KB) LOS objects, 33% free, 7MB/11MB, paused 870us total 23.873ms
+12-19 07:14:48.072  1425  1451 W audio_hw_generic: Not supplying enough data to HAL, expected position 3311669 , only wrote 3234240
+12-19 07:14:48.995  1339  1801 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:14:48.998  1339  1355 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:14:49.004  5249  5249 D         : HostConnection::get() New Host Connection established 0x7821cdc2d4e0, tid 5249
+12-19 07:14:50.175  5252  5252 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:50.176  5252  5252 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:50.331  5252  5252 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:50.347  5252  5252 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:50.377  5252  5252 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:50.377  5252  5252 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:50.378  5252  5252 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:50.388  5252  5252 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-19 07:14:50.394  5252  5252 D AndroidRuntime: Shutting down VM
+12-19 07:14:50.867  5262  5262 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:50.915  5262  5262 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:51.001  5262  5262 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:51.077  5262  5262 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:51.300  5262  5262 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:51.300  5262  5262 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:51.300  5262  5262 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:51.368  5262  5262 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:52.113  1680  1689 I art     : Background partial concurrent mark sweep GC freed 10963(796KB) AllocSpace objects, 15(300KB) LOS objects, 23% free, 13MB/17MB, paused 1.521ms total 572.263ms
+12-19 07:14:52.687  5262  5262 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 07:14:52.688  1680  2272 W WindowManager: Attempted to remove non-existing token: android.os.Binder@efb5c4f
+12-19 07:14:52.706  5262  5262 D AndroidRuntime: Shutting down VM
+12-19 07:14:53.358  5275  5275 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:53.359  5275  5275 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:53.381  5275  5275 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:53.409  5275  5275 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:53.439  5275  5275 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:53.440  5275  5275 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:53.457  5275  5275 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:53.466  5275  5275 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 07:14:53.473  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1920.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206135, downTime=206135, deviceId=0, source=0x1002 }
+12-19 07:14:53.476  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1920.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206135, downTime=206135, deviceId=0, source=0x1002 }
+12-19 07:14:53.493  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1820.5714, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206160, downTime=206160, deviceId=0, source=0x1002 }
+12-19 07:14:53.522  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1705.2343, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206189, downTime=206189, deviceId=0, source=0x1002 }
+12-19 07:14:53.563  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1538.1943, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206231, downTime=206231, deviceId=0, source=0x1002 }
+12-19 07:14:53.564  2369  4917 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-19 07:14:53.564  2369  4917 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-19 07:14:53.577  2369  4917 I ChmraDebugLogger: [52] null
+12-19 07:14:53.627  2369  4917 W ChimeraConfigService: Retry attempt was throttled.
+12-19 07:14:53.673  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1104.6858, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206340, downTime=206340, deviceId=0, source=0x1002 }
+12-19 07:14:53.718  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=925.71423, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206385, downTime=206385, deviceId=0, source=0x1002 }
+12-19 07:14:54.086  5275  5275 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=528.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206753, downTime=206753, deviceId=0, source=0x1002 }
+12-19 07:14:54.148  5275  5275 D AndroidRuntime: Shutting down VM
+12-19 07:14:55.306  2369  5285 I Vision  : Requesting optional module download of ocr.
+12-19 07:14:55.306  2369  5285 I Vision  : Checking for download completion for 217973 -- ocr
+12-19 07:14:55.650  5287  5287 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:55.650  5287  5287 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:55.711  5287  5287 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:55.722  5287  5287 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:55.746  5287  5287 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:55.746  5287  5287 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:55.746  5287  5287 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:55.749  5287  5287 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:56.779  5287  5287 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 07:14:56.780  1680  1692 W WindowManager: Attempted to remove non-existing token: android.os.Binder@1debe61
+12-19 07:14:56.785  5287  5287 D AndroidRuntime: Shutting down VM
+12-19 07:14:57.215  5300  5300 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 07:14:57.216  5300  5300 D AndroidRuntime: CheckJNI is OFF
+12-19 07:14:57.247  5300  5300 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-19 07:14:57.250  5300  5300 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-19 07:14:57.289  5300  5300 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-19 07:14:57.289  5300  5300 E android.os.Debug: failed to load memtrack module: -2
+12-19 07:14:57.290  5300  5300 I Radio-JNI: register_android_hardware_Radio DONE
+12-19 07:14:57.294  5300  5300 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 07:14:58.625  5300  5300 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-19 07:14:58.626  1680  2863 W WindowManager: Attempted to remove non-existing token: android.os.Binder@2208647
+12-19 07:14:58.631  5300  5300 D AndroidRuntime: Shutting down VM
+12-19 07:14:59.580  1339  1355 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-19 07:14:59.580  1339  1801 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-19 07:14:59.584  5315  5315 D         : HostConnection::get() New Host Connection established 0x704876e2d4e0, tid 5315

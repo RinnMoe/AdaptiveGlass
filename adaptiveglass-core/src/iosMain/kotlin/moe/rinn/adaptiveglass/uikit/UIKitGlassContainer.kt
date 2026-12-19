@@ -23,4 +23,3 @@ public fun createUIKitGlassContainerView(spacing: Dp): UIVisualEffectView? {
     val effect = AGGlassEffectFactory.makeContainerEffectWithSpacing(resolved.toDouble()) ?: return null
     return UIVisualEffectView(effect)
 }
-
