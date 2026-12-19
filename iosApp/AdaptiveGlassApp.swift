@@ -150,9 +150,13 @@ private func inspectContainer() -> String {
         let sizes = children.map {
             "\(Int($0.bounds.width.rounded()))x\(Int($0.bounds.height.rounded()))"
         }.joined(separator: "+")
+        let frames = children.map {
+            let frame = $0.frame
+            return "\(Int(frame.minX.rounded())),\(Int(frame.minY.rounded())),\(Int(frame.width.rounded()))x\(Int(frame.height.rounded()))"
+        }.joined(separator: "+")
         let interaction = container.isUserInteractionEnabled ? 1 : 0
         let clips = container.clipsToBounds ? 1 : 0
-        let details = "#\(containerInspectionCount) container=UIGlassContainerEffect spacing=\(Int(spacing.rounded())) children=\(children.count) sizes=\(sizes) standalone=\(standalone.count) interact=\(interaction) clips=\(clips)"
+        let details = "#\(containerInspectionCount) container=UIGlassContainerEffect spacing=\(Int(spacing.rounded())) children=\(children.count) sizes=\(sizes) frames=\(frames) standalone=\(standalone.count) interact=\(interaction) clips=\(clips)"
         probeLog.info("Container native view: \(details, privacy: .public)")
         return details
     }

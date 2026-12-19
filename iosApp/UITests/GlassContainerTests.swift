@@ -31,7 +31,7 @@ final class GlassContainerTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Backdrop scroll: 0"].exists)
 
         if native {
-            inspect(app, containing: "container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 standalone=0 interact=0 clips=1")
+            inspect(app, containing: "container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1")
         } else {
             inspect(app, containing: "container=none standalone=2 standaloneTypes=UIBlurEffect")
         }
@@ -60,14 +60,14 @@ final class GlassContainerTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Size: large"].waitForExistence(timeout: 5))
         capture("container-enlarged")
         if native {
-            inspect(app, containing: "container=UIGlassContainerEffect spacing=28 children=2 sizes=124x72+124x72 standalone=0 interact=0 clips=1")
+            inspect(app, containing: "container=UIGlassContainerEffect spacing=28 children=2 sizes=124x72+124x72 frames=16,12,124x72+146,12,124x72 standalone=0 interact=0 clips=1")
         } else {
             inspect(app, containing: "container=none standalone=2 standaloneTypes=UIBlurEffect")
         }
         app.buttons["Shrink"].tap()
         XCTAssertTrue(app.staticTexts["Size: compact"].waitForExistence(timeout: 5))
         if native {
-            inspect(app, containing: "children=2 sizes=96x60+96x60 standalone=0 interact=0 clips=1")
+            inspect(app, containing: "children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1")
         }
 
         app.buttons["Slide backdrop"].tap()
@@ -99,6 +99,9 @@ final class GlassContainerTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Rendering: GlassContainer"].waitForExistence(timeout: 5))
         capture("container-grouped-overlap")
         app.buttons["Adjacent"].tap()
+        if native {
+            inspect(app, containing: "container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1")
+        }
 
         app.buttons["Remove glass"].tap()
         XCTAssertTrue(app.staticTexts["Glass: removed"].waitForExistence(timeout: 5))
@@ -111,7 +114,7 @@ final class GlassContainerTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Glass: shown"].waitForExistence(timeout: 5))
         capture("container-restored")
         if native {
-            inspect(app, containing: "container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 standalone=0 interact=0 clips=1")
+            inspect(app, containing: "container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1")
         } else {
             inspect(app, containing: "container=none standalone=2 standaloneTypes=UIBlurEffect")
         }

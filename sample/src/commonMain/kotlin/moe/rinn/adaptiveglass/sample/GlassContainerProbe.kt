@@ -6,6 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -39,12 +40,14 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
@@ -149,20 +152,13 @@ public fun GlassContainerProbe(host: GlassHost, inspectNative: (() -> String)? =
                                 .semantics { contentDescription = "Container backdrop" }
                                 .clickable(role = Role.Button) { taps++ },
                         )
-                        Box(
-                            Modifier.align(Alignment.TopCenter)
-                                .fillMaxWidth()
-                                .height(if (clipped) 78.dp else stageHeight)
-                                .clipToBounds(),
-                        ) {
-                            Box(Modifier.fillMaxWidth().height(stageHeight), contentAlignment = Alignment.Center) {
-                                if (visible) {
-                                    if (standalone) {
+                        StageViewport(stageHeight, clipped) {
+                            if (visible) {
+                                if (standalone) {
+                                    ContainerItems(host, itemWidth, itemHeight, leftX, rightX, topY)
+                                } else {
+                                    GlassContainer(host, spacing = 28.dp) {
                                         ContainerItems(host, itemWidth, itemHeight, leftX, rightX, topY)
-                                    } else {
-                                        GlassContainer(host, spacing = 28.dp) {
-                                            ContainerItems(host, itemWidth, itemHeight, leftX, rightX, topY)
-                                        }
                                     }
                                 }
                             }
@@ -212,6 +208,31 @@ public fun GlassContainerProbe(host: GlassHost, inspectNative: (() -> String)? =
                 Spacer(Modifier.height(360.dp))
                 Text("Scroll marker: RIN-50 container probe", style = MaterialTheme.typography.bodySmall)
             }
+        }
+    }
+}
+
+@Composable
+private fun BoxScope.StageViewport(
+    stageHeight: Dp,
+    clipped: Boolean,
+    content: @Composable () -> Unit,
+) {
+    val stageHeightPx = with(LocalDensity.current) { stageHeight.roundToPx() }
+    Layout(
+        content = {
+            Box(Modifier.fillMaxWidth().height(stageHeight), contentAlignment = Alignment.Center) {
+                content()
+            }
+        },
+        modifier = Modifier.align(Alignment.TopCenter)
+            .fillMaxWidth()
+            .height(if (clipped) 78.dp else stageHeight)
+            .clipToBounds(),
+    ) { measurables, constraints ->
+        val placeable = measurables.first().measure(Constraints.fixed(constraints.maxWidth, stageHeightPx))
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            placeable.placeRelative(0, 0)
         }
     }
 }

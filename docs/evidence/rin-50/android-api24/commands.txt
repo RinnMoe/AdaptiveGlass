@@ -1,2 +1,2 @@
-adb -s emulator-5564 install -r androidApp\build\outputs\apk\debug\androidApp-debug.apk
-adb -s emulator-5564 shell am start -W -n moe.rinn.adaptiveglass.sample.android/.MainActivity --ez container-probe true
+adb -s emulator-5664 install -r androidApp\build\outputs\apk\debug\androidApp-debug.apk
+adb -s emulator-5664 shell am start -W -n moe.rinn.adaptiveglass.sample.android/.MainActivity --ez container-probe true

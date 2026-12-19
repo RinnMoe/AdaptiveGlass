@@ -1,15 +1,15 @@
 {
   "api": 24,
   "release": "7.0",
-  "serial": "emulator-5564",
+  "serial": "emulator-5664",
   "fingerprint": "Android/sdk_google_phone_x86_64/generic_x86_64:7.0/NYC/6696031:userdebug/dev-keys",
   "gpu": "",
   "buildType": "userdebug",
   "qemu": "1",
   "path": "AndroidVisualFallback",
   "container": "Container: fallback surfaces, no fusion",
-  "apkSha256": "92dc5a7ff10922045ae148ebe8376031bcfd78e59f0311d2e222e338bd0bde74",
-  "installedApkSha256": "92dc5a7ff10922045ae148ebe8376031bcfd78e59f0311d2e222e338bd0bde74",
+  "apkSha256": "48553a6b2e1a47d253b23eee492b4963649a92d3943d60bc2b3c2537ddf0afb8",
+  "installedApkSha256": "48553a6b2e1a47d253b23eee492b4963649a92d3943d60bc2b3c2537ddf0afb8",
   "stageBoundsPx": [
     32,
     297,
@@ -46,7 +46,8 @@
     "clipBelowViewportMae": 18.48,
     "restoredGlassMae": 0.0,
     "separatedInsideMae": 0.0,
-    "enlargedNewAreaMae": 32.817
+    "enlargedNewAreaMae": 117.861,
+    "groupedVsStandaloneOverlapMae": 0.0
   },
-  "pid": "4159"
+  "pid": "3385"
 }

@@ -1,0 +1,7 @@
+artifact: ios-device-arm64 (workflow run 50459290399, head a77986c4acdb98c855f5e89c8826e7f29b83a72f)
+artifact sha256: 699394b632ec1397b7fe3dc565b4e51d76ceced75e3d7f244f2e3910ca49c80d
+tool: llvm-nm (Android NDK 28.2.13676358)
+--- AdaptiveGlass ---
+--- AdaptiveGlass.debug.dylib ---
+                 (undefined) weak external _OBJC_CLASS_$_UIGlassContainerEffect (from UIKit)
+                 (undefined) weak external _OBJC_CLASS_$_UIGlassEffect (from UIKit)

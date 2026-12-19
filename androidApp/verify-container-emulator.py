@@ -172,9 +172,13 @@ def enlarged_new_area(stage_bounds, density: float):
     box_left = left + ((right - left) - box_width) / 2.0
     box_top = top + ((bottom - top) - box_height) / 2.0
     return (
-        round(box_left + 122 * scale), round(box_top + 20 * scale),
-        round(box_left + 138 * scale), round(box_top + 76 * scale),
+        round(box_left + 42 * scale), round(box_top + 13 * scale),
+        round(box_left + 108 * scale), round(box_top + 17 * scale),
     )
+
+
+def union_rect(first, second):
+    return min(first[0], second[0]), min(first[1], second[1]), max(first[2], second[2]), max(first[3], second[3])
 
 
 def parse_bounds(node):
@@ -401,6 +405,7 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
 
     first, second = glass_rects(stage_bounds, density_px, "Adjacent", False)
     separated_first, separated_second = glass_rects(stage_bounds, density_px, "Separated", False)
+    overlap_first, overlap_second = glass_rects(stage_bounds, density_px, "Overlap", False)
     phase_a = decode_png(evidence / "phase-a.png")
     phase_b = decode_png(evidence / "phase-b.png")
     slid = decode_png(evidence / "backdrop-slid.png")
@@ -408,6 +413,8 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
     separated = decode_png(evidence / "separated.png")
     enlarged = decode_png(evidence / "enlarged.png")
     clipped = decode_png(evidence / "clipped.png")
+    standalone_overlap = decode_png(evidence / "standalone-overlap.png")
+    grouped_overlap = decode_png(evidence / "grouped-overlap.png")
     removed = decode_png(evidence / "removed.png")
     restored = decode_png(evidence / "restored.png")
 
@@ -427,6 +434,9 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
         "restoredGlassMae": region_mae(phase_b, restored, inside),
         "separatedInsideMae": region_mae(phase_b, separated, inset_rect(separated_first, round(12 * scale))),
         "enlargedNewAreaMae": region_mae(phase_b, enlarged, enlarged_new_area(stage_bounds, density_px)),
+        "groupedVsStandaloneOverlapMae": region_mae(
+            grouped_overlap, standalone_overlap, union_rect(overlap_first, overlap_second)
+        ),
     }
     if api >= 33:
         if metrics["phaseInsideMae"] < 2.0:
@@ -437,8 +447,10 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
             raise AssertionError(f"AGSL adjacent neck did not differ from raw backdrop: {metrics}")
         if metrics["fusionNeckVsSeparatedMae"] < 2.0:
             raise AssertionError(f"AGSL neck did not change between adjacent and separated layouts: {metrics}")
-        if metrics["clipBelowViewportMae"] < 2.0:
-            raise AssertionError(f"AGSL container was not clipped at the ancestor edge: {metrics}")
+        if metrics["clipBelowViewportMae"] > 1.0:
+            raise AssertionError(f"AGSL container unexpectedly followed an ancestor Compose clip: {metrics}")
+        if metrics["groupedVsStandaloneOverlapMae"] < 1.0:
+            raise AssertionError(f"Grouped overlap was indistinguishable from standalone overlays: {metrics}")
     else:
         # The upstream fallback is mostly opaque (it retains a small translucent base), so a
         # few percent of the phase change can leak through. Native AGSL measured ~45 here.
@@ -452,6 +464,12 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
             raise AssertionError(f"Fallback gap changed between adjacent and separated layouts: {metrics}")
         if metrics["restoredGlassMae"] > 1.5:
             raise AssertionError(f"Restored fallback did not match its prior appearance: {metrics}")
+        if metrics["clipBelowViewportMae"] < 2.0:
+            raise AssertionError(f"Compose fallback was not clipped at the ancestor edge: {metrics}")
+        if metrics["groupedVsStandaloneOverlapMae"] > 1.0:
+            raise AssertionError(f"Fallback grouped overlap differed from standalone overlays: {metrics}")
+    if metrics["restoredGlassMae"] > 1.5:
+        raise AssertionError(f"Restored glass did not match its prior appearance: {metrics}")
     if metrics["enlargedNewAreaMae"] < 2.0:
         raise AssertionError(f"Enlarged member did not paint the new area: {metrics}")
     if metrics["phaseOutsideMae"] < 5.0:
