@@ -1,0 +1,119 @@
+{
+  "api": 35,
+  "serial": "emulator-5556",
+  "avdName": "rin49-api35",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+  "hardwareEgl": "emulation",
+  "density": 2.625,
+  "apkSha256": "3f8e4430bc3c9d9f4ab586352381f4faeb0ccca405c7b2e9a141bee4f304db64",
+  "installedApkSha256": "3f8e4430bc3c9d9f4ab586352381f4faeb0ccca405c7b2e9a141bee4f304db64",
+  "installedApkPath": "/data/app/~~9oxc2vlil2OY7_A_LHhH3g==/moe.rinn.adaptiveglass.sample.android-aH3bjeB4serD5E7fq3n1vw==/base.apk",
+  "installedApkReadbackMethod": "adb-pull",
+  "expectedMaterial": "AndroidAgsl",
+  "platformState": "AndroidAgsl",
+  "host": "AndroidBackdrop",
+  "rects": {
+    "toolbar": [
+      0,
+      0,
+      1080,
+      296
+    ],
+    "fab": [
+      870,
+      2127,
+      1017,
+      2274
+    ]
+  },
+  "checks": {
+    "coldVisible": {
+      "passed": true,
+      "msAfterLaunchWait": 13534.1
+    },
+    "layout": {
+      "density": 2.625,
+      "toolbarPx": [
+        0,
+        0,
+        1080,
+        296
+      ],
+      "topInsetPx": 128.0,
+      "titleWidthPx": 362,
+      "actionsPx": {
+        "Back to projects": [
+          12,
+          150,
+          138,
+          276
+        ],
+        "Filter projects": [
+          818,
+          150,
+          944,
+          276
+        ],
+        "Create project": [
+          944,
+          150,
+          1070,
+          276
+        ]
+      },
+      "fabPx": [
+        870,
+        2127,
+        1017,
+        2274
+      ],
+      "minActionPx": 126.0,
+      "minFabPx": 147.0
+    },
+    "pixels": {
+      "toolbarMeanAbsDiffVsUncovered": 66.62,
+      "fabMeanAbsDiffVsUncovered": 54.184
+    },
+    "recreation": {
+      "passed": true
+    },
+    "largeFont": {
+      "passed": true,
+      "titlePx": [
+        148,
+        166,
+        592,
+        257
+      ],
+      "fontScale": 1.5
+    },
+    "agslTrace": {
+      "traceBytes": 83977403,
+      "magicOk": true,
+      "hits": {
+        "createGlassRenderEffect": 1,
+        "RuntimeShader": 1,
+        "GlassShaderKt": 0
+      }
+    }
+  },
+  "gfxinfo": {
+    "totalFrames": 4,
+    "jankyFrames": 4,
+    "p95Ms": 4950
+  },
+  "failures": [],
+  "passed": true,
+  "screenshots": {
+    "dark.png": "590860200b2cbb4a7cbc9c0136b5410e5ab4675d9b957b2b7474efc4f509805b",
+    "disabled.png": "ea9431ea89b246099464a6d3ef4b48fd6a72b6da89fdcbf3a165423d6c19eb70",
+    "font-large.png": "e53bc6fc31ddd8f313db09772198f1a8fbb7f10887aaf91f0ae9b6f729812fbc",
+    "initial-visible.png": "21f2d0349217f100053f1fe4accede3df1400fa51b63e3967d59bf43624a0751",
+    "light-enabled.png": "21f2d0349217f100053f1fe4accede3df1400fa51b63e3967d59bf43624a0751",
+    "narrow-long.png": "dad89ddfa1fb62ff8e944540f3cd8469617dfff29cfe09bd54166de41aa88b39",
+    "narrow.png": "a755d6827fadce2bcd55a5523fc9a900e752228195c2dabbcb0f161e2466a17a",
+    "recreated.png": "a8029a05f7c255132e232ae2979878a5aa387e5f01a4eacc0fbc42b2a5af0e1f",
+    "removed.png": "09f50251c5295818c12cdc2b6007828beb15dfeb2fd8065c02b10ce60cc24e4b",
+    "restored.png": "1df4c9c14f4e2050d3da801b505b11785cb0d9a7fa215ba6a86b056949ad603f"
+  }
+}

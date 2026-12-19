@@ -70,6 +70,21 @@ host-polled cold-start/recreate/re-entry panel visibility intervals (not VSYNC o
 GPU presentation timing), `gfxinfo framestats`, and ART `RuntimeShader` tracing;
 host unit tests for both scripts live in `androidApp/test_verify_*.py`.
 Select **Try glass controls** in the Android or iOS probe to exercise the two published controls.
+Launch `MainActivity` with `--ez toolbar-fab-probe true` to open the independent
+`GlassToolbar` / `GlassFloatingActionButton` probe. On a dedicated booted AVD
+run:
+
+```sh
+python androidApp/verify-toolbar-fab-emulator.py --serial emulator-5556 \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk --evidence ../evidence/rin49-api35
+python3 -m unittest discover -s androidApp -p 'test_verify_*.py' -v
+```
+
+The probe script is fail-closed and records screenshots, UI dumps, callback and
+enabled-state checks, narrow/long-title and large-font checks, removal and
+activity-recreation cleanup, and an ART trace containing upstream RuntimeShader
+creation on API 33+. Only run it against an explicitly selected dedicated
+emulator; it changes the emulator's temporary font scale and restores it.
 
 ## iOS
 
@@ -91,7 +106,9 @@ records emulator coverage on API 24, 32 and 35, upstream shader/fallback
 behavior and the limits of emulator evidence.
 
 The Apple jobs build the arm64 Simulator and device apps, run Simulator UI
-tests (including `--showcase` via `ShowcaseTests` on both iOS 26.4 and iOS 17.5),
+tests (including `--showcase` via `ShowcaseTests` and
+`--toolbar-fab-probe` via `ToolbarFabTests` on iOS 26.4; the legacy 17.5 runtime
+runs `ToolbarFabTests.testToolbarFab`),
 and collect screenshots, logs, and the unsigned device build. The Simulator
 script defaults to `17.5` in CI when `LEGACY_RUNTIME` is unset, or can be run
 with `LEGACY_RUNTIME=17.5`, `18.5`, or `none`. An explicitly requested runtime

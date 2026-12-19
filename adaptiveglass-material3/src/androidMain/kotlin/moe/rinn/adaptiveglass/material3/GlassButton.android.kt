@@ -37,7 +37,7 @@ internal actual fun PlatformGlassButton(
             modifier = modifier.semantics { this.contentDescription = contentDescription },
             enabled = enabled,
         ) {
-            ButtonIcon(requireNotNull(icon))
+            GlassGlyph(requireNotNull(icon))
         }
     } else {
         val colors = MaterialTheme.colorScheme
@@ -54,7 +54,7 @@ internal actual fun PlatformGlassButton(
             contentColor = colors.onPrimary,
         ) {
             if (icon != null) {
-                ButtonIcon(icon)
+                GlassGlyph(icon)
                 Spacer(Modifier.width(8.dp))
             }
             Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -64,7 +64,7 @@ internal actual fun PlatformGlassButton(
 
 @ExperimentalAdaptiveGlassApi
 @Composable
-private fun ButtonIcon(icon: GlassIcon) {
+internal fun GlassGlyph(icon: GlassIcon) {
     val color = LocalContentColor.current
     Canvas(Modifier.size(20.dp)) {
         when (icon) {
@@ -85,6 +85,14 @@ private fun ButtonIcon(icon: GlassIcon) {
                     close()
                 }
                 drawPath(drop, color)
+            }
+            GlassIcon.Back -> {
+                val stroke = 2.dp.toPx()
+                val tip = Offset(4.dp.toPx(), center.y)
+                val tail = Offset(size.width - 4.dp.toPx(), center.y)
+                drawLine(color, tail, tip, stroke, StrokeCap.Round)
+                drawLine(color, tip, Offset(size.width * 0.48f, size.height * 0.28f), stroke, StrokeCap.Round)
+                drawLine(color, tip, Offset(size.width * 0.48f, size.height * 0.72f), stroke, StrokeCap.Round)
             }
         }
     }

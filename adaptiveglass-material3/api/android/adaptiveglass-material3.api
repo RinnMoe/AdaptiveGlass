@@ -13,8 +13,13 @@ public final class moe/rinn/adaptiveglass/material3/GlassControlsBackdropKt {
 	public static final fun GlassControlsBackdrop-3J-VO9M (JZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 }
 
+public final class moe/rinn/adaptiveglass/material3/GlassFloatingActionButtonKt {
+	public static final fun GlassFloatingActionButton (Lmoe/rinn/adaptiveglass/material3/GlassIcon;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class moe/rinn/adaptiveglass/material3/GlassIcon : java/lang/Enum {
 	public static final field Add Lmoe/rinn/adaptiveglass/material3/GlassIcon;
+	public static final field Back Lmoe/rinn/adaptiveglass/material3/GlassIcon;
 	public static final field Drop Lmoe/rinn/adaptiveglass/material3/GlassIcon;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lmoe/rinn/adaptiveglass/material3/GlassIcon;
@@ -23,5 +28,17 @@ public final class moe/rinn/adaptiveglass/material3/GlassIcon : java/lang/Enum {
 
 public final class moe/rinn/adaptiveglass/material3/GlassSurfaceKt {
 	public static final fun GlassSurface (Lmoe/rinn/adaptiveglass/GlassHost;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class moe/rinn/adaptiveglass/material3/GlassToolbarAction {
+	public static final field $stable I
+	public fun <init> (Lmoe/rinn/adaptiveglass/material3/GlassIcon;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public final fun getContentDescription ()Ljava/lang/String;
+	public final fun getIcon ()Lmoe/rinn/adaptiveglass/material3/GlassIcon;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+}
+
+public final class moe/rinn/adaptiveglass/material3/GlassToolbarKt {
+	public static final fun GlassToolbar (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lmoe/rinn/adaptiveglass/material3/GlassToolbarAction;Ljava/util/List;ZLandroidx/compose/runtime/Composer;II)V
 }
 

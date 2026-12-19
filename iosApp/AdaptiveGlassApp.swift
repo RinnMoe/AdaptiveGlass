@@ -12,6 +12,7 @@ struct AdaptiveGlassApp: App {
     private let showSwiftUI: Bool
     private let showSurface: Bool
     private let showShowcase: Bool
+    private let showToolbarFab: Bool
 
     private enum Page { case counter, showcase, compose, native }
 
@@ -23,12 +24,17 @@ struct AdaptiveGlassApp: App {
         self.showSwiftUI = showSwiftUI
         showSurface = arguments.contains("--surface-probe")
         showShowcase = arguments.contains("--showcase")
+        showToolbarFab = arguments.contains("--toolbar-fab-probe")
         _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
     }
 
     var body: some Scene {
         WindowGroup {
-            if showShowcase {
+            if showToolbarFab {
+                ComposeSampleView {
+                    ToolbarFabProbeControllerKt.toolbarFabProbeViewController(inspectNative: inspectToolbarFab)
+                }
+            } else if showShowcase {
                 ComposeSampleView {
                     ShowcaseControllerKt.showcaseViewController(inspectNative: inspectShowcase)
                 }
@@ -74,6 +80,67 @@ struct AdaptiveGlassApp: App {
             }
         }
     }
+}
+
+@MainActor private var inspectedToolbar: WeakRef<UIVisualEffectView> = WeakRef()
+@MainActor private var inspectedFab: WeakRef<UIVisualEffectView> = WeakRef()
+
+@MainActor
+private func inspectToolbarFab() -> String {
+    let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        .flatMap(\.windows).filter(\.isKeyWindow)
+    var toolbarView: UIVisualEffectView?
+    var fabView: UIVisualEffectView?
+    var toolbarButtons: [UIButton] = []
+    var fabButton: UIButton?
+    var titleLabel: UILabel?
+
+    func visit(_ view: UIView) {
+        if let effectView = view as? UIVisualEffectView {
+            let buttons = effectView.contentView.subviews.compactMap { $0 as? UIButton }
+            if let label = effectView.contentView.subviews.compactMap({ $0 as? UILabel }).first {
+                toolbarView = effectView
+                titleLabel = label
+                toolbarButtons = buttons
+            } else if buttons.count == 1, buttons[0].accessibilityLabel == "Create item" {
+                fabView = effectView
+                fabButton = buttons[0]
+            }
+        }
+        view.subviews.forEach(visit)
+    }
+    windows.forEach(visit)
+
+    let mounted = [toolbarView, fabView].compactMap { $0 }.count
+    if mounted == 0 {
+        let toolbarView = inspectedToolbar.value
+        let fabView = inspectedFab.value
+        let oldFabButton = fabView?.contentView.subviews.compactMap { $0 as? UIButton }.first
+        let toolbarReleased = toolbarView == nil || toolbarView?.effect == nil
+            || !(toolbarView?.contentView.subviews.compactMap { $0 as? UIButton }.contains { !$0.allTargets.isEmpty } ?? false)
+        let fabReleased = fabView == nil || fabView?.effect == nil || (oldFabButton?.allTargets.isEmpty ?? true)
+        let summary = "mounted=0 toolbarReleased=\(toolbarReleased) fabReleased=\(fabReleased)"
+        probeLog.info("ToolbarFab native: \(summary, privacy: .public)")
+        return summary
+    }
+
+    guard let tb = toolbarView, let tbEffect = tb.effect,
+          let fab = fabView, let fabEffect = fab.effect,
+          let label = titleLabel, let title = label.text,
+          let fabControl = fabButton, toolbarButtons.count == 3, mounted == 2 else {
+        return "mounted=\(mounted) incomplete toolbar=\(toolbarView != nil) fab=\(fabView != nil) buttons=\(toolbarButtons.count)"
+    }
+    let toolbarLife = inspectedToolbar.value === tb ? "same" : "new"
+    let fabLife = inspectedFab.value === fab ? "same" : "new"
+    inspectedToolbar.value = tb
+    inspectedFab.value = fab
+    let tbType = String(describing: Swift.type(of: tbEffect))
+    let fabType = String(describing: Swift.type(of: fabEffect))
+    let appearance = tb.traitCollection.userInterfaceStyle == .dark ? "dark" : "light"
+    let clipped = label.intrinsicContentSize.width > label.bounds.width + 0.5
+    let summary = "mounted=2 toolbar=\(tbType) \(Int(tb.bounds.width.rounded()))x\(Int(tb.bounds.height.rounded())) r0 \(appearance) \(toolbarLife) buttons=3 titleClipped=\(clipped) title=\(title) fab=\(fabType) \(Int(fab.bounds.width.rounded()))x\(Int(fab.bounds.height.rounded())) r\(Int(fab.layer.cornerRadius.rounded())) \(appearance) \(fabLife) fabEnabled=\(fabControl.isEnabled)"
+    probeLog.info("ToolbarFab native: \(summary, privacy: .public)")
+    return summary
 }
 
 @MainActor private weak var inspectedSurface: UIVisualEffectView?

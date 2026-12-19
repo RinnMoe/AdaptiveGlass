@@ -24,8 +24,8 @@ documented below. Stock Material 3 remains available directly from Compose.
 - `GlassBackdrop(background, dark, content)` provides the upstream Android
   backdrop scope. Pass the app's current background and theme mode. On iOS it
   passes through the Compose content. UIKit appearance controls native material.
-- `GlassIcon.Add` and `GlassIcon.Drop` are experimental semantic icon values.
-  Accessibility labels come from the caller.
+- `GlassIcon.Add`, `GlassIcon.Drop` and `GlassIcon.Back` are experimental
+  semantic icon values. Accessibility labels come from the caller.
 
 Host selection describes eligibility. Actual visibility and sampling depend on
 placement, backdrop layout and platform rendering. The evidence is scoped to
@@ -110,6 +110,65 @@ first-frame latency.
 iOS uses its existing UIKit
 overlay and material factory, with native button layout, semantic SF Symbols
 and system appearance. The sampled area depends on the host and placement.
+
+## Glass toolbar and floating action button
+
+The same `material3` module adds two experimental controls with semantic,
+locale-supplied strings and caller-owned actions:
+
+```kotlin
+GlassControlsBackdrop(background = MaterialTheme.colorScheme.surface, dark = dark) {
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            GlassToolbar(
+                title = "Project gallery",
+                navigation = GlassToolbarAction(GlassIcon.Back, "Back to projects", ::navigateBack),
+                actions = listOf(
+                    GlassToolbarAction(GlassIcon.Drop, "Filter projects", ::filter),
+                    GlassToolbarAction(GlassIcon.Add, "Create project", ::create),
+                ),
+                enabled = controlsEnabled,
+            )
+        }
+        GlassFloatingActionButton(
+            icon = GlassIcon.Add,
+            contentDescription = "Create item",
+            onClick = ::createItem,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp),
+            enabled = controlsEnabled,
+        )
+    }
+}
+```
+
+`GlassToolbar` reserves 64 dp of content height plus top/horizontal safe insets,
+shows one ellipsized title, an optional leading `navigation` action and trailing
+`actions`. `GlassToolbarAction(icon, contentDescription, onClick)` is the
+single action value type. `enabled` controls all actions and mutes the title.
+Landscape/narrow widths truncate only the title. Navigation destinations and
+back-stack state remain the caller's responsibility; arbitrary content slots,
+custom styling and container fusion are not part of the API.
+
+`GlassFloatingActionButton(icon, contentDescription, onClick, modifier, enabled)`
+reserves at least 56 dp, exposes one localized accessible name and dispatches
+at most one callback per activation. Disabled state is both visual and
+semantic and never dispatches `onClick`.
+
+Android uses upstream LiquidGlass 1.0.0 `TopAppBar` with
+`GlassLayout.Material` / `GlassMaterialDefaults.toolbar` and the upstream
+`FloatingActionButton` with regular glass tinted with primary at `0.86f`
+(mirroring the hardened `GlassButton` treatment). Because upstream's FAB has no
+enabled parameter, the disabled state delegates to its clickable
+`Surface(enabled = false, glass = GlassMaterialDefaults.regular)`; API 33+
+uses AGSL and API 24-32 uses the upstream visual fallback without copied
+shaders. iOS uses native `UILabel`/`UIButton` children inside
+`createUIKitGlassEffectView()`: `UIGlassEffect` on iOS 26+, system material
+blur on supported older releases. iOS title metrics/colors follow UIKit and
+its FAB is untinted system glass; its hand-laid native toolbar is currently
+left-to-right. No core public type, Swift factory or cinterop API changed.
+See [GlassToolbar and GlassFloatingActionButton](glass-toolbar-fab.md) for the
+complete layout, inset, interaction, accessibility and platform-difference
+contract.
 
 RIN-47 can independently use the capability and host APIs. Its supported
 content, placement and shape need component-specific verification.
