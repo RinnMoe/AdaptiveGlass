@@ -164,6 +164,19 @@ def below_clip_rect(stage_bounds, scale: float):
     return left + margin, top + round(82 * scale), right - margin, bottom - margin
 
 
+def enlarged_new_area(stage_bounds, density: float):
+    left, top, right, bottom = stage_bounds
+    scale = density / 160.0
+    box_width = 320 * scale
+    box_height = 96 * scale
+    box_left = left + ((right - left) - box_width) / 2.0
+    box_top = top + ((bottom - top) - box_height) / 2.0
+    return (
+        round(box_left + 122 * scale), round(box_top + 20 * scale),
+        round(box_left + 138 * scale), round(box_top + 76 * scale),
+    )
+
+
 def parse_bounds(node):
     return tuple(map(int, re.findall(r"\d+", node.attrib["bounds"])))
 
@@ -408,17 +421,12 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
         "slideInsideMae": region_mae(phase_b, slid, inside),
         "slideOutsideMae": region_mae(phase_b, slid, outside),
         "fusionNeckVsRemovedMae": region_mae(phase_b, removed, neck),
+        "fusionNeckVsSeparatedMae": region_mae(phase_b, separated, neck),
         "separatedNeckVsRemovedMae": region_mae(separated, removed, neck),
         "clipBelowViewportMae": region_mae(phase_b, clipped, below_clip),
         "restoredGlassMae": region_mae(phase_b, restored, inside),
-        "adjacentVsOverlapMae": region_mae(phase_b, overlap, inside),
         "separatedInsideMae": region_mae(phase_b, separated, inset_rect(separated_first, round(12 * scale))),
-        "enlargedCornerMae": region_mae(phase_b, enlarged, (
-            round((stage_bounds[0] + stage_bounds[2]) / 2 - 16 * scale),
-            round((stage_bounds[1] + stage_bounds[3]) / 2),
-            round((stage_bounds[0] + stage_bounds[2]) / 2 + 16 * scale),
-            round((stage_bounds[1] + stage_bounds[3]) / 2 + 16 * scale),
-        )),
+        "enlargedNewAreaMae": region_mae(phase_b, enlarged, enlarged_new_area(stage_bounds, density_px)),
     }
     if api >= 33:
         if metrics["phaseInsideMae"] < 2.0:
@@ -427,17 +435,25 @@ def verify(adb: str, serial: str, apk: Path, evidence: Path):
             raise AssertionError(f"AGSL glass did not follow slid backdrop: {metrics}")
         if metrics["fusionNeckVsRemovedMae"] < 2.0:
             raise AssertionError(f"AGSL adjacent neck did not differ from raw backdrop: {metrics}")
-        if metrics["separatedNeckVsRemovedMae"] > 1.0:
-            raise AssertionError(f"AGSL separated layout still paints the old neck region: {metrics}")
+        if metrics["fusionNeckVsSeparatedMae"] < 2.0:
+            raise AssertionError(f"AGSL neck did not change between adjacent and separated layouts: {metrics}")
         if metrics["clipBelowViewportMae"] < 2.0:
             raise AssertionError(f"AGSL container was not clipped at the ancestor edge: {metrics}")
     else:
-        if metrics["phaseInsideMae"] > 1.5:
+        # The upstream fallback is mostly opaque (it retains a small translucent base), so a
+        # few percent of the phase change can leak through. Native AGSL measured ~45 here.
+        if metrics["phaseInsideMae"] > 5.0 or metrics["phaseInsideMae"] > metrics["phaseOutsideMae"] * 0.1:
             raise AssertionError(f"Non-sampling fallback unexpectedly followed the background phase: {metrics}")
+        if metrics["slideInsideMae"] > 5.0 or metrics["slideInsideMae"] > metrics["slideOutsideMae"] * 0.1:
+            raise AssertionError(f"Fallback unexpectedly followed the slid backdrop: {metrics}")
         if metrics["fusionNeckVsRemovedMae"] > 1.0:
             raise AssertionError(f"Fallback unexpectedly fused the adjacent gap: {metrics}")
+        if metrics["fusionNeckVsSeparatedMae"] > 1.0:
+            raise AssertionError(f"Fallback gap changed between adjacent and separated layouts: {metrics}")
         if metrics["restoredGlassMae"] > 1.5:
             raise AssertionError(f"Restored fallback did not match its prior appearance: {metrics}")
+    if metrics["enlargedNewAreaMae"] < 2.0:
+        raise AssertionError(f"Enlarged member did not paint the new area: {metrics}")
     if metrics["phaseOutsideMae"] < 5.0:
         raise AssertionError(f"Backdrop phase control did not change outside the glass: {metrics}")
 

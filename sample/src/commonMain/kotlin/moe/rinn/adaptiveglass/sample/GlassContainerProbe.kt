@@ -164,10 +164,6 @@ public fun GlassContainerProbe(host: GlassHost, inspectNative: (() -> String)? =
                                             ContainerItems(host, itemWidth, itemHeight, leftX, rightX, topY)
                                         }
                                     }
-                                } else {
-                                    Box(Modifier.size(320.dp, 96.dp), contentAlignment = Alignment.Center) {
-                                        Text("Glass removed", color = Color.White)
-                                    }
                                 }
                             }
                         }
