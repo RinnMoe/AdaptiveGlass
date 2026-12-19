@@ -1,15 +1,15 @@
 {
   "api": 32,
   "release": "12",
-  "serial": "emulator-5562",
+  "serial": "emulator-5662",
   "fingerprint": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1B.240122.005/11418786:userdebug/dev-keys",
   "gpu": "emulation",
   "buildType": "userdebug",
   "qemu": "1",
   "path": "AndroidVisualFallback",
   "container": "Container: fallback surfaces, no fusion",
-  "apkSha256": "92dc5a7ff10922045ae148ebe8376031bcfd78e59f0311d2e222e338bd0bde74",
-  "installedApkSha256": "92dc5a7ff10922045ae148ebe8376031bcfd78e59f0311d2e222e338bd0bde74",
+  "apkSha256": "48553a6b2e1a47d253b23eee492b4963649a92d3943d60bc2b3c2537ddf0afb8",
+  "installedApkSha256": "48553a6b2e1a47d253b23eee492b4963649a92d3943d60bc2b3c2537ddf0afb8",
   "stageBoundsPx": [
     32,
     297,
@@ -46,7 +46,8 @@
     "clipBelowViewportMae": 18.382,
     "restoredGlassMae": 0.0,
     "separatedInsideMae": 0.0,
-    "enlargedNewAreaMae": 32.782
+    "enlargedNewAreaMae": 118.008,
+    "groupedVsStandaloneOverlapMae": 0.0
   },
-  "pid": "8732"
+  "pid": "2509"
 }

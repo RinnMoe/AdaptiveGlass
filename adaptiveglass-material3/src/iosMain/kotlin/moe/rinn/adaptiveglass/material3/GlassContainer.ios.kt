@@ -19,6 +19,7 @@ import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.ExperimentalForeignApi
 import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.GlassMaterial
+import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
 import moe.rinn.adaptiveglass.glassMaterialFor
 import moe.rinn.adaptiveglass.uikit.createUIKitGlassContainerView
 import moe.rinn.adaptiveglass.uikit.createUIKitGlassEffectView
@@ -32,7 +33,7 @@ internal data class GlassContainerMemberGeometry(
     val density: Float,
 )
 
-@OptIn(ExperimentalComposeUiApi::class, ExperimentalForeignApi::class)
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalForeignApi::class, ExperimentalAdaptiveGlassApi::class)
 @Composable
 internal actual fun PlatformGlassContainer(
     host: GlassHost,

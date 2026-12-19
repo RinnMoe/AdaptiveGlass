@@ -36,6 +36,7 @@ final enum class moe.rinn.adaptiveglass/GlassMaterial : kotlin/Enum<moe.rinn.ada
     final fun values(): kotlin/Array<moe.rinn.adaptiveglass/GlassMaterial> // moe.rinn.adaptiveglass/GlassMaterial.values|values#static(){}[0]
 }
 
+final fun moe.rinn.adaptiveglass.uikit/createUIKitGlassContainerView(androidx.compose.ui.unit/Dp): platform.UIKit/UIVisualEffectView? // moe.rinn.adaptiveglass.uikit/createUIKitGlassContainerView|createUIKitGlassContainerView(androidx.compose.ui.unit.Dp){}[0]
 final fun moe.rinn.adaptiveglass.uikit/createUIKitGlassEffectView(): platform.UIKit/UIVisualEffectView // moe.rinn.adaptiveglass.uikit/createUIKitGlassEffectView|createUIKitGlassEffectView(){}[0]
 final fun moe.rinn.adaptiveglass/GlassBackdrop(androidx.compose.ui.graphics/Color, kotlin/Boolean, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // moe.rinn.adaptiveglass/GlassBackdrop|GlassBackdrop(androidx.compose.ui.graphics.Color;kotlin.Boolean;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun moe.rinn.adaptiveglass/glassMaterialFor(moe.rinn.adaptiveglass/GlassHost): moe.rinn.adaptiveglass/GlassMaterial // moe.rinn.adaptiveglass/glassMaterialFor|glassMaterialFor(moe.rinn.adaptiveglass.GlassHost){}[0]

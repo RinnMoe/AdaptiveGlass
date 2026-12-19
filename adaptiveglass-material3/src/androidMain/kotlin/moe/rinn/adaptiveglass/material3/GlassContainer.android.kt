@@ -17,6 +17,8 @@ internal actual fun PlatformGlassContainer(
     content: @Composable () -> Unit,
 ) {
     if (glassMaterialFor(host) == GlassMaterial.AndroidAgsl) {
+        // Callers must place this below GlassBackdrop; without LiquidGlassTheme the upstream
+        // portal has no recorded source and paints no member glass.
         GlassEffectContainer(modifier = modifier, spacing = spacing) { content() }
     } else {
         // LiquidGlass 1.0.0 container members draw only through its shader pass. Keep the

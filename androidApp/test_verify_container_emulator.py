@@ -52,9 +52,11 @@ class GeometryTest(unittest.TestCase):
     def test_enlarged_new_area_is_outside_the_compact_first_member(self):
         stage = (32, 362, 1048, 824)
         compact_first, _ = _MOD.glass_rects(stage, 420, "Adjacent", False)
+        enlarged_first, _ = _MOD.glass_rects(stage, 420, "Adjacent", True)
         area = _MOD.enlarged_new_area(stage, 420)
-        self.assertGreaterEqual(area[0], compact_first[2])
-        self.assertLess(area[2], _MOD.glass_rects(stage, 420, "Adjacent", True)[1][0])
+        self.assertLessEqual(area[3], compact_first[1])
+        self.assertGreaterEqual(area[1], enlarged_first[1])
+        self.assertLessEqual(area[2], enlarged_first[2])
 
 
 class PixelMetricTest(unittest.TestCase):
