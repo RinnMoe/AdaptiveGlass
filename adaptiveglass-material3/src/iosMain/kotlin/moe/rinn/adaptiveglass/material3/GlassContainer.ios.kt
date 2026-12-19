@@ -139,11 +139,13 @@ internal class IosGlassContainerController {
             }
             val density = geometry.density.takeIf { it > 0f } ?: 1f
             val bounds = geometry.bounds
-            child.frame = CGRectMake(
-                (bounds.left / density).toDouble(),
-                (bounds.top / density).toDouble(),
-                (bounds.width / density).toDouble().coerceAtLeast(0.0),
-                (bounds.height / density).toDouble().coerceAtLeast(0.0),
+            child.setFrame(
+                CGRectMake(
+                    (bounds.left / density).toDouble(),
+                    (bounds.top / density).toDouble(),
+                    (bounds.width / density).toDouble().coerceAtLeast(0.0),
+                    (bounds.height / density).toDouble().coerceAtLeast(0.0),
+                ),
             )
         }
     }
