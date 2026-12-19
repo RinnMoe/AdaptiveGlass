@@ -68,49 +68,70 @@ and passed it on commit `4a01e35`.
 
 ## iOS
 
-macOS CI run for code/evidence commit `4a01e351833b1219332d21c6de457d5d09a94638`:
-[Build samples run 50462833570](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50462833570).
 The workflow's automatic `macos-26` arm64 jobs use Xcode 26.4.1, iOS/Simulator
 SDK 26.4 and the pinned legacy iOS 17.5 runtime.
 
-- **Android debug build and tests: success** — includes the new Python
+### Final passing run
+
+[Build samples run 50511525586](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50511525586)
+on code/test commit `4e43d265e53268b12db989e86f21a76dd8fd109e` concluded
+**success for all three jobs**:
+
+- **Android debug build and tests: success** — includes the 20 Python
   emulator-evidence helper unit tests; artifact `android-build-evidence`.
 - **iOS arm64 (Device): success** — Kotlin/Native device framework link,
   unsigned device app build, minimum OS 17.5, arm64 Mach-O, weak
   `UIGlassEffect` import and single core factory symbol checks passed.
-- **iOS arm64 (Simulator): ABI checks success, tests needed a test-only
-  follow-up** — `Check the complete public ABI baseline` and `Verify that ABI
-  drift is rejected` (negative mutation of public declarations) passed. On
-  iOS 26.4, `ToolbarFabTests.testToolbarFab` (84.5 s) and
-  `testToolbarFabLargeText` (18.2 s) passed, along with the existing glass
-  probe/surface/showcase tests. On the booted iOS 17.5 legacy runtime the same
-  new test failed only at `XCTAssertTrue(fab.isHittable)` immediately after the
-  Compose width change; the recorded screen shows the FAB painted, and on
-  iOS 26.4 it remained tappable. Commit
-  `6ccf78d883689b04af8b313f062014ddf7ea473a` is a test-only adjustment that
-  replaces the stale `isHittable` check with a real FAB tap and callback-count
-  assertion. Follow-up CI runs on `6ccf78d` and the first final-report commit
-  exposed one further stale expected count in the UI test: the successful
-  narrow-FAB tap persists `fab=3`, so the following Filter tap expects
-  `nav=2 actions=3 fab=3`. The failure hierarchy contained exactly those
-  counts. The corrected UI test expects 3 and leaves the product unchanged;
-  the final commit's checks report the verified result.
+- **iOS arm64 (Simulator): success** — `Check the complete public ABI baseline`
+  and `Verify that ABI drift is rejected` (negative mutation of public
+  declarations) passed. On iOS 26.4 Simulator the complete 9-test suite passed
+  with zero failures (386.6 s), including `ToolbarFabTests.testToolbarFab`
+  (89.782 s) and `testToolbarFabLargeText` (15.246 s). On the booted iOS 17.5
+  legacy runtime the selected 3-test suite passed with zero failures (143.4 s),
+  including `ToolbarFabTests.testToolbarFab` (69.375 s).
 
-Native inspector output recorded by the test (same views retained across
-enabled/disabled/theme/narrow updates; released on removal; newly created on
-restoration):
+Later commits in this evidence update change documentation and exported
+screenshots only; they do not change production code or tests.
+
+### Native inspector evidence (final passing run)
 
 | Runtime / simulator | Native effect / geometry | Observed state transitions |
 | --- | --- | --- |
 | iOS 26.4 / iPhone 17 (402 x 874 pt) | `UIGlassEffect` toolbar `402x126 r0 buttons=3`; FAB `UIGlassEffect 56x56 r28` | `light new` → `light same fabEnabled=false` after Disable → `light same fabEnabled=true` after Enable → `dark same` after Switch theme → narrow toolbar `232x126 titleClipped=true` → long title `titleClipped=true title=Team workspace and recent activity across projects` → `mounted=0 toolbarReleased=true fabReleased=true` after Remove → restored `new` with `buttons=3`. |
-| iOS 17.5 / iPhone 13 (390 x 844 pt) | `UIBlurEffect` toolbar `390x111 r0 buttons=3`; FAB `UIBlurEffect 56x56 r28` | `light new` → disabled `same fabEnabled=false` → dark `same`; see legacy screenshot captures for the real system blur/blue system tint. The follow-up tap assertion verifies touch after narrow width and after restoration. |
+| iOS 17.5 / iPhone 13 (390 x 844 pt) | `UIBlurEffect` toolbar `390x111 r0 buttons=3`; FAB `UIBlurEffect 56x56 r28` | `light new` → disabled `same fabEnabled=false` → enabled `same fabEnabled=true` → dark `same` → narrow toolbar `232x111 titleClipped=true` → long title accessible/truncated → `mounted=0 toolbarReleased=true fabReleased=true` → restored `new` with `buttons=3`. Real taps after narrowing and restoration increment the persistent probe callbacks; final counts are `nav=3 actions=3 fab=4 ref=0`. |
 
-Committed simulator screenshots are `ios26.4/toolbar-fab-light.png`,
-`disabled.png`, `dark.png`, `narrow.png`, `narrow-long.png`, `removed.png`,
-`restored.png`, `large-text.png`, and legacy `ios17.5/toolbar-fab-light.png`,
-`disabled.png`, `dark.png`. The full CI artifact for the run also contains the
-`xcresult` bundles, runtime logs, toolchain report, exported attachments and
-device/simulator app zips; it is downloadable with
+Committed final-run screenshots:
+
+- `ios26.4/`: `toolbar-fab-light.png`, `disabled.png`, `dark.png`,
+  `narrow.png`, `narrow-long.png`, `removed.png`, `restored.png`,
+  `large-text.png`.
+- `ios17.5/`: `toolbar-fab-light.png`, `disabled.png`, `dark.png`,
+  `narrow.png`, `narrow-long.png`, `removed.png`, `restored.png`. The legacy
+  narrow/long-title screenshot visibly shows the real system blur and blue
+  system tint over the stripes, with the title tail-truncated to `Team…` and
+  both trailing actions still available.
+
+The Simulator artifact also contains the `xcresult` bundles, runtime logs,
+toolchain report, exported attachments and simulator/device app zips. Obtain
+the evidence with `gh run download 50511525586`; no physical device was run.
+
+### Test-only verification history
+
+The discovery run on code/evidence commit
+`4a01e351833b1219332d21c6de457d5d09a94638` was
+[Build samples run 50462833570](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50462833570):
+Android, Device and Simulator ABI checks succeeded; on iOS 17.5 the new UI test
+stopped only at `XCTAssertTrue(fab.isHittable)` immediately after the Compose
+width change while the FAB was visibly painted in the recorded simulator video.
+Commit `6ccf78d883689b04af8b313f062014ddf7ea473a` is a test-only adjustment
+that replaces the stale `isHittable` check with a real narrow FAB tap and
+callback-count assertion. The successful tap persists `fab=3`; follow-up runs
+then exposed that the later Filter assertion still expected the old `fab=2`
+while the accessibility hierarchy recorded `Counts: nav=2 actions=3 fab=3` and
+the rendered screen/native inspector were correct. Commit
+`4e43d265e53268b12db989e86f21a76dd8fd109e` changed only that expected count to
+`fab=3` (plus documentation wording). The final passing run above verifies it
+on both runtimes. The discovery run's artifacts remain available with
 `gh run download 50462833570`. The 64 MB iOS 17.5 runtime download itself is
 performed by the existing workflow on a fresh runner and is not a new
 dependency or version change.

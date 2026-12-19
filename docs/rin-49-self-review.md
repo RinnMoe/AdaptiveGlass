@@ -106,13 +106,18 @@ Generated from source against the fixed baseline dumps, not hand-written:
   an experimental API; consumers with exhaustive `when` expressions may need a
   new branch when upgrading source. No existing declaration was removed or
   changed incompatibly.
-- CI run for code/evidence commit `4a01e35`:
-  [Build samples run 50462833570](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50462833570)
-  — Android success, Device success, Simulator ABI baseline and negative drift
-  gate success. The Simulator test step then exposed one test-only assertion
-  false negative on the legacy runtime (see iOS below). Test-only follow-up
-  commits adjust the UI test; the checks attached to the final head are
-  authoritative for their outcome.
+- ABI and build verification history:
+  - Discovery run on code/evidence commit `4a01e35`:
+    [Build samples run 50462833570](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50462833570)
+    — Android success, Device success, Simulator ABI baseline and negative drift
+    gate success. Its Simulator test step exposed test-only failures on the
+    legacy runtime (see iOS below), fixed without production changes.
+  - Passing code/test run on commit `4e43d265e53268b12db989e86f21a76dd8fd109e`:
+    [Build samples run 50511525586](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50511525586)
+    — **all three jobs succeeded**: Android debug build and tests (including the
+    20 Python helper tests), iOS arm64 Device, and iOS arm64 Simulator (both ABI
+    gates, the full 9-test iOS 26.4 suite and 3 legacy 17.5 tests). Later commits
+    in this report only add documentation evidence and do not change code/tests.
 - Public ABI negative test (`unacceptedGlassAbiDeclaration` / `unacceptedSurfaceAbiDeclaration`)
   passed in the Simulator ABI job (`Verify that ABI drift is rejected` succeeded).
 
@@ -171,38 +176,49 @@ CI runs on `macos-26` arm64 with Xcode 26.4.1 and the existing iOS 17.5 legacy
 runtime. Full run/evidence notes are in
 [`docs/verification/rin-49/README.md`](verification/rin-49/README.md).
 
-- On code/evidence commit `4a01e35`, the Android job, arm64 Device job
+- On the discovery commit `4a01e35`, the Android job, arm64 Device job
   (framework link, unsigned device app, min OS 17.5, weak `UIGlassEffect`
   import, single factory symbol) and both ABI jobs (`checkKotlinAbi` plus the
-  negative mutation test rejecting unrecorded declarations) passed.
-- On iOS 26.4 Simulator, the complete `ToolbarFabTests` suite passed:
-  `testToolbarFab` (84.5 s) and `testToolbarFabLargeText` (18.2 s), together
-  with the existing iOS probes/surface/showcase suites. Native inspector logs
-  prove the real effect class and geometry: `UIGlassEffect` toolbar
-  `402x126 r0 buttons=3`, FAB `56x56 r28`; light new → disabled `same
-  fabEnabled=false` → enabled same → dark `same` (title/metrics follow UIKit
-  appearance after the probe host applies the selected style to
-  controller/view/window) → narrow `232x126 titleClipped=true` → long title
-  accessible/truncated → `mounted=0 toolbarReleased=true fabReleased=true` on
-  removal → restored fresh views and working callbacks. Committed screenshots
-  are under `docs/verification/rin-49/ios26.4/`.
+  negative mutation test rejecting unrecorded declarations) passed. The
+  passing run [50511525586](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50511525586)
+  repeated all three jobs green on code/test commit `4e43d265e53268b12db989e86f21a76dd8fd109e`.
+- On iOS 26.4 Simulator, the complete 9-test suite passed in the final run
+  (386.6 s total), including `ToolbarFabTests.testToolbarFab` (89.782 s) and
+  `testToolbarFabLargeText` (15.246 s); the earlier per-method times were
+  84.5 s and 18.2 s. Native inspector logs prove the real effect class and
+  geometry: `UIGlassEffect` toolbar `402x126 r0 buttons=3`, FAB `56x56 r28`;
+  light new → disabled `same fabEnabled=false` → enabled same → dark `same`
+  (title/metrics follow UIKit appearance after the probe host applies the
+  selected style to controller/view/window) → narrow
+  `232x126 titleClipped=true` → long title accessible/truncated →
+  `mounted=0 toolbarReleased=true fabReleased=true` on removal → restored
+  fresh views (`new`) and working callbacks. Committed screenshots are under
+  `docs/verification/rin-49/ios26.4/`.
 - On the iOS 17.5 legacy runtime, the actual effect was verified as
   `UIBlurEffect` toolbar `390x111 r0 buttons=3` and FAB `56x56 r28`, with
   light/disabled/dark native view states retained (`same`) and real blur
-  screenshots under `docs/verification/rin-49/ios17.5/`. The first legacy test
-  run stopped at `XCTAssertTrue(fab.isHittable)` after the Compose narrow-width
+  screenshots under `docs/verification/rin-49/ios17.5/`. In the passing final
+  run, `ToolbarFabTests.testToolbarFab` passed in 69.375 s (3 legacy tests,
+  143.4 s total, zero failures). Its native log records the full transition:
+  light `new` → disabled `same fabEnabled=false` → enabled `same` with
+  `fabEnabled=true` → dark `same` → narrow `232x111 titleClipped=true` → long
+  title accessible/truncated → `mounted=0 toolbarReleased=true fabReleased=true`
+  → restored `new buttons=3`, with enabled callback counts ending at
+  `nav=3 actions=3 fab=4 ref=0`, including real taps after narrowing and
+  restoration. All seven toolbar/FAB legacy screenshots (light, disabled,
+  dark, narrow, narrow-long, removed, restored) are committed there.
+- **Test-only follow-ups, no product defect found:** the first legacy run
+  stopped at `XCTAssertTrue(fab.isHittable)` after the Compose narrow-width
   change even though the FAB was visibly painted (checked in the recorded
-  simulator video) and worked before/after on iOS 26.4. This is an XCUITest
-  `isHittable` reporting race for the UIKit overlay, not a product callback
-  failure; test-only commit `6ccf78d` removes that assertion and instead taps
-  the narrow FAB and after restoration, asserting callback counts increase.
-  The follow-up run still failed on one stale expected count: after the new
-  narrow-FAB tap succeeds the persistent probe count is `fab=3`, so tapping
-  Filter must preserve 3 rather than revert to the old expected 2. The
-  accessibility hierarchy showed the product's actual `nav=2 actions=3 fab=3`
-  and native inspector output was correct. A test-only correction changes that
-  expectation to `fab=3`; final verification results are linked from the
-  Draft PR checks.
+  simulator video) and worked before/after on iOS 26.4. Commit `6ccf78d`
+  removed that XCUITest `isHittable` race and replaced it with a real FAB tap
+  plus a callback-count assertion. That added tap persists `fab=3`; two runs
+  then failed because the later Filter assertion still expected the old
+  `fab=2` while the accessibility hierarchy showed the correct product state
+  `nav=2 actions=3 fab=3` and the native inspector output was correct. Commit
+  `4e43d26` corrected only that expected count to `fab=3`. Run `50511525586`
+  then passed every job and test, including the narrow-FAB and Filter
+  callbacks in both iOS 26.4 and legacy 17.5 suites.
 - Physical iOS devices were not run (explicitly outside this stage's CI
   requirement). Device compilation/link and the weak-link check are covered;
   no physical-device material or performance claim is made.
