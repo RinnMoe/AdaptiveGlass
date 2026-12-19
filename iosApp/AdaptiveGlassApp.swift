@@ -11,6 +11,7 @@ struct AdaptiveGlassApp: App {
     private let showUIKit: Bool
     private let showSwiftUI: Bool
     private let showSurface: Bool
+    private let showContainer: Bool
     private let showShowcase: Bool
 
     private enum Page { case counter, showcase, compose, native }
@@ -22,6 +23,7 @@ struct AdaptiveGlassApp: App {
         self.showUIKit = showUIKit
         self.showSwiftUI = showSwiftUI
         showSurface = arguments.contains("--surface-probe")
+        showContainer = arguments.contains("--container-probe")
         showShowcase = arguments.contains("--showcase")
         _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
     }
@@ -31,6 +33,10 @@ struct AdaptiveGlassApp: App {
             if showShowcase {
                 ComposeSampleView {
                     ShowcaseControllerKt.showcaseViewController(inspectNative: inspectShowcase)
+                }
+            } else if showContainer {
+                ComposeSampleView {
+                    ContainerProbeControllerKt.containerProbeViewController(inspectNative: inspectContainer)
                 }
             } else if showSurface {
                 ComposeSampleView {
@@ -99,6 +105,68 @@ private func inspectSurface() -> String {
     let appearance = view.traitCollection.userInterfaceStyle == .dark ? "dark" : "light"
     let details = "\(type) \(Int(view.bounds.width.rounded()))x\(Int(view.bounds.height.rounded())) r\(radius) \(appearance) \(lifetime)"
     probeLog.info("Surface native view: \(details, privacy: .public)")
+    return details
+}
+
+@MainActor private var inspectedContainer: WeakRef<UIVisualEffectView> = WeakRef()
+@MainActor private var inspectedContainerChildren: [WeakRef<UIVisualEffectView>] = []
+@MainActor private var containerInspectionCount = 0
+
+@MainActor
+private func inspectContainer() -> String {
+    containerInspectionCount += 1
+    let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        .flatMap(\.windows).filter(\.isKeyWindow)
+    var effectViews: [UIVisualEffectView] = []
+    func visit(_ view: UIView) {
+        if let effectView = view as? UIVisualEffectView {
+            effectViews.append(effectView)
+        }
+        view.subviews.forEach(visit)
+    }
+    windows.forEach(visit)
+
+    var container: UIVisualEffectView?
+    if #available(iOS 26.0, *) {
+        container = effectViews.first { $0.effect is UIGlassContainerEffect }
+    }
+    let children = container?.contentView.subviews.compactMap { $0 as? UIVisualEffectView } ?? []
+    let standalone = effectViews.filter { view in
+        guard view !== container, !children.contains(where: { $0 === view }) else { return false }
+        return Int(view.layer.cornerRadius.rounded()) == 20
+    }
+
+    if let container {
+        inspectedContainer.value = container
+        inspectedContainerChildren = children.map { child in
+            let reference = WeakRef<UIVisualEffectView>()
+            reference.value = child
+            return reference
+        }
+        var spacing: CGFloat = -1
+        if #available(iOS 26.0, *), let effect = container.effect as? UIGlassContainerEffect {
+            spacing = effect.spacing
+        }
+        let sizes = children.map {
+            "\(Int($0.bounds.width.rounded()))x\(Int($0.bounds.height.rounded()))"
+        }.joined(separator: "+")
+        let interaction = container.isUserInteractionEnabled ? 1 : 0
+        let clips = container.clipsToBounds ? 1 : 0
+        let details = "#\(containerInspectionCount) container=UIGlassContainerEffect spacing=\(Int(spacing.rounded())) children=\(children.count) sizes=\(sizes) standalone=\(standalone.count) interact=\(interaction) clips=\(clips)"
+        probeLog.info("Container native view: \(details, privacy: .public)")
+        return details
+    }
+
+    let containerReleased = inspectedContainer.value == nil || inspectedContainer.value?.effect == nil
+    let childrenReleased = inspectedContainerChildren.allSatisfy {
+        $0.value == nil || $0.value?.effect == nil
+    }
+    let types = standalone.compactMap { view -> String? in
+        guard let effect = view.effect else { return nil }
+        return String(describing: Swift.type(of: effect))
+    }.joined(separator: "+")
+    let details = "#\(containerInspectionCount) container=none standalone=\(standalone.count) standaloneTypes=\(types) containerReleased=\(containerReleased) childrenReleased=\(childrenReleased)"
+    probeLog.info("Container native view: \(details, privacy: .public)")
     return details
 }
 
