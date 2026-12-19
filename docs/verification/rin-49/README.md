@@ -89,10 +89,12 @@ SDK 26.4 and the pinned legacy iOS 17.5 runtime.
   iOS 26.4 it remained tappable. Commit
   `6ccf78d883689b04af8b313f062014ddf7ea473a` is a test-only adjustment that
   replaces the stale `isHittable` check with a real FAB tap and callback-count
-  assertion. CI run
-  [50466412208](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50466412208)
-  is the follow-up verification for that test-only commit; the final Draft PR
-  checks report its outcome and the green final documentation commit.
+  assertion. Follow-up CI runs on `6ccf78d` and the first final-report commit
+  exposed one further stale expected count in the UI test: the successful
+  narrow-FAB tap persists `fab=3`, so the following Filter tap expects
+  `nav=2 actions=3 fab=3`. The failure hierarchy contained exactly those
+  counts. The corrected UI test expects 3 and leaves the product unchanged;
+  the final commit's checks report the verified result.
 
 Native inspector output recorded by the test (same views retained across
 enabled/disabled/theme/narrow updates; released on removal; newly created on

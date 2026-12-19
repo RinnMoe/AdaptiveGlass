@@ -110,10 +110,9 @@ Generated from source against the fixed baseline dumps, not hand-written:
   [Build samples run 50462833570](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50462833570)
   — Android success, Device success, Simulator ABI baseline and negative drift
   gate success. The Simulator test step then exposed one test-only assertion
-  false negative on the legacy runtime (see iOS below); test-only commit
-  `6ccf78d` is verified by
-  [run 50466412208](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50466412208)
-  and the final Draft PR checks.
+  false negative on the legacy runtime (see iOS below). Test-only follow-up
+  commits adjust the UI test; the checks attached to the final head are
+  authoritative for their outcome.
 - Public ABI negative test (`unacceptedGlassAbiDeclaration` / `unacceptedSurfaceAbiDeclaration`)
   passed in the Simulator ABI job (`Verify that ABI drift is rejected` succeeded).
 
@@ -197,8 +196,13 @@ runtime. Full run/evidence notes are in
   `isHittable` reporting race for the UIKit overlay, not a product callback
   failure; test-only commit `6ccf78d` removes that assertion and instead taps
   the narrow FAB and after restoration, asserting callback counts increase.
-  Run [50466412208](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50466412208)
-  verifies the follow-up; the final PR checks include the legacy runtime run.
+  The follow-up run still failed on one stale expected count: after the new
+  narrow-FAB tap succeeds the persistent probe count is `fab=3`, so tapping
+  Filter must preserve 3 rather than revert to the old expected 2. The
+  accessibility hierarchy showed the product's actual `nav=2 actions=3 fab=3`
+  and native inspector output was correct. A test-only correction changes that
+  expectation to `fab=3`; final verification results are linked from the
+  Draft PR checks.
 - Physical iOS devices were not run (explicitly outside this stage's CI
   requirement). Device compilation/link and the weak-link check are covered;
   no physical-device material or performance claim is made.

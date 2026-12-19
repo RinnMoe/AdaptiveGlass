@@ -101,7 +101,7 @@ final class ToolbarFabTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Team workspace and recent activity across projects"].waitForExistence(timeout: 5))
         inspect(app, fragments: ["mounted=2", "buttons=3 titleClipped=true title=Team workspace and recent activity across projects"])
         filter.tap()
-        assertCounts(app, nav: 2, actions: 3, fab: 2, ref: 0)
+        assertCounts(app, nav: 2, actions: 3, fab: 3, ref: 0)
         capture("toolbar-fab-narrow-long")
 
         button("Remove controls", in: app).tap()
