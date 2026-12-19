@@ -34,7 +34,6 @@ import platform.Foundation.NSSelectorFromString
 import platform.UIKit.UIButton
 import platform.UIKit.UIButtonConfiguration
 import platform.UIKit.UIButtonTypeSystem
-import platform.UIKit.UIColor
 import platform.UIKit.UIControlEventTouchUpInside
 import platform.UIKit.UIFont
 import platform.UIKit.UIFontTextStyleHeadline
@@ -123,7 +122,6 @@ private class ToolbarHost {
         view.layer.cornerRadius = 0.0
         view.clipsToBounds = true
         effect = view
-        titleLabel.backgroundColor = UIColor.clearColor
         titleLabel.numberOfLines = 1
         titleLabel.adjustsFontForContentSizeCategory = true
         titleLabel.font = UIFont.preferredFontForTextStyle(UIFontTextStyleHeadline)
@@ -144,7 +142,7 @@ private class ToolbarHost {
         val view = effect ?: return
         titleLabel.text = title
         titleLabel.setAccessibilityLabel(title)
-        titleLabel.textColor = if (enabled) UIColor.labelColor else UIColor.secondaryLabelColor
+        titleLabel.alpha = if (enabled) 1.0 else 0.38
         val navigationButton = navigationSlot ?: return
         configure(navigationButton, navigation, enabled)
         while (actionSlots.size < actions.size) {
