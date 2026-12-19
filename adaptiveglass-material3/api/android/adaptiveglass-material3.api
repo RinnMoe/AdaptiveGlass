@@ -9,6 +9,10 @@ public final class moe/rinn/adaptiveglass/material3/GlassButtonKt {
 	public static final fun GlassIconButton (Lmoe/rinn/adaptiveglass/material3/GlassIcon;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class moe/rinn/adaptiveglass/material3/GlassContainerKt {
+	public static final fun GlassContainer-942rkJo (Lmoe/rinn/adaptiveglass/GlassHost;Landroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class moe/rinn/adaptiveglass/material3/GlassControlsBackdropKt {
 	public static final fun GlassControlsBackdrop-3J-VO9M (JZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 }

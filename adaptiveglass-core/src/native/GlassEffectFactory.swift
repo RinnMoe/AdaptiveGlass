@@ -11,4 +11,14 @@ public final class GlassEffectFactory: NSObject {
         }
         return UIBlurEffect(style: .systemMaterial)
     }
+
+    @MainActor @objc(makeContainerEffectWithSpacing:)
+    public static func makeContainerEffect(spacing: CGFloat) -> UIVisualEffect? {
+        if #available(iOS 26.0, *) {
+            let effect = UIGlassContainerEffect()
+            effect.spacing = max(0, spacing)
+            return effect
+        }
+        return nil
+    }
 }

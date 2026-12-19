@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
 import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.sample.AdaptiveGlassShowcase
+import moe.rinn.adaptiveglass.sample.GlassContainerProbe
 import moe.rinn.adaptiveglass.sample.HardeningProbe
 import moe.rinn.adaptiveglass.sample.SurfaceProbe
 
@@ -18,6 +19,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val bars = WindowCompat.getInsetsController(window, window.decorView)
         val surfaceProbe = intent.getBooleanExtra("surface-probe", false)
+        val containerProbe = intent.getBooleanExtra("container-probe", false)
         val showcase = intent.getBooleanExtra("showcase", false)
         val hardeningProbe = intent.getBooleanExtra("hardening-probe", false)
         if (hardeningProbe) {
@@ -47,6 +49,8 @@ class MainActivity : ComponentActivity() {
                 )
             } else if (surfaceProbe) {
                 SurfaceProbe(GlassHost.AndroidBackdrop)
+            } else if (containerProbe) {
+                GlassContainerProbe(GlassHost.AndroidBackdrop)
             } else AndroidSample { dark ->
                 bars.isAppearanceLightStatusBars = !dark
                 bars.isAppearanceLightNavigationBars = !dark

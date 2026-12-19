@@ -1,0 +1,8 @@
+RIN-50 native: container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1
+RIN-50 native: container=UIGlassContainerEffect spacing=28 children=2 sizes=124x72+124x72 frames=16,12,124x72+146,12,124x72 standalone=0 interact=0 clips=1
+RIN-50 native: children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1
+RIN-50 native: container=none standalone=2 standaloneTypes=UIGlassEffect
+RIN-50 native: container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1
+RIN-50 native: container=none standalone=0
+RIN-50 native: containerReleased=true childrenReleased=true
+RIN-50 native: container=UIGlassContainerEffect spacing=28 children=2 sizes=96x60+96x60 frames=24,18,96x60+126,18,96x60 standalone=0 interact=0 clips=1

@@ -1,0 +1,53 @@
+{
+  "api": 35,
+  "release": "15",
+  "serial": "emulator-5660",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+  "gpu": "emulation",
+  "buildType": "userdebug",
+  "qemu": "1",
+  "path": "AndroidAgsl",
+  "container": "Container: native fusion",
+  "apkSha256": "cf0ac39cf999aac3724921b432f030c30d192d858af7be7d2aebac245d6c4e1c",
+  "installedApkSha256": "cf0ac39cf999aac3724921b432f030c30d192d858af7be7d2aebac245d6c4e1c",
+  "stageBoundsPx": [
+    32,
+    362,
+    1048,
+    824
+  ],
+  "densityPx": 420,
+  "screen": {
+    "width": 1080,
+    "height": 2400
+  },
+  "glassRectsPx": {
+    "adjacentFirst": [
+      183,
+      514,
+      435,
+      672
+    ],
+    "adjacentSecond": [
+      451,
+      514,
+      703,
+      672
+    ]
+  },
+  "metrics": {
+    "phaseInsideMae": 44.677,
+    "phaseOutsideMae": 148.789,
+    "slideInsideMae": 33.983,
+    "slideOutsideMae": 101.817,
+    "fusionNeckVsRemovedMae": 53.427,
+    "fusionNeckVsSeparatedMae": 53.427,
+    "separatedNeckVsRemovedMae": 0.0,
+    "clipBelowViewportMae": 0.0,
+    "restoredGlassMae": 0.0,
+    "separatedInsideMae": 0.0,
+    "enlargedNewAreaMae": 78.868,
+    "groupedVsStandaloneOverlapMae": 4.517
+  },
+  "pid": "1795"
+}
