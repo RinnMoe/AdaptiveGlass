@@ -117,11 +117,16 @@ public fun GlassContainer(
 )
 ```
 
-`spacing` is the merge-distance hint in dp; negative values are treated as
-zero. `modifier` is for sizing and placement, as with `GlassSurface`. The
+`spacing` is the merge-distance hint in dp. It is a finite-value contract:
+`NaN`, positive infinity and negative infinity fail with
+`IllegalArgumentException` before any platform call, including when the host
+is unavailable; negative finite values are treated as zero. `modifier` is for
+sizing and placement, as with `GlassSurface`. The
 container adds no actions, native/public accessibility nodes or content slot.
 Use `glassMaterialFor(host)` to choose an eligible path. Only
-`AndroidAgsl` and `AppleLiquidGlass` enable fusion.
+`AndroidAgsl` and `AppleLiquidGlass` enable fusion. The public KDoc also states
+that iOS `UIKitView` overlays (`placedAsOverlay = true`) do not inherit an
+ancestor Compose clip, matching the measured Android AGSL limitation.
 
 Added in `adaptiveglass-core` iosMain only:
 
@@ -131,7 +136,9 @@ public fun createUIKitGlassContainerView(spacing: Dp): UIVisualEffectView?
 ```
 
 Returns a `UIVisualEffectView` configured with `UIGlassContainerEffect` on
-iOS 26+, or `null` on earlier iOS releases. The caller adds
+iOS 26+, or `null` on earlier iOS releases. `spacing` follows the same finite
+contract (non-finite values fail with `IllegalArgumentException`, negative
+finite values become zero). The caller adds
 `createUIKitGlassEffectView()` children directly to its `contentView` and owns
 their frames, clipping, native content, accessibility and cleanup. This keeps
 iOS-only UIKit composition in a platform extension.
