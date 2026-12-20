@@ -1,0 +1,1376 @@
+--------- beginning of main
+12-19 08:20:07.252  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:07.254  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:07.254  1093  4101 W CCTFlatFileLogStore: Excessive logging: 32 events, 103890 bytes from log source STREAMZ_NGA last 128s
+12-19 08:20:07.255   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:07.256   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:07.702   615  1656 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:07.703   615  1656 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:07.704   615  1640 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:08.248  4112  4112 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+--------- beginning of system
+12-19 08:20:08.250   615  1656 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:08.250   615  1656 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 08:20:08.251  1318  1792 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:08.251   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.251   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.251  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:08.252  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:08.252  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:08.252  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:08.252   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.252   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.252   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.252  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:08.252   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.253  4112  4112 D AndroidRuntime: Shutting down VM
+12-19 08:20:08.253   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.253   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.253   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:08.254   615   615 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 08:20:08.253  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:08.255  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:08.255  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:08.255  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:08.255  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:08.255  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:08.255  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:08.255  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:08.255  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:08.255  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:08.255  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:08.255  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:08.256  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:08.256  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:08.258  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:08.258  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:08.260  1544  1946 I A       : NGA enabled in interactor.
+12-19 08:20:08.260  1544  1946 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:08.260  1544  1946 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:08.262   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:08.262   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:08.263  1338  2269 I A       : Initializing all components
+12-19 08:20:08.264  1338  2014 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 08:20:08.264  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:08.264  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.264  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.264  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.266  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.266  1338  2078 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 08:20:08.266  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.267  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.268  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.268  1338  2078 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 08:20:08.268  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.268  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.268  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.268  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.269  1338  2014 I A       : (REDACTED) Setting session to type: %s
+12-19 08:20:08.269  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.269  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.270  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.270  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.270  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.270  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.271  1338  2014 I A       : (REDACTED) setNavBarVisible: %s
+12-19 08:20:08.271  1338  2078 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 08:20:08.271  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.271  1338  2078 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 08:20:08.271  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.271  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.271  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.272  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.272  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:08.272  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:08.272  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:08.273  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:08.273  1338  2014 I NgaEntryPointEventSendr: setupConnection
+12-19 08:20:08.275  1338  2078 I A       : Initialize
+12-19 08:20:08.276  1338  2078 I A       : (REDACTED) stopListening(%s, %s)
+12-19 08:20:08.284  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:08.285  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:08.285  1338  2014 I INV.SystemUI: showGestureNav
+12-19 08:20:08.285  1338  2014 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 08:20:08.285  1338  2014 I NgaEntryPointEventSendr: onServiceConnected
+12-19 08:20:08.286  1544  1572 I A       : Calling beginBinderSession().
+12-19 08:20:08.286  1544  1572 I A       : beginBinderSession(): calling binder
+12-19 08:20:08.286  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:08.288  1338  2014 I A       : Successfully initialized all components
+12-19 08:20:08.293   615  1669 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 08:20:08.300  1338  2078 I INV.SystemUI: setUiHints: finished successfully
+12-19 08:20:08.309  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:08.310  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:08.312  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 08:20:08.312  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:08.316  1544  2301 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 08:20:08.318  1544  2055 W SearchServiceCore: Abort, client detached.
+12-19 08:20:08.708   615  1672 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:08.708   615  1672 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:08.710   615  1672 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:09.714   615  1669 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:09.714   615  1669 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:09.716   615  1669 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:09.802   419  3078 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2978944
+12-19 08:20:09.889  4128  4128 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 08:20:09.892  4128  4128 I AndroidRuntime: Using default boot image
+12-19 08:20:09.892  4128  4128 I AndroidRuntime: Leaving lock profiling enabled
+12-19 08:20:09.894  4128  4128 I app_process: Core platform API reporting enabled, enforcing=false
+12-19 08:20:09.894  4128  4128 I app_process: Using CollectorTypeCMC GC.
+12-19 08:20:09.947  4128  4128 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 08:20:09.953  4128  4128 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:09.953  4128  4128 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-19 08:20:09.953  4128  4128 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-19 08:20:09.954  4128  4128 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:09.955  4128  4128 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:09.956  4128  4128 W app_process: Unexpected CPU variant for x86: x86_64.
+12-19 08:20:09.956  4128  4128 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 08:20:09.957  4128  4128 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-19 08:20:09.957  4128  4128 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-19 08:20:09.970  4128  4128 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-19 08:20:09.970  4128  4128 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 08:20:09.974  4128  4128 D UiAutomationConnection: Created on user UserHandle{0}
+12-19 08:20:09.974  4128  4128 I UiAutomation: Initialized for user 0 on display 0
+12-19 08:20:09.974  4128  4128 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 08:20:09.975   615  1669 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 08:20:09.975   615  1669 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-19 08:20:09.976   615  1669 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:09.977  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:09.978  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:09.978  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:09.978  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:09.978  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.978  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.978  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:09.978  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:09.978  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:09.978  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:09.978  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.978   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.979  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.979   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.979  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:09.979  4128  4140 V UiAutomation: Init UiAutomation@763bcf0[id=52, displayId=0, flags=0]
+12-19 08:20:09.979  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:09.979  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:09.979  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:09.979  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.980  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.980   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.980  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:09.981   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.981   615  1669 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:09.982  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:09.982  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:09.983   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.983  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:09.984  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:09.984  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:09.984  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:09.984  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:09.984  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.985  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.985  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:09.985  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:09.985  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:09.985  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:09.985  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.986   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.986  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.986  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:09.986  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:09.986  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:09.986  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:09.986  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.987  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:09.987  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:09.987  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:09.987  1544  1930 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 08:20:09.988  1544  1930 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:09.988  1544  1930 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:09.988  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:09.988   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.989   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.989  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:09.990   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.991   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.991  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:09.991  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:09.992  1338  2014 I A       : Unsubscribed to apa or classic variant change.
+12-19 08:20:09.995   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.995   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.996   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.996   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.996   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:09.997   615   615 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-19 08:20:09.998   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:09.999   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:09.999   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:10.000   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:10.719   615   695 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:10.720   615   695 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:10.721   615  1672 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:10.995  4128  4128 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 08:20:10.998   615  1672 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:10.998   615  1672 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 08:20:10.998  1318  1792 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:10.999   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:10.999  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:10.999  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:10.999  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:10.999  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:10.999   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:10.999  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:11.000  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:11.000  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:11.000   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:11.000  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:11.000  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:11.000  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:11.001  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:11.001   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:11.001  4128  4128 D AndroidRuntime: Shutting down VM
+12-19 08:20:11.001   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:11.003   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:11.004  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:11.004  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:11.005  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:11.005  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:11.005  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:11.005  1544  1925 I A       : NGA enabled in interactor.
+12-19 08:20:11.006  1544  1925 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:11.006  1544  1925 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:11.006   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:11.006   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:11.005  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:11.008  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:11.008  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:11.008  1338  2269 I A       : Initializing all components
+12-19 08:20:11.009  1338  2078 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 08:20:11.009  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.009  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.009  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.009  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.010   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:11.011  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:11.011  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:11.012   615   615 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 08:20:11.012   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:11.013   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:11.013  1544  1550 W earchbox:search: Missing inline cache for java.lang.Object com.google.android.apps.gsa.staticplugins.nga.t.w.apply(java.lang.Object)
+12-19 08:20:11.014  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:11.014  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.015  1338  2014 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 08:20:11.015  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.015  1338  2014 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 08:20:11.016  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.016  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.017  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.017  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.017  1338  2014 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 08:20:11.017  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.017  1338  2014 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 08:20:11.018  1338  2078 I A       : (REDACTED) Setting session to type: %s
+12-19 08:20:11.019  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.019  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:11.019  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.019  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:11.020  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.020  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.020  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.020  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.020  1338  2078 I A       : (REDACTED) setNavBarVisible: %s
+12-19 08:20:11.021  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:11.021  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.021  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.022  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.022  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.022  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.022  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:11.023  1338  2078 I A       : (REDACTED) stopListening(%s, %s)
+12-19 08:20:11.025  1338  2014 I A       : Initialize
+12-19 08:20:11.025  1338  2078 I NgaEntryPointEventSendr: setupConnection
+12-19 08:20:11.032   615  1676 D OomAdjuster: Not killing cached processes
+12-19 08:20:11.035  1338  2078 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:11.035  1338  2078 I NgaEntryPointEventSendr: onServiceConnected
+12-19 08:20:11.035  1544  3737 I A       : Calling beginBinderSession().
+12-19 08:20:11.035  1544  3737 I A       : beginBinderSession(): calling binder
+12-19 08:20:11.036  1338  2078 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:11.037  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:11.040   615  1669 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 08:20:11.041  1338  2078 I INV.SystemUI: showGestureNav
+12-19 08:20:11.042  1338  2078 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 08:20:11.042  1338  2014 I A       : Successfully initialized all components
+12-19 08:20:11.054  1338  2014 I INV.SystemUI: setUiHints: finished successfully
+12-19 08:20:11.058  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:11.058  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:11.059  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:11.060  1338  2078 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 08:20:11.061  1544  2301 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 08:20:11.062  1544  2055 W SearchServiceCore: Abort, client detached.
+12-19 08:20:11.489   410  4141 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1000 1}
+12-19 08:20:11.490   410  4142 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-19 08:20:11.491   410  4143 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-19 08:20:11.492   410  4142 I resolv  : res_nsend: used send_dg 34 terrno: 0
+12-19 08:20:11.492   410  4142 I resolv  : doQuery: rcode=0, ancount=0, return value=34
+12-19 08:20:11.496   410  4143 I resolv  : res_nsend: used send_dg 50 terrno: 0
+12-19 08:20:11.496   410  4143 I resolv  : doQuery: rcode=0, ancount=1, return value=50
+12-19 08:20:11.497   615   797 D TrafficStats: tagSocket(403) with statsTag=0xffffff41, statsUid=-1
+12-19 08:20:11.504   615   702 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.505   615   702 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.506   615   702 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.506   615   702 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.506   615   702 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.508  1544  1544 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-19 08:20:11.512  1544  1928 I NetworkRecognitionRnr: Using pair HTTP connection
+12-19 08:20:11.515  1544  2548 I A       : [Upload] Connected
+12-19 08:20:11.520  1544  2548 I NetworkRecognitionRnr: Using pair HTTP connection
+12-19 08:20:11.521  1544  1544 E A       : onError
+12-19 08:20:11.521  1544  1544 E A       : com.google.android.apps.gsa.shared.speech.b.l: errorCode: 65561, engine: 2
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.staticplugins.bp.a.f.a(PG:23)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.s3.o.hi(PG:13)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.ci.g.a.f.e(PG:9)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:162)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.iO(PG:26)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.s3.p.c(PG:102)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.s3.q.run(PG:1)
+12-19 08:20:11.521  1544  1544 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-19 08:20:11.521  1544  1544 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:12)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+12-19 08:20:11.521  1544  1544 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:20:11.521  1544  1544 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:20:11.521  1544  1544 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:42)
+12-19 08:20:11.521  1544  1544 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.s3.o.hi(PG:6)
+12-19 08:20:11.521  1544  1544 E A       : 	... 14 more
+12-19 08:20:11.521  1544  1544 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.i.b(PG:30)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hs(PG:11)
+12-19 08:20:11.521  1544  1544 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:135)
+12-19 08:20:11.521  1544  1544 E A       : 	... 12 more
+12-19 08:20:11.521  1544  1946 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-19 08:20:11.521  1544  2149 I A       : [Upload] Connected
+12-19 08:20:11.524  1544  1544 W A       : Failed to sync device settings.
+12-19 08:20:11.525  1544  1544 I A       : Retrying to sync device settings.
+12-19 08:20:11.525  1093  3546 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-19 08:20:11.532  1093  3546 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-19 08:20:11.532  1093  3546 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-19 08:20:11.532  1093  3546 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:20:11.536  1544  1544 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=120000, deadline=120000). The functional constraints are not likely to be satisfied when the job runs.
+12-19 08:20:11.537   615  1656 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=120000, deadline=120000). The functional constraints are not likely to be satisfied when the job runs.
+12-19 08:20:11.543   615  1669 D ActivityManager: sync unfroze 1350 com.google.android.gms for 6
+12-19 08:20:11.545   615  1656 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=120000, deadline=120000). The functional constraints are not likely to be satisfied when the job runs.
+12-19 08:20:11.549  1093  1098 W .gms.persistent: Cleared Reference was only reachable from finalizer (only reported once)
+12-19 08:20:11.549   615  1656 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.550   615  1672 W ProcessStats: Tracking association SourceState{e0286bc com.google.android.gms.persistent/10143 ImpBg #1790} whose proc state 6 is better than process ProcessState{f688ab4 com.google.android.gms/10143 pkg=com.google.android.gms} proc state 14 (4 skipped)
+12-19 08:20:11.550   615  1656 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.551   615  1656 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.551   615  1656 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.553  1093  3981 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 42 uptime_millis: 42 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-19 08:20:11.561   615  1656 W JobScheduler: Job didn't exist in JobStore: 288717e #u0a144/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-19 08:20:11.562  1350  1547 I TelephonySpamChimeraSer: Running Telephony Spam Chimera Service [CONTEXT service_id=150 ]
+12-19 08:20:11.564  1350  1547 I TelephonySpamChimeraSer: Cleaning SIP Header local table of old entries [CONTEXT service_id=150 ]
+12-19 08:20:11.572  1093  3981 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService started execution. cause:4 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-19 08:20:11.598  1093  3546 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-19 08:20:11.628   615  1667 D ActivityManager: sync unfroze 2760 com.google.android.gms.unstable for 6
+12-19 08:20:11.633  1350  1547 I SpamListSync: Call spam module disabled. Skipping cleaning cache sip header table. [CONTEXT service_id=150 ]
+12-19 08:20:11.633  1350  1547 I TelephonySpamChimeraSer: Syncing Call Spam List [CONTEXT service_id=150 ]
+12-19 08:20:11.634  1350  1547 I SpamListSync: SpamListSyncChimeraService.syncSpamList called with tag: telephonyspam.SpamListSyncOneOffTask, extras: Bundle[{SpamList Type=0, Action=1.0}] [CONTEXT service_id=150 ]
+12-19 08:20:11.634  1350  1547 I SpamListSync: Call spam module disabled. Skipping spam list syncing. [CONTEXT service_id=150 ]
+12-19 08:20:11.642  1093  3981 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService finished executing. cause:4 result: 1 elapsed_millis: 116 uptime_millis: 116 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-19 08:20:11.683   615  1669 D FileUtils: Rounded bytes from 2592722944 to 4000000000
+12-19 08:20:11.689   410  4156 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-19 08:20:11.689  2760  4152 D TrafficStats: tagSocket(125) with statsTag=0x1809, statsUid=-1
+12-19 08:20:11.695  2760  4152 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-19 08:20:11.695  2760  4152 W libc    : Access denied finding property "service.adb.tls.port"
+12-19 08:20:11.692  2760  2760 W binder:2760_8: type=1400 audit(0.0:38): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=318 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-19 08:20:11.701  1093  1288 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-19 08:20:11.692  2760  2760 W binder:2760_8: type=1400 audit(0.0:39): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-19 08:20:11.705   410  4157 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-19 08:20:11.705   410  4158 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-19 08:20:11.705   410  4159 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-19 08:20:11.707   410  4158 I resolv  : res_nsend: used send_dg 40 terrno: 0
+12-19 08:20:11.707   410  4158 I resolv  : doQuery: rcode=0, ancount=0, return value=40
+12-19 08:20:11.709   410  4159 I resolv  : res_nsend: used send_dg 56 terrno: 0
+12-19 08:20:11.709   410  4159 I resolv  : doQuery: rcode=0, ancount=1, return value=56
+12-19 08:20:11.711  1093  3040 D TrafficStats: tagSocket(95) with statsTag=0x401, statsUid=10143
+12-19 08:20:11.723   615  1667 W BestClock: java.time.DateTimeException: Missing network time fix
+12-19 08:20:11.723   615   797 D SntpClient: round trip: 224ms, clock offset: 1471ms
+12-19 08:20:11.723   615  1667 W BestClock: java.time.DateTimeException: Missing network time fix
+--------- beginning of kernel
+12-19 08:20:11.718     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-19 08:20:11.951   471   783 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-19 08:20:11.953   615  1669 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-19 08:20:11.975  1795  1910 D EGL_emulation: app_time_stats: avg=114.13ms min=3.97ms max=4309.94ms count=40
+12-19 08:20:12.021   471   564 D AudioFlinger: mixer(0x7971a20258e0) throttle end: throttle time(32)
+12-19 08:20:12.117   471   564 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-19 08:20:12.134  4170  4170 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 08:20:12.138  4170  4170 I AndroidRuntime: Using default boot image
+12-19 08:20:12.139  4170  4170 I AndroidRuntime: Leaving lock profiling enabled
+12-19 08:20:12.142  4170  4170 I app_process: Core platform API reporting enabled, enforcing=false
+12-19 08:20:12.142  4170  4170 I app_process: Using CollectorTypeCMC GC.
+12-19 08:20:12.222  4170  4170 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 08:20:12.231  4170  4170 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:12.231  4170  4170 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-19 08:20:12.232  4170  4170 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-19 08:20:12.233  4170  4170 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:12.234  4170  4170 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:12.235  4170  4170 W app_process: Unexpected CPU variant for x86: x86_64.
+12-19 08:20:12.235  4170  4170 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 08:20:12.237  4170  4170 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-19 08:20:12.240  4170  4170 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-19 08:20:12.294  4170  4170 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-19 08:20:12.295  4170  4170 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 08:20:12.309  4170  4170 D UiAutomationConnection: Created on user UserHandle{0}
+12-19 08:20:12.309  4170  4170 I UiAutomation: Initialized for user 0 on display 0
+12-19 08:20:12.309  4170  4170 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 08:20:12.319   615  1669 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 08:20:12.320   615  1669 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-19 08:20:12.321   615  1669 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:12.323   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.324  4170  4182 V UiAutomation: Init UiAutomation@448c20b[id=53, displayId=0, flags=0]
+12-19 08:20:12.325   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.326   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.327   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.329   615  1669 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:12.329   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.330   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.330   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.331   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.331   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.333   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:12.333   615   615 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-19 08:20:12.342  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:12.343  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:12.343  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:12.343  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:12.343  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.344  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.344  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:12.344  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:12.344  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:12.344  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:12.344  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.345  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.345  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:12.345  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:12.345  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:12.345  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:12.345  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.345  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.346  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:12.346  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:12.347  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:12.347  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:12.348  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:12.348  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:12.348  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:12.348  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:12.348  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.349  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.349  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:12.349  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:12.349  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:12.349  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:12.349  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.350  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.350  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:12.350  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:12.350  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:12.350  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:12.350  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.350  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:12.351  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:12.351  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:12.352  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:12.352  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:12.356  1544  1946 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 08:20:12.356  1544  1946 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:12.357  1544  1946 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:12.361   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:12.361   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:12.361   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:12.361   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:12.365  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:12.365  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:12.365  1338  2078 I A       : Unsubscribed to apa or classic variant change.
+12-19 08:20:13.257  1093  1288 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-19 08:20:13.257  1093  1288 W GLSUser : java.util.concurrent.ExecutionException: bpcw: Parse Proto Exception with response code 400
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at etvr.s(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at etvr.get(:com.google.android.gms@242335041@24.23.35 (190800-646585959):10)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at yfw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):477)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at yfu.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):31)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at yfp.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at yfs.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):58)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at uou.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):56)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:20:13.257  1093  1288 W GLSUser : Caused by: bpcw: Parse Proto Exception with response code 400
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at bpdw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):80)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at bpgb.e(:com.google.android.gms@242335041@24.23.35 (190800-646585959):17)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at bpgp.onSucceeded(:com.google.android.gms@242335041@24.23.35 (190800-646585959):7)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at m.mw.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):3)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at m.lt.run(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):25)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	... 6 more
+12-19 08:20:13.257  1093  1288 W GLSUser : Caused by: fkhe: Protocol message contained an invalid tag (zero).
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkea.k(:com.google.android.gms@242335041@24.23.35 (190800-646585959):39)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkid.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):309)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkid.i(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkgi.fe(:com.google.android.gms@242335041@24.23.35 (190800-646585959):25)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkgc.g(:com.google.android.gms@242335041@24.23.35 (190800-646585959):3)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkdw.e(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkdw.d(:com.google.android.gms@242335041@24.23.35 (190800-646585959):3)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at fkdw.p(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at bpdw.g(:com.google.android.gms@242335041@24.23.35 (190800-646585959):68)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	at bpdw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+12-19 08:20:13.257  1093  1288 W GLSUser : 	... 10 more
+12-19 08:20:13.263  1093  3981 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 1668 uptime_millis: 1668 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-19 08:20:13.761  4170  4170 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-19 08:20:13.764   615  1676 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:13.764   615  1676 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 08:20:13.765   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:13.766  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:13.767   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:13.767  4170  4170 D AndroidRuntime: Shutting down VM
+12-19 08:20:13.767   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:13.768   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:13.768   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:13.769  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:13.769  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:13.769  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:13.769  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:13.769  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:13.769   615   615 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 08:20:13.769   615   615 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 08:20:13.773  1544  1930 I A       : NGA enabled in interactor.
+12-19 08:20:13.773  1544  1930 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:13.773  1544  1930 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:13.774  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:13.774  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:13.774  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:13.774  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:13.774  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:13.775  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:13.775  1338  2738 I A       : Initializing all components
+12-19 08:20:13.776  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:13.776  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:13.776  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:13.776  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:13.776  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:13.776  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:13.776  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:13.777  1338  2078 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 08:20:13.777  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.777  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.778  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.778  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.778  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.778  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.779  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:13.779  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:13.780  1338  2014 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 08:20:13.781  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:13.782  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:13.781  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.782   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:13.782   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:13.782  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.782  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.782  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.783  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.783  1338  2014 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 08:20:13.783  1338  2078 I A       : (REDACTED) Setting session to type: %s
+12-19 08:20:13.784  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.784  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.784  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.784  1338  2014 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 08:20:13.784  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.785  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.785  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.785  1338  2078 I A       : (REDACTED) setNavBarVisible: %s
+12-19 08:20:13.785  1338  2014 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 08:20:13.785  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.786  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.786  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.786  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.786  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.786  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:13.787  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:13.787  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:13.787  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:13.788  1338  2014 I NgaEntryPointEventSendr: setupConnection
+12-19 08:20:13.798  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:13.798  1338  2014 I NgaEntryPointEventSendr: onServiceConnected
+12-19 08:20:13.799  1338  2078 I A       : Initialize
+12-19 08:20:13.799  1544  3736 I A       : Calling beginBinderSession().
+12-19 08:20:13.800  1544  3736 I A       : beginBinderSession(): calling binder
+12-19 08:20:13.801  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:13.801  1338  2078 I A       : (REDACTED) stopListening(%s, %s)
+12-19 08:20:13.802  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:13.804  1338  2078 I INV.SystemUI: showGestureNav
+12-19 08:20:13.804  1338  2078 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 08:20:13.805   615  1640 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 08:20:13.805  1338  2078 I A       : Successfully initialized all components
+12-19 08:20:13.807  1338  2014 I INV.SystemUI: setUiHints: finished successfully
+12-19 08:20:13.826  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:13.827  1544  2149 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 08:20:13.828  1338  2078 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 08:20:13.833  1544  2055 W SearchServiceCore: Abort, client detached.
+12-19 08:20:15.028   419  3078 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 3129088
+12-19 08:20:15.279  1544  2301 W A       : (REDACTED) [%s] response code: %d
+12-19 08:20:15.879   615  1640 D ActivityManager: freezer override set to true
+12-19 08:20:15.880   615  1640 D ActivityManager: sync unfroze 1520 com.android.keychain for 19
+12-19 08:20:15.881   615  1640 D ActivityManager: sync unfroze 2157 com.google.android.onetimeinitializer for 19
+12-19 08:20:15.881   615  1640 D ActivityManager: sync unfroze 2221 com.android.camera2 for 19
+12-19 08:20:15.882   615  1640 D ActivityManager: sync unfroze 2293 com.android.dynsystem for 19
+12-19 08:20:15.882   615  1640 D ActivityManager: sync unfroze 2312 com.android.dynsystem:dynsystem for 19
+12-19 08:20:15.882   615  1640 D ActivityManager: sync unfroze 2322 com.android.managedprovisioning for 19
+12-19 08:20:15.883   615  1640 D ActivityManager: sync unfroze 2357 com.android.carrierdefaultapp for 19
+12-19 08:20:15.883   615  1640 D ActivityManager: sync unfroze 1985 android.process.media for 19
+12-19 08:20:15.884   615  1640 D ActivityManager: sync unfroze 2416 com.android.shell for 19
+12-19 08:20:15.885   615  1640 D ActivityManager: sync unfroze 2230 com.google.android.tts for 19
+12-19 08:20:15.885   615  1640 D ActivityManager: sync unfroze 2272 com.android.imsserviceentitlement for 19
+12-19 08:20:15.886   615  1640 D ActivityManager: sync unfroze 2518 com.google.android.configupdater for 19
+12-19 08:20:15.886   615  1640 D ActivityManager: sync unfroze 2537 com.google.android.federatedcompute for 19
+12-19 08:20:15.886   615  1640 D ActivityManager: sync unfroze 2569 com.google.android.ondevicepersonalization.services for 19
+12-19 08:20:15.887   615  1640 D ActivityManager: sync unfroze 2582 com.google.android.packageinstaller for 19
+12-19 08:20:15.887   615  1640 D ActivityManager: sync unfroze 2667 com.android.externalstorage for 19
+12-19 08:20:15.887   615  1640 D ActivityManager: sync unfroze 2384 com.android.providers.calendar for 19
+12-19 08:20:15.887   615  1640 D ActivityManager: sync unfroze 2699 com.android.chrome for 19
+12-19 08:20:15.888   615  1640 D ActivityManager: sync unfroze 2596 com.google.android.partnersetup for 19
+12-19 08:20:15.888   615  1640 D ActivityManager: sync unfroze 2789 com.android.traceur for 19
+12-19 08:20:15.889   615  1640 D ActivityManager: sync unfroze 1702 com.google.android.cellbroadcastreceiver for 19
+12-19 08:20:15.890   615  1640 D ActivityManager: sync unfroze 2478 com.google.android.apps.safetyhub for 19
+12-19 08:20:15.890   615  1640 D ActivityManager: sync unfroze 2557 com.google.android.healthconnect.controller for 19
+12-19 08:20:15.890   615  1640 D ActivityManager: sync unfroze 2847 com.google.android.marvin.talkback for 19
+12-19 08:20:15.891   615  1640 D ActivityManager: sync unfroze 2821 com.google.android.gms.ui for 19
+12-19 08:20:15.892   615  1640 D ActivityManager: sync unfroze 2611 com.google.android.rkpdapp for 19
+12-19 08:20:15.892   615  1640 D ActivityManager: sync unfroze 1492 com.google.android.permissioncontroller for 19
+12-19 08:20:15.892   615  1640 D ActivityManager: sync unfroze 1818 com.google.android.as.oss for 19
+12-19 08:20:15.893   615  1640 D ActivityManager: sync unfroze 1447 android.process.acore for 19
+12-19 08:20:15.894   615  1640 D ActivityManager: sync unfroze 1872 com.google.android.apps.messaging for 19
+12-19 08:20:15.901  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.901  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.901   615  1676 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.907  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.908  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.909   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.913  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.913  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.913   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.916  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.916  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.917   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.920  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.920  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.924   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.926  1795  1812 I .sample.android: Explicit concurrent mark compact GC freed 3620KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 5095KB/10191KB, paused 721us,1.314ms total 14.627ms
+12-19 08:20:15.927  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.927  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.928   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.931  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.931  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.931   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.935   615  1640 D ActivityManager: freezer override set to false
+12-19 08:20:15.936  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.937  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.937   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.945  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.945  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.947   615  1640 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:15.950  1872  1934 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-19 08:20:15.952  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:15.952  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:15.953   615  1640 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:16.664   615  1640 D OomAdjuster: Not killing cached processes
+12-19 08:20:16.797  4202  4202 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 08:20:16.797  4202  4202 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 08:20:16.781     0     0 I servicemanager: Caller(pid=4202,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-19 08:20:16.807   188   188 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-19 08:20:16.807  4202  4203 I Gralloc4: mapper 4.x is not supported
+12-19 08:20:17.071  4209  4209 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 08:20:17.074  4209  4209 I AndroidRuntime: Using default boot image
+12-19 08:20:17.074  4209  4209 I AndroidRuntime: Leaving lock profiling enabled
+12-19 08:20:17.076  4209  4209 I app_process: Core platform API reporting enabled, enforcing=false
+12-19 08:20:17.076  4209  4209 I app_process: Using CollectorTypeCMC GC.
+12-19 08:20:17.129  4209  4209 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 08:20:17.135  4209  4209 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:17.136  4209  4209 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-19 08:20:17.136  4209  4209 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-19 08:20:17.137  4209  4209 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:17.138  4209  4209 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:17.139  4209  4209 W app_process: Unexpected CPU variant for x86: x86_64.
+12-19 08:20:17.139  4209  4209 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 08:20:17.140  4209  4209 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-19 08:20:17.140  4209  4209 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-19 08:20:17.153  4209  4209 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-19 08:20:17.154  4209  4209 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 08:20:17.157  4209  4209 D UiAutomationConnection: Created on user UserHandle{0}
+12-19 08:20:17.157  4209  4209 I UiAutomation: Initialized for user 0 on display 0
+12-19 08:20:17.158  4209  4209 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 08:20:17.159   615  1640 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 08:20:17.159   615  1640 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-19 08:20:17.161   615  1640 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:17.161  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:17.162  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:17.162  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:17.162  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:17.162  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.162  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.162  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:17.163  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:17.163  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:17.163  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:17.163  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.163  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.164  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:17.165  4209  4221 V UiAutomation: Init UiAutomation@9c67538[id=54, displayId=0, flags=0]
+12-19 08:20:17.166  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:17.166  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:17.166  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:17.166  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.168  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.169  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:17.169   615  1667 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:17.171  1544  2107 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 08:20:17.172  1544  2107 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:17.172  1544  2107 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:17.173  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:17.174  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:17.175  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:17.175  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:17.175   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:17.176   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:17.176  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:17.176  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:17.176  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:17.176  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:17.176  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.176  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.177  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:17.181  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:17.181  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:17.181  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:17.181  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.182  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.182  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:17.182  1338  2014 I A       : Unsubscribed to apa or classic variant change.
+12-19 08:20:17.182  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:17.183  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:17.183  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:17.183  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:17.183  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.183  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:17.184  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:17.185  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:17.185   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:17.185  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:17.186   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:17.186  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:17.187   615   615 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-19 08:20:17.188  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:17.188  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:17.189   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:18.180  4209  4209 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-19 08:20:18.183   615  1663 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:18.183   615  1663 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 08:20:18.183  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:18.185  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:18.185  4209  4209 D AndroidRuntime: Shutting down VM
+12-19 08:20:18.185  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:18.185  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:18.185  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:18.188   615   615 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 08:20:18.188  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:18.189  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:18.189  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:18.190  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:18.190  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:18.190  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:18.190  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:18.190  1544  2107 I A       : NGA enabled in interactor.
+12-19 08:20:18.191  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:18.191  1544  2107 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:18.191  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:18.191  1544  2107 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:18.191  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:18.191  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:18.191  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:18.192  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:18.192  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:18.192  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:18.194  1338  2500 I A       : Initializing all components
+12-19 08:20:18.194  1338  2078 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 08:20:18.194  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.195  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.195  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.195   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:18.195  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.195  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:18.195  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.196  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.196   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:18.196  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.196  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.196  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:18.196  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.196  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.196  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:18.196  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.197  1338  2078 I A       : (REDACTED) Setting session to type: %s
+12-19 08:20:18.197  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.197  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.197  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.197  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.198  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:18.198  1338  2014 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 08:20:18.198  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.198  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.198  1338  2078 I A       : (REDACTED) setNavBarVisible: %s
+12-19 08:20:18.199  1338  2014 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 08:20:18.199  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.199  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.200  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.200  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.200  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.200  1338  2078 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:18.200  1338  2014 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 08:20:18.201  1338  2014 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 08:20:18.201  1338  2078 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:18.201  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:18.203  1338  2014 I NgaEntryPointEventSendr: setupConnection
+12-19 08:20:18.204  1338  2078 I A       : Initialize
+12-19 08:20:18.204  1338  2078 I A       : (REDACTED) stopListening(%s, %s)
+12-19 08:20:18.206  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:18.208  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:18.208  1338  2014 I NgaEntryPointEventSendr: onServiceConnected
+12-19 08:20:18.208  1544  3736 I A       : Calling beginBinderSession().
+12-19 08:20:18.208  1544  3736 I A       : beginBinderSession(): calling binder
+12-19 08:20:18.209  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:18.210  1338  2014 I INV.SystemUI: showGestureNav
+12-19 08:20:18.210  1338  2014 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 08:20:18.215  1338  2014 I A       : Successfully initialized all components
+12-19 08:20:18.219  1338  2014 I INV.SystemUI: setUiHints: finished successfully
+12-19 08:20:18.220   615   963 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 08:20:18.232  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:18.233  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:18.234  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:18.235  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 08:20:18.235  1544  2301 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 08:20:18.237  1544  2055 W SearchServiceCore: Abort, client detached.
+12-19 08:20:19.017   615   708 W CpuMonitorService: Current CPU frequency (4378087) is greater than maximum CPU frequency (2) for policy ID (0). Skipping CPU frequency policy
+12-19 08:20:19.017   615   708 W CpuMonitorService: Current CPU frequency (4383315) is greater than maximum CPU frequency (2) for policy ID (1). Skipping CPU frequency policy
+12-19 08:20:19.017   615   708 W CpuMonitorService: Current CPU frequency (3541779) is greater than maximum CPU frequency (2) for policy ID (2). Skipping CPU frequency policy
+12-19 08:20:19.017   615   708 W CpuMonitorService: Current CPU frequency (4546201) is greater than maximum CPU frequency (2) for policy ID (3). Skipping CPU frequency policy
+12-19 08:20:19.165  1795  1795 W .sample.android: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, allowed)
+12-19 08:20:19.407  1795  1910 D EGL_emulation: app_time_stats: avg=614.53ms min=7.25ms max=6546.43ms count=12
+12-19 08:20:20.651  1795  1910 D EGL_emulation: app_time_stats: avg=248.62ms min=17.70ms max=388.65ms count=5
+12-19 08:20:21.067  1350  1350 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-19 08:20:21.067  1350  1350 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-19 08:20:21.072  1093  4184 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService started execution. cause:4 exec_start_elapsed_seconds: 197 [CONTEXT service_id=218 ]
+12-19 08:20:21.072  1350  3024 I Checkin : [ScheduledCheckinGmsTaskService] onRunTask
+12-19 08:20:21.077  1350  3024 I WakefulBroadcastRcvr: Processing wakeful broadcast: com.google.android.gms.checkin.CHECKIN_START_ACTION
+12-19 08:20:21.081  1350  1350 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-19 08:20:21.083  1093  4101 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService finished executing. cause:4 result: 1 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 197 [CONTEXT service_id=218 ]
+12-19 08:20:21.085  1350  4233 I Checkin : [CheckinIntentOperation] onHandleIntent, Intent { act=com.google.android.gms.checkin.CHECKIN_START_ACTION cat=[targeted_intent_op_prefix:.checkin.CheckinIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }
+12-19 08:20:21.090  1350  4233 W GmsTaskScheduler: ScheduledCheckinGmsTaskService is not available. This may cause the task to be lost.
+12-19 08:20:21.126   615   963 D FileUtils: Rounded bytes from 2592722944 to 4000000000
+12-19 08:20:21.132   410  4236 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-19 08:20:21.133  2760  4152 D TrafficStats: tagSocket(125) with statsTag=0x1809, statsUid=-1
+12-19 08:20:21.137  2760  4152 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-19 08:20:21.138  2760  4152 W libc    : Access denied finding property "service.adb.tls.port"
+12-19 08:20:21.132  2760  2760 W binder:2760_8: type=1400 audit(0.0:40): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=318 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-19 08:20:21.132  2760  2760 W binder:2760_8: type=1400 audit(0.0:41): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-19 08:20:21.146  1350  4233 I Checkin : [CheckinOperation] Starting Checkin: Default Task Reason : 8 Force : false UserId : 0 Start time : 197551
+12-19 08:20:21.148  1350  4233 I CheckinUtil: Classify the device as Phone. [CONTEXT service_id=130 ]
+12-19 08:20:21.149  4231  4231 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 08:20:21.152  4231  4231 I AndroidRuntime: Using default boot image
+12-19 08:20:21.153  4231  4231 I AndroidRuntime: Leaving lock profiling enabled
+12-19 08:20:21.154  4231  4231 I app_process: Core platform API reporting enabled, enforcing=false
+12-19 08:20:21.154  4231  4231 I app_process: Using CollectorTypeCMC GC.
+12-19 08:20:21.165  1350  4233 I Checkin : [AndroidCheckinProtoModule] Checkin reason type: 8 attempt count: 1.
+12-19 08:20:21.178   615   963 D FileUtils: Rounded bytes from 2592722944 to 4000000000
+12-19 08:20:21.194   410  4237 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-19 08:20:21.194   410  4238 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-19 08:20:21.194   410  4239 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-19 08:20:21.196   410  4238 I resolv  : res_nsend: used send_dg 40 terrno: 0
+12-19 08:20:21.196   410  4238 I resolv  : doQuery: rcode=0, ancount=0, return value=40
+12-19 08:20:21.199   410  4239 I resolv  : res_nsend: used send_dg 56 terrno: 0
+12-19 08:20:21.199   410  4239 I resolv  : doQuery: rcode=0, ancount=1, return value=56
+12-19 08:20:21.200  1350  4233 D TrafficStats: tagSocket(83) with statsTag=0x30000408, statsUid=-1
+12-19 08:20:21.204  1350  4233 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 08:20:21.204  1350  4233 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@242335041@24.23.35 (190800-646585959):204)
+12-19 08:20:21.204  1350  4233 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@242335041@24.23.35 (190800-646585959):4)
+12-19 08:20:21.213  4231  4231 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 08:20:21.219  4231  4231 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:21.219  4231  4231 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-19 08:20:21.219  4231  4231 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-19 08:20:21.220  4231  4231 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:21.220  4231  4231 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:21.222  4231  4231 W app_process: Unexpected CPU variant for x86: x86_64.
+12-19 08:20:21.222  4231  4231 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 08:20:21.223  4231  4231 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-19 08:20:21.223  4231  4231 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-19 08:20:21.234  4231  4231 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-19 08:20:21.234  4231  4231 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 08:20:21.238  4231  4231 D UiAutomationConnection: Created on user UserHandle{0}
+12-19 08:20:21.238  4231  4231 I UiAutomation: Initialized for user 0 on display 0
+12-19 08:20:21.238  4231  4231 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 08:20:21.239   615  1617 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 08:20:21.240   615  1617 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-19 08:20:21.241   615  1617 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:21.241  1318  1793 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:21.242  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:21.242  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:21.242  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:21.242  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.243  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.243  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:21.243  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:21.243  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:21.243  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:21.243  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.244  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.244  4231  4250 V UiAutomation: Init UiAutomation@af7d15c[id=55, displayId=0, flags=0]
+12-19 08:20:21.246  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:21.248   615   615 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-19 08:20:21.249   615  1663 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:21.249  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:21.249  1544  1930 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 08:20:21.249  1544  1930 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:21.249  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:21.250  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:21.250  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:21.250  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.250  1544  1930 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:21.250  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.250  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:21.251  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:21.252  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:21.252   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:21.253  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:21.253  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:21.253  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:21.253  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.253  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.254   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:21.253  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:21.255  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:21.255  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:21.255  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:21.255  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.255  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.255  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:21.255  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:21.255  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:21.256  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:21.256  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:21.256  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:21.256  1338  2014 I A       : Unsubscribed to apa or classic variant change.
+12-19 08:20:21.256  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:21.256  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:21.256  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.256  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:21.257   615  1676 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:21.257  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:21.258  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:21.258  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:21.259  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:21.259   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:21.260  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:21.260   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:22.260  4231  4231 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 08:20:22.264   615  1669 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:22.264   615  1669 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 08:20:22.265  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:22.266  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:22.266  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:22.266  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:22.266  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:22.267  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:22.267  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:22.267  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:22.267  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:22.267  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:22.267  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:22.268  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:22.268   615   615 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 08:20:22.269  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:22.270  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:22.270  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:22.270  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:22.270  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:22.270  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:22.270  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:22.271  4231  4231 D AndroidRuntime: Shutting down VM
+12-19 08:20:22.272  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:22.273  1544  1925 I A       : NGA enabled in interactor.
+12-19 08:20:22.273  1544  1925 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:22.274  1544  1925 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:22.276  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:22.277  1338  2738 I A       : Initializing all components
+12-19 08:20:22.277  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:22.277  1338  2014 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 08:20:22.278  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.278  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.278  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.278  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.278  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.279  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.279  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.279  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.279  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.280  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.280  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.281  1338  2014 I A       : (REDACTED) Setting session to type: %s
+12-19 08:20:22.281  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.281  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.281  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.281   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:22.281  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.282   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:22.282  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:22.282  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.282  1338  2078 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 08:20:22.282  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.283  1338  2014 I A       : (REDACTED) setNavBarVisible: %s
+12-19 08:20:22.283  1338  2078 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 08:20:22.283  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.284  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.284  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.284  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.284  1338  2078 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 08:20:22.285  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.285  1338  2078 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 08:20:22.285  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:22.286  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:22.286  1338  2014 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:22.286  1338  2014 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:22.287  1338  2078 I NgaEntryPointEventSendr: setupConnection
+12-19 08:20:22.289  1338  2014 I A       : Initialize
+12-19 08:20:22.290  1338  2014 I A       : (REDACTED) stopListening(%s, %s)
+12-19 08:20:22.290   615  1676 D OomAdjuster: Not killing cached processes
+12-19 08:20:22.292  1338  2078 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:22.293  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:22.296  1338  2014 I INV.SystemUI: showGestureNav
+12-19 08:20:22.297  1338  2014 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 08:20:22.300  1338  2014 I INV.SystemUI: setUiHints: finished successfully
+12-19 08:20:22.301  1338  2014 I NgaEntryPointEventSendr: onServiceConnected
+12-19 08:20:22.301  1544  3736 I A       : Calling beginBinderSession().
+12-19 08:20:22.301  1544  3736 I A       : beginBinderSession(): calling binder
+12-19 08:20:22.302  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:22.309  1338  2078 I A       : Successfully initialized all components
+12-19 08:20:22.316   615  1663 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 08:20:22.328  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:22.329  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:22.330  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:22.330  1544  2301 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 08:20:22.332  1338  2078 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 08:20:22.334  1544  2055 W SearchServiceCore: Abort, client detached.
+12-19 08:20:22.339  1544  1550 I earchbox:search: Compiler allocated 5731KB to compile java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.arq.e()
+12-19 08:20:22.607  1350  4233 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 08:20:22.607  1350  4233 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@242335041@24.23.35 (190800-646585959):204)
+12-19 08:20:22.608  1350  4233 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@242335041@24.23.35 (190800-646585959):4)
+12-19 08:20:23.281  4254  4254 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 08:20:23.284  4254  4254 I AndroidRuntime: Using default boot image
+12-19 08:20:23.284  4254  4254 I AndroidRuntime: Leaving lock profiling enabled
+12-19 08:20:23.286  4254  4254 I app_process: Core platform API reporting enabled, enforcing=false
+12-19 08:20:23.286  4254  4254 I app_process: Using CollectorTypeCMC GC.
+12-19 08:20:23.349  4254  4254 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 08:20:23.355  4254  4254 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:23.355  4254  4254 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-19 08:20:23.356  4254  4254 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-19 08:20:23.357  4254  4254 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:23.357  4254  4254 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 08:20:23.358  4254  4254 W app_process: Unexpected CPU variant for x86: x86_64.
+12-19 08:20:23.358  4254  4254 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 08:20:23.360  4254  4254 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-19 08:20:23.361  4254  4254 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-19 08:20:23.377  4254  4254 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-19 08:20:23.378  4254  4254 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 08:20:23.383  4254  4254 D UiAutomationConnection: Created on user UserHandle{0}
+12-19 08:20:23.384  4254  4254 I UiAutomation: Initialized for user 0 on display 0
+12-19 08:20:23.384  4254  4254 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 08:20:23.385   615  1667 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 08:20:23.386   615  1667 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-19 08:20:23.388   615  1667 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:23.388  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:23.389  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:23.390  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:23.390  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:23.390  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.391  4254  4266 V UiAutomation: Init UiAutomation@3907f6e[id=56, displayId=0, flags=0]
+12-19 08:20:23.392  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.392  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:23.393  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:23.393  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:23.393  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:23.393  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.394  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.394  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:23.396   615   615 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-19 08:20:23.397  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:23.397  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:23.397  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:23.397  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.397  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.398  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:23.398  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:23.399  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:23.400  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:23.405   615  1667 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:23.409  1544  1925 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 08:20:23.410  1544  1925 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:23.410  1544  1925 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:23.412  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:23.413  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:23.413  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:23.413  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:23.413  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.413  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.413  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:23.414  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:23.421  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:23.423  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:23.423  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:23.423  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:23.423  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.424  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:23.424  1338  2078 I A       : Unsubscribed to apa or classic variant change.
+12-19 08:20:23.424  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.425  1350  4233 I Checkin : [CheckinRequestProcessor] updateCheckinIdTokenFileFromResponse, Reading existing AID
+12-19 08:20:23.426  1350  4233 I Checkin : [CheckinRequestProcessor] Default Task : Checkin Succeeded: https://android.googleapis.com/checkin (fragment #1).
+12-19 08:20:23.427  1492  1723 D AccessibilitySourceService: enabled a11y services count 0
+12-19 08:20:23.427  1492  1723 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 08:20:23.428   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:23.428   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:23.428   615  1663 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 08:20:23.428  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:23.430   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:23.431  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:23.431  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:23.431  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:23.431  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.431  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:23.432  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:23.434  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:23.434  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:23.434   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:23.442  1093  4184 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 209847]
+12-19 08:20:23.452  1350  4234 I AccountSeedingPrefetchI: AccountSeedingPrefetchInit intent operation started. [CONTEXT service_id=42 ]
+12-19 08:20:23.456  1350  4233 I Checkin : [CheckinOperation] Checkin Operation finished with result: SUCCESS finish time: 199861.
+12-19 08:20:24.414  4254  4254 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-19 08:20:24.416   615  1663 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 08:20:24.417   615  1663 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 08:20:24.417  1318  2474 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 08:20:24.418  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:24.418  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:24.418  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:24.418  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:24.419  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:24.419  4254  4254 D AndroidRuntime: Shutting down VM
+12-19 08:20:24.420  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:24.422  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:24.422  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:24.422  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:24.422  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:24.422  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:24.423  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:24.424  1318  1568 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 08:20:24.425  1318  1568 I AiAiEcho: EchoTargets: 
+12-19 08:20:24.425  1318  1568 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 08:20:24.425  1318  1568 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:24.425  1544  1946 I A       : NGA enabled in interactor.
+12-19 08:20:24.425  1544  1946 I A       : (REDACTED) Nga state changed to %s
+12-19 08:20:24.425  1318  1568 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 08:20:24.425  1318  1568 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 08:20:24.426   615   615 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 08:20:24.426  1544  1946 I A       : (REDACTED) isTngActive=%s
+12-19 08:20:24.426  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 08:20:24.426  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 08:20:24.426  1318  1568 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 08:20:24.430   853   853 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 08:20:24.432   853   853 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-19 08:20:24.432  1338  2500 I A       : Initializing all components
+12-19 08:20:24.433  1338  2014 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 08:20:24.433  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.433  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.434  1338  2078 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:24.434  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.434  1338  2078 I A       : (REDACTED) on opa visibility changed %s
+12-19 08:20:24.434  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.434  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:24.435  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.435  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.435  1338  2078 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 08:20:24.435  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.435  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.435  1338  2078 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 08:20:24.436  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.436  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.436  1338  2078 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 08:20:24.436  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.436  1338  2078 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 08:20:24.436  1338  2014 I A       : (REDACTED) Setting session to type: %s
+12-19 08:20:24.437  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.437  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.437  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.437  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.437  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.438  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:24.438  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.438  1338  2014 I A       : (REDACTED) setNavBarVisible: %s
+12-19 08:20:24.438  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.439  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.439  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.439  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.440  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.440  1338  2014 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 08:20:24.441  1338  2014 I A       : (REDACTED) stopListening(%s, %s)
+12-19 08:20:24.449  1338  2078 I A       : Initialize
+12-19 08:20:24.450  1338  2014 I NgaEntryPointEventSendr: setupConnection
+12-19 08:20:24.455  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:24.455  1338  2014 I NgaEntryPointEventSendr: onServiceConnected
+12-19 08:20:24.456  1338  2078 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 08:20:24.456  1544  1572 I A       : Calling beginBinderSession().
+12-19 08:20:24.457  1544  1572 I A       : beginBinderSession(): calling binder
+12-19 08:20:24.457  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 08:20:24.459  1338  2078 I A       : Successfully initialized all components
+12-19 08:20:24.460  1338  2014 I INV.SystemUI: showGestureNav
+12-19 08:20:24.460  1338  2014 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 08:20:24.465   615  1663 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 08:20:24.469  1338  2014 I INV.SystemUI: setUiHints: finished successfully
+12-19 08:20:24.477  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:24.477  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:24.480  1544  2301 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 08:20:24.480  1544  2055 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 08:20:24.483  1338  2014 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 08:20:24.484  1544  2055 W SearchServiceCore: Abort, client detached.
+12-19 08:20:25.959   615   712 D ActivityManager: freezing 1520 com.android.keychain
+12-19 08:20:25.960   615   712 D ActivityManager: freezing 2157 com.google.android.onetimeinitializer
+12-19 08:20:25.960   615   712 D ActivityManager: freezing 2221 com.android.camera2
+12-19 08:20:25.961   615   712 D ActivityManager: freezing 2293 com.android.dynsystem
+12-19 08:20:25.961   615   712 D ActivityManager: freezing 2312 com.android.dynsystem:dynsystem
+12-19 08:20:25.961   615   712 D ActivityManager: freezing 2322 com.android.managedprovisioning
+12-19 08:20:25.962   615   712 D ActivityManager: freezing 2357 com.android.carrierdefaultapp
+12-19 08:20:25.962   615   712 D ActivityManager: freezing 1985 android.process.media
+12-19 08:20:25.962   615   712 D ActivityManager: freezing 2416 com.android.shell
+12-19 08:20:25.963   615   712 D ActivityManager: freezing 2230 com.google.android.tts
+12-19 08:20:25.964   615   712 D ActivityManager: freezing 2272 com.android.imsserviceentitlement
+12-19 08:20:25.964   615   712 D ActivityManager: freezing 2518 com.google.android.configupdater
+12-19 08:20:25.965   615   712 D ActivityManager: freezing 2537 com.google.android.federatedcompute
+12-19 08:20:25.965   615   712 D ActivityManager: freezing 2569 com.google.android.ondevicepersonalization.services
+12-19 08:20:25.965   615   712 D ActivityManager: freezing 2582 com.google.android.packageinstaller
+12-19 08:20:25.966   615   712 D ActivityManager: freezing 2667 com.android.externalstorage
+12-19 08:20:25.966   615   712 D ActivityManager: freezing 2384 com.android.providers.calendar
+12-19 08:20:25.967   615   712 D ActivityManager: freezing 2699 com.android.chrome
+12-19 08:20:25.968   615   712 D ActivityManager: freezing 2596 com.google.android.partnersetup
+12-19 08:20:25.968   615   712 D ActivityManager: freezing 2789 com.android.traceur
+12-19 08:20:25.969   615   712 D ActivityManager: freezing 1702 com.google.android.cellbroadcastreceiver
+12-19 08:20:25.970   615   712 D ActivityManager: freezing 2478 com.google.android.apps.safetyhub
+12-19 08:20:25.970   615   712 D ActivityManager: freezing 2557 com.google.android.healthconnect.controller
+12-19 08:20:25.971   615   712 D ActivityManager: freezing 2847 com.google.android.marvin.talkback
+12-19 08:20:25.972   615   712 D ActivityManager: freezing 2821 com.google.android.gms.ui
+12-19 08:20:25.972   615   712 D ActivityManager: freezing 2611 com.google.android.rkpdapp
+12-19 08:20:25.972   615   712 D ActivityManager: freezing 1492 com.google.android.permissioncontroller
+12-19 08:20:25.973   615   712 D ActivityManager: freezing 1818 com.google.android.as.oss
+12-19 08:20:25.973   615   712 D ActivityManager: freezing 1447 android.process.acore
+12-19 08:20:25.974   615   712 D ActivityManager: freezing 1872 com.google.android.apps.messaging
+12-19 08:20:25.975   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.976   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.976   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10128} in 1ms
+12-19 08:20:25.976   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.977   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.977   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10157} in 0ms
+12-19 08:20:25.980   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.980   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.980   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10104} in 1ms
+12-19 08:20:25.981   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.981   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.982   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10112} in 2ms
+12-19 08:20:25.983   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.984   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.984   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10095} in 1ms
+12-19 08:20:25.985   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.985   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.986   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={2000} in 1ms
+12-19 08:20:25.986   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.986   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.987   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10165} in 1ms
+12-19 08:20:25.987   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.988   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.988   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10138} in 1ms
+12-19 08:20:25.989   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.989   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.989   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10135} in 1ms
+12-19 08:20:25.990   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.991   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.991   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10194} in 2ms
+12-19 08:20:25.992   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.993   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.993   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10193} in 2ms
+12-19 08:20:25.994   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.994   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.994   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10101} in 1ms
+12-19 08:20:25.996   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.996   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.997   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10103} in 1ms
+12-19 08:20:25.997   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.998   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.998   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 1ms
+12-19 08:20:25.999   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:25.999   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:25.999   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10145} in 1ms
+12-19 08:20:26.000   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.001   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.001   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10132} in 2ms
+12-19 08:20:26.002   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.003   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.003   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10127} in 1ms
+12-19 08:20:26.004   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.004   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.004   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10185} in 2ms
+12-19 08:20:26.005   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.006   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.006   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 1ms
+12-19 08:20:26.007   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.007   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.007   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10187} in 1ms
+12-19 08:20:26.008   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.008   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.008   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10166} in 1ms
+12-19 08:20:26.009   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.009   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.009   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10186} in 1ms
+12-19 08:20:26.009   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.010   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.010   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10192} in 0ms
+12-19 08:20:26.010   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.010   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.010   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10130} in 1ms
+12-19 08:20:26.011   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 08:20:26.011   615   766 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 08:20:26.012   615   766 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 1ms
+12-19 08:20:26.160  4277  4277 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 08:20:26.160  4277  4277 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 08:20:26.171   188   188 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-19 08:20:26.171  4277  4278 I Gralloc4: mapper 4.x is not supported
+12-19 08:20:26.145     0     0 I servicemanager: Caller(pid=4277,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
