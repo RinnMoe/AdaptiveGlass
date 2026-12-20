@@ -147,15 +147,21 @@ No existing public type, enum, function signature, Gradle dependency,
 version-catalog entry or module version changed. API/ABI dumps are generated
 from this branch and reviewed as an additive delta; see the ABI section below.
 
-### API/ABI delta
+### Combined API/ABI delta (after RIN-49 integration)
 
-Generated with `updateKotlinAbi` on the macOS Simulator job from this branch's
-source (the checked-in dumps were collected by workflow run `50459290399` and
-rechecked with the intentional-drift negative check by successful run
-`50467435692`; logs: [`api-check.txt`](evidence/rin-50/abi/api-check.txt),
-[`api-negative.txt`](evidence/rin-50/abi/api-negative.txt)):
+After rebasing onto actual main
+`b3a2e7b477d29bcc57062366908238f7a5a9a955` (RIN-49), the baseline was
+regenerated from the integrated source with `updateKotlinAbi` on the macOS
+arm64 complete target set (Android, `iosArm64` and `iosSimulatorArm64`).
+The failed-comparison collection step of
+[Build samples run `50591287684`](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50591287684)
+generated all four dumps; the downloaded artifact matches the committed files
+byte-for-byte. The combined KLIB and Android dumps retain main's RIN-49
+entries (`GlassToolbar`, `GlassFloatingActionButton`, `GlassToolbarAction`,
+`GlassIcon.Back` and generated accessors) plus the additive RIN-50 entries
+below:
 
-| Dump | Delta |
+| Dump | RIN-50 delta on the combined baseline |
 | --- | --- |
 | [`adaptiveglass-core.klib.api`](../adaptiveglass-core/api/adaptiveglass-core.klib.api) | additive `createUIKitGlassContainerView(androidx.compose.ui.unit.Dp): platform.UIKit.UIVisualEffectView?` |
 | [`adaptiveglass-material3.klib.api`](../adaptiveglass-material3/api/adaptiveglass-material3.klib.api) | additive `GlassContainer(GlassHost, Modifier?, Dp, Function2…, Composer?, Int, Int)` |
@@ -163,9 +169,11 @@ rechecked with the intentional-drift negative check by successful run
 | [`adaptiveglass-core.api`](../adaptiveglass-core/api/android/adaptiveglass-core.api) | unchanged |
 
 There are no removals or signature changes in the generated dumps. Existing
-`GlassSurface`, backdrop, controls and capability symbols are unchanged. The
-iOS extension is represented only in the shared KLIB dump; Android's core API
-dump stays identical.
+`GlassSurface`, backdrop, controls, toolbar/FAB and capability symbols are
+unchanged. The iOS extension is represented only in the shared KLIB dump;
+Android's core API dump stays identical. Pre-integration logs are retained at
+[`api-check.txt`](evidence/rin-50/abi/api-check.txt) and
+[`api-negative.txt`](evidence/rin-50/abi/api-negative.txt).
 
 ## Capability matrix
 
@@ -415,11 +423,42 @@ independent files, with only these minimal shared-file additions:
   gains only the new public extension function.
 - Shared API/ABI dumps and new files under `adaptiveglass-*`/`docs/evidence/`.
 
-**Integration order:** review RIN-49 first and integrate its shared entry/CI
-changes; rebase RIN-50 and preserve both probes/tests; regenerate the combined
-ABI rather than copying either branch's dump. `GlassSurface` common contract,
-version catalog, dependencies and versions are untouched. RIN-49's unmerged
-Toolbar/FAB files were not read into or required by this branch.
+### Integration adaptation record (2026-12-20)
+
+RIN-49 was merged to actual main at
+`b3a2e7b477d29bcc57062366908238f7a5a9a955` (#12). RIN-50's six commits were
+rebased onto that commit; the shared-file conflicts and follow-up are:
+
+- `iosApp/AdaptiveGlass.xcodeproj/project.pbxproj`: the `PBXGroup` children
+  list and the UI test `PBXSourcesBuildPhase` files list conflicted. Both
+  RIN-49 `ToolbarFabTests` (`…0033` build file / `…0034` file reference) and
+  RIN-50 `GlassContainerTests` (`…0040` / `…0041`) are kept in the group and
+  the source phase.
+- `iosApp/ci/simulator.sh`: the legacy-light `run_tests` selection conflicted.
+  Both `AdaptiveGlassUITests/ToolbarFabTests/testToolbarFab` and
+  `AdaptiveGlassUITests/GlassContainerTests/testContainerFusion` are selected,
+  with the shared `|| result=$?` trailer.
+- Auto-merged shared files were reviewed and keep both sides:
+  `MainActivity.kt` has both `toolbar-fab-probe` and `container-probe`
+  extras/branches; `AdaptiveGlassApp.swift` has both `--toolbar-fab-probe`
+  and `--container-probe` routes plus both private native inspectors;
+  `GlassEffectFactory.{swift,h}` keep RIN-50's additive container factory
+  method; main's CI helper discovery (`test_verify_*.py`) picks up both
+  branches' helper tests. `GlassSurface` common contract, version catalog,
+  dependencies and versions remain untouched.
+- Combined ABI: regenerated on macOS with `updateKotlinAbi` (run
+  `50591287684` collection artifact; files byte-identical to the committed
+  combined dumps). Nothing was concatenated by hand.
+- P3 review follow-up: the public KDoc states that iOS `UIKitView` overlays do
+  not inherit an ancestor Compose clip, matching the measured Android AGSL
+  limit. Both `GlassContainer` and `createUIKitGlassContainerView` require a
+  finite `spacing` (non-finite `Dp` throws `IllegalArgumentException`), while
+  negative finite values are treated as zero.
+- Evidence reuse: RIN-49 and RIN-50 ran their own component matrices already;
+  this integration verifies only the rebased build, preserved probes/tests,
+  regenerated ABI and automatic CI (Android debug/host tests/helper tests,
+  iOS Simulator including the legacy runtime selection, and unsigned arm64
+  Device build).
 
 ## Self-review
 
