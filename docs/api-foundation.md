@@ -26,6 +26,10 @@ documented below. Stock Material 3 remains available directly from Compose.
   passes through the Compose content. UIKit appearance controls native material.
 - `GlassIcon.Add`, `GlassIcon.Drop` and `GlassIcon.Back` are experimental
   semantic icon values. Accessibility labels come from the caller.
+  `GlassIcon.Back` is an additive enum entry: it is binary-additive, but an
+  exhaustive `when` over `GlassIcon` with no `else` must add a `Back` branch or
+  an `else` branch when upgrading source; without it the `when` is no longer
+  exhaustive and that source no longer compiles.
 
 Host selection describes eligibility. Actual visibility and sampling depend on
 placement, backdrop layout and platform rendering. The evidence is scoped to
@@ -145,9 +149,15 @@ GlassControlsBackdrop(background = MaterialTheme.colorScheme.surface, dark = dar
 shows one ellipsized title, an optional leading `navigation` action and trailing
 `actions`. `GlassToolbarAction(icon, contentDescription, onClick)` is the
 single action value type. `enabled` controls all actions and mutes the title.
-Landscape/narrow widths truncate only the title. Navigation destinations and
-back-stack state remain the caller's responsibility; arbitrary content slots,
-custom styling and container fusion are not part of the API.
+Only the title is compressible. The caller must fit the optional navigation
+action, every trailing 48 dp target, platform spacing and the desired title
+width in the available content width after external padding and horizontal
+insets. If they do not fit, the caller must pass fewer actions or manage excess
+actions in its own overflow menu/other UI outside `GlassToolbar`; there is no
+automatic overflow API and undersized layouts are outside the contract (targets
+may overlap or be clipped). Navigation destinations and back-stack state
+remain the caller's responsibility; arbitrary content slots, custom styling
+and container fusion are not part of the API.
 
 `GlassFloatingActionButton(icon, contentDescription, onClick, modifier, enabled)`
 reserves at least 56 dp, exposes one localized accessible name and dispatches
@@ -168,7 +178,8 @@ its FAB is untinted system glass; its hand-laid native toolbar is currently
 left-to-right. No core public type, Swift factory or cinterop API changed.
 See [GlassToolbar and GlassFloatingActionButton](glass-toolbar-fab.md) for the
 complete layout, inset, interaction, accessibility and platform-difference
-contract.
+contract, including the per-platform action-budget preconditions and the
+limited scope of the iOS inset runtime evidence.
 
 RIN-47 can independently use the capability and host APIs. Its supported
 content, placement and shape need component-specific verification.

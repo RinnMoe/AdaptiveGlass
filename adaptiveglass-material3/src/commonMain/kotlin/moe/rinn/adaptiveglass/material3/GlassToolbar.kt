@@ -22,8 +22,25 @@ public class GlassToolbarAction(
  * destinations and back-stack changes.
  *
  * The toolbar fills the available width by default and reserves 64 dp of
- * content height plus top and horizontal safe-area insets. A constrained
- * width truncates the title with an ellipsis; the actions stay available.
+ * content height plus top and horizontal safe-area insets. Only the title is
+ * compressible: it stays single-line, ellipsizes using the width left after
+ * the actions and may collapse when no width remains.
+ *
+ * **Action-fit precondition (caller-managed overflow).** This component has
+ * no overflow menu and never collapses, scrolls or wraps actions. The
+ * optional [navigation] action and every entry in [actions] are always laid
+ * out at their 48 dp minimum targets. Before constraining the width, the
+ * caller must ensure the available content width (after external sizing or
+ * padding and horizontal insets) can contain the optional navigation action,
+ * all trailing actions, the platform bar spacing and the desired title width.
+ * If that budget does not fit, pass fewer actions or surface the excess
+ * through the caller's own overflow/menu outside this component. A width
+ * smaller than that action budget is outside this contract: touch targets can
+ * overlap or be clipped and no non-overlap or accessibility guarantee
+ * applies. The independent sample verifies one navigation action and two
+ * trailing actions at its tested widths; it is not evidence for arbitrary
+ * action counts or widths.
+ *
  * [enabled] controls every action and mutes the title; a disabled toolbar
  * does not dispatch callbacks. Supply localized title and action descriptions.
  *

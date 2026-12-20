@@ -4,7 +4,7 @@
 **Branch:** `codex/rin-49-glass-toolbar-fab`  
 **Fixed baseline:** `865b3a2d30014b2aee6dde01e417cf736e1bee5f`  
 **Code/evidence commit reviewed:** `4a01e351833b1219332d21c6de457d5d09a94638`  
-**Status:** self-review complete; awaiting independent review. No merge, release, version bump or MyCHU production-glass change is included.
+**Status:** independent review received (one P2 contract issue and P3 evidence/documentation notes); minimal contract/evidence revision applied, awaiting re-review. No merge, release, version bump or MyCHU production-glass change is included.
 
 ## Scope and parallel boundary
 
@@ -76,7 +76,7 @@ Summary:
 | Area | Toolbar | Floating action button |
 | --- | --- | --- |
 | Public API | `GlassToolbar(title, modifier = Modifier, navigation = null, actions = emptyList(), enabled = true)`; `GlassToolbarAction(icon, contentDescription, onClick)` | `GlassFloatingActionButton(icon, contentDescription, onClick, modifier = Modifier, enabled = true)` |
-| Layout | Fills available width by default; 64 dp content height + top/horizontal insets; single-line ellipsized title; 48 dp action targets. Android upstream `TopAppBar`; iOS native label + 48 x 48 pt buttons. | At least 56 x 56 dp/pt circle; Android upstream FAB/CircleShape; iOS native effect view radius = min side / 2 and native button. |
+| Layout | Fills available width by default; 64 dp content height + top/horizontal insets; single-line ellipsized title; 48 dp action targets. Caller must fit optional navigation, every trailing action, platform spacing and desired title width; no automatic overflow; undersized widths or oversized action lists are outside the contract. Android upstream `TopAppBar`; iOS native label + 48 x 48 pt buttons. | At least 56 x 56 dp/pt circle; Android upstream FAB/CircleShape; iOS native effect view radius = min side / 2 and native button. |
 | Insets | Android upstream top bar window insets (draws behind top inset, content below); iOS Compose reserves safe-drawing top/horizontal inset and native overlay content sits below derived top inset. Caller still controls system-bar icon appearance. | Caller positions via `Modifier` and safe-drawing/window-inset modifiers; sample places it above the bottom navigation inset with 24 dp padding. |
 | Touch / callbacks | Navigation and action buttons each deliver at most one callback per activation. Callback closures refresh across recomposition; iOS removes targets on release. Disabled buttons do not dispatch and have disabled native/Compose semantics. | FAB delivers one callback per activation, reuse of upstream semantics/ripple on Android and native UIButton target on iOS. Disabled clears callback, disables button/user interaction and exposes disabled semantics. |
 | Enabled | Toolbar-wide `enabled` dims title and disables all actions; static title remains text, actions report disabled. | `enabled` switches Android between primary-tinted FAB and untinted muted regular Surface; iOS disables UIButton and effect-view interaction. |
@@ -102,10 +102,14 @@ Generated from source against the fixed baseline dumps, not hand-written:
   Apple target set; Windows' local `updateKotlinAbi` only produced the Android
   dump and an empty KLIB file, so the empty local file was discarded and never
   committed. The CI `checkKotlinAbi` gate then passed with the committed dumps.
-- The Android API change is additive. `GlassIcon.Back` is an enum extension to
-  an experimental API; consumers with exhaustive `when` expressions may need a
-  new branch when upgrading source. No existing declaration was removed or
-  changed incompatibly.
+- **Source compatibility:** `GlassIcon.Back` is an additive enum entry and the
+  generated API/KLIB dumps have no removals or changed declarations. Existing
+  compiled consumers remain binary-compatible through the additive ABI, but
+  source containing an exhaustive `when` over `GlassIcon` without an `else` is
+  not source-compatible: after upgrading, that `when` is no longer exhaustive
+  and fails to compile until a `Back` branch or `else` branch is added. The API remains
+  experimental. This source-level impact is distinct from the additive ABI
+  dump and is documented in the public API and component docs.
 - ABI and build verification history:
   - Discovery run on code/evidence commit `4a01e35`:
     [Build samples run 50462833570](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50462833570)
@@ -142,7 +146,10 @@ All three runs passed with no failures:
   absolute pixel difference vs uncovered backdrop 66.62 (toolbar) / 54.184
   (FAB). Cold ART trace has `SLOW` magic and hits `createGlassRenderEffect=1`,
   `RuntimeShader=1` (raw trace 83,977,403 bytes, sha256 `a5e40701…1dc71883`).
-  This proves upstream AGSL ran, not merely that the enum reported it.
+  These symbol hits are supporting evidence that the upstream AGSL code was
+  present, not a reconstructed full call trajectory by themselves; the actual
+  screenshot sampling differences above provide the separate runtime visual
+  evidence. The raw trace was not replayed during review.
 - **API 32 / `AndroidVisualFallback`** (`rin49-api32`, x86_64): cold painted
   toolbar 4.514 s; toolbar `0,0,1080,231`, top inset 63 px; screenshot
   differences 88.841 / 56.52; no AGSL trace gate (pre-33 path).
@@ -207,6 +214,30 @@ runtime. Full run/evidence notes are in
   `nav=3 actions=3 fab=4 ref=0`, including real taps after narrowing and
   restoration. All seven toolbar/FAB legacy screenshots (light, disabled,
   dark, narrow, narrow-long, removed, restored) are committed there.
+- **iOS inset evidence scope:** runtime checks cover only portrait simulators
+  in the existing SwiftUI `ComposeSampleView` host (iPhone 17 / iOS 26.4 and
+  iPhone 13 / iOS 17.5). The native inspector reported outer toolbar bounds of
+  `402x126` and `390x111` pt, i.e. 64 pt content plus 62 pt or 47 pt top safe
+  inset. Screenshots show the status-bar region as a separate white host/system
+  area above the glass controls. This verifies top-inset positioning in that
+  host only; it is not evidence of cross-host edge-to-edge drawing. Horizontal
+  safe insets were zero in both portrait runs, so nonzero left/right insets,
+  landscape, iPad/split view, Dynamic Island side insets and custom hosts were
+  not runtime-verified. The FAB sample applies bottom/horizontal `safeDrawing`
+  padding plus 24 dp and renders above the home indicator, but no numeric
+  bottom-inset assertion or arbitrary-host test is claimed. These are intended
+  Compose/UIKit inset behaviors, not a tested cross-host matrix.
+- **Screenshot provenance:** after independent review, all eight committed
+  `ios26.4/` images and all seven `ios17.5/` images were confirmed to be the
+  exported attachments from the same passing run
+  [50511525586](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50511525586)
+  artifact `ios-evidence-Simulator` (id `17320965983`) for commit `4e43d26`.
+  Specifically `ios26.4/toolbar-fab-narrow-long.png` is the final-run export
+  `B5F1A8B8-4CE6-41EF-AF3B-3D51CAC25EE5.png` and visibly reports
+  `Counts: nav=2 actions=3 fab=3 ref=0`; `ios26.4/toolbar-fab-restored.png`
+  reports `nav=3 actions=3 fab=4 ref=0`. The earlier discovery-run images were
+  replaced from this existing artifact; no test was rerun for the evidence
+  revision.
 - **Test-only follow-ups, no product defect found:** the first legacy run
   stopped at `XCTAssertTrue(fab.isHittable)` after the Compose narrow-width
   change even though the FAB was visibly painted (checked in the recorded
@@ -268,6 +299,16 @@ runtime. Full run/evidence notes are in
    KLIB dump is from the macOS CI compiler; Android dump generated locally and
    also matched the macOS CI generated Android dump. No hand editing of API
    baselines was used.
+9. **Toolbar action budget is a caller precondition:** neither platform gets an
+   overflow menu, auto-collapse, scrolling or wrapping from this component.
+   The optional navigation action and every trailing action remain 48 dp/pt
+   targets. Callers must fit them plus platform spacing and desired title
+   width; otherwise they pass fewer actions or manage overflow/menu outside
+   `GlassToolbar`. Only one navigation + two trailing actions at the tested
+   widths are runtime-verified; undersized widths or longer lists are outside
+   the contract and can overlap or clip native targets. The public KDoc and
+   component docs now state the iOS width formula and the Android upstream
+   budgeting responsibility explicitly.
 
 ## Self-review checklist
 
@@ -286,11 +327,21 @@ runtime. Full run/evidence notes are in
       only; no core API changes; ABI negative gate remains in CI.
 - [x] Source, reproducible commands, raw JSON/UI dumps/screenshots, limits and
       this self-review prepared; Draft PR created; Linear moved to In Review.
-- [ ] Independent review and any authorized merge — deliberately not performed.
+- [x] Independent review received; P2 action-budget contract and P3 evidence
+      provenance/compatibility/inset-scope documentation revised minimally.
+- [ ] Re-review and any authorized merge — deliberately not performed.
 
 ## Delivery state
 
 Draft PR: created from this branch for independent review (linked in Linear RIN-49).  
 Linear RIN-49: updated to **In Review** for independent review. RIN-50 remains
 parallel/untouched; RIN-51/G3 not started; MyCHU/RIN-30 untouched.
-*** End Patch
+
+Independent-review follow-up (2026-12-20): the only changes are public KDoc
+and documentation clarifications for the action-fit precondition, `GlassIcon.Back`
+source compatibility and iOS inset evidence scope, plus replacement of the
+committed simulator PNGs from the already-existing final passing artifact
+`17320965983` of run `50511525586`. Production behavior, tests, API/ABI dumps,
+workflows, dependencies and version are unchanged. No full simulator matrix
+was rerun and no CI run was manually dispatched. PR #12 remains Draft and
+RIN-49 remains In Review awaiting re-review; no merge or release was performed.

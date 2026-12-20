@@ -47,7 +47,11 @@ python androidApp/verify-toolbar-fab-emulator.py --serial emulator-NNNN \
   `createGlassRenderEffect` and Android `RuntimeShader` symbols. Raw trace:
   `evidence/rin49-api35/creation.trace` (`sha256 a5e40701541b315478f4ac9700caf2c47ebc6698cc68356fb0f1da0b1dc71883`,
   83,977,403 bytes, kept only in the local worktree, not committed). The gate
-  records only its magic and symbol evidence in `run.json`.
+  records only its magic and symbol evidence in `run.json`. Those symbol hits
+  support that the upstream AGSL code was present in the ART trace; they are
+  not by themselves a reconstructed full call trajectory, and the raw trace
+  was not replayed during the documentation review. The rendered glass
+  differences below are the separate runtime pixel evidence.
 - Actual pixel swaps are visible in the committed screenshots. API 35/AGSL
   shows spatial blur/tint/refraction of the striped backdrop through the
   toolbar and tinted glass on the FAB. API 24 and API 32 show the upstream
@@ -90,8 +94,8 @@ on code/test commit `4e43d265e53268b12db989e86f21a76dd8fd109e` concluded
   legacy runtime the selected 3-test suite passed with zero failures (143.4 s),
   including `ToolbarFabTests.testToolbarFab` (69.375 s).
 
-Later commits in this evidence update change documentation and exported
-screenshots only; they do not change production code or tests.
+Later commits in this evidence update change KDoc/comments, documentation and
+exported screenshots only; they do not change production behavior or tests.
 
 ### Native inspector evidence (final passing run)
 
@@ -100,11 +104,51 @@ screenshots only; they do not change production code or tests.
 | iOS 26.4 / iPhone 17 (402 x 874 pt) | `UIGlassEffect` toolbar `402x126 r0 buttons=3`; FAB `UIGlassEffect 56x56 r28` | `light new` → `light same fabEnabled=false` after Disable → `light same fabEnabled=true` after Enable → `dark same` after Switch theme → narrow toolbar `232x126 titleClipped=true` → long title `titleClipped=true title=Team workspace and recent activity across projects` → `mounted=0 toolbarReleased=true fabReleased=true` after Remove → restored `new` with `buttons=3`. |
 | iOS 17.5 / iPhone 13 (390 x 844 pt) | `UIBlurEffect` toolbar `390x111 r0 buttons=3`; FAB `UIBlurEffect 56x56 r28` | `light new` → disabled `same fabEnabled=false` → enabled `same fabEnabled=true` → dark `same` → narrow toolbar `232x111 titleClipped=true` → long title accessible/truncated → `mounted=0 toolbarReleased=true fabReleased=true` → restored `new` with `buttons=3`. Real taps after narrowing and restoration increment the persistent probe callbacks; final counts are `nav=3 actions=3 fab=4 ref=0`. |
 
-Committed final-run screenshots:
+### iOS inset evidence scope
+
+Runtime coverage is limited to portrait simulators inside the existing SwiftUI
+`ComposeSampleView` (`UIViewControllerRepresentable`) host:
+
+- The native inspector reported the real toolbar bounds including the top safe
+  area: `402x126` pt on iPhone 17/iOS 26.4 (64 pt content + 62 pt top inset)
+  and `390x111` pt on iPhone 13/iOS 17.5 (64 pt content + 47 pt top inset).
+  The screenshots show a separate white status-bar region above the glass
+  controls. This verifies the tested host/top-inset positioning only; it is not
+  evidence that the controls draw edge-to-edge under the status bar or in
+  another SwiftUI/UIKit host.
+- Both tested portrait runs have zero horizontal safe inset (the native toolbar
+  spans the full 402 pt / 390 pt width and controls start at the left margin).
+  Nonzero left/right safe-area behavior, landscape, iPad/split view, Dynamic
+  Island side insets and custom hosts were not exercised at runtime.
+- The FAB probe applies the sample's bottom/horizontal `safeDrawing` padding
+  plus 24 dp and appears above the home indicator in the screenshots. Tests did
+  not prescribe a numeric bottom inset or verify arbitrary host insets; callers
+  own FAB placement and host inset integration.
+
+The production toolbar uses Compose `safeDrawing` top/horizontal insets and
+UIKit's reported `safeAreaInsets` for native child placement. That is the
+intended API behavior, not a claim of a tested cross-host edge-to-edge matrix.
+
+### Screenshot provenance
+
+All screenshots committed under `ios26.4/` and `ios17.5/` are exported
+attachments from the passing run [50511525586](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50511525586)
+artifact [`ios-evidence-Simulator` (id 17320965983)](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50511525586/artifacts/17320965983),
+for commit `4e43d265e53268b12db989e86f21a76dd8fd109e`. No test was rerun to
+refresh the committed images.
 
 - `ios26.4/`: `toolbar-fab-light.png`, `disabled.png`, `dark.png`,
   `narrow.png`, `narrow-long.png`, `removed.png`, `restored.png`,
   `large-text.png`.
+  `toolbar-fab-narrow-long.png` is the artifact's exported
+  `B5F1A8B8-4CE6-41EF-AF3B-3D51CAC25EE5.png` (suggested name
+  `toolbar-fab-narrow-long_0_5D84A6AA-F6FA-4C3B-A462-D9E7B6617E89.png`). It
+  visibly reports `Counts: nav=2 actions=3 fab=3 ref=0` after the Filter tap,
+  matching the final test expectation, with `UIGlassEffect 232x126`.
+  `toolbar-fab-restored.png` reports `Counts: nav=3 actions=3 fab=4 ref=0` and
+  shows the fresh `new` native views. All eight iOS 26.4 images were replaced
+  from this final-run artifact during the review revision; the earlier
+  discovery run's images are no longer committed.
 - `ios17.5/`: `toolbar-fab-light.png`, `disabled.png`, `dark.png`,
   `narrow.png`, `narrow-long.png`, `removed.png`, `restored.png`. The legacy
   narrow/long-title screenshot visibly shows the real system blur and blue

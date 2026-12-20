@@ -50,6 +50,13 @@ changes belong to the caller; neither component opens or mutates navigation.
 `GlassIcon.Back` was added to the shared icon vocabulary for the leading
 action and is also available to the existing buttons.
 
+**Source compatibility of `GlassIcon.Back`:** the new enum entry is
+binary-additive, but it is not source-compatible with an exhaustive `when`
+over `GlassIcon` that has no `else`. After upgrading, that `when` is no longer
+exhaustive and fails to compile because `Back` is not covered; add a `Back`
+branch or an `else` branch when updating that source. This does not change
+the API's experimental status.
+
 ## Layout and insets
 
 | Item | Android | iOS |
@@ -61,12 +68,67 @@ action and is also available to the existing buttons.
 | Actions | 48 dp Material `IconButton` targets with `onSurface` content color. | 48 x 48 pt native `UIButton` targets, laid out left-to-right. |
 | FAB | At least 56 x 56 dp, upstream Material 3 FAB shape (`CircleShape`). | At least 56 x 56 pt, native effect view clipped to a circle radius of half the smaller measured side. |
 
-The title stays accessible as its full string when visually ellipsized. A
-narrow width reduces the title's available width first; the navigation and
-action buttons keep their touch targets. The default full-width bar and
-action/FAB targets were measured in the Android verification below. On iOS
-the host must keep foreground Compose content from overlapping a native
-overlay control; the controls themselves occupy their Compose bounds.
+The title stays accessible as its full string when visually ellipsized. Only
+the title is compressible: it uses the width left after the actions and may
+collapse to zero. Action targets do not automatically collapse, scroll, wrap
+or move into an overflow menu.
+
+### Action budget and caller-managed overflow
+
+The caller must provide enough width for the optional `navigation` action and
+every entry in `actions`, and must manage overflow outside this component.
+There is no generic overflow API.
+
+- Let `W` be the width left for toolbar content after the caller's external
+  size/padding constraints and the platform's horizontal safe-area insets,
+  `N = actions.size`, and `T >= 0` the desired title area in logical points
+  (dp on Android, pt on iOS). The optional navigation action and every
+  trailing action require a 48 dp/pt target; they are never removed
+  implicitly.
+- **iOS, current native layout:** for `N >= 1`, title width is
+  `max(0, W - 48*N - 68)` pt with navigation and
+  `max(0, W - 48*N - 28)` pt without it. With no trailing actions (`N == 0`),
+  the corresponding width is `max(0, W - 72)` or `max(0, W - 32)` pt because
+  the action-row gap does not apply. A uniform sufficient budget for any `N`
+  is `W >= 48*N + (72 if navigation != null else 32) + T`; for `N >= 1`, the
+  slightly tighter `W >= 48*N + (68 if navigation != null else 28) + T` also
+  guarantees non-overlapping 48 pt controls and at least the requested `T`
+  title width. These constants cover the 4 pt outer trailing margin, 48 pt
+  action slots, and title start/gap. For `N >= 1`, the raw button slots alone
+  fit from `W >= 48*N + 56` with navigation (or `48*N + 4` without), but those
+  tighter bounds leave no title area; below the raw target-fit bound native
+  buttons can overlap navigation or be clipped. For example, the tested
+  232 pt narrow toolbar with navigation and two actions leaves 68 pt for the
+  ellipsized title; with four actions the same 232 pt width would put the
+  first trailing target 16 pt inside the navigation target.
+- **Android:** layout delegates to upstream Material 3 `TopAppBar`, which owns
+  its internal spacing. Budget one 48 dp target per optional navigation action
+  and per trailing action, plus upstream spacing/padding and the desired
+  title width. This wrapper adds no independent no-overlap numeric guarantee
+  below that budget; upstream layout is authoritative.
+- These are per-platform width budgets, not a fixed maximum action count. If
+  the requested width does not fit the optional navigation action, all
+  trailing actions and the desired title area, pass fewer actions or surface
+  excess commands through the caller's own overflow menu or other UI outside
+  `GlassToolbar`. An undersized toolbar or oversized action list is outside
+  this contract: touch targets may overlap, clip or compress and no hit-test
+  or accessibility guarantee applies. Evidence covers one navigation action
+  plus two trailing actions at the tested widths, not arbitrary lists.
+
+**iOS inset evidence scope:** runtime checks covered portrait layout in the
+existing SwiftUI `ComposeSampleView` host on iPhone 17 (402 x 874 pt, iOS
+26.4) and iPhone 13 (390 x 844 pt, iOS 17.5). On those runs the native toolbar
+reported 402 x 126 pt and 390 x 111 pt respectively: 64 pt content plus the
+62 pt or 47 pt top safe inset. The screenshots show the status-bar region as a
+separate white system/host area and the glass controls below it; they do not
+establish edge-to-edge drawing under the status bar or across other hosts.
+Horizontal safe insets were zero in these portrait runs, so nonzero
+left/right safe-area handling, landscape, iPad/split view, Dynamic Island side
+insets and custom container hosts were not exercised at runtime. The FAB
+probe applies the sample's bottom/horizontal `safeDrawing` padding plus 24 dp
+and renders above the home indicator; arbitrary host insets are the caller's
+responsibility. Nonzero inset behavior therefore follows the Compose/UIKit
+inset APIs by construction, not a tested cross-host matrix.
 
 Use `Modifier` for ordinary external sizing, padding, alignment and placement.
 Arbitrary Compose content slots, shapes, custom colors, drawing modifiers,
