@@ -10,3 +10,5 @@ xcuserdata/
 *.xcuserstate
 *.jks
 *.keystore
+__pycache__/
+*.pyc

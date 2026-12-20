@@ -11,6 +11,7 @@ import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.sample.AdaptiveGlassShowcase
 import moe.rinn.adaptiveglass.sample.HardeningProbe
 import moe.rinn.adaptiveglass.sample.SurfaceProbe
+import moe.rinn.adaptiveglass.sample.ToolbarFabProbe
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,11 +21,22 @@ class MainActivity : ComponentActivity() {
         val surfaceProbe = intent.getBooleanExtra("surface-probe", false)
         val showcase = intent.getBooleanExtra("showcase", false)
         val hardeningProbe = intent.getBooleanExtra("hardening-probe", false)
+        val toolbarFabProbe = intent.getBooleanExtra("toolbar-fab-probe", false)
         if (hardeningProbe) {
             Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host created restored=${savedInstanceState != null}")
         }
         setContent {
-            if (hardeningProbe) {
+            if (toolbarFabProbe) {
+                ToolbarFabProbe(
+                    host = GlassHost.AndroidBackdrop,
+                    onDarkChanged = { dark ->
+                        bars.isAppearanceLightStatusBars = !dark
+                        bars.isAppearanceLightNavigationBars = !dark
+                    },
+                    onRequestRecreate = { recreate() },
+                    onLog = { msg -> Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} $msg") },
+                )
+            } else if (hardeningProbe) {
                 HardeningProbe(
                     host = GlassHost.AndroidBackdrop,
                     initialThemeKey = intent.getStringExtra("hardening-theme"),
