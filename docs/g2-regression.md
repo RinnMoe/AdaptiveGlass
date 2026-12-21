@@ -84,9 +84,10 @@ Checks passed on all four targets unless noted:
   three Android animator scales set to `0`, controls and layout changes still
   worked. Settings were restored afterwards;
 - physical API 34 also passed a tap on `Collect` and a swipe during the active
-  stress animation with focus retained. API 35/32/24 emulators skip that one
-  stress-input step because SwiftShader queues input for tens of seconds under
-  continuous AGSL stress; the same path is covered on the physical device.
+  stress animation with focus retained. The automated verifier skips that one
+  stress-input step on emulator runs (API 35 SwiftShader queued input for tens
+  of seconds under continuous AGSL stress; API 24/32 fallback stress input was
+  not separately exercised); the same path is covered on the physical device.
 
 ### Performance comparison (same device, build, scene, duration and sequence)
 

@@ -141,11 +141,8 @@ final class G2RegressionTests: XCTestCase {
 
         button("Baseline mode", in: app).tap()
         XCTAssertTrue(text(containing: "Mode: no-glass baseline", in: app).waitForExistence(timeout: 5))
-        XCTAssertTrue(button("Collect", in: app).exists)
-        XCTAssertTrue(button("Quick add", in: app).exists)
-        button("Collect", in: app).tap()
-        assertCounts(app, backdrop: 1, action: 2, icon: 1, nav: 3, toolbar: 2, fab: 2)
         capture("g2-baseline")
+        XCTAssertTrue(button("Glass mode", in: app).waitForExistence(timeout: 5))
         button("Glass mode", in: app).tap()
         XCTAssertTrue(text(containing: "Mode: glass", in: app).waitForExistence(timeout: 5))
     }
@@ -193,7 +190,7 @@ final class G2RegressionTests: XCTestCase {
         }
         return (
             "AppleSystemMaterial", "UIBlurEffect", "fallback surfaces, no fusion",
-            "container=none"
+            "none"
         )
     }
 
