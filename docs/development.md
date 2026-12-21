@@ -106,6 +106,25 @@ iOS with `--g2-regression-probe`; its `G2RegressionTests` are part of the
 Simulator CI selection. See
 [G2.3 regression](g2-regression.md) for the evidence and limitations.
 
+For the Android-only glass navigation bar, launch `MainActivity` with
+`--ez navigation-probe true` (optional `--es navigation-host android|none|uikit`
+and `--ez navigation-no-backdrop true`) and run:
+
+```sh
+python androidApp/verify-navigation-probe.py --serial <device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52/<target>
+```
+
+The probe's selected destination, back stack, raw/accepted callback counters
+and scroll-to-top-on-reselect policy are host-owned. The fail-closed verifier
+checks semantics, insets, layout, disabled raw callbacks, recreation, large
+font, rotation, host mismatch and missing-backdrop behavior. On emulators it
+temporarily changes `wm size` and the gesture/three-button navigation overlay;
+it temporarily changes font scale and rotation on all targets and restores
+them in `finally`. See [Android glass navigation](glass-navigation-android.md)
+for the contract and evidence limitations.
+
 ## iOS
 
 ```sh

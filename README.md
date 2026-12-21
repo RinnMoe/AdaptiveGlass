@@ -10,14 +10,16 @@ iOS 26 and native system material back to iOS 17.5.
 - `adaptiveglass-core` provides the capability and platform integration APIs.
 - `adaptiveglass-material3` provides experimental `GlassButton`, `GlassIconButton`,
   `GlassFloatingActionButton`, [GlassToolbar](docs/glass-toolbar-fab.md),
-  `GlassIcon` and [passive GlassSurface](docs/glass-surface.md) APIs. Use stock
-  Material 3 directly for ordinary controls.
+  `GlassIcon`, [passive GlassSurface](docs/glass-surface.md) and the Android-only
+  [GlassNavigationBar](docs/glass-navigation-android.md) APIs. Use stock Material 3
+  directly for ordinary controls.
 - Android and iOS samples include the combined dual-platform Showcase alongside
   the earlier test probes, and the external Maven consumer exercises the
   published `adaptiveglass-material3` coordinate.
 
 [API and architecture](docs/api-foundation.md) ·
 [Toolbar and FAB](docs/glass-toolbar-fab.md) ·
+[Android navigation](docs/glass-navigation-android.md) ·
 [Build and verify](docs/development.md) ·
 [0.1.0 Preview readiness](docs/preview-0.1.0-readiness.md) ·
 [Android G0](docs/spikes/android-liquidglass.md) ·
