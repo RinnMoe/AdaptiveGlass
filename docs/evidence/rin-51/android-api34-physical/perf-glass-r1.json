@@ -1,0 +1,61 @@
+{
+  "round": 1,
+  "mode": "glass",
+  "seconds": 8.0,
+  "pid": 31100,
+  "total_frames": 310,
+  "janky_frames": 129,
+  "janky_percent": 41.61,
+  "system_percentiles_ms": {
+    "p50": 65,
+    "p90": 97,
+    "p95": 133,
+    "p99": 200
+  },
+  "framestats": {
+    "count": 118,
+    "min": 55.14,
+    "p50": 74.73,
+    "p90": 102.31,
+    "p95": 134.08,
+    "p99": 289.57,
+    "max": 313.11,
+    "mean": 83.31,
+    "rows": 120,
+    "valid_rows": 118
+  },
+  "missed_vsync": 28,
+  "slow_ui_thread": 120,
+  "slow_draw_commands": 129,
+  "pss_kb": 101120,
+  "rss_kb": 199212,
+  "battery_temperature_c": 31.0,
+  "cpu_ticks_delta": 782,
+  "clk_tck": 100,
+  "process_cpu_percent_one_core": 97.75,
+  "state": {
+    "material": "AndroidAgsl",
+    "host": "AndroidBackdrop",
+    "platform": "AndroidAgsl",
+    "dark": false,
+    "enabled": true,
+    "baseline": false,
+    "visible": true,
+    "layout": "Overlap",
+    "shift": false,
+    "stress": true,
+    "fontScale": 100,
+    "counts": {
+      "backdrop": 0,
+      "action": 0,
+      "icon": 0,
+      "nav": 0,
+      "toolbar": 0,
+      "fab": 0
+    }
+  },
+  "files": {
+    "gfxinfo": "perf-glass-r1-gfxinfo.txt",
+    "meminfo": "perf-glass-r1-meminfo.txt"
+  }
+}

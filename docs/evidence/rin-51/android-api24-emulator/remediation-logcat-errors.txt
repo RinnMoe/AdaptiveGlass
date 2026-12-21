@@ -1,0 +1,93 @@
+--------- beginning of main
+E/memtrack( 3767): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3767): failed to load memtrack module: -2
+--------- beginning of system
+E/SurfaceFlinger( 1334): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3805): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3805): failed to load memtrack module: -2
+E/TaskPersister( 1645): File error accessing recents directory (directory doesn't exist?).
+E/memtrack( 3821): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3821): failed to load memtrack module: -2
+E/memtrack( 3833): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3833): failed to load memtrack module: -2
+E/GmsNativeLibraryLoader( 3623): Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+E/GmsNativeLibraryLoader( 3623): java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+E/GmsNativeLibraryLoader( 3623): 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+E/GmsNativeLibraryLoader( 3623): 	at java.lang.System.loadLibrary(System.java:1530)
+E/GmsNativeLibraryLoader( 3623): 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+E/GmsNativeLibraryLoader( 3623): 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+E/GmsNativeLibraryLoader( 3623): 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/GmsNativeLibraryLoader( 3623): 	at java.lang.reflect.Method.invoke(Native Method)
+E/GmsNativeLibraryLoader( 3623): 	at hnk.a(Unknown Source)
+E/GmsNativeLibraryLoader( 3623): 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+E/GmsNativeLibraryLoader( 3623): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+E/GmsNativeLibraryLoader( 3623): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+E/GmsNativeLibraryLoader( 3623): 	at android.os.Looper.loop(Looper.java:154)
+E/GmsNativeLibraryLoader( 3623): 	at android.os.HandlerThread.run(HandlerThread.java:61)
+E/ProviderInstaller( 3623): Failed to install provider: null
+E/MS_RegisterService( 3623): Google play services not available
+E/MS_RegisterService( 3623): fux
+E/MS_RegisterService( 3623): 	at hnk.a(Unknown Source)
+E/MS_RegisterService( 3623): 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+E/MS_RegisterService( 3623): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+E/MS_RegisterService( 3623): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+E/MS_RegisterService( 3623): 	at android.os.Looper.loop(Looper.java:154)
+E/MS_RegisterService( 3623): 	at android.os.HandlerThread.run(HandlerThread.java:61)
+E/memtrack( 3852): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3852): failed to load memtrack module: -2
+E/memtrack( 3867): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3867): failed to load memtrack module: -2
+E/GmsNativeLibraryLoader( 3623): Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+E/GmsNativeLibraryLoader( 3623): java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+E/GmsNativeLibraryLoader( 3623): 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+E/GmsNativeLibraryLoader( 3623): 	at java.lang.System.loadLibrary(System.java:1530)
+E/GmsNativeLibraryLoader( 3623): 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+E/GmsNativeLibraryLoader( 3623): 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+E/GmsNativeLibraryLoader( 3623): 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/GmsNativeLibraryLoader( 3623): 	at java.lang.reflect.Method.invoke(Native Method)
+E/GmsNativeLibraryLoader( 3623): 	at hnk.a(Unknown Source)
+E/GmsNativeLibraryLoader( 3623): 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+E/GmsNativeLibraryLoader( 3623): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+E/GmsNativeLibraryLoader( 3623): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+E/GmsNativeLibraryLoader( 3623): 	at android.os.Looper.loop(Looper.java:154)
+E/GmsNativeLibraryLoader( 3623): 	at android.os.HandlerThread.run(HandlerThread.java:61)
+E/ProviderInstaller( 3623): Failed to install provider: null
+E/MS_RegisterService( 3623): Google play services not available
+E/MS_RegisterService( 3623): fux
+E/MS_RegisterService( 3623): 	at hnk.a(Unknown Source)
+E/MS_RegisterService( 3623): 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+E/MS_RegisterService( 3623): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+E/MS_RegisterService( 3623): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+E/MS_RegisterService( 3623): 	at android.os.Looper.loop(Looper.java:154)
+E/MS_RegisterService( 3623): 	at android.os.HandlerThread.run(HandlerThread.java:61)
+E/memtrack( 3889): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3889): failed to load memtrack module: -2
+E/memtrack( 3902): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3902): failed to load memtrack module: -2
+E/memtrack( 3920): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3920): failed to load memtrack module: -2
+E/memtrack( 3934): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3934): failed to load memtrack module: -2
+E/memtrack( 3954): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3954): failed to load memtrack module: -2
+E/memtrack( 3966): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3966): failed to load memtrack module: -2
+E/memtrack( 3983): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3983): failed to load memtrack module: -2
+E/memtrack( 3995): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3995): failed to load memtrack module: -2
+E/memtrack( 4013): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4013): failed to load memtrack module: -2
+E/memtrack( 4025): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4025): failed to load memtrack module: -2
+E/memtrack( 4035): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4035): failed to load memtrack module: -2
+E/memtrack( 4045): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4045): failed to load memtrack module: -2
+E/memtrack( 4055): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4055): failed to load memtrack module: -2
+E/memtrack( 4065): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4065): failed to load memtrack module: -2
+E/memtrack( 4075): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4075): failed to load memtrack module: -2
+E/SurfaceFlinger( 1334): ro.sf.lcd_density must be defined as a build property

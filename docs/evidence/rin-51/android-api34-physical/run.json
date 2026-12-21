@@ -1,0 +1,233 @@
+{
+  "metadata": {
+    "serial": "<redacted>",
+    "apk": "androidApp-debug.apk",
+    "apk_sha256": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079",
+    "model": "Redmi K30 Pro Zoom Edition",
+    "manufacturer": "Xiaomi",
+    "android_release": "14",
+    "sdk": 34,
+    "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+    "build_type": "user",
+    "abi": "arm64-v8a",
+    "hardware": "qcom",
+    "soc_model": "SM8250",
+    "emulator_flag": "",
+    "wm_size": "Physical size: 1080x2400",
+    "wm_density": "Physical density: 440",
+    "font_scale": "1.0",
+    "animator_duration_scale": "1",
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "battery": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Dock powered: false\r\n  Max charging current: 2450000\r\n  Max charging voltage: 5000000\r\n  Charge counter: 4724000\r\n  status: 5\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 4427\r\n  temperature: 307\r\n  technology: Li-poly",
+    "gles": "------------RE GLES------------",
+    "is_emulator": false,
+    "battery_temperature_c": 30.7,
+    "expected_material": "AndroidAgsl",
+    "installed_apk_sha256": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079",
+    "installed_apk_path": "<redacted-installed-base.apk>",
+    "readback_method": "adb-pull",
+    "installed_build_type": "user",
+    "source": {
+      "provenance_level": "derived",
+      "source_snapshot_commit": "1a5bf6a91947b4a500fe3e46f65bde47b3790249",
+      "at_build_commit_recorded": false,
+      "note": "The original APK was built from the working tree before commit; its Android-relevant files match commit 1a5bf6a and are unchanged through review head 9531eac. A post-hoc Gradle up-to-date check at 9531eac kept APK 4eca...4758 unchanged (70/73 tasks up-to-date; see android-provenance-gradle.txt).",
+      "up_to_date_check": "android-provenance-gradle.txt",
+      "review_head_checked": "9531eace154844de71ad878a6e810dadcaa9789b"
+    }
+  },
+  "checks": {
+    "initial": {
+      "counts": {
+        "backdrop": 0,
+        "action": 0,
+        "icon": 0,
+        "nav": 0,
+        "toolbar": 0,
+        "fab": 0
+      },
+      "rects": {
+        "toolbar": [
+          0,
+          0,
+          1080,
+          263
+        ],
+        "stage": [
+          33,
+          1198,
+          1047,
+          1737
+        ],
+        "surface": [
+          375,
+          1577,
+          705,
+          1709
+        ],
+        "button": [
+          33,
+          1748,
+          473,
+          1880
+        ],
+        "icon": [
+          506,
+          1748,
+          638,
+          1880
+        ],
+        "fab": [
+          871,
+          2191,
+          1025,
+          2345
+        ],
+        "container": [
+          100,
+          1215,
+          980,
+          1479
+        ]
+      }
+    },
+    "singleActivations": {
+      "counts": {
+        "backdrop": 1,
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "passed": true
+    },
+    "disabledState": {
+      "countsAfterDisabledTaps": {
+        "backdrop": 1,
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "passed": true
+    },
+    "themeAndLayout": {
+      "path": "AndroidAgsl",
+      "layoutCycle": [
+        "Adjacent",
+        "Overlap",
+        "Separated",
+        "Adjacent"
+      ]
+    },
+    "removal": {
+      "removedStageMae": 18.421,
+      "restoredStageMae": 0.0
+    },
+    "lifecycleCycles": {
+      "pssKb": [
+        127268,
+        117323,
+        117423,
+        118863
+      ],
+      "deltaKb": -8405
+    },
+    "baseline": {
+      "stageMaeVsGlass": 4.481
+    },
+    "recreate": {
+      "countsReset": true
+    },
+    "stressInteraction": {
+      "collectTap": 1,
+      "swipe": "performed",
+      "focusRetained": true
+    },
+    "largeFont": {
+      "fontScale": 150,
+      "nodesPresent": true
+    },
+    "reducedMotion": {
+      "animatorScales": 0,
+      "interactionAndLayout": "passed"
+    },
+    "performance": {
+      "baseline": {
+        "rounds": 3,
+        "median_ms_across_rounds": [
+          15.35,
+          15.09,
+          15.12
+        ],
+        "p90_ms_across_rounds": [
+          32.06,
+          15.34,
+          15.7
+        ],
+        "total_frames_across_rounds": [
+          427,
+          439,
+          440
+        ],
+        "janky_percent_across_rounds": [
+          3.28,
+          3.19,
+          3.18
+        ],
+        "pss_kb_across_rounds": [
+          90802,
+          91838,
+          90938
+        ]
+      },
+      "glass": {
+        "rounds": 3,
+        "median_ms_across_rounds": [
+          74.73,
+          74.39,
+          74.53
+        ],
+        "p90_ms_across_rounds": [
+          102.31,
+          83.45,
+          95.88
+        ],
+        "total_frames_across_rounds": [
+          310,
+          329,
+          319
+        ],
+        "janky_percent_across_rounds": [
+          41.61,
+          38.6,
+          41.07
+        ],
+        "pss_kb_across_rounds": [
+          101120,
+          100577,
+          101563
+        ]
+      },
+      "comparison": {
+        "baseline_median_of_round_medians_ms": 15.12,
+        "glass_median_of_round_medians_ms": 74.53,
+        "glass_over_baseline_median_ratio": 4.93
+      }
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "reviewRemediation": {
+    "remediationFile": "remediation.json",
+    "supersededChecks": [
+      "disabledState (accepted-count-only check was a false negative)",
+      "reducedMotion (renamed; see remediation animatorScalesZero)",
+      "stressInteraction (focus/scroll assertion was insufficient)"
+    ],
+    "note": "remediation.json records the targeted raw-callback, precise-focus/scroll, and animator-scale follow-up on APK e4bc...; original measurements remain valid for other checks."
+  }
+}

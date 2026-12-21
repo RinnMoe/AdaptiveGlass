@@ -86,6 +86,26 @@ activity-recreation cleanup, and an ART trace containing upstream RuntimeShader
 creation on API 33+. Only run it against an explicitly selected dedicated
 emulator; it changes the emulator's temporary font scale and restores it.
 
+For the combined G2.3 regression scenario (all G2 controls, passive container
+members, remove/restore cycles, baseline comparison and stress performance),
+launch `MainActivity` with `--ez g2-regression-probe true` (optional
+`--ez g2-baseline true`, `--ez g2-stress true`) and run:
+
+```sh
+python androidApp/verify-g2-regression.py --serial <device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence ../evidence/rin-51/<target> --perf-rounds 3 --perf-seconds 8
+```
+
+Use `--skip-perf` for functional-only emulator targets. Pass
+`--remediation-only` for the targeted post-review checks (unconditional raw
+disabled callbacks, precise stress focus/scroll, animator-scale scope) instead
+of the full combined run. The probe and script temporarily change font scale
+and animator scales and restore them. The combined probe is also selected on
+iOS with `--g2-regression-probe`; its `G2RegressionTests` are part of the
+Simulator CI selection. See
+[G2.3 regression](g2-regression.md) for the evidence and limitations.
+
 ## iOS
 
 ```sh
@@ -106,9 +126,11 @@ records emulator coverage on API 24, 32 and 35, upstream shader/fallback
 behavior and the limits of emulator evidence.
 
 The Apple jobs build the arm64 Simulator and device apps, run Simulator UI
-tests (including `--showcase` via `ShowcaseTests` and
-`--toolbar-fab-probe` via `ToolbarFabTests` on iOS 26.4; the legacy 17.5 runtime
-runs `ToolbarFabTests.testToolbarFab`),
+tests (including `--showcase` via `ShowcaseTests`,
+`--toolbar-fab-probe` via `ToolbarFabTests`, and
+`--g2-regression-probe` via `G2RegressionTests` on iOS 26.4; the legacy 17.5
+runtime runs `ToolbarFabTests.testToolbarFab` and
+`G2RegressionTests.testG2Regression`),
 and collect screenshots, logs, and the unsigned device build. The Simulator
 script defaults to `17.5` in CI when `LEGACY_RUNTIME` is unset, or can be run
 with `LEGACY_RUNTIME=17.5`, `18.5`, or `none`. An explicitly requested runtime

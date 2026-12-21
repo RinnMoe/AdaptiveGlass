@@ -1,0 +1,48 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 167781 Realtime: 167781
+
+** MEMINFO in pid 5447 [moe.rinn.adaptiveglass.sample.android] **
+                   Pss  Private  Private  SwapPss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap     5071     4928        0        0    20480    15594     4885
+  Dalvik Heap     9455     9272        0        0    12327     8231     4096
+ Dalvik Other     4856     4852        0        0                           
+        Stack      580      580        0        0                           
+       Ashmem        2        0        0        0                           
+    Other dev        4        0        4        0                           
+     .so mmap     1402      104      256        0                           
+    .apk mmap      255        0        4        0                           
+    .ttf mmap       55        0        4        0                           
+    .dex mmap    13480        4    13476        0                           
+    .oat mmap     1740        0      372        0                           
+    .art mmap     1148      452        0        0                           
+   Other mmap       27        4        4        0                           
+      Unknown     1997     1976        0        0                           
+        TOTAL    40072    22172    14120        0    32807    23825     8981
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:     9724
+         Native Heap:     4928
+                Code:    14220
+               Stack:      580
+            Graphics:        0
+       Private Other:     6840
+              System:     3780
+ 
+               TOTAL:    40072       TOTAL SWAP PSS:        0
+ 
+ Objects
+               Views:        8         ViewRootImpl:        1
+         AppContexts:        3           Activities:        1
+              Assets:        2        AssetManagers:        2
+       Local Binders:        9        Proxy Binders:       14
+       Parcel memory:        3         Parcel count:       12
+    Death Recipients:        0      OpenSSL Sockets:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 

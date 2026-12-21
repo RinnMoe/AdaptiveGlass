@@ -14,6 +14,7 @@ struct AdaptiveGlassApp: App {
     private let showContainer: Bool
     private let showShowcase: Bool
     private let showToolbarFab: Bool
+    private let showG2Regression: Bool
 
     private enum Page { case counter, showcase, compose, native }
 
@@ -27,12 +28,17 @@ struct AdaptiveGlassApp: App {
         showContainer = arguments.contains("--container-probe")
         showShowcase = arguments.contains("--showcase")
         showToolbarFab = arguments.contains("--toolbar-fab-probe")
+        showG2Regression = arguments.contains("--g2-regression-probe")
         _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
     }
 
     var body: some Scene {
         WindowGroup {
-            if showToolbarFab {
+            if showG2Regression {
+                ComposeSampleView {
+                    G2RegressionProbeControllerKt.g2RegressionProbeViewController(inspectNative: inspectG2Regression)
+                }
+            } else if showToolbarFab {
                 ComposeSampleView {
                     ToolbarFabProbeControllerKt.toolbarFabProbeViewController(inspectNative: inspectToolbarFab)
                 }
@@ -146,6 +152,15 @@ private func inspectToolbarFab() -> String {
     let clipped = label.intrinsicContentSize.width > label.bounds.width + 0.5
     let summary = "mounted=2 toolbar=\(tbType) \(Int(tb.bounds.width.rounded()))x\(Int(tb.bounds.height.rounded())) r0 \(appearance) \(toolbarLife) buttons=3 titleClipped=\(clipped) title=\(title) fab=\(fabType) \(Int(fab.bounds.width.rounded()))x\(Int(fab.bounds.height.rounded())) r\(Int(fab.layer.cornerRadius.rounded())) \(appearance) \(fabLife) fabEnabled=\(fabControl.isEnabled)"
     probeLog.info("ToolbarFab native: \(summary, privacy: .public)")
+    return summary
+}
+
+@MainActor
+private func inspectG2Regression() -> String {
+    let toolbarFab = inspectToolbarFab()
+    let container = inspectContainer()
+    let summary = "g2 toolbarFab=(\(toolbarFab)) container=(\(container))"
+    probeLog.info("G2 regression native: \(summary, privacy: .public)")
     return summary
 }
 

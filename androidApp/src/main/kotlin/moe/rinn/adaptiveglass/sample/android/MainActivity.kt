@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
 import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.sample.AdaptiveGlassShowcase
+import moe.rinn.adaptiveglass.sample.G2RegressionProbe
 import moe.rinn.adaptiveglass.sample.GlassContainerProbe
 import moe.rinn.adaptiveglass.sample.HardeningProbe
 import moe.rinn.adaptiveglass.sample.SurfaceProbe
@@ -24,11 +25,26 @@ class MainActivity : ComponentActivity() {
         val showcase = intent.getBooleanExtra("showcase", false)
         val hardeningProbe = intent.getBooleanExtra("hardening-probe", false)
         val toolbarFabProbe = intent.getBooleanExtra("toolbar-fab-probe", false)
+        val g2RegressionProbe = intent.getBooleanExtra("g2-regression-probe", false)
+        val g2Baseline = intent.getBooleanExtra("g2-baseline", false)
+        val g2Stress = intent.getBooleanExtra("g2-stress", false)
         if (hardeningProbe) {
             Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host created restored=${savedInstanceState != null}")
         }
         setContent {
-            if (toolbarFabProbe) {
+            if (g2RegressionProbe) {
+                G2RegressionProbe(
+                    host = GlassHost.AndroidBackdrop,
+                    initialBaseline = g2Baseline,
+                    initialStress = g2Stress,
+                    onDarkChanged = { dark ->
+                        bars.isAppearanceLightStatusBars = !dark
+                        bars.isAppearanceLightNavigationBars = !dark
+                    },
+                    onRequestRecreate = { recreate() },
+                    onLog = { msg -> Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} $msg") },
+                )
+            } else if (toolbarFabProbe) {
                 ToolbarFabProbe(
                     host = GlassHost.AndroidBackdrop,
                     onDarkChanged = { dark ->

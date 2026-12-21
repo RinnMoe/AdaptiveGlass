@@ -1,0 +1,161 @@
+
+> Configure project :adaptiveglass-core
+w: Native task 'iosSimulatorArm64Test' is disabled
+Task 'iosSimulatorArm64Test' for target 'ios_simulator_arm64' cannot run on the current host (windows-x86_64).
+Reason: simulator tests require macOS
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+w: Cross Compilation with Cinterop Not Supported in Project 'adaptiveglass-core'
+In project 'adaptiveglass-core', cross compilation to target 'iosArm64' has been disabled because it contains cinterops: 'glassEffect' which cannot be processed on host 'mingw_x64'.
+Cinterop libraries require platform-specific native toolchains that aren't available on the current host system.
+Solutions:
+ * Remove the cinterop dependencies 'glassEffect' from target 'iosArm64'
+ * Build on a compatible host platform for this target/cinterop combination
+ * To disable klib cross compilation entirely, add 'kotlin.native.enableKlibsCrossCompilation=false' to your Gradle properties
+
+w: Cross Compilation with Cinterop Not Supported in Project 'adaptiveglass-core'
+In project 'adaptiveglass-core', cross compilation to target 'iosSimulatorArm64' has been disabled because it contains cinterops: 'glassEffect' which cannot be processed on host 'mingw_x64'.
+Cinterop libraries require platform-specific native toolchains that aren't available on the current host system.
+Solutions:
+ * Remove the cinterop dependencies 'glassEffect' from target 'iosSimulatorArm64'
+ * Build on a compatible host platform for this target/cinterop combination
+ * To disable klib cross compilation entirely, add 'kotlin.native.enableKlibsCrossCompilation=false' to your Gradle properties
+
+w: Disabled Kotlin/Native Targets
+The following Kotlin/Native targets cannot be built on this machine and are disabled:
+iosArm64, iosSimulatorArm64
+Solution: To hide this message, add 'kotlin.native.ignoreDisabledTargets=true' to the Gradle properties.
+
+
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :adaptiveglass-core:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :adaptiveglass-core:androidPreBuild UP-TO-DATE
+> Task :adaptiveglass-core:preAndroidMainBuild UP-TO-DATE
+> Task :adaptiveglass-core:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :adaptiveglass-core:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :adaptiveglass-core:packageAndroidMainResources UP-TO-DATE
+> Task :adaptiveglass-core:parseAndroidMainLocalResources UP-TO-DATE
+> Task :adaptiveglass-core:generateAndroidMainRFile UP-TO-DATE
+> Task :adaptiveglass-core:generateComposeResClass SKIPPED
+> Task :adaptiveglass-core:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:compileAndroidMain UP-TO-DATE
+> Task :adaptiveglass-core:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :androidApp:generateDebugResources UP-TO-DATE
+> Task :androidApp:packageDebugResources UP-TO-DATE
+> Task :adaptiveglass-material3:androidPreBuild UP-TO-DATE
+> Task :adaptiveglass-material3:preAndroidMainBuild UP-TO-DATE
+> Task :adaptiveglass-material3:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :sample:androidPreBuild UP-TO-DATE
+> Task :sample:preAndroidMainBuild UP-TO-DATE
+> Task :sample:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :androidApp:processDebugNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugRFile UP-TO-DATE
+> Task :adaptiveglass-material3:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-material3:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-material3:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :adaptiveglass-material3:generateComposeResClass SKIPPED
+> Task :adaptiveglass-material3:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-material3:compileAndroidMain UP-TO-DATE
+> Task :adaptiveglass-material3:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :sample:kmpPartiallyResolvedDependenciesChecker
+> Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :sample:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
+> Task :sample:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :sample:generateComposeResClass SKIPPED
+> Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :sample:compileAndroidMain UP-TO-DATE
+> Task :sample:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :androidApp:compileDebugKotlin UP-TO-DATE
+> Task :androidApp:javaPreCompileDebug UP-TO-DATE
+> Task :androidApp:compileDebugJavaWithJavac NO-SOURCE
+> Task :adaptiveglass-core:generateAndroidMainAssets UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainAssets UP-TO-DATE
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAssets UP-TO-DATE
+> Task :androidApp:compressDebugAssets UP-TO-DATE
+> Task :androidApp:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :adaptiveglass-core:processAndroidMainJavaRes UP-TO-DATE
+> Task :adaptiveglass-material3:processAndroidMainJavaRes UP-TO-DATE
+> Task :androidApp:processDebugJavaRes UP-TO-DATE
+> Task :sample:processAndroidMainJavaRes UP-TO-DATE
+> Task :androidApp:mergeDebugJavaResource UP-TO-DATE
+> Task :androidApp:checkDebugDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugFileDependencies UP-TO-DATE
+> Task :androidApp:mergeExtDexDebug UP-TO-DATE
+> Task :sample:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :adaptiveglass-material3:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :adaptiveglass-core:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :adaptiveglass-core:mapAndroidMainSourceSetPaths UP-TO-DATE
+> Task :androidApp:mergeLibDexDebug UP-TO-DATE
+> Task :adaptiveglass-core:compileAndroidMainLibraryResources UP-TO-DATE
+> Task :adaptiveglass-core:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :adaptiveglass-material3:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :sample:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :androidApp:checkDebugAarMetadata UP-TO-DATE
+> Task :androidApp:mapDebugSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugResources UP-TO-DATE
+> Task :androidApp:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :adaptiveglass-core:processAndroidMainManifest UP-TO-DATE
+> Task :adaptiveglass-material3:processAndroidMainManifest UP-TO-DATE
+> Task :androidApp:extractDeepLinksDebug UP-TO-DATE
+> Task :sample:processAndroidMainManifest UP-TO-DATE
+> Task :androidApp:processDebugMainManifest UP-TO-DATE
+> Task :androidApp:processDebugManifest UP-TO-DATE
+> Task :androidApp:processDebugManifestForPackage UP-TO-DATE
+> Task :androidApp:processDebugResources UP-TO-DATE
+> Task :androidApp:dexBuilderDebug UP-TO-DATE
+> Task :androidApp:mergeProjectDexDebug UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :adaptiveglass-core:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :adaptiveglass-material3:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :adaptiveglass-material3:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :adaptiveglass-material3:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :androidApp:mergeDebugJniLibFolders UP-TO-DATE
+> Task :sample:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :sample:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :sample:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :androidApp:mergeDebugNativeLibs UP-TO-DATE
+> Task :androidApp:stripDebugDebugSymbols UP-TO-DATE
+> Task :androidApp:validateSigningDebug UP-TO-DATE
+> Task :androidApp:writeDebugAppMetadata UP-TO-DATE
+> Task :androidApp:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :androidApp:packageDebug UP-TO-DATE
+> Task :androidApp:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :androidApp:assembleDebug UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///<repo>/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6s
+73 actionable tasks: 3 executed, 70 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
+

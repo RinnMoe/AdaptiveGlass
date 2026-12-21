@@ -1,0 +1,112 @@
+--------- beginning of main
+E/ActivityManagerWrapper( 3350): getRecentTasks: size=4
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1278   userId=0   windowMode=1   baseIntent=Intent { act=null flag=268435456 cmp=ComponentInfo{moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1244   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.SEND flag=318767105 cmp=ComponentInfo{org.localsend.localsend_app/org.localsend.localsend_app.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1242   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=288358400 cmp=ComponentInfo{com.android.fileexplorer/com.android.fileexplorer.FileExplorerTabActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1239   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=270532608 cmp=ComponentInfo{moe.rinn.mychu.debug/moe.rinn.mychu.MainActivity} }
+E/BpTransactionCompletedListener( 1490): Failed to transact (-32)
+E/CellBroadcastUtils( 1646): getDefaultCellBroadcastReceiverPackageName: no package found
+E/ANDR-PERF-RESOURCEQS( 1322): Failed to apply optimization [2, 1]
+E/ANDR-PERF-RESOURCEQS( 1322): Failed to apply optimization [2, 1]
+E/ANDR-PERF-RESOURCEQS( 1322): Failed to apply optimization [2, 1]
+E/ANDR-PERF-RESOURCEQS( 1322): Failed to apply optimization [2, 0]
+E/ANDR-PERF-RESOURCEQS( 1322): Failed to apply optimization [2, 0]
+E/ANDR-PERF-RESOURCEQS( 1322): Failed to apply optimization [2, 0]
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000012.
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000012.
+E/ANDR-PERF-LM( 1322): MetaMeter: handleAsync() 166: AdaptLaunch Invalid Async
+E/ActivityManagerWrapper( 3350): get all recent tasks force including 2
+E/bt_btif ( 3681): btif_get_adapter_property : invalid type 246
+E/BluetoothAdapterService( 3681): getActiveDevices: LeAudioService is null
+E/SuggestManager( 6586): openApp name = com.miui.home
+E/Zygote  (31785): process_name_ptr:31785 moe.rinn.adaptiveglass.sample.android
+E/zygote64(31785): Failed to parse /product/etc/mfz.xml: Tinyxml2 error (3): Error=XML_ERROR_FILE_NOT_FOUND ErrorID=3 (0x3) Line number=0: filename=/product/etc/mfz.xml
+E/zygote64(31785): MemoryFreeze XMLFile not found
+E/ActivityManagerWrapper( 3350): getRecentTasks: size=4
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1279   userId=0   windowMode=1   baseIntent=Intent { act=null flag=268435456 cmp=ComponentInfo{moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1244   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.SEND flag=318767105 cmp=ComponentInfo{org.localsend.localsend_app/org.localsend.localsend_app.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1242   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=288358400 cmp=ComponentInfo{com.android.fileexplorer/com.android.fileexplorer.FileExplorerTabActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1239   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=270532608 cmp=ComponentInfo{moe.rinn.mychu.debug/moe.rinn.mychu.MainActivity} }
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/OpenGLRenderer( 3893): Unable to match the desired swap behavior.
+--------- beginning of system
+E/onWindowDecorRectChanged( 3893): start size:1
+E/onWindowDecorRectChanged( 3893): windowDecorRects: Rect(454, 0 - 625, 104)
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/ANDR-PERF-LM( 1322): MetaMeter: handleAsync() 166: AdaptLaunch Invalid Async
+E/bt_btif ( 3681): btif_get_adapter_property : invalid type 246
+E/BluetoothAdapterService( 3681): getActiveDevices: LeAudioService is null
+E/SuggestManager( 6586): openApp name = moe.rinn.adaptiveglass.sample.android
+E/ActivityManagerWrapper( 3350): get all recent tasks force including 1279
+E/ActivityManagerWrapper( 3350): getRecentTasks: size=4
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1279   userId=0   windowMode=1   baseIntent=Intent { act=null flag=268435456 cmp=ComponentInfo{moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1244   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.SEND flag=318767105 cmp=ComponentInfo{org.localsend.localsend_app/org.localsend.localsend_app.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1242   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=288358400 cmp=ComponentInfo{com.android.fileexplorer/com.android.fileexplorer.FileExplorerTabActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1239   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=270532608 cmp=ComponentInfo{moe.rinn.mychu.debug/moe.rinn.mychu.MainActivity} }
+E/onWindowDecorRectChanged( 3893): start size:0
+E/onWindowDecorRectChanged( 3893): start size:1
+E/onWindowDecorRectChanged( 3893): windowDecorRects: Rect(454, 0 - 625, 104)
+E/b       ( 6586): insert result = 14106
+E/ActivityManagerWrapper( 3350): get all recent tasks force including 1279
+E/ActivityManagerWrapper( 3350): getRecentTasks: size=4
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1279   userId=0   windowMode=1   baseIntent=Intent { act=null flag=268435456 cmp=ComponentInfo{moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1244   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.SEND flag=318767105 cmp=ComponentInfo{org.localsend.localsend_app/org.localsend.localsend_app.MainActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1242   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=288358400 cmp=ComponentInfo{com.android.fileexplorer/com.android.fileexplorer.FileExplorerTabActivity} }
+E/ActivityManagerWrapper( 3350): getRecentTasks: mainTaskId=1239   userId=0   windowMode=1   baseIntent=Intent { act=android.intent.action.MAIN flag=270532608 cmp=ComponentInfo{moe.rinn.mychu.debug/moe.rinn.mychu.MainActivity} }
+E/libEGL  (31785): pre_cache appList: com.sina.weibo,com.ss.android.article.news,com.taobao.taobao,com.smile.gifmaker,com.ss.android.ugc.aweme,com.tencent.mm,tv.danmaku.bili,com.miui.personalassistant,com.miui.home,com.android.systemui
+E/FramePredict(31785): registerContentObserver fail
+E/DatabaseUtils( 1646): Writing exception to parcel
+E/DatabaseUtils( 1646): java.lang.SecurityException: Permission Denial: get/set setting for user asks to run as user -2 but is calling from uid u0a306; this requires android.permission.INTERACT_ACROSS_USERS_FULL
+E/DatabaseUtils( 1646): 	at com.android.server.am.UserController.handleIncomingUser(UserController.java:2515)
+E/DatabaseUtils( 1646): 	at com.android.server.am.ActivityManagerService.handleIncomingUser(ActivityManagerService.java:14077)
+E/DatabaseUtils( 1646): 	at android.app.ActivityManager.handleIncomingUser(ActivityManager.java:4757)
+E/DatabaseUtils( 1646): 	at com.android.providers.settings.SettingsProvider.resolveCallingUserIdEnforcingPermissionsLocked(SettingsProvider.java:2473)
+E/DatabaseUtils( 1646): 	at com.android.providers.settings.SettingsProvider.getSystemSetting(SettingsProvider.java:1882)
+E/DatabaseUtils( 1646): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:454)
+E/DatabaseUtils( 1646): 	at android.content.ContentProvider.call(ContentProvider.java:2700)
+E/DatabaseUtils( 1646): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:634)
+E/DatabaseUtils( 1646): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:310)
+E/DatabaseUtils( 1646): 	at android.os.Binder.execTransactInternal(Binder.java:1346)
+E/DatabaseUtils( 1646): 	at android.os.Binder.execTransact(Binder.java:1282)
+E/FramePredict(31785): updateCloudControlParas fail
+E/MiuiConfigNetConnectController ( 4850): empty last pop
+E/OpenGLRenderer(31785): Unable to match the desired swap behavior.
+E/LB      (31785): fail to open node: No such file or directory
+E/SurfaceComposerClient( 3893): SurfaceComposerClient::Transaction::setAlpha: invalid alpha 1.000013, clamping
+E/SurfaceComposerClient( 3893): SurfaceComposerClient::Transaction::setAlpha: invalid alpha 1.000047, clamping
+E/SurfaceComposerClient( 3893): SurfaceComposerClient::Transaction::setAlpha: invalid alpha 1.000064, clamping
+E/SurfaceComposerClient( 3893): SurfaceComposerClient::Transaction::setAlpha: invalid alpha 1.000064, clamping
+E/libEGL  (31785): pre_cache appList: com.sina.weibo,com.ss.android.article.news,com.taobao.taobao,com.smile.gifmaker,com.ss.android.ugc.aweme,com.tencent.mm,tv.danmaku.bili,com.miui.personalassistant,com.miui.home,com.android.systemui
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/ANDR-PERF-LM( 1322): VmRssMeter:: start() 447: Could not find pid, can not collect vmrss data
+E/ANDR-PERF-LM( 1322): AdaptiveLaunch: writeToDataBase() 64: Meter aborted or could not get meter data for this run
+E/ANDR-PERF-LM( 1322): VmRssMeter:: start() 447: Could not find pid, can not collect vmrss data
+E/Launcher.application( 3350): setClickAppWaitForCallback = false
+E/VA_AppStateWatcher( 6699): handleMessage: return!
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/ndroid.systemui( 3893): Invalid resource ID 0x00000037.
+E/MiuiConfigNetConnectController ( 4850): empty last pop
+E/Parcel  (32174): Reading a NULL string not supported here.
+E/ActivityThread( 6598): Failed to find provider info for com.xiaomi.aireco.intention.AssistantContentProvider
+E/ServiceDeliveryCapability( 6598): checkMIAISupportServiceDelivery
+E/ServiceDeliveryCapability( 6598): java.lang.IllegalArgumentException: Unknown authority com.xiaomi.aireco.intention.AssistantContentProvider
+E/ServiceDeliveryCapability( 6598): 	at android.content.ContentResolver.call(ContentResolver.java:2466)
+E/ServiceDeliveryCapability( 6598): 	at com.miui.personalassistant.service.servicedelivery.repository.ServiceDeliveryCapability.checkMIAISupportServiceDelivery(ServiceDeliveryCapability.kt:2)
+E/ServiceDeliveryCapability( 6598): 	at com.miui.personalassistant.service.servicedelivery.repository.ServiceDeliveryCapability.isSupportServiceDeliveryInternal(ServiceDeliveryCapability.kt:5)
+E/ServiceDeliveryCapability( 6598): 	at com.miui.personalassistant.service.servicedelivery.repository.ServiceDeliveryCapability.isSupportServiceDelivery(ServiceDeliveryCapability.kt:4)
+E/ServiceDeliveryCapability( 6598): 	at com.miui.personalassistant.service.servicedelivery.ServiceDeliverSystemProvider.call(ServiceDeliverSystemProvider.kt:11)
+E/ServiceDeliveryCapability( 6598): 	at android.content.ContentProvider.call(ContentProvider.java:2700)
+E/ServiceDeliveryCapability( 6598): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:634)
+E/ServiceDeliveryCapability( 6598): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:310)
+E/ServiceDeliveryCapability( 6598): 	at android.os.Binder.execTransactInternal(Binder.java:1351)
+E/ServiceDeliveryCapability( 6598): 	at android.os.Binder.execTransact(Binder.java:1282)
+E/ServiceDeliveryCapability( 6598): isSupportServiceDeliver isStateException:false
+E/com.tencent.mm(11370): Failed to parse /proc/11370/smaps
+E/system_server( 1646): Failed to parse /proc/11370/smaps
+E/bt_btif ( 3681): bta_av_co_get_active_peer: peer index out of bounds: 5
+E/bt_btif ( 3681): btif_av_is_split_a2dp_enabled:  No active peer codec config found, by default splitmode
+E/app_process64( 7752): [iotdcm]<INFO> [761][HandlePushMsg][541996735664]recv HandlePushMessage, type: 5
+E/Parcel  (32195): Reading a NULL string not supported here.

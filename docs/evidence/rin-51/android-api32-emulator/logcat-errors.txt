@@ -1,0 +1,6 @@
+--------- beginning of main
+E/HwDetectorWithState( 1568): a: 3
+E/android.hardware.audio@7.0-impl.ranchu( 3966): device/generic/goldfish/audio/stream_out.cpp:updateSourceMetadata:389 failure: Result::NOT_SUPPORTED
+E/android.hardware.audio@7.0-impl.ranchu( 3966): device/generic/goldfish/audio/stream_out.cpp:updateSourceMetadata:389 failure: Result::NOT_SUPPORTED
+E/android.hardware.audio@7.0-impl.ranchu( 3966): device/generic/goldfish/audio/stream_out.cpp:updateSourceMetadata:389 failure: Result::NOT_SUPPORTED
+E/android.hardware.audio@7.0-impl.ranchu( 3966): device/generic/goldfish/audio/stream_out.cpp:updateSourceMetadata:389 failure: Result::NOT_SUPPORTED
