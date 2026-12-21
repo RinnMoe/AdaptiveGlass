@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "serial": "emulator-5680",
+    "apk": "E:\\Codex\\worktrees\\rin-51-g2-regression\\AdaptiveGlass\\androidApp\\build\\outputs\\apk\\debug\\androidApp-debug.apk",
+    "apk_sha256": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079",
+    "model": "sdk_gphone64_x86_64",
+    "manufacturer": "Google",
+    "android_release": "15",
+    "sdk": 35,
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+    "build_type": "userdebug",
+    "abi": "x86_64",
+    "hardware": "ranchu",
+    "soc_model": "ranchu",
+    "emulator_flag": "1",
+    "wm_size": "Physical size: 1080x2400",
+    "wm_density": "Physical density: 420",
+    "font_scale": "1.0",
+    "animator_duration_scale": "0",
+    "window_animation_scale": "0",
+    "transition_animation_scale": "0",
+    "battery": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Dock powered: false\r\n  Max charging current: 5000000\r\n  Max charging voltage: 5000000\r\n  Charge counter: 10000\r\n  status: 2\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 5000\r\n  temperature: 250\r\n  technology: Li-ion\r\n  Charging state: 0\r\n  Charging policy: 0",
+    "gles": "------------RE GLES------------",
+    "is_emulator": true,
+    "battery_temperature_c": 25.0,
+    "expected_material": "AndroidAgsl",
+    "installed_apk_sha256": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079",
+    "installed_apk_path": "/data/app/~~sNsdpEmWpK3k6jGhol3nlA==/moe.rinn.adaptiveglass.sample.android-u0Q0ElwqQIuPcAimNLm0wg==/base.apk",
+    "readback_method": "adb-pull",
+    "installed_build_type": "userdebug"
+  },
+  "checks": {
+    "initial": {
+      "counts": {
+        "backdrop": 0,
+        "action": 0,
+        "icon": 0,
+        "nav": 0,
+        "toolbar": 0,
+        "fab": 0
+      },
+      "rects": {
+        "toolbar": [
+          0,
+          0,
+          1080,
+          296
+        ],
+        "stage": [
+          32,
+          1187,
+          1048,
+          1702
+        ],
+        "surface": [
+          383,
+          1550,
+          698,
+          1676
+        ],
+        "button": [
+          32,
+          1713,
+          452,
+          1839
+        ],
+        "icon": [
+          484,
+          1713,
+          610,
+          1839
+        ],
+        "fab": [
+          880,
+          2137,
+          1027,
+          2284
+        ],
+        "container": [
+          120,
+          1203,
+          960,
+          1455
+        ]
+      }
+    },
+    "singleActivations": {
+      "counts": {
+        "backdrop": 1,
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "passed": true
+    },
+    "disabledState": {
+      "countsAfterDisabledTaps": {
+        "backdrop": 1,
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "passed": true
+    },
+    "themeAndLayout": {
+      "path": "AndroidAgsl",
+      "layoutCycle": [
+        "Adjacent",
+        "Overlap",
+        "Separated",
+        "Adjacent"
+      ]
+    },
+    "removal": {
+      "removedStageMae": 17.515,
+      "restoredStageMae": 0.0
+    },
+    "lifecycleCycles": {
+      "pssKb": [
+        81860,
+        82417,
+        82677,
+        82729
+      ],
+      "deltaKb": 869
+    },
+    "baseline": {
+      "stageMaeVsGlass": 4.093
+    },
+    "recreate": {
+      "countsReset": true
+    },
+    "stressInteraction": {
+      "skipped": "SwiftShader emulator queues input under continuous AGSL stress; covered on physical device"
+    },
+    "largeFont": {
+      "fontScale": 150,
+      "nodesPresent": true
+    },
+    "reducedMotion": {
+      "animatorScales": 0,
+      "interactionAndLayout": "passed"
+    }
+  },
+  "failures": [],
+  "passed": true
+}

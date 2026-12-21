@@ -1,0 +1,6 @@
+--------- beginning of main
+E/memtrack( 5674): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5674): failed to load memtrack module: -2
+--------- beginning of system
+E/SurfaceFlinger( 1334): ro.sf.lcd_density must be defined as a build property
+E/TaskPersister( 1643): File error accessing recents directory (directory doesn't exist?).

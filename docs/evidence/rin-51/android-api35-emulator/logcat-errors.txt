@@ -1,0 +1,2 @@
+--------- beginning of system
+E/TaskPersister(  609): File error accessing recents directory (directory doesn't exist?).
