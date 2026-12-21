@@ -120,7 +120,8 @@ else
   run_tests simulator-legacy -only-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseLightAndInteractions \
     -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay \
     -only-testing:AdaptiveGlassUITests/ToolbarFabTests/testToolbarFab \
-    -only-testing:AdaptiveGlassUITests/GlassContainerTests/testContainerFusion || result=$?
+    -only-testing:AdaptiveGlassUITests/GlassContainerTests/testContainerFusion \
+    -only-testing:AdaptiveGlassUITests/G2RegressionTests/testG2Regression || result=$?
   xcrun simctl ui "$udid" appearance dark
   run_tests simulator-legacy-dark -only-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance \
     -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
