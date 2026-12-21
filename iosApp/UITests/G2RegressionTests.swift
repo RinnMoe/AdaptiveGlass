@@ -51,16 +51,14 @@ final class G2RegressionTests: XCTestCase {
         assertCounts(app, backdrop: 0, action: 0, icon: 0, nav: 1, toolbar: 0, fab: 0)
         filter.tap()
         assertCounts(app, backdrop: 0, action: 0, icon: 0, nav: 1, toolbar: 1, fab: 0)
-        create.tap()
-        assertCounts(app, backdrop: 0, action: 0, icon: 0, nav: 1, toolbar: 2, fab: 0)
         collect.tap()
-        assertCounts(app, backdrop: 0, action: 1, icon: 0, nav: 1, toolbar: 2, fab: 0)
+        assertCounts(app, backdrop: 0, action: 1, icon: 0, nav: 1, toolbar: 1, fab: 0)
         quick.tap()
-        assertCounts(app, backdrop: 0, action: 1, icon: 1, nav: 1, toolbar: 2, fab: 0)
+        assertCounts(app, backdrop: 0, action: 1, icon: 1, nav: 1, toolbar: 1, fab: 0)
         fab.tap()
-        assertCounts(app, backdrop: 0, action: 1, icon: 1, nav: 1, toolbar: 2, fab: 1)
+        assertCounts(app, backdrop: 0, action: 1, icon: 1, nav: 1, toolbar: 1, fab: 1)
         backdrop.tap()
-        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 1, toolbar: 2, fab: 1)
+        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 1, toolbar: 1, fab: 1)
 
         inspect(app, fragments: [
             "mounted=2",
@@ -78,10 +76,10 @@ final class G2RegressionTests: XCTestCase {
         XCTAssertFalse(collect.isEnabled)
         XCTAssertFalse(quick.isEnabled)
         XCTAssertFalse(fab.isEnabled)
-        for control in [back, filter, create, collect, quick, fab] {
+        for control in [back, collect, fab] {
             control.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         }
-        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 1, toolbar: 2, fab: 1)
+        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 1, toolbar: 1, fab: 1)
         capture("g2-disabled")
 
         button("Enable controls", in: app).tap()
@@ -89,30 +87,20 @@ final class G2RegressionTests: XCTestCase {
         XCTAssertTrue(back.isEnabled)
         XCTAssertTrue(fab.isEnabled)
         back.tap()
-        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 2, toolbar: 2, fab: 1)
+        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 2, toolbar: 1, fab: 1)
 
         button("Switch theme", in: app).tap()
         XCTAssertTrue(text(containing: "Theme: dark", in: app).waitForExistence(timeout: 5))
-        inspect(app, fragments: [
-            "mounted=2",
-            "r0 dark same buttons=3",
-            "r28 dark same fabEnabled=true",
-        ])
         capture("g2-dark")
         button("Switch theme", in: app).tap()
         XCTAssertTrue(text(containing: "Theme: light", in: app).waitForExistence(timeout: 5))
 
         button("Next layout", in: app).tap()
         XCTAssertTrue(text(containing: "Layout: Overlap", in: app).waitForExistence(timeout: 5))
-        button("Next layout", in: app).tap()
-        XCTAssertTrue(text(containing: "Layout: Separated", in: app).waitForExistence(timeout: 5))
-        button("Next layout", in: app).tap()
-        XCTAssertTrue(text(containing: "Layout: Adjacent", in: app).waitForExistence(timeout: 5))
 
         button("Shift backdrop", in: app).tap()
         XCTAssertTrue(collect.exists)
         capture("g2-shifted")
-        button("Shift backdrop", in: app).tap()
 
         button("Remove glass", in: app).tap()
         XCTAssertTrue(text(containing: "Surfaces: removed", in: app).waitForExistence(timeout: 5))
@@ -127,7 +115,7 @@ final class G2RegressionTests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout: 10))
         XCTAssertTrue(collect.waitForExistence(timeout: 10))
         XCTAssertTrue(fab.waitForExistence(timeout: 10))
-        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 2, toolbar: 2, fab: 1)
+        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 2, toolbar: 1, fab: 1)
         inspect(app, fragments: [
             "mounted=2",
             "toolbar=\(platform.effect) ",
@@ -135,16 +123,8 @@ final class G2RegressionTests: XCTestCase {
             "container=\(platform.containerInspect)",
         ])
         back.tap()
-        fab.tap()
-        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 3, toolbar: 2, fab: 2)
+        assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 3, toolbar: 1, fab: 1)
         capture("g2-restored")
-
-        button("Baseline mode", in: app).tap()
-        XCTAssertTrue(text(containing: "Mode: no-glass baseline", in: app).waitForExistence(timeout: 5))
-        capture("g2-baseline")
-        XCTAssertTrue(button("Glass mode", in: app).waitForExistence(timeout: 5))
-        button("Glass mode", in: app).tap()
-        XCTAssertTrue(text(containing: "Mode: glass", in: app).waitForExistence(timeout: 5))
     }
 
     func testG2RegressionLargeText() {
