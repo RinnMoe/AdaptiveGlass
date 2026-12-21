@@ -629,7 +629,8 @@ final class AppleNativeNavigationHostController: UIViewController,
         }
     }
 
-    private func styleName(_ style: UIUserInterfaceStyle) -> String {
+    private func styleName(_ style: UIUserInterfaceStyle?) -> String {
+        guard let style = style else { return "unspecified" }
         switch style {
         case .dark:
             return "dark"
