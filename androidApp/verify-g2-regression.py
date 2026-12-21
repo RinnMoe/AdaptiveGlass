@@ -25,6 +25,13 @@ ZERO_COUNTS = {
     "toolbar": 0,
     "fab": 0,
 }
+RAW_ZERO_COUNTS = {
+    "action": 0,
+    "icon": 0,
+    "nav": 0,
+    "toolbar": 0,
+    "fab": 0,
+}
 
 
 def _load_helper(name: str, filename: str):
@@ -111,14 +118,16 @@ def parse_state_line(line: str):
     if index < 0:
         return None
     payload = line[index + len(marker):]
-    before_counts, _, counts_text = payload.partition("Counts: ")
+    before_counts, _, counts_and_raw = payload.partition("Counts: ")
     fields = dict(re.findall(r"(\w+)=([^\s]+)", before_counts))
     if "Counts:" not in payload:
         return None
+    counts_text, _, raw_text = counts_and_raw.partition(" Raw callbacks: ")
     try:
         counts = {key: int(value) for key, value in re.findall(r"(\w+)=(\d+)", counts_text)}
     except ValueError:
         return None
+    raw = {key: int(value) for key, value in re.findall(r"(\w+)=(\d+)", raw_text)} if raw_text else {}
     return {
         "material": fields.get("material", ""),
         "host": fields.get("host", ""),
@@ -132,6 +141,7 @@ def parse_state_line(line: str):
         "stress": fields.get("stress") == "true",
         "fontScale": int(fields.get("fontScale", "0") or 0),
         "counts": counts,
+        "raw": raw,
     }
 
 
@@ -254,6 +264,31 @@ def parse_battery_temperature(battery: str) -> float | None:
     return round(int(match.group(1)) / 10.0, 1) if match else None
 
 
+def parse_current_focus(dumpsys_window: str) -> str:
+    """Return the window token from the mCurrentFocus declaration only."""
+    match = re.search(r"mCurrentFocus=Window\{[^}]*\s([^\s}]+)\}", dumpsys_window)
+    return match.group(1) if match else ""
+
+
+def parse_scroll_values(log_text: str) -> list[int]:
+    return [int(match.group(1)) for match in re.finditer(r"g2 scroll value=(-?\d+)", log_text)]
+
+
+def git_provenance(repo_root: Path) -> dict:
+    try:
+        commit = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True, timeout=20,
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "-C", str(repo_root), "status", "--porcelain"],
+            check=True, capture_output=True, text=True, timeout=20,
+        ).stdout.strip()
+        return {"commit": commit, "working_tree_dirty": bool(status), "changed_paths": status.splitlines()[:20]}
+    except Exception as error:
+        return {"commit": None, "working_tree_dirty": None, "error": str(error)}
+
+
 def parse_proc_cpu_ticks(stat: str) -> int:
     """Return utime + stime from /proc/<pid>/stat (fields after the command name)."""
     end = stat.rfind(")")
@@ -315,6 +350,7 @@ def verify(
     perf_seconds: float = 8.0,
     warmup_seconds: float = 2.0,
     skip_perf: bool = False,
+    remediation_only: bool = False,
     helper_run=subprocess.run,
 ):
     def run(*args: str, timeout: int = 60, check: bool = True):
@@ -393,6 +429,13 @@ def verify(
     def wait_counts(expected: dict, description: str, timeout_s: float = 10.0) -> dict:
         return wait_state(lambda current: current["counts"] == expected, description, timeout_s)
 
+    def wait_counts_raw(expected: dict, expected_raw: dict, description: str, timeout_s: float = 10.0) -> dict:
+        return wait_state(
+            lambda current: current["counts"] == expected and current.get("raw") == expected_raw,
+            description,
+            timeout_s,
+        )
+
     def launch(*extra: str):
         shell("am", "force-stop", PACKAGE)
         shell("logcat", "-c")
@@ -414,9 +457,10 @@ def verify(
     checks: dict = {}
     failures: list[str] = []
     metadata = {
-        "serial": serial,
-        "apk": str(apk.resolve()),
+        "serial": "<redacted>",
+        "apk": apk.name,
         "apk_sha256": _SHOWCASE.sha256_file(apk),
+        "source": git_provenance(Path(__file__).resolve().parent.parent),
     }
     original_settings: dict[str, tuple[str, str]] = {}
 
@@ -475,17 +519,213 @@ def verify(
         _SHOWCASE.verify_installed_apk_sha256(metadata["apk_sha256"], installed_sha)
         metadata.update({
             "installed_apk_sha256": installed_sha,
-            "installed_apk_path": installed_path,
+            "installed_apk_path": "<redacted-installed-base.apk>",
             "readback_method": readback_method,
             "installed_build_type": build_type,
         })
+        (evidence / "environment.json").write_text(
+            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8",
+        )
+
+        if remediation_only:
+            remediation_failures: list[str] = []
+            shell("input", "keyevent", "KEYCODE_WAKEUP")
+            shell("wm", "dismiss-keyguard")
+
+            # Affected path 1: raw callbacks are incremented unconditionally by
+            # every component onClick, so disabled-state taps can detect a
+            # library mis-dispatch even though the accepted state is gated.
+            launch()
+            wait_state(
+                lambda s: s["material"] == expected_material and s["enabled"] and not s["baseline"]
+                and s["visible"] and s["layout"] == "Adjacent" and not s["stress"]
+                and s["counts"] == ZERO_COUNTS and s.get("raw") == RAW_ZERO_COUNTS,
+                "remediation initial state",
+                timeout_s=30.0,
+            )
+            time.sleep(1.0)
+            ui_nodes("remediation-initial")
+            expected_counts = dict(ZERO_COUNTS)
+            expected_raw = dict(RAW_ZERO_COUNTS)
+            for label, key in (
+                ("Back to projects", "nav"),
+                ("Filter projects", "toolbar"),
+                ("Collect", "action"),
+                ("Quick add", "icon"),
+                ("Create item", "fab"),
+            ):
+                nodes, parents = ui_nodes("remediation-before-" + key)
+                tap_node(find_node(nodes, parents, label), parents)
+                expected_counts[key] += 1
+                expected_raw[key] += 1
+                wait_counts_raw(expected_counts, expected_raw, f"remediation enabled {label}")
+            nodes, parents = ui_nodes("remediation-before-disable")
+            tap_node(find_node(nodes, parents, "Disable controls"), parents)
+            wait_state(lambda s: not s["enabled"], "remediation disabled state")
+            time.sleep(0.5)
+            disabled_nodes, disabled_parents = ui_nodes("remediation-disabled")
+            for label in TOOLBAR_LABELS + ("Collect", "Quick add", "Create item"):
+                node = find_node(disabled_nodes, disabled_parents, label)
+                if node_enabled(node, disabled_parents):
+                    remediation_failures.append(f"{label} still reports enabled")
+                tap_node(node, disabled_parents)
+            time.sleep(0.6)
+            disabled_state = states()[-1]
+            if disabled_state["counts"] != expected_counts:
+                remediation_failures.append(
+                    f"Disabled controls changed accepted counts: {disabled_state['counts']}"
+                )
+            if disabled_state.get("raw") != expected_raw:
+                remediation_failures.append(
+                    f"Disabled controls dispatched raw callbacks: {disabled_state.get('raw')}"
+                )
+            capture("remediation-disabled")
+            checks["disabledRawCallbacks"] = {
+                "counts": expected_counts,
+                "raw": expected_raw,
+                "disabledStateCounts": disabled_state["counts"],
+                "disabledStateRaw": disabled_state.get("raw"),
+                "rawCounterSource": "unconditional onClick lambdas in G2RegressionProbe",
+                "passed": not remediation_failures,
+            }
+
+            if metadata["is_emulator"]:
+                checks["stressSwipeAndFocus"] = {
+                    "skipped": "SwiftShader emulator stress input is not re-run in remediation; physical device covers it",
+                }
+                checks["animatorScalesZero"] = {
+                    "skipped": "emulator; static/interaction recheck not repeated in remediation",
+                }
+            else:
+                # Affected path 2: precise focused-window assertion and a
+                # measurable scroll-offset change after the stress swipe.
+                shell("logcat", "-c")
+                launch("--ez", "g2-stress", "true")
+                wait_state(
+                    lambda s: s["stress"] and not s["baseline"] and s["counts"] == ZERO_COUNTS
+                    and s.get("raw") == RAW_ZERO_COUNTS,
+                    "remediation stress state",
+                    timeout_s=25.0,
+                )
+                rects = None
+                deadline = time.monotonic() + 8.0
+                while time.monotonic() < deadline:
+                    candidate = record_rects(logcat_probe())
+                    if "button" in candidate and "stage" in candidate:
+                        rects = candidate
+                        break
+                    time.sleep(0.2)
+                if rects is None:
+                    raise AssertionError("No stress geometry rects logged")
+                button_left, button_top, button_right, button_bottom = rects["button"]
+                shell("input", "tap", str((button_left + button_right) // 2), str((button_top + button_bottom) // 2))
+                wait_counts_raw(
+                    {**ZERO_COUNTS, "action": 1},
+                    {**RAW_ZERO_COUNTS, "action": 1},
+                    "remediation stress Collect tap",
+                    timeout_s=30.0,
+                )
+                values = parse_scroll_values(logcat_probe())
+                scroll_before = values[-1] if values else 0
+                stage_left, stage_top, stage_right, stage_bottom = rects["stage"]
+                shell(
+                    "input", "swipe",
+                    str((stage_left + stage_right) // 2), str(stage_top + (stage_bottom - stage_top) * 3 // 4),
+                    str((stage_left + stage_right) // 2), str(stage_top + (stage_bottom - stage_top) // 3),
+                    "350",
+                )
+                scroll_after = scroll_before
+                deadline = time.monotonic() + 10.0
+                while time.monotonic() < deadline:
+                    current_values = parse_scroll_values(logcat_probe())
+                    if current_values and max(current_values) > scroll_before:
+                        scroll_after = max(current_values)
+                        break
+                    time.sleep(0.2)
+                if scroll_after <= scroll_before:
+                    remediation_failures.append(
+                        f"Stress swipe did not change scroll offset: {scroll_before} -> {scroll_after}"
+                    )
+                focus_dump = shell("dumpsys", "window")
+                focus_token = parse_current_focus(focus_dump)
+                focus_retained = focus_token.startswith(PACKAGE + "/")
+                if not focus_retained:
+                    remediation_failures.append(f"Current focused window is not probe activity: {focus_token!r}")
+                (evidence / "remediation-stress-focus.txt").write_text(focus_dump, encoding="utf-8")
+                capture("remediation-stress")
+                checks["stressSwipeAndFocus"] = {
+                    "collectTap": 1,
+                    "rawActionCallbacks": 1,
+                    "scrollBefore": scroll_before,
+                    "scrollAfter": scroll_after,
+                    "currentFocus": focus_token,
+                    "focusRetained": focus_retained,
+                    "swipeScrollChanged": scroll_after > scroll_before,
+                }
+
+                # Affected path 3: distinguish static interaction at animator
+                # scales 0 from the diagnostic withFrameNanos stress loop.
+                for key in ("animator_duration_scale", "window_animation_scale", "transition_animation_scale"):
+                    set_setting("global", key, "0")
+                launch("--ez", "g2-stress", "true")
+                wait_state(
+                    lambda s: s["stress"] and s["counts"] == ZERO_COUNTS and s.get("raw") == RAW_ZERO_COUNTS,
+                    "remediation stress with animator scales zero",
+                    timeout_s=25.0,
+                )
+                stress_first = states()[0]
+                time.sleep(3.0)
+                stress_states_zero = [s for s in states() if s["stress"]]
+                stress_loop_advanced = any(
+                    s["layout"] != stress_first["layout"] or s["shift"] != stress_first["shift"]
+                    for s in stress_states_zero[1:]
+                )
+                launch()
+                wait_state(
+                    lambda s: s["enabled"] and not s["stress"] and s["counts"] == ZERO_COUNTS
+                    and s.get("raw") == RAW_ZERO_COUNTS,
+                    "remediation static probe with animator scales zero",
+                    timeout_s=25.0,
+                )
+                time.sleep(0.6)
+                anim_nodes, anim_parents = ui_nodes("remediation-animator-zero")
+                for label in REQUIRED_GLASS_LABELS:
+                    find_node(anim_nodes, anim_parents, label)
+                tap_node(find_node(anim_nodes, anim_parents, "Collect"), anim_parents)
+                wait_counts_raw(
+                    {**ZERO_COUNTS, "action": 1},
+                    {**RAW_ZERO_COUNTS, "action": 1},
+                    "remediation Collect at animator scales zero",
+                )
+                checks["animatorScalesZero"] = {
+                    "animatorScales": 0,
+                    "controlsStillWork": True,
+                    "diagnosticStressLoopAdvanced": stress_loop_advanced,
+                    "note": "diagnostic withFrameNanos stress loop is a benchmark generator and is not asserted to honor system animator scale; no reduced-motion animation compliance claim",
+                }
+                restore_settings()
+                time.sleep(0.3)
+
+            result = {
+                "metadata": metadata,
+                "checks": checks,
+                "failures": remediation_failures,
+                "passed": not remediation_failures,
+                "scope": "RIN-51 review remediation targeted paths only",
+            }
+            (evidence / "remediation.json").write_text(
+                json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8",
+            )
+            if remediation_failures:
+                raise AssertionError("G2 remediation verification failed: " + "; ".join(remediation_failures))
+            return result
 
         # 1. Initial combined composition.
         launch()
         wait_state(
             lambda s: s["material"] == expected_material and s["enabled"] and not s["baseline"]
             and s["visible"] and s["layout"] == "Adjacent" and not s["stress"]
-            and s["counts"] == ZERO_COUNTS,
+            and s["counts"] == ZERO_COUNTS and s.get("raw") == RAW_ZERO_COUNTS,
             "initial combined probe state",
             timeout_s=30.0,
         )
@@ -501,6 +741,7 @@ def verify(
             "Mode: glass · Stress: off · Font scale: 100%",
             f"Container: {expected_container}",
             "Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0",
+            "Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0",
         ):
             if not has_text(nodes, text):
                 failures.append(f"Initial text missing: {text!r}")
@@ -513,10 +754,15 @@ def verify(
         rects = record_rects(initial_log)
         if "stage" not in rects:
             raise AssertionError("No stage rect logged by the probe")
-        checks["initial"] = {"counts": ZERO_COUNTS, "rects": {k: list(v) for k, v in rects.items()}}
+        checks["initial"] = {
+            "counts": ZERO_COUNTS,
+            "raw": RAW_ZERO_COUNTS,
+            "rects": {k: list(v) for k, v in rects.items()},
+        }
 
         # 2. Single activations on every control plus tap-through behind the glass.
         expected_counts = dict(ZERO_COUNTS)
+        expected_raw = dict(RAW_ZERO_COUNTS)
         for label, key in (
             ("Back to projects", "nav"),
             ("Filter projects", "toolbar"),
@@ -529,15 +775,22 @@ def verify(
             nodes, parents = ui_nodes("before-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-"))
             tap_node(find_node(nodes, parents, label), parents)
             expected_counts[key] += 1
-            wait_counts(expected_counts, f"single activation {label}")
+            if key != "backdrop":
+                expected_raw[key] += 1
+            wait_counts_raw(expected_counts, expected_raw, f"single activation {label}")
         after_nodes, _ = ui_nodes("02-after-interactions")
         expected_summary = (
             "Counts: backdrop={backdrop} action={action} icon={icon} nav={nav} toolbar={toolbar} fab={fab}".format(**expected_counts)
         )
         if not has_text(after_nodes, expected_summary):
             failures.append(f"UI counts summary missing after taps: {expected_summary}")
+        expected_raw_summary = (
+            "Raw callbacks: action={action} icon={icon} nav={nav} toolbar={toolbar} fab={fab}".format(**expected_raw)
+        )
+        if not has_text(after_nodes, expected_raw_summary):
+            failures.append(f"UI raw callback summary missing after taps: {expected_raw_summary}")
         capture("02-after-interactions")
-        checks["singleActivations"] = {"counts": expected_counts, "passed": not failures}
+        checks["singleActivations"] = {"counts": expected_counts, "raw": expected_raw, "passed": not failures}
 
         # 3. Disabled controls reject taps while semantics report disabled.
         nodes, parents = ui_nodes("before-disable")
@@ -554,7 +807,9 @@ def verify(
             tap_node(node, disabled_parents)
         time.sleep(0.6)
         if states()[-1]["counts"] != expected_counts:
-            failures.append(f"Disabled controls dispatched callbacks: {states()[-1]['counts']}")
+            failures.append(f"Disabled controls changed accepted counts: {states()[-1]['counts']}")
+        if states()[-1].get("raw") != expected_raw:
+            failures.append(f"Disabled controls dispatched raw callbacks: {states()[-1].get('raw')}")
         capture("03-disabled")
         nodes, parents = ui_nodes("after-disabled")
         tap_node(find_node(nodes, parents, "Enable controls"), parents)
@@ -565,8 +820,14 @@ def verify(
                 failures.append(f"{label} did not re-enable")
         tap_node(find_node(nodes, parents, "Back to projects"), parents)
         expected_counts["nav"] += 1
-        wait_counts(expected_counts, "re-enabled back tap")
-        checks["disabledState"] = {"countsAfterDisabledTaps": expected_counts, "passed": not failures}
+        expected_raw["nav"] += 1
+        wait_counts_raw(expected_counts, expected_raw, "re-enabled back tap")
+        checks["disabledState"] = {
+            "countsAfterDisabledTaps": expected_counts,
+            "rawAfterDisabledTaps": expected_raw,
+            "rawCounterSource": "unconditional onClick lambdas in G2RegressionProbe",
+            "passed": not failures,
+        }
 
         # 4. Theme and container layout transitions.
         nodes, parents = ui_nodes("before-theme")
@@ -620,8 +881,8 @@ def verify(
             find_node(restored_nodes, restored_parents, label)
         restored_path = capture("10-restored")
         restored_mae = stage_mae(initial_path, restored_path, rects["stage"])
-        if not states() or states()[-1]["counts"] != expected_counts:
-            failures.append("Counts changed across remove/restore")
+        if not states() or states()[-1]["counts"] != expected_counts or states()[-1].get("raw") != expected_raw:
+            failures.append("Counts or raw callbacks changed across remove/restore")
         checks["removal"] = {
             "removedStageMae": removed_mae,
             "restoredStageMae": restored_mae,
@@ -641,8 +902,8 @@ def verify(
             mem = shell("dumpsys", "meminfo", PACKAGE)
             (evidence / f"meminfo-after-cycle-{cycle}.txt").write_text(mem, encoding="utf-8")
             cycle_pss.append(parse_pss_kb(mem))
-            if states()[-1]["counts"] != expected_counts:
-                failures.append(f"Counts changed after lifecycle cycle {cycle}")
+            if states()[-1]["counts"] != expected_counts or states()[-1].get("raw") != expected_raw:
+                failures.append(f"Counts or raw callbacks changed after lifecycle cycle {cycle}")
         capture("11-restored-after-cycles")
         checks["lifecycleCycles"] = {"pssKb": cycle_pss, "deltaKb": cycle_pss[-1] - cycle_pss[0]}
 
@@ -663,7 +924,8 @@ def verify(
         nodes, parents = ui_nodes("in-baseline")
         tap_node(find_node(nodes, parents, "Collect"), parents)
         expected_counts["action"] += 1
-        wait_counts(expected_counts, "baseline Collect tap")
+        expected_raw["action"] += 1
+        wait_counts_raw(expected_counts, expected_raw, "baseline Collect tap")
         nodes, parents = ui_nodes("after-baseline-tap")
         tap_node(find_node(nodes, parents, "Glass mode"), parents)
         wait_state(lambda s: not s["baseline"], "glass mode restored")
@@ -675,6 +937,7 @@ def verify(
         tap_node(find_node(nodes, parents, "Recreate"), parents, 0.8)
         wait_state(
             lambda s: s["material"] == expected_material and s["counts"] == ZERO_COUNTS
+            and s.get("raw") == RAW_ZERO_COUNTS
             and s["dark"] == False and s["enabled"] and s["visible"] and not s["baseline"],
             "fresh state after recreate",
             timeout_s=20.0,
@@ -684,7 +947,7 @@ def verify(
         for label in REQUIRED_GLASS_LABELS + (USAGE_LABEL,):
             find_node(recreated_nodes, recreated_parents, label)
         capture("14-recreated")
-        checks["recreate"] = {"countsReset": True}
+        checks["recreate"] = {"countsReset": True, "rawReset": True}
 
         # 8. Interaction while the stress animation is active. Software-rendered
         # emulators can queue input for tens of seconds under continuous AGSL
@@ -698,14 +961,22 @@ def verify(
             shell("logcat", "-c")
             launch("--ez", "g2-stress", "true")
             wait_state(
-                lambda s: s["stress"] and not s["baseline"] and s["counts"] == ZERO_COUNTS,
+                lambda s: s["stress"] and not s["baseline"] and s["counts"] == ZERO_COUNTS
+                and s.get("raw") == RAW_ZERO_COUNTS,
                 "stress mode started",
                 timeout_s=25.0,
             )
             time.sleep(1.0)
             button_left, button_top, button_right, button_bottom = rects["button"]
             shell("input", "tap", str((button_left + button_right) // 2), str((button_top + button_bottom) // 2))
-            wait_counts({**ZERO_COUNTS, "action": 1}, "tap while stress animation active", timeout_s=30.0)
+            wait_counts_raw(
+                {**ZERO_COUNTS, "action": 1},
+                {**RAW_ZERO_COUNTS, "action": 1},
+                "tap while stress animation active",
+                timeout_s=30.0,
+            )
+            scroll_values_before = parse_scroll_values(logcat_probe())
+            scroll_before = scroll_values_before[-1] if scroll_values_before else 0
             stage_left, stage_top, stage_right, stage_bottom = rects["stage"]
             shell(
                 "input", "swipe",
@@ -713,12 +984,32 @@ def verify(
                 str((stage_left + stage_right) // 2), str(stage_top + (stage_bottom - stage_top) // 3),
                 "350",
             )
-            time.sleep(0.8)
-            focus = shell("dumpsys", "window")
-            if PACKAGE not in focus:
-                failures.append(f"App lost focus during stress gesture: {focus[:300]}")
+            scroll_after = scroll_before
+            deadline = time.monotonic() + 10.0
+            while time.monotonic() < deadline:
+                values = parse_scroll_values(logcat_probe())
+                if values and max(values) > scroll_before:
+                    scroll_after = max(values)
+                    break
+                time.sleep(0.2)
+            if scroll_after <= scroll_before:
+                failures.append(f"Stress swipe did not change scroll offset: {scroll_before} -> {scroll_after}")
+            focus_dump = shell("dumpsys", "window")
+            focus_token = parse_current_focus(focus_dump)
+            focus_retained = focus_token.startswith(PACKAGE + "/")
+            if not focus_retained:
+                failures.append(f"Current focused window is not the probe activity: {focus_token!r}")
+            (evidence / "stress-focus.txt").write_text(focus_dump, encoding="utf-8")
             capture("15-stress-interaction")
-            checks["stressInteraction"] = {"collectTap": 1, "swipe": "performed", "focusRetained": PACKAGE in focus}
+            checks["stressInteraction"] = {
+                "collectTap": 1,
+                "rawActionCallbacks": 1,
+                "swipePerformed": True,
+                "scrollBefore": scroll_before,
+                "scrollAfter": scroll_after,
+                "currentFocus": focus_token,
+                "focusRetained": focus_retained,
+            }
 
         # 9. Large system font (1.5x), restored afterwards.
         set_setting("system", "font_scale", "1.5")
@@ -732,15 +1023,35 @@ def verify(
         capture("16-font150")
         nodes, parents = font_nodes, font_parents
         tap_node(find_node(nodes, parents, "Collect"), parents)
-        wait_counts({**ZERO_COUNTS, "action": 1}, "Collect tap at 150% font")
-        checks["largeFont"] = {"fontScale": 150, "nodesPresent": True}
+        wait_counts_raw(
+            {**ZERO_COUNTS, "action": 1},
+            {**RAW_ZERO_COUNTS, "action": 1},
+            "Collect tap at 150% font",
+        )
+        checks["largeFont"] = {"fontScale": 150, "nodesPresent": True, "rawActionCallbacks": 1}
         restore_settings()
         time.sleep(0.5)
 
         # 10. Android "remove animations" preference; Android has no public
-        # system Reduce Transparency switch for this AGSL path.
+        # system Reduce Transparency switch for this AGSL path. This checks
+        # static controls/layout under animator scales 0 and separately records
+        # whether the diagnostic withFrameNanos stress loop keeps advancing;
+        # it is not a reduced-motion compliance test for user-facing animation.
         for key in ("animator_duration_scale", "window_animation_scale", "transition_animation_scale"):
             set_setting("global", key, "0")
+        launch("--ez", "g2-stress", "true")
+        wait_state(
+            lambda s: s["stress"] and s["counts"] == ZERO_COUNTS and s.get("raw") == RAW_ZERO_COUNTS,
+            "stress probe with animator scales zero",
+            timeout_s=25.0,
+        )
+        stress_first = states()[0]
+        time.sleep(3.0)
+        stress_states_zero = [s for s in states() if s["stress"]]
+        stress_loop_advanced = any(
+            s["layout"] != stress_first["layout"] or s["shift"] != stress_first["shift"]
+            for s in stress_states_zero[1:]
+        )
         launch()
         wait_state(lambda s: s["enabled"] and not s["stress"], "probe with animations disabled", timeout_s=25.0)
         time.sleep(0.8)
@@ -748,12 +1059,21 @@ def verify(
         for label in REQUIRED_GLASS_LABELS:
             find_node(anim_nodes, anim_parents, label)
         tap_node(find_node(anim_nodes, anim_parents, "Collect"), anim_parents)
-        wait_counts({**ZERO_COUNTS, "action": 1}, "Collect tap with animations disabled")
+        wait_counts_raw(
+            {**ZERO_COUNTS, "action": 1},
+            {**RAW_ZERO_COUNTS, "action": 1},
+            "Collect tap with animator scales zero",
+        )
         nodes, parents = ui_nodes("after-reduced-motion-collect")
         tap_node(find_node(nodes, parents, "Next layout"), parents)
         wait_state(lambda s: s["layout"] == "Overlap", "layout change with animations disabled")
         capture("17-reduced-motion")
-        checks["reducedMotion"] = {"animatorScales": 0, "interactionAndLayout": "passed"}
+        checks["animatorScalesZero"] = {
+            "animatorScales": 0,
+            "controlsAndLayoutStillWork": True,
+            "diagnosticStressLoopAdvanced": stress_loop_advanced,
+            "note": "diagnostic withFrameNanos stress loop is a benchmark generator and is not asserted to honor system animator scale; no reduced-motion animation compliance claim",
+        }
         restore_settings()
 
         # 11. Performance comparison: identical launch/scene/stress; baseline vs glass.
@@ -879,6 +1199,7 @@ def main():
     parser.add_argument("--perf-seconds", type=float, default=8.0)
     parser.add_argument("--warmup-seconds", type=float, default=2.0)
     parser.add_argument("--skip-perf", action="store_true")
+    parser.add_argument("--remediation-only", action="store_true")
     parser.add_argument("--adb", default="adb")
     args = parser.parse_args()
     result = verify(
@@ -890,9 +1211,10 @@ def main():
         perf_seconds=args.perf_seconds,
         warmup_seconds=args.warmup_seconds,
         skip_perf=args.skip_perf,
+        remediation_only=args.remediation_only,
     )
     print(
-        f"G2 regression PASS on {args.serial}: "
+        f"G2 regression PASS: "
         f"{result['metadata']['model']} API {result['metadata']['sdk']} "
         f"({result['metadata']['expected_material']})"
     )

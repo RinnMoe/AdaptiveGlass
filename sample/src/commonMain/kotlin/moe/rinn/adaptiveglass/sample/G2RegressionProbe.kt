@@ -41,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -105,6 +106,11 @@ public fun G2RegressionProbe(
     }
     var nativeDetails by remember { mutableStateOf("") }
     var stressPhase by remember { mutableFloatStateOf(0f) }
+    var rawActionTaps by remember { mutableIntStateOf(0) }
+    var rawIconTaps by remember { mutableIntStateOf(0) }
+    var rawNavTaps by remember { mutableIntStateOf(0) }
+    var rawToolbarActionTaps by remember { mutableIntStateOf(0) }
+    var rawFabTaps by remember { mutableIntStateOf(0) }
     val pageScroll = rememberScrollState()
     val scheme = if (state.dark) darkColorScheme() else lightColorScheme()
     val platform = platformGlassMaterial()
@@ -135,12 +141,16 @@ public fun G2RegressionProbe(
         }
     }
 
+    val rawCallbacks =
+        "Raw callbacks: action=$rawActionTaps icon=$rawIconTaps nav=$rawNavTaps " +
+            "toolbar=$rawToolbarActionTaps fab=$rawFabTaps"
     val stateLine =
         "g2 state material=$material host=$host platform=$platform dark=${state.dark} " +
             "enabled=${state.enabled} baseline=${state.baseline} visible=${state.glassVisible} " +
             "layout=${layout.title} shift=${state.backdropShift} stress=${state.stress} " +
-            "fontScale=$fontScalePercent ${state.countsSummary()}"
+            "fontScale=$fontScalePercent ${state.countsSummary()} $rawCallbacks"
     LaunchedEffect(stateLine) { onLog?.invoke(stateLine) }
+    LaunchedEffect(pageScroll.value) { onLog?.invoke("g2 scroll value=${pageScroll.value}") }
 
     MaterialTheme(colorScheme = scheme) {
         Surface(Modifier.fillMaxSize(), color = scheme.surface) {
@@ -186,18 +196,27 @@ public fun G2RegressionProbe(
                                 navigation = GlassToolbarAction(
                                     icon = GlassIcon.Back,
                                     contentDescription = "Back to projects",
-                                    onClick = { state = state.onNavigationTapped() },
+                                    onClick = {
+                                        rawNavTaps += 1
+                                        state = state.onNavigationTapped()
+                                    },
                                 ),
                                 actions = listOf(
                                     GlassToolbarAction(
                                         icon = GlassIcon.Drop,
                                         contentDescription = "Filter projects",
-                                        onClick = { state = state.onToolbarActionTapped() },
+                                        onClick = {
+                                            rawToolbarActionTaps += 1
+                                            state = state.onToolbarActionTapped()
+                                        },
                                     ),
                                     GlassToolbarAction(
                                         icon = GlassIcon.Add,
                                         contentDescription = "Create project",
-                                        onClick = { state = state.onToolbarActionTapped() },
+                                        onClick = {
+                                            rawToolbarActionTaps += 1
+                                            state = state.onToolbarActionTapped()
+                                        },
                                     ),
                                 ),
                                 enabled = state.enabled,
@@ -212,17 +231,26 @@ public fun G2RegressionProbe(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 TextButton(
-                                    onClick = { state = state.onNavigationTapped() },
+                                    onClick = {
+                                        rawNavTaps += 1
+                                        state = state.onNavigationTapped()
+                                    },
                                     enabled = state.enabled,
                                     modifier = Modifier.semantics { contentDescription = "Back to projects" },
                                 ) { Text("Back") }
                                 TextButton(
-                                    onClick = { state = state.onToolbarActionTapped() },
+                                    onClick = {
+                                        rawToolbarActionTaps += 1
+                                        state = state.onToolbarActionTapped()
+                                    },
                                     enabled = state.enabled,
                                     modifier = Modifier.semantics { contentDescription = "Filter projects" },
                                 ) { Text("Filter") }
                                 TextButton(
-                                    onClick = { state = state.onToolbarActionTapped() },
+                                    onClick = {
+                                        rawToolbarActionTaps += 1
+                                        state = state.onToolbarActionTapped()
+                                    },
                                     enabled = state.enabled,
                                     modifier = Modifier.semantics { contentDescription = "Create project" },
                                 ) { Text("Create") }
@@ -261,6 +289,7 @@ public fun G2RegressionProbe(
                                 "Container: ${g2ContainerPath(material)}",
                                 style = MaterialTheme.typography.bodySmall,
                             )
+                            Text(rawCallbacks, style = MaterialTheme.typography.bodySmall)
 
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -329,7 +358,10 @@ public fun G2RegressionProbe(
                                 if (!state.baseline && state.glassVisible) {
                                     GlassButton(
                                         label = "Collect",
-                                        onClick = { state = state.onActionTapped() },
+                                        onClick = {
+                                            rawActionTaps += 1
+                                            state = state.onActionTapped()
+                                        },
                                         modifier = Modifier.height(48.dp).onGloballyPositioned { logRect("button", it) },
                                         enabled = state.enabled,
                                         icon = GlassIcon.Drop,
@@ -337,13 +369,19 @@ public fun G2RegressionProbe(
                                     GlassIconButton(
                                         icon = GlassIcon.Add,
                                         contentDescription = "Quick add",
-                                        onClick = { state = state.onIconTapped() },
+                                        onClick = {
+                                            rawIconTaps += 1
+                                            state = state.onIconTapped()
+                                        },
                                         modifier = Modifier.onGloballyPositioned { logRect("icon", it) },
                                         enabled = state.enabled,
                                     )
                                 } else if (state.baseline) {
                                     Button(
-                                        onClick = { state = state.onActionTapped() },
+                                        onClick = {
+                                            rawActionTaps += 1
+                                            state = state.onActionTapped()
+                                        },
                                         enabled = state.enabled,
                                         modifier = Modifier.height(48.dp)
                                             .semantics { contentDescription = "Collect" }
@@ -351,7 +389,10 @@ public fun G2RegressionProbe(
                                         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                                     ) { Text("Collect") }
                                     FilledTonalButton(
-                                        onClick = { state = state.onIconTapped() },
+                                        onClick = {
+                                            rawIconTaps += 1
+                                            state = state.onIconTapped()
+                                        },
                                         enabled = state.enabled,
                                         modifier = Modifier.height(48.dp)
                                             .semantics { contentDescription = "Quick add" }
@@ -383,7 +424,10 @@ public fun G2RegressionProbe(
                             GlassFloatingActionButton(
                                 icon = GlassIcon.Add,
                                 contentDescription = "Create item",
-                                onClick = { state = state.onFabTapped() },
+                                onClick = {
+                                    rawFabTaps += 1
+                                    state = state.onFabTapped()
+                                },
                                 modifier = Modifier.onGloballyPositioned { logRect("fab", it) },
                                 enabled = state.enabled,
                             )
@@ -397,7 +441,10 @@ public fun G2RegressionProbe(
                                 .padding(20.dp),
                         ) {
                             FloatingActionButton(
-                                onClick = { state = state.onFabTapped() },
+                                onClick = {
+                                    rawFabTaps += 1
+                                    state = state.onFabTapped()
+                                },
                                 modifier = Modifier.semantics { contentDescription = "Create item" }
                                     .onGloballyPositioned { logRect("fab", it) },
                                 containerColor = scheme.primaryContainer,

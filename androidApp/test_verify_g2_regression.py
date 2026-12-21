@@ -15,7 +15,8 @@ class StateAndMetricTest(unittest.TestCase):
             "I/AGProbe (42): t=99 g2 state material=AndroidAgsl host=AndroidBackdrop "
             "platform=AndroidAgsl dark=false enabled=true baseline=false visible=true "
             "layout=Adjacent shift=false stress=false fontScale=150 "
-            "Counts: backdrop=1 action=2 icon=3 nav=4 toolbar=5 fab=6"
+            "Counts: backdrop=1 action=2 icon=3 nav=4 toolbar=5 fab=6 "
+            "Raw callbacks: action=2 icon=3 nav=4 toolbar=5 fab=6"
         )
         state = verify_g2.parse_state_line(line)
         self.assertEqual(state["material"], "AndroidAgsl")
@@ -26,6 +27,29 @@ class StateAndMetricTest(unittest.TestCase):
             {"backdrop": 1, "action": 2, "icon": 3, "nav": 4, "toolbar": 5, "fab": 6},
         )
         self.assertIsNone(verify_g2.parse_state_line("not a probe line"))
+        self.assertEqual(
+            state["raw"],
+            {"action": 2, "icon": 3, "nav": 4, "toolbar": 5, "fab": 6},
+        )
+
+    def test_parse_focus_only_current_focus_and_scroll_values(self):
+        window = (
+            "  mCurrentFocus=Window{abc123 u0 moe.rinn.adaptiveglass.sample.android/"
+            "moe.rinn.adaptiveglass.sample.android.MainActivity}\n"
+            "  mFocusedApp=ActivityRecord{def u0 moe.rinn.adaptiveglass.sample.android/.OldActivity t1}\n"
+        )
+        self.assertEqual(
+            verify_g2.parse_current_focus(window),
+            "moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity",
+        )
+        self.assertEqual(verify_g2.parse_current_focus("mFocusedApp=x/y"), "")
+        logs = "\n".join([
+            "I/AGProbe: g2 scroll value=0",
+            "I/AGProbe: g2 scroll value=128",
+            "I/AGProbe: g2 scroll value=45",
+        ])
+        self.assertEqual(verify_g2.parse_scroll_values(logs), [0, 128, 45])
+        self.assertEqual(verify_g2.parse_scroll_values("no scroll lines"), [])
 
     def test_parse_gfxinfo_filters_invalid_rows_and_keeps_summary(self):
         text = "\n".join([
