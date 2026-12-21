@@ -40,7 +40,7 @@ final class G2RegressionTests: XCTestCase {
         XCTAssertTrue(fab.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["G2 workspace"].exists)
 
-        for control in (back, filter, create) {
+        for control in [back, filter, create] {
             assertMinimumTarget(control, minimum: 47.5)
         }
         assertMinimumTarget(collect, minimum: 47.5)
@@ -78,7 +78,7 @@ final class G2RegressionTests: XCTestCase {
         XCTAssertFalse(collect.isEnabled)
         XCTAssertFalse(quick.isEnabled)
         XCTAssertFalse(fab.isEnabled)
-        for control in (back, filter, create, collect, quick, fab) {
+        for control in [back, filter, create, collect, quick, fab] {
             control.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         }
         assertCounts(app, backdrop: 1, action: 1, icon: 1, nav: 1, toolbar: 2, fab: 1)
