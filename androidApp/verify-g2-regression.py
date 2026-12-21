@@ -1173,8 +1173,9 @@ def verify(
     finally:
         restore_settings()
         try:
-            (evidence / "probe.log").write_text(logcat_probe(), encoding="utf-8")
-            (evidence / "logcat-errors.txt").write_text(
+            log_prefix = "remediation-" if remediation_only else ""
+            (evidence / f"{log_prefix}probe.log").write_text(logcat_probe(), encoding="utf-8")
+            (evidence / f"{log_prefix}logcat-errors.txt").write_text(
                 shell("logcat", "-d", "-v", "brief", "*:E", check=False), encoding="utf-8",
             )
         except Exception:
