@@ -408,7 +408,9 @@ public fun G2RegressionProbe(
                             if (nativeDetails.isNotEmpty()) {
                                 Text(nativeDetails, style = MaterialTheme.typography.bodySmall)
                             }
-                            Spacer(Modifier.height(96.dp))
+                            // Keep enough scrollable overflow for the
+                            // stress-time swipe assertion on tall phones.
+                            Spacer(Modifier.height(480.dp))
                             Text("Scroll marker: RIN-51 G2 regression probe", style = MaterialTheme.typography.bodySmall)
                         }
                     }

@@ -510,9 +510,10 @@ def verify(
         expected_material = "AndroidAgsl" if api >= 33 else "AndroidVisualFallback"
         expected_container = "native fusion" if api >= 33 else "fallback surfaces, no fusion"
         metadata["expected_material"] = expected_material
-        (evidence / "environment.json").write_text(
-            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8",
-        )
+        if not remediation_only:
+            (evidence / "environment.json").write_text(
+                json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8",
+            )
 
         helper_run([adb, "-s", serial, "install", "-r", str(apk.resolve())], check=True, capture_output=True, timeout=120)
         installed_sha, installed_path, readback_method, build_type = _SHOWCASE.read_installed_apk_sha256(adb, serial, PACKAGE)
@@ -523,9 +524,10 @@ def verify(
             "readback_method": readback_method,
             "installed_build_type": build_type,
         })
-        (evidence / "environment.json").write_text(
-            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8",
-        )
+        if not remediation_only:
+            (evidence / "environment.json").write_text(
+                json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8",
+            )
 
         if remediation_only:
             remediation_failures: list[str] = []
