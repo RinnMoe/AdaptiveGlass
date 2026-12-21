@@ -122,7 +122,7 @@ final class AppleNavigationHostTests: XCTestCase {
         ).waitForExistence(timeout: 5))
         settle(0.9)
 
-        let detail= inspectHost(app, "home-detail-depth1")
+        let detail = inspectHost(app, "home-detail-depth1")
         expectField(detail, "tab", "home")
         expectField(detail, "route", "detail")
         expectField(detail, "depth", "1")

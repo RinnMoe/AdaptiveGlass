@@ -1,0 +1,299 @@
+# Apple native navigation host
+
+This document covers the G3.2 Apple host integration: a real UIKit
+`UITabBarController` with one `UINavigationController` per tab, hosting Compose
+Multiplatform content through the existing
+`ComposeUIViewController`/`AdaptiveGlassSample` static framework path. The
+sample is an independent `--native-navigation-probe` route. It is not a
+cross-platform router and does not become the consumer application's root
+navigation.
+
+## Decision: UIKit host, Compose content
+
+The existing Apple sample is a SwiftUI `@main App` whose probe routes create
+controllers with `ComposeUIViewController` and mount them through a small
+`UIViewControllerRepresentable`. The navigation example keeps that outer
+integration and adds a self-contained UIKit host inside it:
+
+- `UITabBarController` owns the tab bar and the selected tab.
+- Each tab has its own `UINavigationController`, which owns its stack, native
+  navigation bar, back item, interactive pop gesture and transition.
+- `AppleNativeNavigationHostController` is a normal container view controller.
+  The sample embeds it as the probe screen; a consumer can embed it anywhere it
+  hosts child view controllers. It does not replace the application's scene
+  delegate, install a global router or register a global factory.
+- A route's content is a `UIViewController` returned by the consumer's content
+  factory. The sample's factory creates a `ComposeUIViewController` wrapping a
+  Compose Material 3 screen. The host wraps it in
+  `AppleNativeNavigationRouteController` and adds it as a child. Compose draws
+  the content only; it never creates `UITabBarController` or
+  `UINavigationController` objects and never draws imitation tab or navigation
+  bars.
+
+UIKit is the smaller, more directly verifiable choice for this repository. The
+sample already bridges Swift and a static Kotlin/Native framework at
+`UIViewController` boundaries. A SwiftUI `TabView`/`NavigationStack` host would
+also be system-native, but would put controller ownership behind SwiftUI
+internals and make the raw UIKit delegate callbacks, weak-reference release
+observation and transition state harder to account for. The UIKit host uses
+only APIs available at the existing iOS 17.5 deployment target and leaves
+appearance entirely to the system. It is confined to the sample's Swift files
+and the new `:sample` Kotlin entry; the published `adaptiveglass-core` and
+`adaptiveglass-material3` sources and ABI dumps are unchanged.
+
+## Ownership and state contract
+
+| Concern | Owner | Evidence/contract |
+| --- | --- | --- |
+| Tab selection | `UITabBarController.selectedIndex` inside the host | The selected tab is read back from UIKit for every snapshot. The host implements `UITabBarControllerDelegate.shouldSelect`/`didSelect`; the sample does not keep a second selected-tab state. |
+| Navigation stack | Each tab's `UINavigationController.viewControllers` | Push adds a new `AppleNativeNavigationRouteController`; pop removes it. Snapshot stacks are read from `viewControllers`, never from Compose. |
+| Push/pop requests | Compose content emits an intent through a closure; the host performs the UIKit call | Content receives callbacks such as `onOpenRoute`/`onPopRequest`; it cannot access the navigation controllers. Unknown routes, a pop at the stack root and requests while that navigation controller has a non-nil `transitionCoordinator` are rejected. |
+| Native back item and gesture | UIKit | The host installs no custom back item and does not change or disable `interactivePopGestureRecognizer`. Tapping the system back button or completing an edge swipe changes UIKit's stack; `UINavigationControllerDelegate.willShow`/`didShow` then refreshes the mirror. |
+| System transitions | UIKit default navigation/tab transitions | The host does not install custom animators, transitions or coordinator animations. |
+| Appearance / theme | Host's `overrideUserInterfaceStyle` and inherited traits | `setDarkInterfaceStyle(_:)` changes the host trait; native bars resolve their own trait style from UIKit. The mirror tells Compose the effective dark state. The sample also mirrors the same value to its window for the status bar; the host itself never touches `UIWindow`. |
+| Content state | Compose Multiplatform | Compose owns its content state and counters. The host provides a read-only `AppleNativeNavigationContentState` snapshot (tab id, selected tab id, route id, depth, generation, dark flag, safe area insets) through `applyHostState(_:)`. |
+| Content lifecycle | UIKit containment | A route's `AppleNativeNavigationRouteController` owns the `ComposeUIViewController` child. A push creates a new controller and Compose composition; a pop releases the stack entry. No content controller is reused for a later push of the same route. |
+
+`AppleNativeNavigationContentState` contains only mirrored values. Compose
+writing its own `lastInspection` text, tap counters or Material state does not
+change host navigation. User actions travel back only through the explicit
+intent closures; tab selection happens through the real tab bar (or the host's
+`selectTab(id:)` convenience).
+
+### Public sample-facing interface
+
+The following types are sample code in `iosApp/AppleNativeNavigationHost.swift`
+and `iosApp/NativeNavigationProbe.swift`. They are deliberately not a new
+library API or an ABI promise.
+
+- `AppleNativeNavigationHostController(tabs:routes:restoring:contentFactory:)`
+  takes `Tab(id:title:systemImage:)` definitions and pushed-route
+  `Route(id:title:)` definitions. A tab's root route id is the tab id; its root
+  title is the tab title so the native navigation item and tab item agree.
+- `contentFactory` receives `(Tab, Route, depth, host)` and returns an
+  `AppleNativeNavigationContent`. That protocol exposes `viewController` and
+  `applyHostState(_:)`. All host operations are called on the main thread.
+- `push(routeID:animated:) -> Bool` and `pop(animated:) -> Bool` perform
+  host-owned navigation. They return `false` for an unknown route, an empty
+  stack or an in-flight transition without changing the stack.
+- `snapshot` is a `Codable` value of `selectedTabID`, per-tab route ids
+  including each root, and `isDark`. `onStateChange` is called on the main
+  thread whenever that value changes (and when the host appears), allowing the
+  consumer to persist it without the host knowing about storage.
+- `rebuild(restoring:)` creates a new tab controller, navigation controllers
+  and content controllers from the snapshot (default: the current snapshot) in
+  the same host. The old subtree is removed. This is an **in-process**
+  rebuild/restore, not UIKit scene state restoration.
+- `selectTab(id:)` mirrors a programmatic selection into the native controller;
+  `setDarkInterfaceStyle(_:)` installs the host trait override;
+  `inspectionSummary()` is sample-only diagnostics for directed XCTest
+  assertions and is not a product contract.
+
+The sample's `--native-navigation-probe` arguments are:
+
+- `--native-navigation-probe`: mount the independent probe.
+- `--native-navigation-persist`: encode host snapshots to the sample's
+  `UserDefaults` key when they change.
+- `--native-navigation-restore`: at launch, decode that snapshot and pass it
+  to the host's initializer. Without this flag the host starts at the Home root
+  in the current system appearance.
+
+This persistence is sample scaffolding for reproducing state restoration in an
+XCTest launch cycle. It is not part of a consumer routing or deep-linking
+contract. Restoring a snapshot validates the root and known pushed routes;
+invalid stacks fall back to that tab's root.
+
+### Threading and callback rules
+
+The host's mutating methods and delegate callbacks call
+`precondition(Thread.isMainThread, ...)`. The content factory is called on the
+main thread. `applyHostState(_:)` is called synchronously on the main thread
+from host state changes and route layout/inset changes. The sample mutates
+Kotlin Compose snapshot state only on that main path. Kotlin callbacks are
+invoked from Compose UI actions on the same thread; they weakly capture the
+host. The content wrapper holds the Kotlin `AppleNavigationHostContent`; the
+Kotlin composition lambda captures a separate state holder rather than the
+exported wrapper, avoiding a controller/state retain cycle.
+
+## System versions and materials
+
+The app, UI tests and Kotlin/Native framework keep the iOS 17.5 deployment
+target. The host uses UIKit APIs available on that target, including
+`UITabBarController`, `UINavigationController`, its delegates,
+`overrideUserInterfaceStyle` and `safeAreaInsets`. No new SDK-only API is
+called or weak-linked by this change: UIKit itself selects the native bar
+appearance for the running iOS version.
+
+- **iOS 26+**: the sample is built with Xcode 26.4.1 and the iOS 26.4 SDK and
+  does not opt out of the system's current design. Native tab and navigation
+  bars therefore use the system's current material and native transitions.
+  The host sets no custom bar background, image, font, tint or appearance
+  object and does not copy glass rendering. The tests check the real controller
+  classes, bar traits and screenshots; they do not claim a private internal
+  class name as proof of a material.
+- **iOS 17.5–25**: the same UIKit controllers and delegate path use the
+  pre-26 system navigation/tab bar appearance and system material. Nothing is
+  reimplemented to look like the new glass. AdaptiveGlass surfaces elsewhere
+  keep their existing documented `UIBlurEffect(.systemMaterial)` fallback;
+  this host does not change those components.
+
+The existing static framework distribution path is unchanged: `:sample` still
+produces `AdaptiveGlassSample.framework`, linked statically through the existing
+Xcode integration. There is no new SwiftPM package, dynamic framework, global
+bridge registration or app-side Swift factory target. The existing
+`check-factory-symbol.sh` check and unsigned device build continue to apply.
+
+## Lifecycle, cleanup and evidence hooks
+
+`AppleNativeNavigationRouteController` adds the Compose controller with
+`addChild`, constrained edges and `didMove(toParent:)`. It forwards
+`viewWillAppear`/`viewDidAppear`/`viewWillDisappear`/`viewDidDisappear`
+counts/events to the host. The host does not own any `UIWindow` and only
+contains a `UITabBarController` child.
+
+Every created route controller gets a monotonically increasing token. The host
+stores a tracked record with **weak** references to the native route controller
+and its Compose content controller. `inspectionSummary()` reaps records whose
+two weak references are both `nil`, exposing `created`, `released`, `alive`,
+`aliveTokens` and the current `stackTokens`. This lets the test assert both
+callbacks and observable release after native back, `popViewController`, the
+interactive pop gesture, repeated cycles and a rebuild. It is a short-lived
+sample observation, not a memory-leak proof or soak measurement.
+
+Push creates a new route token and Compose controller even when the same route
+id is already in the stack. A duplicate tab tap does not change the tab's
+stack. A tab switch only changes `selectedIndex`; each tab keeps its own
+`viewControllers` stack, so returning to a tab restores its parked screen.
+`rebuild(restoring:)` replaces all tab/navigation/route controllers from the
+snapshot; all old tokens should be released and new tokens should exist.
+
+The route layout callbacks (`viewDidLayoutSubviews`,
+`viewSafeAreaInsetsDidChange`) call back into the host, which recomputes
+`UIEdgeInsets` and sends them in the next content state. Compose displays both
+the host's `safeAreaInsets` and its own `WindowInsets.safeDrawing` values, and
+applies `Modifier.safeDrawingPadding()` to its scroll content. The probe is a
+plain Material 3 surface: no AdaptiveGlass control or overlay is used in the
+navigation probe, so navigation and safe-area observations are not masked by
+system overlay ordering.
+
+## Sample and targeted verification
+
+`--native-navigation-probe` shows a real UIKit tab bar with **Home**,
+**Gallery** and **Settings**, a native navigation bar, and Compose content with
+buttons that only emit host intents:
+
+- `Open detail` / `Open nested detail` push the `detail` route (its title is
+  `Detail`) on the selected tab's native stack.
+- `Pop via host` asks the host to call `popViewController(animated:)`.
+- `Toggle theme` asks the host to toggle its interface style override.
+- `Rebuild host` asks the host to snapshot and rebuild its native tree.
+- `Inspect native host` asks the host for diagnostics and shows them in the
+  Compose content; this is the only way the UI test reads host evidence.
+
+The Compose screen displays `Host: tab=... selected=... route=... depth=...
+theme=... generation=...`, safe-area values, raw intent tap counts and the
+latest host inspection string.
+
+`iosApp/UITests/AppleNavigationHostTests.swift` adds two tests:
+
+1. `testAppleNavigationHost` covers real tab switching, selected state,
+   per-tab stack retention, idempotent duplicate tab selection, native push and
+   pop, the system navigation back button, a reproducible left-edge interactive
+   pop gesture on its first attempt, duplicate-route pushes, the host-pop
+   intent, two repeated push/pop cycles, light/dark host and bar traits,
+   safe-area/inset equality, labels/selected accessibility state, raw delegate
+   and lifecycle counters, weak-reference release and an in-process rebuild
+   restoring selected tab, stack and dark style. It attaches screenshots,
+   the XCUITest native accessibility tree and action/inspection logs at the
+   listed states.
+2. `testAppleNavigationRestoresStateAcrossRelaunch` persists a non-default
+   selection (Gallery → Detail, dark), terminates and relaunches the sample
+   with `--native-navigation-restore`, verifies the tab, native stack and
+   appearance come back, and then exercises host pop on the restored stack.
+
+The tests run automatically through the existing `Build samples` workflow:
+
+- Simulator job (`macos-26`, Xcode 26.4.1, iPhone 17 simulator, iOS 26.4.1):
+  `iosApp/ci/simulator.sh` runs all UI tests in `simulator-light`, including
+  both tests above. The script's explicit dark subset is unchanged.
+- Simulator job legacy runtime (iPhone 13, iOS 17.5): the selection adds both
+  `AppleNavigationHostTests` methods to the existing pre-iOS-26 list.
+- Device job: existing unsigned `iphoneos` arm64 compile/link step; it does not
+  install or run on a physical device.
+
+No historical test was rerun locally or manually dispatched. `:sample:`'s
+common Kotlin sources also compile in the Android host test task used by the
+Android CI job and by local development.
+
+### Pass / fail / not tested
+
+| Area | Status |
+| --- | --- |
+| iOS 26.4.1 Simulator UI tests, light + dark host override, safe area, rebuild, relaunch restore | See evidence below after automatic CI |
+| iOS 17.5 Simulator same targeted tests | See evidence below after automatic CI |
+| iOS arm64 unsigned Device compile/link | See evidence below after automatic CI |
+| Physical iPhone run, actual VoiceOver traversal, Reduce Motion/Transparency, long-duration soak | **Not tested** — outside this targeted G3.2 scope; deferred items remain under RIN-95/96 |
+| iOS 18–25 intermediate runtimes, iPad, landscape/RTL, Dynamic Type matrix | **Not tested** |
+| UIKit scene state restoration across termination using `UIStateRestoring` | **Not implemented** — the sample demonstrates host snapshot rebuild and a sample-level persisted snapshot relaunch, not scene restoration |
+| Material class name of system bars | Not asserted; UIKit owns the default native material (no custom appearance or copied glass) |
+
+## Integration boundaries and residual risks
+
+- This is sample-level host adapter code. Reusable public library API would
+  require its own ABI and consumer-distribution decision; none was added here.
+  The only published-module ABI-sensitive files are untouched, so the existing
+  Android/KLIB ABI dumps and negative drift gate do not change.
+- RIN-52 independently adds Android glass navigation from the same fixed
+  baseline. This task does not edit Android navigation, shared routing or
+  RIN-54 consumer integration. Potential shared-file conflicts are limited to
+  additive edits in `iosApp/AdaptiveGlassApp.swift`, the Xcode project file,
+  `iosApp/ci/simulator.sh` and `docs/development.md`; all new Swift/Kotlin
+  files are separate. No common public ABI file is modified.
+- The host assumes a consumer supplies stable tab ids, unique route ids (which
+  do not collide with tab ids), and a content factory that returns a fresh
+  content controller for each call. Tab bar items are UITabBarItems with
+  localized strings supplied by the caller; the sample uses English labels.
+  The host does not implement tab badges, overflow, programmatic deep links or
+  per-tab navigation state caches beyond UIKit's own stack retention.
+- Navigation requests during an active transition are rejected. The sample
+  checks this through `busy` in host diagnostics; it does not attempt to
+  coalesce or queue rapid requests. A consumer that wants queued navigation
+  should drive its own intent flow around the host's return values.
+- System interactive pop is left to UIKit. The test covers a left-edge drag in
+  portrait on the two selected simulator runtimes only; custom gesture
+  recognizers, landscape, iPad and physical-device gesture behavior are not
+  covered.
+- The host's state restore is intentionally bounded to its own snapshot. It
+  does not restore arbitrary UIKit scene state, route arguments, Compose
+  content state or consumer persistence. Unknown/invalid saved routes fall
+  back to the root. The sample's `UserDefaults` persistence is scaffolding and
+  writes only when launched with its explicit argument.
+- The sample toggles the host override and mirrors it to the probe window.
+  System appearance changes while the probe is open, system Reduce Motion,
+  Reduce Transparency, actual VoiceOver and true device status-bar behavior are
+  not verified.
+- Screenshots on Simulator demonstrate native UIKit bars on both runtimes but
+  are not performance, GPU-timing or long-duration evidence. The unsigned
+  device build is not a real-device test.
+
+## Reproducing
+
+Local Kotlin host compile/test (Windows/Linux or macOS):
+
+```powershell
+.\gradlew.bat :sample:testAndroidHostTest --console=plain
+```
+
+Apple automatic CI is the only current iOS build/UI-test path in this
+environment. The existing `Build samples` workflow is triggered by a branch
+push or pull request; do not dispatch or rerun it manually. On an Apple silicon
+Mac with Xcode 26.4.1 and an arm64 Simulator runtime, the same scenario can be
+built and run by `iosApp/ci/simulator.sh`; the UI test launch argument is
+`--native-navigation-probe` (with the optional restore flags above). The
+targeted tests are `AdaptiveGlassUITests/AppleNavigationHostTests`.
+
+Raw sanitized evidence from this task's automatic runs is under
+[docs/evidence/rin-53](evidence/rin-53). CI's per-test attachments (screenshots,
+native UI tree text and action logs) are exported by `simulator.sh` from each
+`.xcresult`; the evidence index records the exact final source SHA, toolchain,
+artifact hashes and result links.

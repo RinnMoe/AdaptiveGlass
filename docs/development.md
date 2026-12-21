@@ -204,6 +204,14 @@ coverage and the status of device, cross-layer sampling, and compatibility
 checks. Physical-device acceptance is still pending. The named runner images
 and Android SDK package revisions can change.
 
+The independent Apple native navigation probe selects
+`--native-navigation-probe` and is covered by
+`AppleNavigationHostTests` in the iOS 26 `simulator-light` pass and in the
+explicit iOS 17.5 legacy selection. See
+[Apple native navigation host](apple-native-navigation-host.md) for the
+UIKit-host ownership contract, system-version behavior, limitations and
+reproduction steps.
+
 ## Android upstream
 
 [LiquidGlass v1.0.0](https://github.com/shayann07/liquidglass/releases/tag/v1.0.0)
