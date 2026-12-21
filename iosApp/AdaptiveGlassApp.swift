@@ -15,6 +15,7 @@ struct AdaptiveGlassApp: App {
     private let showShowcase: Bool
     private let showToolbarFab: Bool
     private let showG2Regression: Bool
+    private let showNativeNavigation: Bool
 
     private enum Page { case counter, showcase, compose, native }
 
@@ -29,12 +30,15 @@ struct AdaptiveGlassApp: App {
         showShowcase = arguments.contains("--showcase")
         showToolbarFab = arguments.contains("--toolbar-fab-probe")
         showG2Regression = arguments.contains("--g2-regression-probe")
+        showNativeNavigation = arguments.contains("--native-navigation-probe")
         _page = State(initialValue: showUIKit && showSwiftUI ? .counter : .compose)
     }
 
     var body: some Scene {
         WindowGroup {
-            if showG2Regression {
+            if showNativeNavigation {
+                NativeNavigationProbeView()
+            } else if showG2Regression {
                 ComposeSampleView {
                     G2RegressionProbeControllerKt.g2RegressionProbeViewController(inspectNative: inspectG2Regression)
                 }

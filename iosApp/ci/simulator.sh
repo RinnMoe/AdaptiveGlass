@@ -121,7 +121,9 @@ else
     -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay \
     -only-testing:AdaptiveGlassUITests/ToolbarFabTests/testToolbarFab \
     -only-testing:AdaptiveGlassUITests/GlassContainerTests/testContainerFusion \
-    -only-testing:AdaptiveGlassUITests/G2RegressionTests/testG2Regression || result=$?
+    -only-testing:AdaptiveGlassUITests/G2RegressionTests/testG2Regression \
+    -only-testing:AdaptiveGlassUITests/AppleNavigationHostTests/testAppleNavigationHost \
+    -only-testing:AdaptiveGlassUITests/AppleNavigationHostTests/testAppleNavigationRestoresStateAcrossRelaunch || result=$?
   xcrun simctl ui "$udid" appearance dark
   run_tests simulator-legacy-dark -only-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance \
     -only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay || result=$?
