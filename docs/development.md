@@ -97,10 +97,13 @@ python androidApp/verify-g2-regression.py --serial <device-or-emulator> \
   --evidence ../evidence/rin-51/<target> --perf-rounds 3 --perf-seconds 8
 ```
 
-Use `--skip-perf` for functional-only emulator targets. The probe and script
-temporarily change font scale and animator scales and restore them. The
-combined probe is also selected on iOS with `--g2-regression-probe`; its
-`G2RegressionTests` are part of the Simulator CI selection. See
+Use `--skip-perf` for functional-only emulator targets. Pass
+`--remediation-only` for the targeted post-review checks (unconditional raw
+disabled callbacks, precise stress focus/scroll, animator-scale scope) instead
+of the full combined run. The probe and script temporarily change font scale
+and animator scales and restore them. The combined probe is also selected on
+iOS with `--g2-regression-probe`; its `G2RegressionTests` are part of the
+Simulator CI selection. See
 [G2.3 regression](g2-regression.md) for the evidence and limitations.
 
 ## iOS

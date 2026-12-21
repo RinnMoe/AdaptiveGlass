@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "serial": "<redacted>",
+    "apk": "androidApp-debug.apk",
+    "apk_sha256": "e4bc7a97b39991bcee967b95a5f27f9defd072959f1ca63a5cc4e465ff9b9d69",
+    "source": {
+      "commit": "5a7ccd6c97d2d1dd544ea2519e0db357521f97c9",
+      "working_tree_dirty": false,
+      "changed_paths": [],
+      "build_provenance": {
+        "apk_built_after_commit": "fe261c04948018af8d56ad6eae0dc78247404325",
+        "android_inputs_verified_unchanged_at_commit": "5a7ccd6c97d2d1dd544ea2519e0db357521f97c9",
+        "verification": "assembleDebug at 5a7ccd6: 70/73 tasks up-to-date, APK e4bc... unchanged (android-provenance-gradle-remediation.txt)",
+        "review_head_checked": "5a7ccd6c97d2d1dd544ea2519e0db357521f97c9"
+      }
+    },
+    "model": "Redmi K30 Pro Zoom Edition",
+    "manufacturer": "Xiaomi",
+    "android_release": "14",
+    "sdk": 34,
+    "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+    "build_type": "user",
+    "abi": "arm64-v8a",
+    "hardware": "qcom",
+    "soc_model": "SM8250",
+    "emulator_flag": "",
+    "wm_size": "Physical size: 1080x2400",
+    "wm_density": "Physical density: 440",
+    "font_scale": "1.0",
+    "animator_duration_scale": "1",
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "battery": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Dock powered: false\r\n  Max charging current: 2300000\r\n  Max charging voltage: 5000000\r\n  Charge counter: 4724000\r\n  status: 5\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 4427\r\n  temperature: 275\r\n  technology: Li-poly",
+    "gles": "------------RE GLES------------",
+    "is_emulator": false,
+    "battery_temperature_c": 27.5,
+    "expected_material": "AndroidAgsl",
+    "installed_apk_sha256": "e4bc7a97b39991bcee967b95a5f27f9defd072959f1ca63a5cc4e465ff9b9d69",
+    "installed_apk_path": "<redacted-installed-base.apk>",
+    "readback_method": "adb-pull",
+    "installed_build_type": "user",
+    "apk_sha256_original_full_run": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079"
+  },
+  "checks": {
+    "disabledRawCallbacks": {
+      "counts": {
+        "backdrop": 0,
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "raw": {
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "disabledStateCounts": {
+        "backdrop": 0,
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "disabledStateRaw": {
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "rawCounterSource": "unconditional onClick lambdas in G2RegressionProbe",
+      "passed": true
+    },
+    "stressSwipeAndFocus": {
+      "collectTap": 1,
+      "rawActionCallbacks": 1,
+      "scrollBefore": 0,
+      "scrollAfter": 170,
+      "currentFocus": "moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity",
+      "focusRetained": true,
+      "swipeScrollChanged": true
+    },
+    "animatorScalesZero": {
+      "animatorScales": 0,
+      "controlsStillWork": true,
+      "diagnosticStressLoopAdvanced": true,
+      "note": "diagnostic withFrameNanos stress loop is a benchmark generator and is not asserted to honor system animator scale; no reduced-motion animation compliance claim"
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "scope": "RIN-51 review remediation targeted paths only"
+}

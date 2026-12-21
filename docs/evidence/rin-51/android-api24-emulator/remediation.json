@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "serial": "<redacted>",
+    "apk": "androidApp-debug.apk",
+    "apk_sha256": "e4bc7a97b39991bcee967b95a5f27f9defd072959f1ca63a5cc4e465ff9b9d69",
+    "source": {
+      "commit": "5a7ccd6c97d2d1dd544ea2519e0db357521f97c9",
+      "working_tree_dirty": true,
+      "changed_paths": [
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-before-action.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-before-disable.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-before-fab.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-before-icon.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-before-nav.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-before-toolbar.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-disabled.png",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-disabled.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-initial.xml",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-logcat-errors.txt",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation-probe.log",
+        "?? docs/evidence/rin-51/android-api32-emulator/remediation.json",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-animator-zero.xml",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-before-action.xml",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-before-disable.xml",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-before-fab.xml",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-before-icon.xml",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-before-nav.xml",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-before-toolbar.xml",
+        "?? docs/evidence/rin-51/android-api34-physical/remediation-disabled.png"
+      ],
+      "dirty_paths_scope": "untracked remediation evidence only; no tracked source file differed",
+      "build_provenance": {
+        "apk_built_after_commit": "fe261c04948018af8d56ad6eae0dc78247404325",
+        "android_inputs_verified_unchanged_at_commit": "5a7ccd6c97d2d1dd544ea2519e0db357521f97c9",
+        "verification": "assembleDebug at 5a7ccd6: 70/73 tasks up-to-date, APK e4bc... unchanged (android-provenance-gradle-remediation.txt)",
+        "review_head_checked": "5a7ccd6c97d2d1dd544ea2519e0db357521f97c9"
+      }
+    },
+    "model": "Android SDK built for x86_64",
+    "manufacturer": "unknown",
+    "android_release": "7.0",
+    "sdk": 24,
+    "fingerprint": "Android/sdk_google_phone_x86_64/generic_x86_64:7.0/NYC/6696031:userdebug/dev-keys",
+    "build_type": "userdebug",
+    "abi": "x86_64",
+    "hardware": "ranchu",
+    "soc_model": "",
+    "emulator_flag": "1",
+    "wm_size": "Physical size: 1080x2400",
+    "wm_density": "Physical density: 420",
+    "font_scale": "1.0",
+    "animator_duration_scale": "null",
+    "window_animation_scale": "null",
+    "transition_animation_scale": "null",
+    "battery": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Max charging current: 0\r\n  Max charging voltage: 0\r\n  Charge counter: 0\r\n  status: 2\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 0\r\n  temperature: 0\r\n  technology: Li-ion",
+    "gles": "GLES: Google (Google Inc.), Android Emulator OpenGL ES Translator (Google SwiftShader), OpenGL ES 2.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+    "is_emulator": true,
+    "battery_temperature_c": 0.0,
+    "expected_material": "AndroidVisualFallback",
+    "installed_apk_sha256": "e4bc7a97b39991bcee967b95a5f27f9defd072959f1ca63a5cc4e465ff9b9d69",
+    "installed_apk_path": "<redacted-installed-base.apk>",
+    "readback_method": "adb-pull-root",
+    "installed_build_type": "userdebug",
+    "apk_sha256_original_full_run": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079"
+  },
+  "checks": {
+    "disabledRawCallbacks": {
+      "counts": {
+        "backdrop": 0,
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "raw": {
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "disabledStateCounts": {
+        "backdrop": 0,
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "disabledStateRaw": {
+        "action": 1,
+        "icon": 1,
+        "nav": 1,
+        "toolbar": 1,
+        "fab": 1
+      },
+      "rawCounterSource": "unconditional onClick lambdas in G2RegressionProbe",
+      "passed": true
+    },
+    "stressSwipeAndFocus": {
+      "skipped": "SwiftShader emulator stress input is not re-run in remediation; physical device covers it"
+    },
+    "animatorScalesZero": {
+      "skipped": "emulator; static/interaction recheck not repeated in remediation"
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "scope": "RIN-51 review remediation targeted paths only"
+}

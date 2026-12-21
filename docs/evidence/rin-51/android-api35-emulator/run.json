@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "serial": "emulator-5680",
-    "apk": "E:\\Codex\\worktrees\\rin-51-g2-regression\\AdaptiveGlass\\androidApp\\build\\outputs\\apk\\debug\\androidApp-debug.apk",
+    "serial": "<redacted>",
+    "apk": "androidApp-debug.apk",
     "apk_sha256": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079",
     "model": "sdk_gphone64_x86_64",
     "manufacturer": "Google",
@@ -25,9 +25,17 @@
     "battery_temperature_c": 25.0,
     "expected_material": "AndroidAgsl",
     "installed_apk_sha256": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079",
-    "installed_apk_path": "/data/app/~~sNsdpEmWpK3k6jGhol3nlA==/moe.rinn.adaptiveglass.sample.android-u0Q0ElwqQIuPcAimNLm0wg==/base.apk",
+    "installed_apk_path": "<redacted-installed-base.apk>",
     "readback_method": "adb-pull",
-    "installed_build_type": "userdebug"
+    "installed_build_type": "userdebug",
+    "source": {
+      "provenance_level": "derived",
+      "source_snapshot_commit": "1a5bf6a91947b4a500fe3e46f65bde47b3790249",
+      "at_build_commit_recorded": false,
+      "note": "The original APK was built from the working tree before commit; its Android-relevant files match commit 1a5bf6a and are unchanged through review head 9531eac. A post-hoc Gradle up-to-date check at 9531eac kept APK 4eca...4758 unchanged (70/73 tasks up-to-date; see android-provenance-gradle.txt).",
+      "up_to_date_check": "android-provenance-gradle.txt",
+      "review_head_checked": "9531eace154844de71ad878a6e810dadcaa9789b"
+    }
   },
   "checks": {
     "initial": {
@@ -147,5 +155,14 @@
     }
   },
   "failures": [],
-  "passed": true
+  "passed": true,
+  "reviewRemediation": {
+    "remediationFile": "remediation.json",
+    "supersededChecks": [
+      "disabledState (accepted-count-only check was a false negative)",
+      "reducedMotion (renamed; see remediation animatorScalesZero)",
+      "stressInteraction (focus/scroll assertion was insufficient)"
+    ],
+    "note": "remediation.json records the targeted raw-callback, precise-focus/scroll, and animator-scale follow-up on APK e4bc...; original measurements remain valid for other checks."
+  }
 }

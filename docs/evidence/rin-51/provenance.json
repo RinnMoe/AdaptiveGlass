@@ -1,0 +1,23 @@
+{
+  "originalFullRun": {
+    "apk_sha256": "4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079",
+    "source_snapshot_commit": "1a5bf6a91947b4a500fe3e46f65bde47b3790249",
+    "provenance_level": "derived (at-build commit not captured; identical Android inputs confirmed by post-hoc Gradle up-to-date check)",
+    "verification_log": "android-provenance-gradle.txt",
+    "verification_head": "9531eace154844de71ad878a6e810dadcaa9789b"
+  },
+  "remediationRuns": {
+    "apk_sha256": "e4bc7a97b39991bcee967b95a5f27f9defd072959f1ca63a5cc4e465ff9b9d69",
+    "built_after_commit": "fe261c04948018af8d56ad6eae0dc78247404325",
+    "verified_unchanged_android_inputs_at_commit": "5a7ccd6c97d2d1dd544ea2519e0db357521f97c9",
+    "verification_log": "android-provenance-gradle-remediation.txt"
+  },
+  "redaction": {
+    "policy": "Public RIN-51 evidence JSON redacts raw ADB serials and absolute host paths (serial -> <redacted>, apk -> basename, installed_apk_path -> <redacted-installed-base.apk>).",
+    "applies_to": [
+      "run.json",
+      "environment.json",
+      "remediation.json"
+    ]
+  }
+}

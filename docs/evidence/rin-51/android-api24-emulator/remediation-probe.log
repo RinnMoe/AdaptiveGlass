@@ -1,0 +1,38 @@
+--------- beginning of main
+--------- beginning of system
+I/AGProbe ( 3777): t=32812850500 g2 rect toolbar 0 0 1080 231
+I/AGProbe ( 3777): t=32814067100 g2 rect stage 32 1175 1048 1690
+I/AGProbe ( 3777): t=32814560300 g2 rect container 120 1191 960 1443
+I/AGProbe ( 3777): t=32815199300 g2 rect surface 383 1538 698 1664
+I/AGProbe ( 3777): t=32815727900 g2 rect button 32 1701 452 1827
+I/AGProbe ( 3777): t=32816257000 g2 rect icon 484 1701 610 1827
+I/AGProbe ( 3777): t=32816727800 g2 rect fab 880 2074 1027 2221
+I/AGProbe ( 3777): t=32825023500 g2 state material=AndroidVisualFallback host=AndroidBackdrop platform=AndroidVisualFallback dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe ( 3777): t=32825113700 g2 scroll value=0
+I/AGProbe ( 3777): t=37434175200 g2 rect fab 880 2074 1027 2221
+I/AGProbe ( 3777): t=37434387900 g2 rect icon 484 1701 610 1827
+I/AGProbe ( 3777): t=37434520100 g2 rect button 32 1701 452 1827
+I/AGProbe ( 3777): t=37438317300 g2 state material=AndroidVisualFallback host=AndroidBackdrop platform=AndroidVisualFallback dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=1 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=1 toolbar=0 fab=0
+I/AGProbe ( 3777): t=39371165100 g2 rect fab 880 2074 1027 2221
+I/AGProbe ( 3777): t=39371285700 g2 rect icon 484 1701 610 1827
+I/AGProbe ( 3777): t=39371380300 g2 rect button 32 1701 452 1827
+I/AGProbe ( 3777): t=39374859500 g2 state material=AndroidVisualFallback host=AndroidBackdrop platform=AndroidVisualFallback dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=1 toolbar=1 fab=0 Raw callbacks: action=0 icon=0 nav=1 toolbar=1 fab=0
+I/AGProbe ( 3777): t=41332489800 g2 rect fab 880 2074 1027 2221
+I/AGProbe ( 3777): t=41332619200 g2 rect icon 484 1701 610 1827
+I/AGProbe ( 3777): t=41332712200 g2 rect button 32 1701 452 1827
+I/AGProbe ( 3777): t=41338825000 g2 state material=AndroidVisualFallback host=AndroidBackdrop platform=AndroidVisualFallback dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=1 icon=0 nav=1 toolbar=1 fab=0 Raw callbacks: action=1 icon=0 nav=1 toolbar=1 fab=0
+I/AGProbe ( 3777): t=43269525000 g2 rect fab 880 2074 1027 2221
+I/AGProbe ( 3777): t=43269730100 g2 rect icon 484 1701 610 1827
+I/AGProbe ( 3777): t=43269895600 g2 rect button 32 1701 452 1827
+I/AGProbe ( 3777): t=43272434000 g2 state material=AndroidVisualFallback host=AndroidBackdrop platform=AndroidVisualFallback dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=1 icon=1 nav=1 toolbar=1 fab=0 Raw callbacks: action=1 icon=1 nav=1 toolbar=1 fab=0
+I/AGProbe ( 3777): t=45199029900 g2 rect fab 880 2074 1027 2221
+I/AGProbe ( 3777): t=45199229600 g2 rect icon 484 1701 610 1827
+I/AGProbe ( 3777): t=45199398100 g2 rect button 32 1701 452 1827
+I/AGProbe ( 3777): t=45201394200 g2 state material=AndroidVisualFallback host=AndroidBackdrop platform=AndroidVisualFallback dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=1 icon=1 nav=1 toolbar=1 fab=1 Raw callbacks: action=1 icon=1 nav=1 toolbar=1 fab=1
+I/AGProbe ( 3777): t=47162631500 g2 rect fab 880 2074 1027 2221
+I/AGProbe ( 3777): t=47162767000 g2 rect stage 32 1175 1048 1690
+I/AGProbe ( 3777): t=47162963800 g2 rect container 120 1191 960 1443
+I/AGProbe ( 3777): t=47163101300 g2 rect surface 383 1538 698 1664
+I/AGProbe ( 3777): t=47163185700 g2 rect button 32 1701 452 1827
+I/AGProbe ( 3777): t=47163268000 g2 rect icon 484 1701 610 1827
+I/AGProbe ( 3777): t=47166619400 g2 state material=AndroidVisualFallback host=AndroidBackdrop platform=AndroidVisualFallback dark=false enabled=false baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=1 icon=1 nav=1 toolbar=1 fab=1 Raw callbacks: action=1 icon=1 nav=1 toolbar=1 fab=1

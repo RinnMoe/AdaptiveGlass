@@ -42,6 +42,11 @@ Entry points:
 The same debug APK (`4eca4758ab14d4843a9043f838f34ca074bacd21fd571ccefd5d0c8cdd563079`)
 was installed and read back from `pm path` on each target; the pulled APK
 SHA-256 matched on every run.
+The original full-matrix evidence used that APK. Review remediation used a
+new APK (`e4bc7a97b39991bcee967b95a5f27f9defd072959f1ca63a5cc4e465ff9b9d69`)
+with unconditional raw callback counters and scroll logging; its targeted
+results are in each target's `remediation.json` (see Provenance and
+remediation below).
 
 | Target | Environment | Mode | Result |
 | --- | --- | --- | --- |
@@ -63,8 +68,16 @@ Checks passed on all four targets unless noted:
   `fallback surfaces, no fusion`);
 - each control dispatches exactly one callback; tapping the backdrop through
   the glass-covered centre increments its counter;
-- disabled semantics are exposed by every control, and tapping disabled
-  controls dispatches zero callbacks; re-enabling restores callbacks;
+- disabled semantics are exposed by every control. Review remediation added
+  raw callback counters incremented unconditionally in every component
+  `onClick`, independent of the accepted-state gating in
+  `G2RegressionProbeState`. With the remediation APK, each enabled control
+  increments both accepted counts and raw counters exactly once; tapping all
+  disabled controls on physical API 34 and emulators API 35/32/24 leaves both
+  accepted counts and raw callback counts unchanged. The original
+  `run.json` disabled checks only observed accepted counts and were false
+  negatives; `remediation.json` supersedes them. State unit tests cover gating
+  logic only, never library callback dispatch;
 - light/dark switch; Adjacent → Overlap → Separated → Adjacent layout changes;
   shifted backdrop; counts persist across all transitions;
 - removing glass removes toolbar, FAB, buttons, container and standalone
@@ -79,15 +92,25 @@ Checks passed on all four targets unless noted:
   `71634 → 69230 → 70611 → 69026`; API 24
   `40478 → 40694 → 39903 → 40039`. These short cycles are observations, not a
   no-leak claim; the first sample includes startup and JIT differences;
-- `Recreate` rebuilt the probe with reset counts; 150% font scale kept all
-  required combined nodes reachable and `Collect` dispatched once; with all
-  three Android animator scales set to `0`, controls and layout changes still
-  worked. Settings were restored afterwards;
-- physical API 34 also passed a tap on `Collect` and a swipe during the active
-  stress animation with focus retained. The automated verifier skips that one
-  stress-input step on emulator runs (API 35 SwiftShader queued input for tens
-  of seconds under continuous AGSL stress; API 24/32 fallback stress input was
-  not separately exercised); the same path is covered on the physical device.
+- `Recreate` rebuilt the probe with reset counts and raw counters; 150% font
+  scale kept all required combined nodes reachable and `Collect` dispatched
+  once (raw action callback also +1). Under all three Android animator scales
+  set to `0`, static controls still worked and `Collect` incremented its raw
+  action counter once; however the diagnostic `withFrameNanos` stress loop
+  still advanced on physical API 34 (`diagnosticStressLoopAdvanced=true`).
+  That loop is a benchmark generator, not user-facing animation, so this is
+  **not** a reduced-motion animation compliance result. Settings were
+  restored afterwards;
+- the original stress interaction evidence only searched the whole
+  `dumpsys window` text for the package and did not measure scrolling. Review
+  remediation replaced it on physical API 34: during active stress a
+  `Collect` tap incremented accepted action and raw action to `1`; a swipe
+  changed the probe scroll offset `0 → 170`; and `mCurrentFocus` parsed
+  exactly as
+  `moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity`.
+  Emulators skip that stress-input step (API 35 SwiftShader queued input for
+  tens of seconds under continuous AGSL stress; API 24/32 fallback stress
+  input was not separately exercised).
 
 ### Performance comparison (same device, build, scene, duration and sequence)
 
@@ -101,6 +124,12 @@ frames, so both the system summary and raw-window percentiles are stored.
 PSS/RSS come from `dumpsys meminfo <pkg>`. CPU is the app process
 `utime + stime` delta from `/proc/<pid>/stat`, expressed as percent of one core.
 GPU timing was not measured; no reliable per-frame GPU timing was exposed.
+Limitation: the stress loop advances by frame count (`withFrameNanos` state
+steps), so over the same 8 s wall-clock window baseline and glass do not
+execute exactly the same amount of state-change work. These numbers are a
+diagnostic same-scene comparison, not an equal-work benchmark or a
+previous-version regression proof. Future release comparisons should use a
+fixed time axis and matched workload.
 
 Physical API 34 (debug build, real Adreno/SM8250, `user` build):
 
@@ -133,13 +162,13 @@ Observed risks and acceptance proposal:
 
 - This synthetic 8 s continuous-stress debug scene shows a substantial AGSL
   cost on the physical device (4.93x frame p50, ~+37 percentage points janky)
-  and a 1.9x frame cost on the legacy fallback emulator. That is a real
-  measured regression risk for animated/dense G2 scenes and must not be
-  presented as “production performance passed”. It is recorded as a
-  performance risk for follow-up; the mitigation/optimization decision (for
-  example release-build profiling, AGSL workload reduction or reduced blending
-  area) belongs to an explicit follow-up/owner decision rather than an
-  unmeasured claim here.
+  and a 1.9x frame cost on the legacy fallback emulator. That is a measured
+  diagnostic cost for this scene, not a regression proof against an older
+  version; it must not be presented as “production performance passed”. It is
+  recorded as a performance risk for follow-up; the mitigation/optimization
+  decision (for example release-build profiling, AGSL workload reduction or
+  reduced blending area) belongs to an explicit follow-up/owner decision
+  rather than an unmeasured claim here.
 - Proposed comparison-based gate for any release claim (not claimed as passed
   here): run the same scene on the same physical device/build type with at
   least 2 s warmup, 3 alternating rounds of >= 8 s, and publish frame p50/p90,
@@ -151,6 +180,11 @@ Observed risks and acceptance proposal:
 - iOS Simulator is not used to claim real-device performance; no iOS
   performance numbers are asserted here. Only functional combined behavior is
   exercised by the new XCTest.
+- Open maintainer gate: actual TalkBack/VoiceOver traversal, iOS Reduce
+  Transparency/Motion, physical iPhone runs, and long-duration soak evidence
+  remain unexecuted. Performance sign-off/optimization and acceptance of those
+  gaps require an explicit maintainer decision; this round does not waive them
+  or start G3/production glass.
 
 ## iOS combined verification
 
@@ -160,24 +194,58 @@ drives the same combined probe through the automatic `Build samples` CI:
 selection runs `G2RegressionTests/testG2Regression` on iOS 17.5. The test
 checks the combined toolbar/FAB native inspector (`UIGlassEffect` on iOS 26,
 `UIBlurEffect` on 17.5; one `UIGlassContainerEffect` with two children on 26),
-single callbacks, disabled controls, dark theme, container layouts, shift,
-remove/restore, baseline mode, font-size accessibility category, and combined
-native view release/restoration. Actual run links and outcome are recorded in
-PR/Linear after the automatic CI finishes; no iOS physical device, VoiceOver
-traversal, Reduce Transparency/Motion Simulator preference, or real-device
-performance claim is included.
+single callbacks (accepted counts and raw callback counters), disabled
+controls (both accepted and raw counters unchanged), dark theme, **one**
+container layout transition (Adjacent → Overlap), Shift backdrop, remove/restore
+(including `containerReleased=true childrenReleased=true` and toolbar/FAB
+release), and the large-text accessibility category. The iOS test does **not**
+switch baseline mode, does not exercise Separated layout, and has no
+stress-time gesture; those remain Android/remediation evidence only. Actual
+run links and outcome are recorded in PR/Linear after the automatic CI
+finishes; no iOS physical device, VoiceOver traversal, Reduce
+Transparency/Motion Simulator preference, or real-device performance claim is
+included.
 
 ## Pass / fail / not tested summary
 
 | Area | Status |
 | --- | --- |
-| Combined composition / controls / tap-through / disabled / theme / layout / shift | **Pass** on physical API 34 and emulators API 35/32/24 |
-| Remove/restore + 3 lifecycle cycles + PSS observations | **Pass** on Android targets; short observation only, not leak-free proof |
+| Combined composition / controls / tap-through / theme / layout / shift | **Pass** on physical API 34 and emulators API 35/32/24 |
+| Disabled callback dispatch (raw counters) | **Pass** in remediation on physical API 34 and API 35/32/24; iOS raw callback assertions via automatic CI |
+| Remove/restore + 3 lifecycle cycles + PSS observations | **Pass** on Android targets (short observation only, not leak-free proof); iOS remove/restore + container release assertions via automatic CI |
 | Large system font (150% Android; AccessibilityXXXL iOS XCTest) | **Pass** on Android targets; iOS via automatic CI |
-| Reduced motion (Android animator scales 0) | **Pass** on Android targets; iOS simulator prefs not tested |
-| Stress-time tap/swipe | **Pass** on physical API 34; emulators skip due SwiftShader input queue |
+| Animator scales 0 static controls/layout | **Pass** on Android; diagnostic stress loop still advanced; no reduced-motion animation compliance claim |
+| Stress-time tap/swipe (scroll 0→170, exact current-focus check) | **Pass** on physical API 34 remediation; emulators skip due SwiftShader input queue |
 | Combined performance comparison | **Measured** on physical API 34 and API 24 emulator; AGSL debug result is 4.93x baseline p50 and is a recorded risk, not a release pass |
-| Physical iOS device, VoiceOver/TalkBack actual traversal, Reduce Transparency on iOS, GPU timing, long-duration/soak memory | **Not tested**; no claim |
+| Physical iOS device, VoiceOver/TalkBack actual traversal, Reduce Transparency on iOS, GPU timing, long-duration/soak memory | **Not tested**; maintainer scope/performance decision remains open |
+
+## Provenance and evidence redaction
+
+- Original full runs (APK SHA-256 `4eca…4758`): built on 2026-12-21 from an
+  uncommitted working tree before commit `1a5bf6a…`; the Android-relevant
+  files match that snapshot commit (`git diff` for APK inputs from `1a5bf6a`
+  through review head `9531eac` is empty). Because no at-build commit was
+  captured, this is marked **derived** provenance. A post-hoc Gradle
+  `assembleDebug` check at `9531eac` reported 70/73 tasks up-to-date and left
+  APK `4eca…4758` unchanged; see
+  [`android-provenance-gradle.txt`](evidence/rin-51/android-provenance-gradle.txt).
+- Review remediation APK SHA-256 `e4bc…9d69`: built after commit
+  `fe261c0…`; only the verification script changed between `fe261c0…` and
+  `5a7ccd6…`, and a Gradle up-to-date check at `5a7ccd6…` kept the APK
+  unchanged (70/73 tasks up-to-date; see
+  [`android-provenance-gradle-remediation.txt`](evidence/rin-51/android-provenance-gradle-remediation.txt)).
+  Each `remediation.json` records the source commit and whether the working
+  tree was dirty at run time; emulator runs observed only untracked prior
+  remediation evidence (no tracked source diffs).
+- A machine-readable summary is in
+  [`provenance.json`](evidence/rin-51/provenance.json). The original run.jsons
+  annotate superseded disabled/reduced-motion/stress checks and point to
+  `remediation.json`; original measurements are retained for their valid
+  checks.
+- P3 redaction: public RIN-51 evidence JSON replaces raw ADB serials with
+  `<redacted>`, host APK paths with `androidApp-debug.apk`, and installed
+  package paths with `<redacted-installed-base.apk>`. Gradle provenance logs
+  replace the repository absolute path with `<repo>`.
 
 ## Reproduction
 
@@ -187,6 +255,11 @@ python -m unittest discover -s androidApp -p 'test_verify_*.py' -v
 python androidApp/verify-g2-regression.py --serial <device> `
   --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk `
   --evidence docs/evidence/rin-51/<target> --perf-rounds 3 --perf-seconds 8
+
+# Review remediation: disabled raw callbacks, stress focus/scroll, animator scale scope
+python androidApp/verify-g2-regression.py --serial <device> `
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk `
+  --evidence docs/evidence/rin-51/<target> --remediation-only
 ```
 
 Use `--skip-perf` for functional-only emulator targets. The script writes one
