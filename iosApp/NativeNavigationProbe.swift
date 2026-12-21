@@ -54,6 +54,7 @@ private func makeNativeNavigationContent(host: AppleNativeNavigationHostControll
             host?.rebuild()
         },
         onInspectRequest: { [weak host] in
+            AppleNavigationHostContentKt.collectAppleNavigationProbeGarbageForInspection()
             host?.inspectionSummary() ?? "host released"
         }
     )

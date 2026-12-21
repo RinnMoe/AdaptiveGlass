@@ -1,6 +1,8 @@
 package moe.rinn.adaptiveglass.sample
 
 import androidx.compose.ui.window.ComposeUIViewController
+import kotlin.native.runtime.GC
+import kotlin.native.runtime.NativeRuntimeApi
 import platform.UIKit.UIViewController
 
 /**
@@ -54,4 +56,16 @@ fun appleNavigationHostContent(
     )
     val controller = ComposeUIViewController { AppleNavigationHostProbeScreen(state) }
     return AppleNavigationHostContent(state, controller)
+}
+
+/**
+ * Sample-only diagnostic helper. Kotlin/Native objects (including exported
+ * ComposeUIViewController instances and their state) are reclaimed only during
+ * tracing GC. The inspection action requests a collection before the Swift host
+ * reaps its weak route/content references, making release observable in XCTest
+ * without claiming that GC timing is a production cleanup mechanism.
+ */
+@OptIn(NativeRuntimeApi::class)
+fun collectAppleNavigationProbeGarbageForInspection() {
+    GC.collect()
 }

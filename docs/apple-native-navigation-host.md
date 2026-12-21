@@ -160,6 +160,16 @@ callbacks and observable release after native back, `popViewController`, the
 interactive pop gesture, repeated cycles and a rebuild. It is a short-lived
 sample observation, not a memory-leak proof or soak measurement.
 
+Kotlin/Native uses a tracing garbage collector, so objects crossing the
+Swift/Objective-C boundary are reclaimed only during a collection. The
+sample's `Inspect native host` action therefore calls the sample-only
+`collectAppleNavigationProbeGarbageForInspection()` helper (which calls
+`kotlin.native.runtime.GC.collect()`), and only then asks the host to reap weak
+references and compute its summary. Without that diagnostic collection a
+popped Kotlin-created content controller can remain in the weak table until a
+later GC cycle. This is a sample evidence aid, not a host cleanup mechanism,
+not a timing guarantee for consumers and not proof of absence of leaks.
+
 Push creates a new route token and Compose controller even when the same route
 id is already in the stack. A duplicate tab tap does not change the tab's
 stack. A tab switch only changes `selectedIndex`; each tab keeps its own
@@ -175,6 +185,13 @@ applies `Modifier.safeDrawingPadding()` to its scroll content. The probe is a
 plain Material 3 surface: no AdaptiveGlass control or overlay is used in the
 navigation probe, so navigation and safe-area observations are not masked by
 system overlay ordering.
+
+The two numeric top values are not asserted to be identical across runtimes:
+on the iOS 26.4.1 run both were 64 pt, while on iOS 17.5 the host route view
+reported top 44 pt and Compose reported top 47 pt for the same valid layout.
+The test instead asserts that each side is non-zero, that the real content
+heading frame starts below the native navigation bar, and that the bottom
+insets agree (83 pt on iOS 26 and 49 pt on iOS 17.5 in the recorded runs).
 
 ## Sample and targeted verification
 
@@ -199,13 +216,15 @@ latest host inspection string.
 1. `testAppleNavigationHost` covers real tab switching, selected state,
    per-tab stack retention, idempotent duplicate tab selection, native push and
    pop, the system navigation back button, a reproducible left-edge interactive
-   pop gesture on its first attempt, duplicate-route pushes, the host-pop
+   pop gesture (at most one retry is recorded in the action log if the first
+   drag is not recognized), duplicate-route pushes, the host-pop
    intent, two repeated push/pop cycles, light/dark host and bar traits,
-   safe-area/inset equality, labels/selected accessibility state, raw delegate
-   and lifecycle counters, weak-reference release and an in-process rebuild
-   restoring selected tab, stack and dark style. It attaches screenshots,
-   the XCUITest native accessibility tree and action/inspection logs at the
-   listed states.
+   non-zero host/Compose safe-area values with content laid out below the
+   native navigation bar and matching bottom insets, labels/selected
+   accessibility state, raw delegate and lifecycle counters, weak-reference
+   release after the diagnostic GC and an in-process rebuild restoring
+   selected tab, stack and dark style. It attaches screenshots, the XCUITest
+   native accessibility tree and action/inspection logs at the listed states.
 2. `testAppleNavigationRestoresStateAcrossRelaunch` persists a non-default
    selection (Gallery → Detail, dark), terminates and relaunches the sample
    with `--native-navigation-restore`, verifies the tab, native stack and

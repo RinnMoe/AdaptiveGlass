@@ -191,6 +191,7 @@ final class AppleNativeNavigationHostController: UIViewController,
     private var popRejectedCount = 0
     private var themeSetCount = 0
     private var rebuildCount = 0
+    private var inspectionCount = 0
     private var willAppearCount = 0
     private var didAppearCount = 0
     private var willDisappearCount = 0
@@ -440,6 +441,7 @@ final class AppleNativeNavigationHostController: UIViewController,
 
     func inspectionSummary() -> String {
         precondition(Thread.isMainThread, "AppleNativeNavigationHostController must be used on the main thread")
+        inspectionCount += 1
         reapReleasedRoutes()
         let tab = currentTab
         let selectedIndex = currentTabIndex
@@ -465,11 +467,13 @@ final class AppleNativeNavigationHostController: UIViewController,
         let aliveTokens = aliveTracks.isEmpty
             ? "none"
             : aliveTracks.map { String($0.token) }.joined(separator: ",")
+        let liveControllers = trackedRoutes.values.filter { !$0.released && $0.controller != nil }.count
+        let liveContents = trackedRoutes.values.filter { !$0.released && $0.content != nil }.count
         let events = eventLog.suffix(96).joined(separator: "|")
         return [
             "gen=\(generation) style=\(style) tab=\(tab.id) tabIndex=\(selectedIndex) route=\(top?.routeID ?? "none") depth=\(max(0, stackControllers.count - 1)) stack=\(stack) stackTokens=\(stackTokens) tabs=\(tabs.count)",
             "navStyle=\(navStyle) tabStyle=\(tabStyle) navBar=\(navBarType) tabBar=\(tabBarType) navHidden=\(navHidden) tabHidden=\(tabHidden) popGesture=\(popEnabled) busy=\(busy)",
-            "created=\(createdCount) released=\(releasedCount) alive=\(aliveTracks.count) aliveTokens=\(aliveTokens) willAppear=\(willAppearCount) didAppear=\(didAppearCount) willDisappear=\(willDisappearCount) didDisappear=\(didDisappearCount)",
+            "created=\(createdCount) released=\(releasedCount) alive=\(aliveTracks.count) aliveTokens=\(aliveTokens) liveControllers=\(liveControllers) liveContents=\(liveContents) inspectCount=\(inspectionCount) willAppear=\(willAppearCount) didAppear=\(didAppearCount) willDisappear=\(willDisappearCount) didDisappear=\(didDisappearCount)",
             "selectAsked=\(selectAskedCount) tabSelected=\(tabDidSelectCount) navWillShow=\(navWillShowCount) navDidShow=\(navDidShowCount) pushReq=\(pushRequestCount) pushOk=\(pushAcceptedCount) pushRejected=\(pushRejectedCount) popReq=\(popRequestCount) popOk=\(popAcceptedCount) popRejected=\(popRejectedCount) themeSet=\(themeSetCount) rebuilds=\(rebuildCount)",
             "events=\(events.isEmpty ? "none" : events)",
         ].joined(separator: " ")
@@ -643,6 +647,6 @@ final class AppleNativeNavigationHostController: UIViewController,
 
     private func logEvent(_ line: String) {
         eventLog.append(line)
-        appleNativeNavigationLog.info("\(line, privacy: .public)")
+        appleNativeNavigationLog.notice("\(line, privacy: .public)")
     }
 }
