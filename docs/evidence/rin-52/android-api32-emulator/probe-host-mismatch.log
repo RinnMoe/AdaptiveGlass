@@ -1,0 +1,15 @@
+--------- beginning of main
+I/AGNavProbe( 5436): t=119588515554 host created restored=false
+I/AGNavProbe( 5436): t=119599576447 host started
+I/AGNavProbe( 5436): t=119744893040 state platform=AndroidVisualFallback host=None actual=Unavailable selected=0 history=none dark=false enabled=true phase=0 Counts: raw=0,0,0,0 accepted=0,0,0,0 reselect=0 back=0
+I/AGNavProbe( 5436): t=119895994349 rect window 0 0 1080 2400
+I/AGNavProbe( 5436): t=119896136319 rect bar 0 2148 1080 2400
+I/AGNavProbe( 5436): t=120211974475 scroll 0
+I/AGNavProbe( 5436): t=120212471623 insets statusTop=0 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=0 safeRight=0 safeBottom=0
+I/AGNavProbe( 5436): t=120214640405 padding start=0 top=63 end=0 bottom=252
+I/AGNavProbe( 5436): t=120223950888 rect window 0 0 1080 2400
+I/AGNavProbe( 5436): t=120224043248 rect bar 0 2148 1080 2400
+I/AGNavProbe( 5436): t=120231171970 insets statusTop=63 navLeft=0 navRight=0 navBottom=42 safeLeft=0 safeTop=63 safeRight=0 safeBottom=42
+I/AGNavProbe( 5436): t=124872227299 state platform=AndroidVisualFallback host=None actual=Unavailable selected=1 history=0 dark=false enabled=true phase=0 Counts: raw=0,1,0,0 accepted=0,1,0,0 reselect=0 back=0
+I/AGNavProbe( 5436): t=124915462188 rect window 0 0 1080 2400
+I/AGNavProbe( 5436): t=124915679237 rect bar 0 2148 1080 2400

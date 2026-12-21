@@ -1,0 +1,28 @@
+00:41:37 tap 224,811
+00:41:42 tap 403,2253
+00:41:45 tap 953,2253
+00:41:46 press KEYCODE_BACK
+00:41:46 press KEYCODE_BACK
+00:41:48 swipe content 540,1632 -> 540,720 320ms
+00:41:52 tap 127,2253
+00:41:59 tap 626,674
+00:42:01 tap 127,2253
+00:42:02 tap 403,2253
+00:42:02 tap 678,2253
+00:42:03 tap 953,2253
+00:42:07 tap 620,674
+00:42:10 tap 678,2253
+00:42:13 tap 217,674
+00:42:18 tap 794,811
+00:42:19 wait for Activity.recreate host lifecycle
+00:42:21 tap 678,2253
+00:42:22 press KEYCODE_BACK after recreated reselect
+00:42:28 tap 403,2253
+00:42:29 lock user rotation to 90 degrees
+00:42:37 enable three-button navigation overlay
+00:42:43 tap 403,2253
+00:42:43 restore gesture navigation overlay
+00:42:50 tap 403,2253
+00:42:58 tap 403,2253
+00:42:59 wm size 720x1600
+00:43:03 tap 453,1453

@@ -1,0 +1,25 @@
+00:44:11 tap 224,811
+00:44:16 tap 403,2169
+00:44:18 tap 953,2169
+00:44:19 press KEYCODE_BACK
+00:44:19 press KEYCODE_BACK
+00:44:21 swipe content 540,1632 -> 540,720 320ms
+00:44:23 tap 127,2169
+00:44:28 tap 621,674
+00:44:31 tap 127,2169
+00:44:31 tap 403,2169
+00:44:32 tap 678,2169
+00:44:32 tap 953,2169
+00:44:36 tap 615,674
+00:44:38 tap 678,2169
+00:44:40 tap 215,674
+00:44:45 tap 791,811
+00:44:45 wait for Activity.recreate host lifecycle
+00:44:47 tap 678,2169
+00:44:48 press KEYCODE_BACK after recreated reselect
+00:44:53 tap 403,2169
+00:44:54 lock user rotation to 90 degrees
+00:45:06 tap 403,2169
+00:45:13 tap 403,2169
+00:45:14 wm size 720x1600
+00:45:18 tap 453,1369

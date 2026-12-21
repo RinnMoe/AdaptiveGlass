@@ -1,0 +1,15 @@
+--------- beginning of main
+I/AGNavProbe( 3474): t=299102734372330 host created restored=false
+I/AGNavProbe( 3474): t=299102743550299 host started
+I/AGNavProbe( 3474): t=299102823934570 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=0 history=none dark=false enabled=true phase=0 Counts: raw=0,0,0,0 accepted=0,0,0,0 reselect=0 back=0
+I/AGNavProbe( 3474): t=299103081347330 rect window 0 0 1080 2400
+I/AGNavProbe( 3474): t=299103081602330 rect bar 0 2180 1080 2400
+I/AGNavProbe( 3474): t=299103137596132 scroll 0
+I/AGNavProbe( 3474): t=299103138092695 insets statusTop=0 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=0 safeRight=0 safeBottom=0
+I/AGNavProbe( 3474): t=299103152829570 padding start=0 top=87 end=0 bottom=220
+I/AGNavProbe( 3474): t=299103183834778 rect window 0 0 1080 2400
+I/AGNavProbe( 3474): t=299103184088007 rect bar 0 2180 1080 2400
+I/AGNavProbe( 3474): t=299103192453580 insets statusTop=87 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=87 safeRight=0 safeBottom=0
+I/AGNavProbe( 3474): t=299108735253161 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=1 history=0 dark=false enabled=true phase=0 Counts: raw=0,1,0,0 accepted=0,1,0,0 reselect=0 back=0
+I/AGNavProbe( 3474): t=299108827219984 rect window 0 0 1080 2400
+I/AGNavProbe( 3474): t=299108827473266 rect bar 0 2180 1080 2400
