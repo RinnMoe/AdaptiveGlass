@@ -83,22 +83,33 @@ final class AppleNativeNavigationRouteController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        content.viewController.beginAppearanceTransition(true, animated: animated)
         onLifecycle("willAppear", token)
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        content.viewController.endAppearanceTransition()
         onLifecycle("didAppear", token)
     }
 
     override func viewWillDisappear(_ animated: Bool) {
+        content.viewController.beginAppearanceTransition(false, animated: animated)
         super.viewWillDisappear(animated)
         onLifecycle("willDisappear", token)
     }
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        content.viewController.endAppearanceTransition()
         onLifecycle("didDisappear", token)
+    }
+
+    // Compose Multiplatform observes UIViewController appearance transitions.
+    // Forward them explicitly so returning to an already-created route resumes
+    // the Compose scene (and its input/render loop) deterministically.
+    override var shouldAutomaticallyForwardAppearanceMethods: Bool {
+        false
     }
 
     override func viewSafeAreaInsetsDidChange() {
@@ -443,6 +454,7 @@ final class AppleNativeNavigationHostController: UIViewController,
         precondition(Thread.isMainThread, "AppleNativeNavigationHostController must be used on the main thread")
         inspectionCount += 1
         reapReleasedRoutes()
+        logEvent("inspect-request:#\(inspectionCount)")
         let tab = currentTab
         let selectedIndex = currentTabIndex
         let navigation = navigations[tab.id]

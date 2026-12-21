@@ -148,8 +148,12 @@ bridge registration or app-side Swift factory target. The existing
 `AppleNativeNavigationRouteController` adds the Compose controller with
 `addChild`, constrained edges and `didMove(toParent:)`. It forwards
 `viewWillAppear`/`viewDidAppear`/`viewWillDisappear`/`viewDidDisappear`
-counts/events to the host. The host does not own any `UIWindow` and only
-contains a `UITabBarController` child.
+counts/events to the host. The route container turns off UIKit's automatic
+appearance forwarding for its Compose child and forwards it explicitly with
+`beginAppearanceTransition`/`endAppearanceTransition`. This keeps the Compose
+scene's pause/resume tied to the native navigation stack, including when a
+previously created route returns to the top after a native pop. The host does
+not own any `UIWindow` and only contains a `UITabBarController` child.
 
 Every created route controller gets a monotonically increasing token. The host
 stores a tracked record with **weak** references to the native route controller
@@ -217,7 +221,8 @@ latest host inspection string.
    per-tab stack retention, idempotent duplicate tab selection, native push and
    pop, the system navigation back button, a reproducible left-edge interactive
    pop gesture (at most one retry is recorded in the action log if the first
-   drag is not recognized), duplicate-route pushes, the host-pop
+   drag is not recognized), a Compose theme-button interaction after returning
+   to an already-created route, duplicate-route pushes, the host-pop
    intent, two repeated push/pop cycles, light/dark host and bar traits,
    non-zero host/Compose safe-area values with content laid out below the
    native navigation bar and matching bottom insets, labels/selected

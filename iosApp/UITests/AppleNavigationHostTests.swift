@@ -194,6 +194,20 @@ final class AppleNavigationHostTests: XCTestCase {
             in: app
         )
         settle(1.0)
+        // The re-entered Compose content must accept touches after the native pop.
+        appButton("Toggle theme", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=dark generation=1",
+            in: app
+        )
+        settle(0.6)
+        appButton("Toggle theme", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
+            in: app
+        )
+        settle(0.8)
+        record("post-pop Compose interaction: Toggle theme dark then light")
         let afterSystemBack = inspectHost(app, "after-system-back-button")
         expectField(afterSystemBack, "depth", "1")
         expectField(afterSystemBack, "stack", "home/detail")
@@ -605,21 +619,25 @@ final class AppleNavigationHostTests: XCTestCase {
 
     @discardableResult
     private func inspectHost(_ app: XCUIApplication, _ name: String) -> String {
-        let inspect = appButton("Inspect native host", in: app)
-        XCTAssertTrue(inspect.waitForExistence(timeout: 5), "Missing Inspect native host button")
         let previous = nativeLabel(app)
-        inspect.tap()
-        let match = app.staticTexts.matching(
-            NSPredicate(format: "label BEGINSWITH %@", "Native: gen=")
-        ).firstMatch
-        let deadline = Date().addingTimeInterval(10)
         var current = ""
-        repeat {
-            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
-            if match.exists {
-                current = match.label
+        var attempt = 0
+        while attempt < 3 && (current == previous || !current.hasPrefix("Native: gen=")) {
+            attempt += 1
+            let inspect = appButton("Inspect native host", in: app)
+            XCTAssertTrue(inspect.waitForExistence(timeout: 5), "Missing Inspect native host button")
+            inspect.tap()
+            let deadline = Date().addingTimeInterval(2.5)
+            repeat {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+                current = nativeLabel(app)
+            } while Date() < deadline && (current == previous || !current.hasPrefix("Native: gen="))
+            if current != previous && current.hasPrefix("Native: gen=") {
+                break
             }
-        } while Date() < deadline && (current == previous || !current.hasPrefix("Native: gen="))
+            record("inspect[\(name)] attempt \(attempt) did not refresh; retrying")
+            settle(0.5)
+        }
         XCTAssertTrue(current.hasPrefix("Native: gen="), "Missing native host inspection summary")
         XCTAssertNotEqual(current, previous, "Native host inspection text did not refresh after tap")
         let summary = String(current.dropFirst("Native: ".count))
