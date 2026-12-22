@@ -52,14 +52,20 @@ jobs:
             2>&1 | tee quick-evidence/build.log
           test_run=$(find iosApp/build/Build/Products -maxdepth 1 -name '*.xctestrun' -print -quit)
           test -n "$test_run"
+          set +e
           xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid,arch=arm64" \
             -destination-timeout 120 -parallel-testing-enabled NO \
             -resultBundlePath quick-evidence/quick.xcresult \
             -only-testing:AdaptiveGlassUITests/AppleNavigationHostTests \
             test-without-building 2>&1 | tee quick-evidence/test.log
+          test_code=${PIPESTATUS[0]}
           mkdir -p quick-evidence/quick-images
           xcrun xcresulttool export attachments --path quick-evidence/quick.xcresult \
             --output-path quick-evidence/quick-images || true
+          xcrun simctl spawn "$udid" log show --last 20m --info --style compact \
+            --predicate 'process == "AdaptiveGlass"' \
+            > quick-evidence/runtime.log || true
+          exit "$test_code"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:

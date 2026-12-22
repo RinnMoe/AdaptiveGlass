@@ -83,31 +83,31 @@ final class AppleNativeNavigationRouteController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        content.viewController.beginAppearanceTransition(true, animated: animated)
         onLifecycle("willAppear", token)
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        content.viewController.endAppearanceTransition()
         onLifecycle("didAppear", token)
     }
 
     override func viewWillDisappear(_ animated: Bool) {
-        content.viewController.beginAppearanceTransition(false, animated: animated)
         super.viewWillDisappear(animated)
         onLifecycle("willDisappear", token)
     }
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        content.viewController.endAppearanceTransition()
         onLifecycle("didDisappear", token)
     }
 
-    // Compose Multiplatform observes UIViewController appearance transitions.
-    // Forward them explicitly so returning to an already-created route resumes
-    // the Compose scene (and its input/render loop) deterministically.
+    // Compose Multiplatform 1.12.2 pauses its scene when the child receives
+    // viewDidDisappear, and in this nested UINavigationController stack the
+    // retained child did not become interactive again after a native pop
+    // (the window hit-test still reached its OverlayInputView). Do not forward
+    // UIKit appearance callbacks to the Compose child: CMP still starts and
+    // stops its scene through the child's window callbacks. The route
+    // controller keeps the lifecycle/observability counters above for the host.
     override var shouldAutomaticallyForwardAppearanceMethods: Bool {
         false
     }
