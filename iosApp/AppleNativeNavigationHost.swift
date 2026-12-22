@@ -40,6 +40,9 @@ final class AppleNativeNavigationRouteController: UIViewController {
     let content: AppleNativeNavigationContent
     private let onLifecycle: @MainActor (String, Int) -> Void
     private let onLayout: @MainActor () -> Void
+    private var hasCompletedInitialAppearance = false
+    private var initialAppearancePending = false
+    private var reattachWorkItem: DispatchWorkItem?
 
     init(
         token: Int,
@@ -68,7 +71,10 @@ final class AppleNativeNavigationRouteController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        let child = content.viewController
+        installComposeChild(content.viewController)
+    }
+
+    private func installComposeChild(_ child: UIViewController) {
         addChild(child)
         child.view.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(child.view)
@@ -81,15 +87,50 @@ final class AppleNativeNavigationRouteController: UIViewController {
         child.didMove(toParent: self)
     }
 
+    /// Compose Multiplatform 1.12.2 does not reliably resume a scene that was
+    /// hidden by a native navigation transition: after returning, either input
+    /// or later recomposition can stall. Detach the retained Compose child long
+    /// enough for CMP's hierarchy check to dispose its scene, then reinstall it.
+    /// The external content/state holder survives and the fresh scene is built
+    /// against the route's current window and state.
+    private func detachComposeChildForReattach() {
+        let child = content.viewController
+        guard child.parent === self else { return }
+        reattachWorkItem?.cancel()
+        child.view.removeFromSuperview()
+        child.willMove(toParent: nil)
+        child.removeFromParent()
+        let item = DispatchWorkItem { [weak self, weak child] in
+            guard let self = self, let child = child, self.isViewLoaded, self.view.window != nil else {
+                return
+            }
+            self.installComposeChild(child)
+            child.beginAppearanceTransition(true, animated: false)
+            child.endAppearanceTransition()
+            self.reattachWorkItem = nil
+        }
+        reattachWorkItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9, execute: item)
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        content.viewController.viewWillAppear(animated)
+        if hasCompletedInitialAppearance {
+            detachComposeChildForReattach()
+        } else if !initialAppearancePending {
+            initialAppearancePending = true
+            content.viewController.beginAppearanceTransition(true, animated: animated)
+        }
         onLifecycle("willAppear", token)
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        content.viewController.viewDidAppear(animated)
+        if initialAppearancePending {
+            initialAppearancePending = false
+            content.viewController.endAppearanceTransition()
+            hasCompletedInitialAppearance = true
+        }
         onLifecycle("didAppear", token)
     }
 
@@ -103,14 +144,9 @@ final class AppleNativeNavigationRouteController: UIViewController {
         onLifecycle("didDisappear", token)
     }
 
-    // Compose Multiplatform 1.12.2 pauses its scene on viewDidDisappear and
-    // did not become interactive again after returning to a retained route in
-    // this nested UINavigationController stack (the window hit-test still
-    // reached its OverlayInputView). Forward appear callbacks on every route
-    // show so sceneDidAppear can request a redraw, but do not forward the
-    // disappear pair: the child keeps its scene active across native stack
-    // transitions while the route controller keeps the lifecycle/observability
-    // counters above for the host.
+    // The route controller owns the Compose child's containment: appearance
+    // callbacks are delivered explicitly only through the composition lifecycle
+    // described above, never through UIKit's automatic forwarding.
     override var shouldAutomaticallyForwardAppearanceMethods: Bool {
         false
     }
