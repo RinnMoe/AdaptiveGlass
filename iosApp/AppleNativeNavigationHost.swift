@@ -40,7 +40,6 @@ final class AppleNativeNavigationRouteController: UIViewController {
     let content: AppleNativeNavigationContent
     private let onLifecycle: @MainActor (String, Int) -> Void
     private let onLayout: @MainActor () -> Void
-    private var forwardedInitialComposeAppearance = false
 
     init(
         token: Int,
@@ -84,18 +83,13 @@ final class AppleNativeNavigationRouteController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        if !forwardedInitialComposeAppearance {
-            content.viewController.beginAppearanceTransition(true, animated: animated)
-        }
+        content.viewController.beginAppearanceTransition(true, animated: animated)
         onLifecycle("willAppear", token)
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if !forwardedInitialComposeAppearance {
-            content.viewController.endAppearanceTransition()
-            forwardedInitialComposeAppearance = true
-        }
+        content.viewController.endAppearanceTransition()
         onLifecycle("didAppear", token)
     }
 
@@ -109,14 +103,14 @@ final class AppleNativeNavigationRouteController: UIViewController {
         onLifecycle("didDisappear", token)
     }
 
-    // Compose Multiplatform 1.12.2 needs the initial appearance callbacks to
-    // initialize its window content, but pauses its scene on viewDidDisappear
-    // and did not become interactive again after returning to a retained route
-    // in this nested UINavigationController stack (the window hit-test still
-    // reached its OverlayInputView). Forward only the first appearance pair;
-    // the child then keeps its scene active across native stack transitions
-    // while the route controller keeps the lifecycle/observability counters
-    // above for the host.
+    // Compose Multiplatform 1.12.2 pauses its scene on viewDidDisappear and
+    // did not become interactive again after returning to a retained route in
+    // this nested UINavigationController stack (the window hit-test still
+    // reached its OverlayInputView). Forward appear callbacks on every route
+    // show so sceneDidAppear can request a redraw, but do not forward the
+    // disappear pair: the child keeps its scene active across native stack
+    // transitions while the route controller keeps the lifecycle/observability
+    // counters above for the host.
     override var shouldAutomaticallyForwardAppearanceMethods: Bool {
         false
     }
