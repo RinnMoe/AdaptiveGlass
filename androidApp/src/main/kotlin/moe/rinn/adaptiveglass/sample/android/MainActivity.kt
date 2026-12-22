@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
 import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.sample.AdaptiveGlassShowcase
+import moe.rinn.adaptiveglass.sample.AndroidNavigationProbe
 import moe.rinn.adaptiveglass.sample.G2RegressionProbe
 import moe.rinn.adaptiveglass.sample.GlassContainerProbe
 import moe.rinn.adaptiveglass.sample.HardeningProbe
@@ -28,11 +29,33 @@ class MainActivity : ComponentActivity() {
         val g2RegressionProbe = intent.getBooleanExtra("g2-regression-probe", false)
         val g2Baseline = intent.getBooleanExtra("g2-baseline", false)
         val g2Stress = intent.getBooleanExtra("g2-stress", false)
+        val navigationProbe = intent.getBooleanExtra("navigation-probe", false)
         if (hardeningProbe) {
             Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host created restored=${savedInstanceState != null}")
+        } else if (navigationProbe) {
+            Log.i("AGNavProbe", "t=${SystemClock.elapsedRealtimeNanos()} host created restored=${savedInstanceState != null}")
         }
         setContent {
-            if (g2RegressionProbe) {
+            if (navigationProbe) {
+                val navigationHost = when (intent.getStringExtra("navigation-host")) {
+                    "none" -> GlassHost.None
+                    "uikit" -> GlassHost.UIKitOverlay
+                    else -> GlassHost.AndroidBackdrop
+                }
+                AndroidNavigationProbe(
+                    host = navigationHost,
+                    floating = intent.getStringExtra("navigation-layout") == "floating",
+                    mixedEnabled = intent.getBooleanExtra("navigation-mixed", false),
+                    rtl = intent.getBooleanExtra("navigation-rtl", false),
+                    useBackdrop = !intent.getBooleanExtra("navigation-no-backdrop", false),
+                    onDarkChanged = { dark ->
+                        bars.isAppearanceLightStatusBars = !dark
+                        bars.isAppearanceLightNavigationBars = !dark
+                    },
+                    onRequestRecreate = { recreate() },
+                    onLog = { msg -> Log.i("AGNavProbe", "t=${SystemClock.elapsedRealtimeNanos()} $msg") },
+                )
+            } else if (g2RegressionProbe) {
                 G2RegressionProbe(
                     host = GlassHost.AndroidBackdrop,
                     initialBaseline = g2Baseline,
@@ -90,12 +113,16 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         if (intent.getBooleanExtra("hardening-probe", false)) {
             Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host started")
+        } else if (intent.getBooleanExtra("navigation-probe", false)) {
+            Log.i("AGNavProbe", "t=${SystemClock.elapsedRealtimeNanos()} host started")
         }
     }
 
     override fun onStop() {
         if (intent.getBooleanExtra("hardening-probe", false)) {
             Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host stopped")
+        } else if (intent.getBooleanExtra("navigation-probe", false)) {
+            Log.i("AGNavProbe", "t=${SystemClock.elapsedRealtimeNanos()} host stopped")
         }
         super.onStop()
     }
@@ -103,6 +130,8 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         if (intent.getBooleanExtra("hardening-probe", false)) {
             Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host destroyed finishing=$isFinishing")
+        } else if (intent.getBooleanExtra("navigation-probe", false)) {
+            Log.i("AGNavProbe", "t=${SystemClock.elapsedRealtimeNanos()} host destroyed finishing=$isFinishing")
         }
         super.onDestroy()
     }

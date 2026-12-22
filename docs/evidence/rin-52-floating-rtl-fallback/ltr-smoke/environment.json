@@ -1,0 +1,26 @@
+{
+  "task": "RIN-52 Floating RTL automatic fallback",
+  "reviewedHead": "0e9a44056f571541d9bf6131b21e00f4081bc929",
+  "apk_sha256": "40be881f7db23c12784608044e6049a39b8805dc2fbfb2a39d6ed3a43993df74",
+  "source": {
+    "commit": "e012f6d1fd4f707248c328f5221113b879bee5e2",
+    "trackedDirty": false
+  },
+  "device": {
+    "model": "Redmi K30 Pro Zoom Edition",
+    "manufacturer": "Xiaomi",
+    "release": "14",
+    "sdk": 34,
+    "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+    "build_type": "user",
+    "abi": "arm64-v8a"
+  },
+  "scope": "RTL automatic FloatingMaterialFallback + minimal LTR glass smoke only; one existing AGSL target",
+  "installed_apk_sha256": "40be881f7db23c12784608044e6049a39b8805dc2fbfb2a39d6ed3a43993df74",
+  "installation_readback": "adb-pull",
+  "installed_build_type": "user",
+  "density": 2.75,
+  "scenario": "ltr-smoke",
+  "layoutDirection": "default LTR",
+  "renderPath": "real upstream GlassTabBar AGSL (LTR)"
+}

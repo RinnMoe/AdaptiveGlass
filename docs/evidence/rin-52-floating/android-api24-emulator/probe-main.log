@@ -1,0 +1,81 @@
+--------- beginning of main
+--------- beginning of system
+I/AGNavProbe( 5807): t=998842233300 host created restored=false
+I/AGNavProbe( 5807): t=998847125600 host started
+I/AGNavProbe( 5807): t=998991722600 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=0 history=none dark=false enabled=true phase=0 Counts: raw=0,0,0,0 accepted=0,0,0,0 reselect=0 back=0 layout=Floating
+I/AGNavProbe( 5807): t=999174100500 rect window 0 0 1080 2400
+I/AGNavProbe( 5807): t=999174245200 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=999179222200 scroll 0
+I/AGNavProbe( 5807): t=999179294400 insets statusTop=0 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=0 safeRight=0 safeBottom=0
+I/AGNavProbe( 5807): t=999180173800 padding start=0 top=63 end=0 bottom=331
+I/AGNavProbe( 5807): t=999227654600 rect window 0 0 1080 2400
+I/AGNavProbe( 5807): t=999227870700 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=999602227000 insets statusTop=63 navLeft=0 navRight=0 navBottom=126 safeLeft=0 safeTop=63 safeRight=0 safeBottom=126
+I/AGNavProbe( 5807): t=1004330582800 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=0 history=none dark=false enabled=true phase=1 Counts: raw=0,0,0,0 accepted=0,0,0,0 reselect=0 back=0 layout=Floating
+I/AGNavProbe( 5807): t=1004334298500 rect window 0 0 1080 2400
+I/AGNavProbe( 5807): t=1004334411700 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=1004337789200 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=1008650541300 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=1 history=0 dark=false enabled=true phase=1 Counts: raw=0,1,0,0 accepted=0,1,0,0 reselect=0 back=0 layout=Floating
+I/AGNavProbe( 5807): t=1008654520100 rect window 0 0 1080 2400
+I/AGNavProbe( 5807): t=1008654617800 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=1008667655000 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=1010785575200 scroll 21
+I/AGNavProbe( 5807): t=1010804119500 scroll 80
+I/AGNavProbe( 5807): t=1010819331400 scroll 130
+I/AGNavProbe( 5807): t=1010834516900 scroll 171
+I/AGNavProbe( 5807): t=1010851661400 scroll 220
+I/AGNavProbe( 5807): t=1010872810900 scroll 267
+I/AGNavProbe( 5807): t=1010885363400 scroll 304
+I/AGNavProbe( 5807): t=1010902404400 scroll 354
+I/AGNavProbe( 5807): t=1010917948600 scroll 410
+I/AGNavProbe( 5807): t=1010936644100 scroll 451
+I/AGNavProbe( 5807): t=1010955570300 scroll 505
+I/AGNavProbe( 5807): t=1010970246500 scroll 552
+I/AGNavProbe( 5807): t=1010988980100 scroll 595
+I/AGNavProbe( 5807): t=1011003091200 scroll 645
+I/AGNavProbe( 5807): t=1011019765300 scroll 689
+I/AGNavProbe( 5807): t=1011034660300 scroll 738
+I/AGNavProbe( 5807): t=1011052287300 scroll 778
+I/AGNavProbe( 5807): t=1011067869900 scroll 830
+I/AGNavProbe( 5807): t=1011103606800 scroll 875
+I/AGNavProbe( 5807): t=1011118450500 scroll 921
+I/AGNavProbe( 5807): t=1011137795100 scroll 963
+I/AGNavProbe( 5807): t=1011153234800 scroll 1005
+I/AGNavProbe( 5807): t=1011169588800 scroll 1044
+I/AGNavProbe( 5807): t=1011185276200 scroll 1078
+I/AGNavProbe( 5807): t=1011204287500 scroll 1111
+I/AGNavProbe( 5807): t=1011219329700 scroll 1141
+I/AGNavProbe( 5807): t=1011235195300 scroll 1167
+I/AGNavProbe( 5807): t=1011253194200 scroll 1192
+I/AGNavProbe( 5807): t=1011270628800 scroll 1215
+I/AGNavProbe( 5807): t=1011285592000 scroll 1234
+I/AGNavProbe( 5807): t=1011302623000 scroll 1253
+I/AGNavProbe( 5807): t=1011319289500 scroll 1270
+I/AGNavProbe( 5807): t=1011335892000 scroll 1285
+I/AGNavProbe( 5807): t=1011353236000 scroll 1299
+I/AGNavProbe( 5807): t=1011369562900 scroll 1311
+I/AGNavProbe( 5807): t=1011386518200 scroll 1322
+I/AGNavProbe( 5807): t=1011403875900 scroll 1333
+I/AGNavProbe( 5807): t=1011420150700 scroll 1342
+I/AGNavProbe( 5807): t=1011436905300 scroll 1350
+I/AGNavProbe( 5807): t=1011452386000 scroll 1357
+I/AGNavProbe( 5807): t=1011469493100 scroll 1364
+I/AGNavProbe( 5807): t=1011486630300 scroll 1370
+I/AGNavProbe( 5807): t=1011503244200 scroll 1375
+I/AGNavProbe( 5807): t=1011519964300 scroll 1380
+I/AGNavProbe( 5807): t=1011536538100 scroll 1383
+I/AGNavProbe( 5807): t=1011553031200 scroll 1387
+I/AGNavProbe( 5807): t=1011568985900 scroll 1390
+I/AGNavProbe( 5807): t=1011585402200 scroll 1392
+I/AGNavProbe( 5807): t=1011603238800 scroll 1394
+I/AGNavProbe( 5807): t=1011622800300 scroll 1395
+I/AGNavProbe( 5807): t=1011635183200 scroll 1396
+I/AGNavProbe( 5807): t=1013076072200 scroll 0
+I/AGNavProbe( 5807): t=1013089784100 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=1 history=0 dark=false enabled=true phase=1 Counts: raw=0,2,0,0 accepted=0,2,0,0 reselect=1 back=0 layout=Floating
+I/AGNavProbe( 5807): t=1013091596700 rect window 0 0 1080 2400
+I/AGNavProbe( 5807): t=1013091680500 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=1013093906400 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=1016276330800 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=2 history=0,1 dark=false enabled=true phase=1 Counts: raw=0,2,1,0 accepted=0,2,1,0 reselect=1 back=0 layout=Floating
+I/AGNavProbe( 5807): t=1016279401200 rect window 0 0 1080 2400
+I/AGNavProbe( 5807): t=1016279491500 rect bar 0 2069 1080 2400
+I/AGNavProbe( 5807): t=1016292836400 rect bar 0 2069 1080 2400

@@ -1,0 +1,43 @@
+--------- beginning of main
+--------- beginning of system
+I/AGNavProbe( 6580): t=1050282562700 host created restored=false
+I/AGNavProbe( 6580): t=1050295849000 host started
+I/AGNavProbe( 6580): t=1050472916200 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=0 history=none dark=false enabled=true phase=0 Counts: raw=0,0,0,0 accepted=0,0,0,0 reselect=0 back=0 layout=Floating
+I/AGNavProbe( 6580): t=1050648158500 rect window 0 0 1080 2400
+I/AGNavProbe( 6580): t=1050648534100 rect bar 0 2069 1080 2400
+I/AGNavProbe( 6580): t=1050655773600 scroll 0
+I/AGNavProbe( 6580): t=1050655862100 insets statusTop=0 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=0 safeRight=0 safeBottom=0
+I/AGNavProbe( 6580): t=1050657093400 padding start=0 top=63 end=0 bottom=331
+I/AGNavProbe( 6580): t=1050712634400 rect window 0 0 1080 2400
+I/AGNavProbe( 6580): t=1050712788600 rect bar 0 2069 1080 2400
+I/AGNavProbe( 6580): t=1051081581500 insets statusTop=63 navLeft=0 navRight=0 navBottom=126 safeLeft=0 safeTop=63 safeRight=0 safeBottom=126
+I/AGNavProbe( 6580): t=1054459901700 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=1 history=0 dark=false enabled=true phase=0 Counts: raw=0,1,0,0 accepted=0,1,0,0 reselect=0 back=0 layout=Floating
+I/AGNavProbe( 6580): t=1054467053900 rect window 0 0 1080 2400
+I/AGNavProbe( 6580): t=1054467305200 rect bar 0 2069 1080 2400
+I/AGNavProbe( 6580): t=1054481961000 rect bar 0 2069 1080 2400
+I/AGNavProbe( 6580): t=1055338951400 host stopped
+I/AGNavProbe( 6580): t=1055347698500 host destroyed finishing=false
+I/AGNavProbe( 6580): t=1055358120900 host created restored=true
+I/AGNavProbe( 6580): t=1055358860800 host started
+I/AGNavProbe( 6580): t=1055377179100 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=1 history=0 dark=false enabled=true phase=0 Counts: raw=0,1,0,0 accepted=0,1,0,0 reselect=0 back=0 layout=Floating
+I/AGNavProbe( 6580): t=1055441143000 rect window 0 0 1080 2400
+I/AGNavProbe( 6580): t=1055441285200 rect bar 0 2069 1080 2400
+I/AGNavProbe( 6580): t=1055443413100 scroll 0
+I/AGNavProbe( 6580): t=1055443532300 insets statusTop=0 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=0 safeRight=0 safeBottom=0
+I/AGNavProbe( 6580): t=1055443715000 padding start=0 top=63 end=0 bottom=331
+I/AGNavProbe( 6580): t=1055458929300 rect window 0 0 1080 2400
+I/AGNavProbe( 6580): t=1055459206200 rect bar 0 2069 1080 2400
+I/AGNavProbe( 6580): t=1055488516600 insets statusTop=63 navLeft=0 navRight=0 navBottom=126 safeLeft=0 safeTop=63 safeRight=0 safeBottom=126
+I/AGNavProbe( 6580): t=1056547870700 host stopped
+I/AGNavProbe( 6580): t=1056555895000 host destroyed finishing=false
+I/AGNavProbe( 6580): t=1056564176700 host created restored=true
+I/AGNavProbe( 6580): t=1056564541100 host started
+I/AGNavProbe( 6580): t=1056572352300 state platform=AndroidVisualFallback host=AndroidBackdrop actual=AndroidVisualFallback selected=1 history=0 dark=false enabled=true phase=0 Counts: raw=0,1,0,0 accepted=0,1,0,0 reselect=0 back=0 layout=Floating
+I/AGNavProbe( 6580): t=1056618741600 rect window 0 0 2400 1080
+I/AGNavProbe( 6580): t=1056618921000 rect bar 0 875 2400 1080
+I/AGNavProbe( 6580): t=1056622199700 scroll 0
+I/AGNavProbe( 6580): t=1056622296800 insets statusTop=0 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=0 safeRight=0 safeBottom=0
+I/AGNavProbe( 6580): t=1056622674500 padding start=0 top=63 end=126 bottom=205
+I/AGNavProbe( 6580): t=1056638388700 rect window 0 0 2400 1080
+I/AGNavProbe( 6580): t=1056638518600 rect bar 0 875 2400 1080
+I/AGNavProbe( 6580): t=1056678591000 insets statusTop=63 navLeft=0 navRight=126 navBottom=0 safeLeft=0 safeTop=63 safeRight=126 safeBottom=0

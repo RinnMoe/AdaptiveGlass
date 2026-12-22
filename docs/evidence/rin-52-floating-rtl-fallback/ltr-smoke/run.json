@@ -1,0 +1,250 @@
+{
+  "scenario": "ltr-smoke",
+  "description": "Minimal LTR glass-path smoke after the RTL branch change; Material layout untouched",
+  "checks": {
+    "initial": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "index": 0,
+          "contentDescription": "Home destination",
+          "bounds": [
+            72,
+            2207,
+            306,
+            2378
+          ],
+          "expectedBounds": [
+            71,
+            2207,
+            305,
+            2378
+          ],
+          "selected": true,
+          "enabled": true,
+          "focusable": true,
+          "clickable": false,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        },
+        {
+          "index": 1,
+          "contentDescription": "Discover destination",
+          "bounds": [
+            306,
+            2207,
+            540,
+            2378
+          ],
+          "expectedBounds": [
+            305,
+            2207,
+            540,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "focusable": true,
+          "clickable": true,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        },
+        {
+          "index": 2,
+          "contentDescription": "Reading list destination",
+          "bounds": [
+            540,
+            2207,
+            774,
+            2378
+          ],
+          "expectedBounds": [
+            540,
+            2207,
+            775,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "focusable": true,
+          "clickable": true,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        },
+        {
+          "index": 3,
+          "contentDescription": "Profile destination",
+          "bounds": [
+            774,
+            2207,
+            1008,
+            2378
+          ],
+          "expectedBounds": [
+            775,
+            2207,
+            1009,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "focusable": true,
+          "clickable": true,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        }
+      ]
+    },
+    "backdropSampling": {
+      "interiorShiftMae": 16.486,
+      "threshold": 0.05,
+      "note": "LTR uses real AGSL; interior changes when the backdrop shifts."
+    },
+    "dragCommit": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "index": 0,
+          "contentDescription": "Home destination",
+          "bounds": [
+            72,
+            2207,
+            306,
+            2378
+          ],
+          "expectedBounds": [
+            71,
+            2207,
+            305,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "focusable": true,
+          "clickable": true,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        },
+        {
+          "index": 1,
+          "contentDescription": "Discover destination",
+          "bounds": [
+            306,
+            2207,
+            540,
+            2378
+          ],
+          "expectedBounds": [
+            305,
+            2207,
+            540,
+            2378
+          ],
+          "selected": true,
+          "enabled": true,
+          "focusable": true,
+          "clickable": false,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        },
+        {
+          "index": 2,
+          "contentDescription": "Reading list destination",
+          "bounds": [
+            540,
+            2207,
+            774,
+            2378
+          ],
+          "expectedBounds": [
+            540,
+            2207,
+            775,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "focusable": true,
+          "clickable": true,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        },
+        {
+          "index": 3,
+          "contentDescription": "Profile destination",
+          "bounds": [
+            774,
+            2207,
+            1008,
+            2378
+          ],
+          "expectedBounds": [
+            775,
+            2207,
+            1009,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "focusable": true,
+          "clickable": true,
+          "nodeClass": "android.view.View",
+          "matchingNodes": 1
+        }
+      ]
+    },
+    "note": "Minimal LTR regression: GlassOverlay semantics, AGSL backdrop sampling and a real lens drag commit. Original full Floating/Material evidence is reused; no matrix rerun."
+  },
+  "failures": [],
+  "passed": true,
+  "upstreamGlassRtlSupported": false,
+  "ltrGlassPathObserved": true
+}

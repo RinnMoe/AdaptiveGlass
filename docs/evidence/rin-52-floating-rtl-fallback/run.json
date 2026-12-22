@@ -1,0 +1,1430 @@
+{
+  "task": "RIN-52 Floating RTL automatic fallback",
+  "scope": "RTL automatic FloatingMaterialFallback + minimal LTR glass smoke only; one existing AGSL target",
+  "reviewedHead": "0e9a44056f571541d9bf6131b21e00f4081bc929",
+  "source": {
+    "commit": "e012f6d1fd4f707248c328f5221113b879bee5e2",
+    "trackedDirty": false
+  },
+  "apkSha256": "40be881f7db23c12784608044e6049a39b8805dc2fbfb2a39d6ed3a43993df74",
+  "installedApkSha256": "40be881f7db23c12784608044e6049a39b8805dc2fbfb2a39d6ed3a43993df74",
+  "density": 2.75,
+  "device": {
+    "model": "Redmi K30 Pro Zoom Edition",
+    "manufacturer": "Xiaomi",
+    "release": "14",
+    "sdk": 34,
+    "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+    "build_type": "user",
+    "abi": "arm64-v8a"
+  },
+  "scenarios": {
+    "rtl-fallback": {
+      "scenario": "rtl-fallback",
+      "description": "RTL LocalLayoutDirection + mixed enabled mask on an AGSL-eligible host; automatic non-glass Floating capsule",
+      "checks": {
+        "initial": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 0,
+            "history": [],
+            "dark": false,
+            "enabled": true,
+            "phase": 0,
+            "raw": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reselect": 0,
+            "back": 0
+          },
+          "items": [
+            {
+              "index": 0,
+              "label": "Home",
+              "contentDescription": "Home destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Home",
+              "labelBounds": [
+                844,
+                2307,
+                938,
+                2351
+              ],
+              "rootBounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "labelDescCount": 1
+            },
+            {
+              "index": 1,
+              "label": "Discover",
+              "contentDescription": "Discover destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Discover",
+              "labelBounds": [
+                590,
+                2307,
+                724,
+                2351
+              ],
+              "rootBounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": false,
+              "focusable": false,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 2,
+              "label": "Reading list",
+              "contentDescription": "Reading list destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Reading list",
+              "labelBounds": [
+                332,
+                2307,
+                514,
+                2351
+              ],
+              "rootBounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 3,
+              "label": "Profile",
+              "contentDescription": "Profile destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Profile",
+              "labelBounds": [
+                136,
+                2307,
+                242,
+                2351
+              ],
+              "rootBounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            }
+          ]
+        },
+        "fallbackEvidence": {
+          "stateActualCapability": "AndroidAgsl",
+          "statePlatformCapability": "AndroidAgsl",
+          "selectedGlassOverlayNodeAtSlot": false,
+          "semanticStyle": "fallback: label TextView contentDescription under selectable ancestor root (no GlassOverlay slot View)",
+          "capsulePx": [
+            55,
+            2207,
+            1025,
+            2378
+          ],
+          "interiorShiftMae": 0.0,
+          "nonSamplingThreshold": 2.0,
+          "note": "State capability is AndroidAgsl but RTL chooses FloatingMaterialFallback; opaque capsule interior stays static on backdrop shift.",
+          "upstreamGlassRtlSupported": false,
+          "rtlDegradationSupported": true
+        },
+        "disabledTap": {
+          "stateBefore": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 0,
+            "history": [],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reselect": 0,
+            "back": 0
+          },
+          "stateAfter": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 0,
+            "history": [],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reselect": 0,
+            "back": 0
+          }
+        },
+        "enabledClick": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 2,
+            "history": [
+              0
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "accepted": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "reselect": 0,
+            "back": 0
+          },
+          "items": [
+            {
+              "index": 0,
+              "label": "Home",
+              "contentDescription": "Home destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Home",
+              "labelBounds": [
+                844,
+                2307,
+                938,
+                2351
+              ],
+              "rootBounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 1,
+              "label": "Discover",
+              "contentDescription": "Discover destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Discover",
+              "labelBounds": [
+                590,
+                2307,
+                724,
+                2351
+              ],
+              "rootBounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": false,
+              "focusable": false,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 2,
+              "label": "Reading list",
+              "contentDescription": "Reading list destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Reading list",
+              "labelBounds": [
+                332,
+                2307,
+                514,
+                2351
+              ],
+              "rootBounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "labelDescCount": 1
+            },
+            {
+              "index": 3,
+              "label": "Profile",
+              "contentDescription": "Profile destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Profile",
+              "labelBounds": [
+                136,
+                2307,
+                242,
+                2351
+              ],
+              "rootBounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            }
+          ]
+        },
+        "enabledReselect": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 2,
+            "history": [
+              0
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "accepted": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "reselect": 1,
+            "back": 0
+          }
+        },
+        "enabledProfile": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 3,
+            "history": [
+              0,
+              2
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "accepted": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "reselect": 1,
+            "back": 0
+          },
+          "items": [
+            {
+              "index": 0,
+              "label": "Home",
+              "contentDescription": "Home destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Home",
+              "labelBounds": [
+                844,
+                2307,
+                938,
+                2351
+              ],
+              "rootBounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 1,
+              "label": "Discover",
+              "contentDescription": "Discover destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Discover",
+              "labelBounds": [
+                590,
+                2307,
+                724,
+                2351
+              ],
+              "rootBounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": false,
+              "focusable": false,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 2,
+              "label": "Reading list",
+              "contentDescription": "Reading list destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Reading list",
+              "labelBounds": [
+                332,
+                2307,
+                514,
+                2351
+              ],
+              "rootBounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 3,
+              "label": "Profile",
+              "contentDescription": "Profile destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Profile",
+              "labelBounds": [
+                136,
+                2307,
+                242,
+                2351
+              ],
+              "rootBounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "labelDescCount": 1
+            }
+          ]
+        },
+        "dragWhileMixed": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 3,
+            "history": [
+              0,
+              2
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "accepted": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "reselect": 1,
+            "back": 0
+          },
+          "from": "rightmost Home",
+          "to": "leftmost Profile"
+        },
+        "restored": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 3,
+            "history": [
+              0,
+              2
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "accepted": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "reselect": 1,
+            "back": 0
+          },
+          "items": [
+            {
+              "index": 0,
+              "label": "Home",
+              "contentDescription": "Home destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Home",
+              "labelBounds": [
+                844,
+                2307,
+                938,
+                2351
+              ],
+              "rootBounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 1,
+              "label": "Discover",
+              "contentDescription": "Discover destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Discover",
+              "labelBounds": [
+                590,
+                2307,
+                724,
+                2351
+              ],
+              "rootBounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 2,
+              "label": "Reading list",
+              "contentDescription": "Reading list destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Reading list",
+              "labelBounds": [
+                332,
+                2307,
+                514,
+                2351
+              ],
+              "rootBounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 3,
+              "label": "Profile",
+              "contentDescription": "Profile destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Profile",
+              "labelBounds": [
+                136,
+                2307,
+                242,
+                2351
+              ],
+              "rootBounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "labelDescCount": 1
+            }
+          ]
+        },
+        "postRestoreClicks": {
+          "afterHome": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 0,
+            "history": [
+              0,
+              2,
+              3
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              1,
+              0,
+              2,
+              1
+            ],
+            "accepted": [
+              1,
+              0,
+              2,
+              1
+            ],
+            "reselect": 1,
+            "back": 0
+          },
+          "afterHomeReselect": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 0,
+            "history": [
+              0,
+              2,
+              3
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              2,
+              0,
+              2,
+              1
+            ],
+            "accepted": [
+              2,
+              0,
+              2,
+              1
+            ],
+            "reselect": 2,
+            "back": 0
+          },
+          "afterDiscover": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 1,
+            "history": [
+              0,
+              2,
+              3,
+              0
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "accepted": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "reselect": 2,
+            "back": 0
+          },
+          "afterHomeItems": [
+            {
+              "index": 0,
+              "label": "Home",
+              "contentDescription": "Home destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Home",
+              "labelBounds": [
+                844,
+                2307,
+                938,
+                2351
+              ],
+              "rootBounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "labelDescCount": 1
+            },
+            {
+              "index": 1,
+              "label": "Discover",
+              "contentDescription": "Discover destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Discover",
+              "labelBounds": [
+                590,
+                2307,
+                724,
+                2351
+              ],
+              "rootBounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 2,
+              "label": "Reading list",
+              "contentDescription": "Reading list destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Reading list",
+              "labelBounds": [
+                332,
+                2307,
+                514,
+                2351
+              ],
+              "rootBounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 3,
+              "label": "Profile",
+              "contentDescription": "Profile destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Profile",
+              "labelBounds": [
+                136,
+                2307,
+                242,
+                2351
+              ],
+              "rootBounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            }
+          ],
+          "afterDiscoverItems": [
+            {
+              "index": 0,
+              "label": "Home",
+              "contentDescription": "Home destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Home",
+              "labelBounds": [
+                844,
+                2307,
+                938,
+                2351
+              ],
+              "rootBounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 1,
+              "label": "Discover",
+              "contentDescription": "Discover destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Discover",
+              "labelBounds": [
+                590,
+                2307,
+                724,
+                2351
+              ],
+              "rootBounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "labelDescCount": 1
+            },
+            {
+              "index": 2,
+              "label": "Reading list",
+              "contentDescription": "Reading list destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Reading list",
+              "labelBounds": [
+                332,
+                2307,
+                514,
+                2351
+              ],
+              "rootBounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            },
+            {
+              "index": 3,
+              "label": "Profile",
+              "contentDescription": "Profile destination",
+              "labelClass": "android.widget.TextView",
+              "labelText": "Profile",
+              "labelBounds": [
+                136,
+                2307,
+                242,
+                2351
+              ],
+              "rootBounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "rootContentDescription": "",
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "labelDescCount": 1
+            }
+          ]
+        },
+        "dragAfterRestore": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 1,
+            "history": [
+              0,
+              2,
+              3,
+              0
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "accepted": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "reselect": 2,
+            "back": 0
+          },
+          "from": "rightmost Home",
+          "to": "leftmost Profile"
+        },
+        "rtlDegradationSupported": true,
+        "upstreamGlassRtlSupported": false,
+        "note": "RTL click/reselect/disabled/drag/semantics pass on FloatingMaterialFallback. This is automatic RTL degradation support, NOT native upstream liquid-glass RTL support."
+      },
+      "failures": [],
+      "passed": true,
+      "upstreamGlassRtlSupported": false,
+      "rtlDegradationSupported": true
+    },
+    "ltr-smoke": {
+      "scenario": "ltr-smoke",
+      "description": "Minimal LTR glass-path smoke after the RTL branch change; Material layout untouched",
+      "checks": {
+        "initial": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 0,
+            "history": [],
+            "dark": false,
+            "enabled": true,
+            "phase": 0,
+            "raw": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reselect": 0,
+            "back": 0
+          },
+          "items": [
+            {
+              "index": 0,
+              "contentDescription": "Home destination",
+              "bounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            },
+            {
+              "index": 1,
+              "contentDescription": "Discover destination",
+              "bounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            },
+            {
+              "index": 2,
+              "contentDescription": "Reading list destination",
+              "bounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            },
+            {
+              "index": 3,
+              "contentDescription": "Profile destination",
+              "bounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            }
+          ]
+        },
+        "backdropSampling": {
+          "interiorShiftMae": 16.486,
+          "threshold": 0.05,
+          "note": "LTR uses real AGSL; interior changes when the backdrop shifts."
+        },
+        "dragCommit": {
+          "state": {
+            "platform": "AndroidAgsl",
+            "host": "AndroidBackdrop",
+            "actual": "AndroidAgsl",
+            "selected": 1,
+            "history": [
+              0
+            ],
+            "dark": false,
+            "enabled": true,
+            "phase": 1,
+            "raw": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "accepted": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "reselect": 0,
+            "back": 0
+          },
+          "items": [
+            {
+              "index": 0,
+              "contentDescription": "Home destination",
+              "bounds": [
+                72,
+                2207,
+                306,
+                2378
+              ],
+              "expectedBounds": [
+                71,
+                2207,
+                305,
+                2378
+              ],
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            },
+            {
+              "index": 1,
+              "contentDescription": "Discover destination",
+              "bounds": [
+                306,
+                2207,
+                540,
+                2378
+              ],
+              "expectedBounds": [
+                305,
+                2207,
+                540,
+                2378
+              ],
+              "selected": true,
+              "enabled": true,
+              "focusable": true,
+              "clickable": false,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            },
+            {
+              "index": 2,
+              "contentDescription": "Reading list destination",
+              "bounds": [
+                540,
+                2207,
+                774,
+                2378
+              ],
+              "expectedBounds": [
+                540,
+                2207,
+                775,
+                2378
+              ],
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            },
+            {
+              "index": 3,
+              "contentDescription": "Profile destination",
+              "bounds": [
+                774,
+                2207,
+                1008,
+                2378
+              ],
+              "expectedBounds": [
+                775,
+                2207,
+                1009,
+                2378
+              ],
+              "selected": false,
+              "enabled": true,
+              "focusable": true,
+              "clickable": true,
+              "nodeClass": "android.view.View",
+              "matchingNodes": 1
+            }
+          ]
+        },
+        "note": "Minimal LTR regression: GlassOverlay semantics, AGSL backdrop sampling and a real lens drag commit. Original full Floating/Material evidence is reused; no matrix rerun."
+      },
+      "failures": [],
+      "passed": true,
+      "upstreamGlassRtlSupported": false,
+      "ltrGlassPathObserved": true
+    }
+  },
+  "skipped": [],
+  "failures": [],
+  "passed": true,
+  "policy": "RTL LocalLayoutDirection automatically uses FloatingMaterialFallback (same floating capsule, theme/insets/semantics, no lens drag); LTR Floating uses the real upstream GlassTabBar; Material layout unchanged. RTL degradation support is not native upstream glass RTL support.",
+  "upstreamGlassRtlSupported": false,
+  "notClaimed": [
+    "No full Floating/Material matrix rerun; original docs/evidence/rin-52-floating and docs/evidence/rin-52 evidence reused.",
+    "RTL Floating is supported only by automatic non-glass FloatingMaterialFallback, not by upstream LiquidGlass glass; native glass RTL remains unsupported and historical defect evidence is unchanged.",
+    "No TalkBack traversal, keyboard focus order, performance or GPU timing claim."
+  ],
+  "screenshots": {
+    "ltr-smoke/ltr-after-drag.png": "ff294114b1d5f726c2dd643dd708dec9765c35b3a0ee2f0e100ba3dc5c17672c",
+    "ltr-smoke/ltr-initial.png": "4c8ad4781a07dfc687353443c5c2fa2f209e50ec265281e2e0d715e3740d5330",
+    "ltr-smoke/ltr-shift-backdrop.png": "cbf41a4f15c0f9837889e81c2c1cc10d91a9da07263f83c334d91cb82682f8ea",
+    "rtl-fallback/rtl-after-discover.png": "6ad8b724fa160f80cf8731c9dfe53580a6fd8e83606e79d7f84c5f2abb9afa03",
+    "rtl-fallback/rtl-after-reading.png": "b3ab51578d14b41162db63a029bac705e1d7593517e4bcde1727174489588699",
+    "rtl-fallback/rtl-initial.png": "d0e08f3778f5a9a0638ce07c19cee41bdfdbbcbbe6026b0317bf5fd4e98b8ece",
+    "rtl-fallback/rtl-restored.png": "c8d9191c443e02291eed04a3b0be18b9a11b53a95ddc41bc20a559eaaefde53c",
+    "rtl-fallback/rtl-shift-backdrop.png": "abcbb6dd7973fa8ee87a89fa7c6b4dda1f08adbd5936c6cfea6a2987a50bfaa3"
+  },
+  "xml": {
+    "ltr-smoke/ltr-after-drag.xml": "e4bd1521240d0a2e494b6cf1045bb5e55f1f64d7fb102c4ef29edb931f8fdf04",
+    "ltr-smoke/ltr-initial.xml": "7c5d5527b84d581558db1c98fa583d723ba06e58e3a6bc97fb946fe73d5001a6",
+    "rtl-fallback/rtl-after-discover.xml": "62d4a094568903104f5cac636b4e7c3d0f77d1acd92d8ab28dc6d1e866d05c79",
+    "rtl-fallback/rtl-after-home.xml": "b8f819f84f2c6a299ae28ac090ec397b18240ce50c1fca5ece86279dfc85592b",
+    "rtl-fallback/rtl-after-profile.xml": "4ead027aa78586e8715cfe06e47f667cb92ac7882e11a32136123a217d1d604b",
+    "rtl-fallback/rtl-after-reading.xml": "2ef9c3217ad9da2d0a0cc8cf019e65d66864102c3b9e2ae0e771caf2a82d40bf",
+    "rtl-fallback/rtl-initial.xml": "4bfcb2de0e5c12ccc6b60fcb83e41643d7574ac5475c1f8fa42a886588151507",
+    "rtl-fallback/rtl-restored.xml": "546429ff62fa3f0f081ef583ba36931b9ce3d0f643ca9894cb7bd338d4a03140"
+  }
+}

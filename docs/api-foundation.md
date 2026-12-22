@@ -181,6 +181,26 @@ complete layout, inset, interaction, accessibility and platform-difference
 contract, including the per-platform action-budget preconditions and the
 limited scope of the iOS inset runtime evidence.
 
+## Android glass navigation bar
+
+`GlassNavigationBar` is an experimental, Android-only API in
+`adaptiveglass-material3`'s `androidMain` (not common metadata, iOS or a
+cross-platform navigation framework). It delegates to LiquidGlass 1.0.0's
+Material 3 `NavigationBar(layout = GlassLayout.Material)` and its
+`GlassLayout.Material` item path. A `GlassNavigationItem` carries the consumer's
+icon slot, visible label, localized accessible name, selected flag, enabled
+flag and `onClick`; the caller owns routing and the back stack. The component
+has no back handler and still calls `onClick` for the already-selected item.
+`host = GlassHost.AndroidBackdrop` inside `GlassControlsBackdrop` selects the
+AGSL path on API 33+ and the upstream non-sampling fallback on API 24–32.
+The additive `GlassNavigationLayout` overload keeps that original four-parameter
+entry point as the Material default and selects `Floating` for the upstream
+`GlassTabBar` capsule with its real lens, or a non-glass Floating capsule for a
+mismatched host. Mismatched hosts render the Material items in stock Material 3
+without glass. See [Android glass navigation](glass-navigation-android.md) for the
+Material contract, and [Floating glass navigation](glass-navigation-floating.md)
+for the increment's insets, disabled/accessibility adapter, limits and evidence.
+
 RIN-47 can independently use the capability and host APIs. Its supported
 content, placement and shape need component-specific verification.
 

@@ -106,6 +106,69 @@ iOS with `--g2-regression-probe`; its `G2RegressionTests` are part of the
 Simulator CI selection. See
 [G2.3 regression](g2-regression.md) for the evidence and limitations.
 
+For the Android-only glass navigation bar, launch `MainActivity` with
+`--ez navigation-probe true` (optional `--es navigation-layout material|floating`,
+`--es navigation-host android|none|uikit` and `--ez navigation-no-backdrop true`) and run:
+
+```sh
+python androidApp/verify-navigation-probe.py --serial <device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52/<target>
+```
+
+The probe's selected destination, back stack, raw/accepted callback counters
+and scroll-to-top-on-reselect policy are host-owned. The fail-closed verifier
+checks semantics, insets, layout, disabled raw callbacks, recreation, large
+font, rotation, host mismatch and missing-backdrop behavior. On emulators it
+temporarily changes `wm size` and the gesture/three-button navigation overlay;
+it temporarily changes font scale and rotation on all targets and restores
+them in `finally`. See [Android glass navigation](glass-navigation-android.md)
+for the contract and evidence limitations.
+
+For the Floating increment use the dedicated verifier (same helper parsers, new
+geometry/semantics/drag checks; it still launches the same probe):
+
+```sh
+python androidApp/verify-navigation-floating.py --serial <device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52-floating/<target>
+```
+
+It temporarily changes the emulator's navigation overlay and `wm size` as well as
+font scale/rotation, and restores them in `finally`. The optional Material regression
+reuses `verify-navigation-probe.py` without the layout extra. See
+[Floating glass navigation](glass-navigation-floating.md).
+
+The historical P2 revision verifier below reuses the same probe helpers on one existing AGSL
+target. It launches `--ez navigation-mixed true` and the pre-policy
+`--ez navigation-rtl true` upstream-glass scenario; keep it as the P2 evidence generator,
+not as the current RTL-policy verifier:
+
+```sh
+python androidApp/verify-navigation-floating-revision.py --serial <AGSL-device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52-floating-revision
+```
+
+It records the pinned upstream RTL selection-ink/drag limitation separately from the
+semantic-overlay alignment check; see the P2 revision section of
+[Floating glass navigation](glass-navigation-floating.md).
+
+The current policy verifier checks the maintainer-approved **RTL automatic FloatingMaterialFallback**
+on one existing AGSL target plus a minimal LTR glass-path smoke (no full matrix rerun):
+
+```sh
+python androidApp/verify-navigation-floating-rtl-fallback.py --serial <AGSL-device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52-floating-rtl-fallback
+```
+
+Its RTL scenario launches `--ez navigation-rtl true --ez navigation-mixed true` and asserts
+non-sampling fallback semantics/geometry, disabled zero raw, enabled click/reselect and
+no-commit horizontal drags; its LTR smoke asserts real GlassOverlay semantics, AGSL backdrop
+sampling and one real lens drag commit. It distinguishes RTL fallback support from the still
+unsupported native upstream glass RTL.
+
 ## iOS
 
 ```sh

@@ -1,0 +1,30 @@
+--------- beginning of main
+I/AGNavProbe(15868): t=356430711575982 host created restored=false
+I/AGNavProbe(15868): t=356430731629368 host started
+I/AGNavProbe(15868): t=356430997143482 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=0 history=none dark=false enabled=true phase=0 Counts: raw=0,0,0,0 accepted=0,0,0,0 reselect=0 back=0 layout=Floating mixed=partial
+I/AGNavProbe(15868): t=356431264601816 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356431264858118 rect bar 0 2185 1080 2400
+I/AGNavProbe(15868): t=356431312844472 scroll 0
+I/AGNavProbe(15868): t=356431313152336 insets statusTop=0 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=0 safeRight=0 safeBottom=0
+I/AGNavProbe(15868): t=356431315104003 padding start=0 top=87 end=0 bottom=215
+I/AGNavProbe(15868): t=356431447218274 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356431447626503 rect bar 0 2185 1080 2400
+I/AGNavProbe(15868): t=356431486148534 insets statusTop=87 navLeft=0 navRight=0 navBottom=0 safeLeft=0 safeTop=87 safeRight=0 safeBottom=0
+I/AGNavProbe(15868): t=356442121540770 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=2 history=0 dark=false enabled=true phase=0 Counts: raw=0,0,1,0 accepted=0,0,1,0 reselect=0 back=0 layout=Floating mixed=partial
+I/AGNavProbe(15868): t=356442208490822 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356442208767749 rect bar 0 2185 1080 2400
+I/AGNavProbe(15868): t=356450048271444 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=2 history=0 dark=false enabled=true phase=0 Counts: raw=0,0,2,0 accepted=0,0,2,0 reselect=1 back=0 layout=Floating mixed=partial
+I/AGNavProbe(15868): t=356450066181496 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356450066433215 rect bar 0 2185 1080 2400
+I/AGNavProbe(15868): t=356454877098890 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=3 history=0,2 dark=false enabled=true phase=0 Counts: raw=0,0,2,1 accepted=0,0,2,1 reselect=1 back=0 layout=Floating mixed=partial
+I/AGNavProbe(15868): t=356455209533265 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356455210853056 rect bar 0 2185 1080 2400
+I/AGNavProbe(15868): t=356465340652584 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=3 history=0,2 dark=false enabled=true phase=0 Counts: raw=0,0,2,1 accepted=0,0,2,1 reselect=1 back=0 layout=Floating mixed=restored
+I/AGNavProbe(15868): t=356465369438469 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356465369747584 rect bar 0 2185 1080 2400
+I/AGNavProbe(15868): t=356471731834040 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=1 history=0,2,3 dark=false enabled=true phase=0 Counts: raw=0,1,2,1 accepted=0,1,2,1 reselect=1 back=0 layout=Floating mixed=restored
+I/AGNavProbe(15868): t=356471790202113 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356471790407269 rect bar 0 2185 1080 2400
+I/AGNavProbe(15868): t=356481213624505 state platform=AndroidAgsl host=AndroidBackdrop actual=AndroidAgsl selected=1 history=0,2,3 dark=false enabled=true phase=0 Counts: raw=0,2,2,1 accepted=0,2,2,1 reselect=2 back=0 layout=Floating mixed=restored
+I/AGNavProbe(15868): t=356481271388567 rect window 0 0 1080 2400
+I/AGNavProbe(15868): t=356481272077578 rect bar 0 2185 1080 2400

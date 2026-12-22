@@ -1,0 +1,52 @@
+{
+  "task": "RIN-52 Floating RTL automatic fallback",
+  "reviewedBaseline": "0e9a44056f571541d9bf6131b21e00f4081bc929",
+  "runtimeSourceCommit": "e012f6d1fd4f707248c328f5221113b879bee5e2",
+  "runtimeSourceTrackedDirty": false,
+  "apk": {
+    "name": "androidApp-debug.apk",
+    "sha256": "40be881f7db23c12784608044e6049a39b8805dc2fbfb2a39d6ed3a43993df74",
+    "bytes": 12771806
+  },
+  "target": {
+    "device": "Physical Redmi K30 Pro Zoom Edition",
+    "os": "Android 14 (API 34)",
+    "capability": "AndroidAgsl",
+    "density": 2.75,
+    "deviceRecord": {
+      "model": "Redmi K30 Pro Zoom Edition",
+      "manufacturer": "Xiaomi",
+      "release": "14",
+      "sdk": 34,
+      "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+      "build_type": "user",
+      "abi": "arm64-v8a"
+    }
+  },
+  "policy": "LocalLayoutDirection.Rtl -> FloatingMaterialFallback (same floating capsule/theme/insets/semantics, no upstream GlassTabBar, no lens drag); LTR Floating glass and Material layout unchanged.",
+  "scenarios": {
+    "rtl-fallback": {
+      "run_file": "rtl-fallback/run.json",
+      "run_sha256": "8dfbad13c7f26c980e6bcc77768bdd47d4348032b265e74ee863855c1c1fcf00",
+      "passed": true,
+      "upstreamGlassRtlSupported": false,
+      "rtlDegradationSupported": true
+    },
+    "ltr-smoke": {
+      "run_file": "ltr-smoke/run.json",
+      "run_sha256": "4d5bb29601f69d192038b63a0e1ec542af34cda04adabf2501ad2854c1aa7e63",
+      "passed": true,
+      "ltrGlassPathObserved": true
+    }
+  },
+  "reusedEvidence": [
+    "docs/evidence/rin-52/",
+    "docs/evidence/rin-52-floating/",
+    "docs/evidence/rin-52-floating-revision/"
+  ],
+  "notes": [
+    "Only the RTL automatic fallback change plus minimal LTR smoke were verified on one existing physical API34 AGSL target; original matrix evidence was not rerun and was not modified.",
+    "RTL support means automatic non-glass FloatingMaterialFallback only; native upstream LiquidGlass GlassTabBar RTL remains unsupported. Historical P2 evidence retains upstreamRtlSupported=false and is not a glass RTL pass.",
+    "Public API/ABI/dependencies/version/CI workflow were not changed; no merge, release, or production AdaptiveGlass enablement."
+  ]
+}

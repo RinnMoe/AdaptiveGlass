@@ -30,6 +30,31 @@ public final class moe/rinn/adaptiveglass/material3/GlassIcon : java/lang/Enum {
 	public static fun values ()[Lmoe/rinn/adaptiveglass/material3/GlassIcon;
 }
 
+public final class moe/rinn/adaptiveglass/material3/GlassNavigationBar_androidKt {
+	public static final fun GlassNavigationBar (Lmoe/rinn/adaptiveglass/GlassHost;Ljava/util/List;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/layout/WindowInsets;Landroidx/compose/runtime/Composer;II)V
+	public static final fun GlassNavigationBar (Lmoe/rinn/adaptiveglass/GlassHost;Ljava/util/List;Lmoe/rinn/adaptiveglass/material3/GlassNavigationLayout;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/layout/WindowInsets;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class moe/rinn/adaptiveglass/material3/GlassNavigationItem {
+	public static final field $stable I
+	public fun <init> (Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Z)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getContentDescription ()Ljava/lang/String;
+	public final fun getEnabled ()Z
+	public final fun getIcon ()Lkotlin/jvm/functions/Function2;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getSelected ()Z
+}
+
+public final class moe/rinn/adaptiveglass/material3/GlassNavigationLayout : java/lang/Enum {
+	public static final field Floating Lmoe/rinn/adaptiveglass/material3/GlassNavigationLayout;
+	public static final field Material Lmoe/rinn/adaptiveglass/material3/GlassNavigationLayout;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lmoe/rinn/adaptiveglass/material3/GlassNavigationLayout;
+	public static fun values ()[Lmoe/rinn/adaptiveglass/material3/GlassNavigationLayout;
+}
+
 public final class moe/rinn/adaptiveglass/material3/GlassSurfaceKt {
 	public static final fun GlassSurface (Lmoe/rinn/adaptiveglass/GlassHost;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
