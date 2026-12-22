@@ -690,7 +690,7 @@ final class AppleNativeNavigationHostController: UIViewController,
                     hitRoute = "#\(hitRouteController.token)"
                     break
                 }
-                responder = current.nextResponder
+                responder = current.next
             }
             while let view = hit {
                 hitChain.append(String(describing: type(of: view)))

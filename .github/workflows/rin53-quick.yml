@@ -1,0 +1,68 @@
+name: RIN-53 quick iOS 26 check
+
+on:
+  push:
+    paths:
+      - 'iosApp/**'
+      - 'sample/src/**'
+      - '.github/workflows/rin53-quick.yml'
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: '21.0.13+100000002.0.LTS'
+  DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
+
+jobs:
+  quick-ios26:
+    name: Quick iOS 26 simulator (RIN-53)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - name: Build sample framework for the Simulator
+        run: |
+          mkdir -p quick-evidence
+          ./gradlew :sample:linkDebugFrameworkIosSimulatorArm64 --console=plain 2>&1 | tee quick-evidence/kotlin.log
+      - name: Build and run Apple navigation tests on iOS 26.4
+        run: |
+          set -euo pipefail
+          xcrun simctl list -j runtimes available > quick-evidence/runtimes.json
+          runtime=$(python3 - <<'PY'
+          import json
+          runtimes = json.load(open("quick-evidence/runtimes.json"))["runtimes"]
+          ios = [r for r in runtimes if r["isAvailable"] and r["identifier"].endswith(".iOS-26-4")]
+          print(ios[0]["identifier"])
+          PY
+          )
+          udid=$(xcrun simctl create "AdaptiveGlass quick" com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")
+          trap 'xcrun simctl shutdown "$udid" || true' EXIT
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl ui "$udid" appearance light
+          xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass \
+            -configuration Debug -derivedDataPath iosApp/build \
+            -destination "platform=iOS Simulator,id=$udid" build-for-testing \
+            2>&1 | tee quick-evidence/build.log
+          test_run=$(find iosApp/build/Build/Products -maxdepth 1 -name '*.xctestrun' -print -quit)
+          test -n "$test_run"
+          xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid,arch=arm64" \
+            -destination-timeout 120 -parallel-testing-enabled NO \
+            -resultBundlePath quick-evidence/quick.xcresult \
+            -only-testing:AdaptiveGlassUITests/AppleNavigationHostTests \
+            test-without-building 2>&1 | tee quick-evidence/test.log
+          mkdir -p quick-evidence/quick-images
+          xcrun xcresulttool export attachments --path quick-evidence/quick.xcresult \
+            --output-path quick-evidence/quick-images || true
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: rin53-quick-evidence
+          if-no-files-found: warn
+          path: quick-evidence/
