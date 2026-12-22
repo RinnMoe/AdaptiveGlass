@@ -1,0 +1,49 @@
+{
+  "task": "RIN-52 Floating P2 revision",
+  "reviewedBaseline": "d920bcc8aa0ad13c801e0a2344f494472149b09f",
+  "runtimeSourceCommit": "b55501566a8c586bb2a880af74ef0335219a6bde",
+  "runtimeSourceTrackedDirty": false,
+  "apk": {
+    "name": "androidApp-debug.apk",
+    "sha256": "cf99f88ebe0557795125baaae76edd7e9ff97cd05cc46dcb044f4eab08a76754",
+    "bytes": 12771806
+  },
+  "target": {
+    "device": "Physical Redmi K30 Pro Zoom Edition",
+    "os": "Android 14 (API 34)",
+    "material": "AndroidAgsl",
+    "density": 2.75,
+    "deviceRecord": {
+      "model": "Redmi K30 Pro Zoom Edition",
+      "manufacturer": "Xiaomi",
+      "release": "14",
+      "sdk": 34,
+      "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+      "build_type": "user",
+      "abi": "arm64-v8a"
+    }
+  },
+  "scenarios": {
+    "mixed-enabled": {
+      "run_file": "mixed-enabled/run.json",
+      "run_sha256": "2ad6936354c88470bde37b0c1103e25800888658a69861e2198d84b461fe7ce2",
+      "passed": true
+    },
+    "rtl-semantics": {
+      "run_file": "rtl-semantics/run.json",
+      "run_sha256": "dcd843af111653a61c52327e7404f7135861bf580fa2cdf1f89f1c895fe0d57e",
+      "semanticsAlignmentPassed": true,
+      "upstreamRtlSupported": false
+    }
+  },
+  "correction": {
+    "previousWrongSummary": "The d920bcc delivery comment said 8/9 jobs; the correct total is 7/8 jobs (8 jobs: push Build samples 3/3 + PR Build samples 2/3 + PR External distribution 2/2).",
+    "previousHead": "d920bcc8aa0ad13c801e0a2344f494472149b09f"
+  },
+  "notes": [
+    "Only the two P2 review items were targeted on one existing AGSL device (physical API34). No full Floating/Material matrix rerun.",
+    "Original docs/evidence/rin-52-floating and docs/evidence/rin-52 were not modified.",
+    "RTL is NOT claimed supported: semantic overlay alignment is fixed and verified, but pinned upstream GlassTabBar RTL selection ink and drag index mapping remain wrong; maintainer decision requested.",
+    "run.json top-level passed=true means the targeted review-objective checks (incl. recording the upstream limitation) passed; upstreamRtlSupported=false is explicit."
+  ]
+}

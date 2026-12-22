@@ -1,0 +1,25 @@
+{
+  "apk_sha256": "cf99f88ebe0557795125baaae76edd7e9ff97cd05cc46dcb044f4eab08a76754",
+  "source": {
+    "commit": "b55501566a8c586bb2a880af74ef0335219a6bde",
+    "trackedDirty": false
+  },
+  "device": {
+    "model": "Redmi K30 Pro Zoom Edition",
+    "manufacturer": "Xiaomi",
+    "release": "14",
+    "sdk": 34,
+    "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+    "build_type": "user",
+    "abi": "arm64-v8a"
+  },
+  "scope": "P2-1 mixed-enabled + P2-2 RTL semantic alignment only; one existing AGSL target",
+  "baseline": "d920bcc8aa0ad13c801e0a2344f494472149b09f",
+  "installed_apk_sha256": "cf99f88ebe0557795125baaae76edd7e9ff97cd05cc46dcb044f4eab08a76754",
+  "installation_readback": "adb-pull",
+  "installed_build_type": "user",
+  "density": 2.75,
+  "scenario": "rtl-semantics",
+  "layoutDirection": "Compose LocalLayoutDirection.Rtl via probe --ez navigation-rtl true; OS locale unchanged",
+  "upstreamRtlLimitation": "recorded for maintainer decision; not claimed supported"
+}

@@ -1,0 +1,765 @@
+{
+  "scenario": "mixed-enabled",
+  "description": "one disabled item (index 1 Discover); others enabled; restore all enabled and drag",
+  "enabledMaskPartial": [
+    true,
+    false,
+    true,
+    true
+  ],
+  "checks": {
+    "initial": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "index": 0,
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "bounds": [
+            72,
+            2207,
+            306,
+            2378
+          ],
+          "expectedBounds": [
+            71,
+            2207,
+            305,
+            2378
+          ],
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 1,
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "bounds": [
+            306,
+            2207,
+            540,
+            2378
+          ],
+          "expectedBounds": [
+            305,
+            2207,
+            540,
+            2378
+          ],
+          "selected": false,
+          "enabled": false,
+          "clickable": false,
+          "focusable": false,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 2,
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "bounds": [
+            540,
+            2207,
+            774,
+            2378
+          ],
+          "expectedBounds": [
+            540,
+            2207,
+            775,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 3,
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "bounds": [
+            774,
+            2207,
+            1008,
+            2378
+          ],
+          "expectedBounds": [
+            775,
+            2207,
+            1009,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        }
+      ]
+    },
+    "disabledTap": {
+      "stateBefore": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "stateAfter": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      }
+    },
+    "enabledClick": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 2,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "index": 0,
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "bounds": [
+            72,
+            2207,
+            306,
+            2378
+          ],
+          "expectedBounds": [
+            71,
+            2207,
+            305,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 1,
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "bounds": [
+            306,
+            2207,
+            540,
+            2378
+          ],
+          "expectedBounds": [
+            305,
+            2207,
+            540,
+            2378
+          ],
+          "selected": false,
+          "enabled": false,
+          "clickable": false,
+          "focusable": false,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 2,
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "bounds": [
+            540,
+            2207,
+            774,
+            2378
+          ],
+          "expectedBounds": [
+            540,
+            2207,
+            775,
+            2378
+          ],
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 3,
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "bounds": [
+            774,
+            2207,
+            1008,
+            2378
+          ],
+          "expectedBounds": [
+            775,
+            2207,
+            1009,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        }
+      ]
+    },
+    "enabledReselect": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 2,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "reselect": 1,
+        "back": 0
+      }
+    },
+    "enabledSelectProfile": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 3,
+        "history": [
+          0,
+          2
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "accepted": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "reselect": 1,
+        "back": 0
+      },
+      "items": [
+        {
+          "index": 0,
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "bounds": [
+            72,
+            2207,
+            306,
+            2378
+          ],
+          "expectedBounds": [
+            71,
+            2207,
+            305,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 1,
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "bounds": [
+            306,
+            2207,
+            540,
+            2378
+          ],
+          "expectedBounds": [
+            305,
+            2207,
+            540,
+            2378
+          ],
+          "selected": false,
+          "enabled": false,
+          "clickable": false,
+          "focusable": false,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 2,
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "bounds": [
+            540,
+            2207,
+            774,
+            2378
+          ],
+          "expectedBounds": [
+            540,
+            2207,
+            775,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 3,
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "bounds": [
+            774,
+            2207,
+            1008,
+            2378
+          ],
+          "expectedBounds": [
+            775,
+            2207,
+            1009,
+            2378
+          ],
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        }
+      ]
+    },
+    "disabledDrag": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 3,
+        "history": [
+          0,
+          2
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "accepted": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "reselect": 1,
+        "back": 0
+      },
+      "swipedFromIndex": 3,
+      "toIndex": 0
+    },
+    "restored": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 3,
+        "history": [
+          0,
+          2
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "accepted": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "reselect": 1,
+        "back": 0
+      },
+      "items": [
+        {
+          "index": 0,
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "bounds": [
+            72,
+            2207,
+            306,
+            2378
+          ],
+          "expectedBounds": [
+            71,
+            2207,
+            305,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 1,
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "bounds": [
+            306,
+            2207,
+            540,
+            2378
+          ],
+          "expectedBounds": [
+            305,
+            2207,
+            540,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 2,
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "bounds": [
+            540,
+            2207,
+            774,
+            2378
+          ],
+          "expectedBounds": [
+            540,
+            2207,
+            775,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 3,
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "bounds": [
+            774,
+            2207,
+            1008,
+            2378
+          ],
+          "expectedBounds": [
+            775,
+            2207,
+            1009,
+            2378
+          ],
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        }
+      ]
+    },
+    "restoredDragCommit": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 1,
+        "history": [
+          0,
+          2,
+          3
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "accepted": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "reselect": 1,
+        "back": 0
+      },
+      "items": [
+        {
+          "index": 0,
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "bounds": [
+            72,
+            2207,
+            306,
+            2378
+          ],
+          "expectedBounds": [
+            71,
+            2207,
+            305,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 1,
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "bounds": [
+            306,
+            2207,
+            540,
+            2378
+          ],
+          "expectedBounds": [
+            305,
+            2207,
+            540,
+            2378
+          ],
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 2,
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "bounds": [
+            540,
+            2207,
+            774,
+            2378
+          ],
+          "expectedBounds": [
+            540,
+            2207,
+            775,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        },
+        {
+          "index": 3,
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "bounds": [
+            774,
+            2207,
+            1008,
+            2378
+          ],
+          "expectedBounds": [
+            775,
+            2207,
+            1009,
+            2378
+          ],
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "matchingNodes": 1,
+          "totalNameNodes": 1
+        }
+      ]
+    },
+    "restoredReselect": {
+      "state": {
+        "platform": "AndroidAgsl",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidAgsl",
+        "selected": 1,
+        "history": [
+          0,
+          2,
+          3
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          2,
+          2,
+          1
+        ],
+        "accepted": [
+          0,
+          2,
+          2,
+          1
+        ],
+        "reselect": 2,
+        "back": 0
+      }
+    }
+  },
+  "failures": [],
+  "passed": true
+}
