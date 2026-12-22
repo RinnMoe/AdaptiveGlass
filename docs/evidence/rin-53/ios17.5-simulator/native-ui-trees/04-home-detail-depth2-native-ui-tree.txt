@@ -1,0 +1,59 @@
+Attributes: Application, 0x10407e3d0, pid: 72009, label: 'AdaptiveGlass'
+Element subtree:
+ →Application, 0x10407e3d0, pid: 72009, label: 'AdaptiveGlass'
+    Window (Main), 0x104146180, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x10414acb0, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x104149bc0, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x10414a5d0, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x10414a960, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x10414b3b0, {{0.0, 47.0}, {390.0, 763.0}}
+                Other, 0x104149860, {{0.0, 47.0}, {390.0, 763.0}}
+                  Other, 0x10414a270, {{0.0, 47.0}, {390.0, 763.0}}
+                    Other, 0x10414b030, {{0.0, 47.0}, {390.0, 763.0}}
+                      Other, 0x10414b710, {{0.0, 47.0}, {390.0, 763.0}}
+                        NavigationBar, 0x104143f10, {{0.0, 47.0}, {390.0, 44.0}}, identifier: 'Detail'
+                          Button, 0x10413ec90, {{0.0, 47.0}, {74.0, 44.0}}, label: 'Detail'
+                          StaticText, 0x104144980, {{172.0, 58.7}, {46.0, 20.3}}, label: 'Detail'
+                        Other, 0x104144600, {{0.0, 47.0}, {390.0, 763.0}}
+                          Other, 0x104144260, {{0.0, 47.0}, {390.0, 763.0}}
+                            Other, 0x10414ba60, {{0.0, 47.0}, {390.0, 763.0}}
+                              Other, 0x104143800, {{0.0, 47.0}, {390.0, 763.0}}
+                                Other, 0x104143b90, {{0.0, 47.0}, {390.0, 763.0}}
+                                Other, 0x104144cd0, {{0.0, 47.0}, {390.0, 763.0}}
+                                ScrollView, 0x104145030, {{0.0, 47.0}, {390.0, 763.0}}
+                                  Other, 0x104145a60, {{0.0, 47.0}, {390.0, 763.0}}
+                                    Other, 0x104146830, {{0.0, 47.0}, {390.0, 763.0}}
+                                      Other, 0x104145dc0, {{0.0, 47.0}, {390.0, 763.0}}
+                                      Other, 0x1041464c0, {{0.0, 94.0}, {390.0, 667.0}}
+                                        StaticText, 0x104146ba0, {{14.0, 102.0}, {241.7, 28.0}}, label: 'Apple native navigation'
+                                        StaticText, 0x1041475c0, {{14.0, 136.0}, {362.0, 48.0}}, label: 'Host: tab=home selected=home route=detail depth=2 theme=light generation=1'
+                                        StaticText, 0x104145710, {{14.0, 190.0}, {362.0, 48.0}}, label: 'Safe area: host top=44 bottom=49 Compose top=47 bottom=49'
+                                        StaticText, 0x1041453b0, {{14.0, 244.0}, {362.0, 48.0}}, label: 'Raw taps: push=0 nested=0 pop=0 theme=0 rebuild=0 inspect=1'
+                                        Button, 0x104146f00, {{14.0, 298.0}, {127.0, 48.0}}, label: 'Open detail'
+                                          StaticText, 0x10414bde0, {{38.0, 312.0}, {79.0, 20.0}}, label: 'Open detail'
+                                        Button, 0x10414c130, {{14.0, 352.0}, {177.7, 48.0}}, label: 'Open nested detail'
+                                          StaticText, 0x10414c480, {{38.0, 366.0}, {129.7, 20.0}}, label: 'Open nested detail'
+                                        Button, 0x10414c7f0, {{14.0, 406.0}, {132.0, 48.0}}, label: 'Pop via host'
+                                          StaticText, 0x104147260, {{38.0, 420.0}, {84.0, 20.0}}, label: 'Pop via host'
+                                        Button, 0x10414cb40, {{14.0, 460.0}, {141.3, 48.0}}, label: 'Toggle theme'
+                                          StaticText, 0x10414ced0, {{38.0, 474.0}, {93.3, 20.0}}, label: 'Toggle theme'
+                                        Button, 0x10414d270, {{14.0, 514.0}, {133.7, 48.0}}, label: 'Rebuild host'
+                                          StaticText, 0x10414d5c0, {{38.0, 528.0}, {85.7, 20.0}}, label: 'Rebuild host'
+                                        Button, 0x10414d910, {{14.0, 568.0}, {178.7, 48.0}}, label: 'Inspect native host'
+                                          StaticText, 0x10414dc80, {{38.0, 582.0}, {130.7, 20.0}}, label: 'Inspect native host'
+                                        StaticText, 0x10414e010, {{14.0, 622.0}, {362.0, 139.0}}, label: 'Native: gen=1 style=light tab=home tabIndex=0 route=detail depth=2 stack=home/detail/detail stackTokens=1/4/5 tabs=3 navStyle=light tabStyle=light navBar=UINavigationBar tabBar=UITabBar navHidden=false tabHidden=false popGesture=true busy=false created=5 released=0 alive=5 aliveTokens=1,2,3,4,5 liveControllers=5 liveContents=5 inspectCount=5 willAppear=3 didAppear=3 willDisappear=2 didDisappear=2 selectAsked=0 tabSelected=0 navWillShow=3 navDidShow=3 pushReq=2 pushOk=2 pushRejected=0 popReq=0 popOk=0 popRejected=0 themeSet=2 rebuilds=0 events=create:#1:home/home|create:#2:gallery/gallery|create:#3:settings/settings|install:gen:1:tabs:3|lifecycle:willAppear:#1|did-show:#1:home|lifecycle:didAppear:#1|visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:2:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<PlatformViewHost<PlatformViewControllerRepresentableAdaptor<NativeNavigationProbeView>><_UIHostingView<ModifiedContent<AnyView, RootModifier>><UIDropShadowView<UITransitionView<UIWindow|inspect-request:#1|theme:dark|inspect-request:#2|theme:light|inspect-request:#3|create:#4:home/detail|push:detail:depth:1|lifecycle:willDisappear:#1|lifecycle:willAppear:#4|lifecycle:didDisappear:#1|lifecycle:didAppear:#4|did-show:#4:detail|visibility:token:4:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#4:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<PlatformViewHost<PlatformViewControllerRepresentableAdaptor<NativeNavigationProbeView>><_UIHostingView<ModifiedContent<AnyView, RootModifier>><UIDropShadowView<UITransitionView<UIWindow|inspect-request:#4|create:#5:home/detail|push:detail:depth:2|lifecycle:willDisappear:#4|lifecycle:willAppear:#5|lifecycle:didDisappear:#4|lifecycle:didAppear:#5|did-show:#5:detail|visibility:token:5:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#5:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<PlatformViewHost<PlatformViewControllerRepresentableAdaptor<NativeNavigationProbeView>><_UIHostingView<ModifiedContent<AnyView, RootModifier>><UIDropShadowView<UITransitionView<UIWindow|inspect-request:#5'
+                  TabBar, 0x10414e3b0, {{0.0, 761.0}, {390.0, 49.0}}, label: 'Tab Bar'
+                    Button, 0x10414e710, {{2.0, 762.0}, {126.0, 48.0}}, label: 'Home', Selected
+                      Image, 0x10414ea90, {{48.0, 764.3}, {33.3, 28.3}}, identifier: 'house', label: 'home'
+                    Button, 0x10414ee10, {{132.0, 762.0}, {126.0, 48.0}}, label: 'Gallery'
+                    Button, 0x10414f170, {{262.0, 762.0}, {126.0, 48.0}}, label: 'Settings'
+    Window, 0x10414f4e0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x10414f840, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x10414fbb0, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x10407e3d0, pid: 72009, label: 'AdaptiveGlass'
+Query chain:
+ →Find: Target Application 'moe.rinn.adaptiveglass.sample.ios'
+  Output: {
+    Application, 0x1041494f0, pid: 72009, label: 'AdaptiveGlass'
+  }

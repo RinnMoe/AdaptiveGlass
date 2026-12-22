@@ -45,14 +45,14 @@ and the new `:sample` Kotlin entry; the published `adaptiveglass-core` and
 
 | Concern | Owner | Evidence/contract |
 | --- | --- | --- |
-| Tab selection | `UITabBarController.selectedIndex` inside the host | The selected tab is read back from UIKit for every snapshot. The host implements `UITabBarControllerDelegate.shouldSelect`/`didSelect`; the sample does not keep a second selected-tab state. |
+| Tab selection | `UITabBarController.selectedIndex` inside the host | The selected tab is read back from UIKit for every snapshot. The host implements `UITabBarControllerDelegate.shouldSelect`/`didSelect`; the sample does not keep a second selected-tab state. `shouldSelect` counts the ask and returns `false` when the requested controller is already selected, so repeated taps on the current tab do not make UIKit pop that tab's stack to root. `didSelect`/`tabSelected` records only real selection changes. |
 | Navigation stack | Each tab's `UINavigationController.viewControllers` | Push adds a new `AppleNativeNavigationRouteController`; pop removes it. Snapshot stacks are read from `viewControllers`, never from Compose. |
 | Push/pop requests | Compose content emits an intent through a closure; the host performs the UIKit call | Content receives callbacks such as `onOpenRoute`/`onPopRequest`; it cannot access the navigation controllers. Unknown routes, a pop at the stack root and requests while that navigation controller has a non-nil `transitionCoordinator` are rejected. |
-| Native back item and gesture | UIKit | The host installs no custom back item and does not change or disable `interactivePopGestureRecognizer`. Tapping the system back button or completing an edge swipe changes UIKit's stack; `UINavigationControllerDelegate.willShow`/`didShow` then refreshes the mirror. |
+| Native back item and gesture | UIKit | The host installs no custom back item and does not change or disable `interactivePopGestureRecognizer`. Tapping the system back button or completing an edge swipe changes UIKit's stack; `UINavigationControllerDelegate.willShow`/`didShow` then refreshes the mirror. The UI test records a bounded set of edge-swipe starts/hold durations because iOS 17.5 needed a different attempt than iOS 26.4.1. |
 | System transitions | UIKit default navigation/tab transitions | The host does not install custom animators, transitions or coordinator animations. |
 | Appearance / theme | Host's `overrideUserInterfaceStyle` and inherited traits | `setDarkInterfaceStyle(_:)` changes the host trait; native bars resolve their own trait style from UIKit. The mirror tells Compose the effective dark state. The sample also mirrors the same value to its window for the status bar; the host itself never touches `UIWindow`. |
 | Content state | Compose Multiplatform | Compose owns its content state and counters. The host provides a read-only `AppleNativeNavigationContentState` snapshot (tab id, selected tab id, route id, depth, generation, dark flag, safe area insets) through `applyHostState(_:)`. |
-| Content lifecycle | UIKit containment | A route's `AppleNativeNavigationRouteController` owns the `ComposeUIViewController` child. A push creates a new controller and Compose composition; a pop releases the stack entry. No content controller is reused for a later push of the same route. |
+| Content lifecycle | UIKit containment + Compose 1.12.2 reappearance workaround | A route's `AppleNativeNavigationRouteController` owns the `ComposeUIViewController` child. A push creates a new controller and Compose composition; a pop releases the stack entry. No content controller is reused for a later push of the same route. A retained route whose Compose child reappears gets a fresh Compose scene built from the same route controller and external state holder (see Lifecycle below). |
 
 `AppleNativeNavigationContentState` contains only mirrored values. Compose
 writing its own `lastInspection` text, tap counters or Material state does not
@@ -146,14 +146,37 @@ bridge registration or app-side Swift factory target. The existing
 ## Lifecycle, cleanup and evidence hooks
 
 `AppleNativeNavigationRouteController` adds the Compose controller with
-`addChild`, constrained edges and `didMove(toParent:)`. It forwards
+`addChild`, constrained edges and `didMove(toParent:)`. It reports
 `viewWillAppear`/`viewDidAppear`/`viewWillDisappear`/`viewDidDisappear`
-counts/events to the host. The route container turns off UIKit's automatic
-appearance forwarding for its Compose child and forwards it explicitly with
-`beginAppearanceTransition`/`endAppearanceTransition`. This keeps the Compose
-scene's pause/resume tied to the native navigation stack, including when a
-previously created route returns to the top after a native pop. The host does
-not own any `UIWindow` and only contains a `UITabBarController` child.
+counts/events to the host and turns off UIKit's automatic appearance forwarding
+for its Compose child.
+
+Compose Multiplatform 1.12.2 has a reappearance problem in this nested
+container: after a `UINavigationController` push or tab change covered a
+previously visible `ComposeUIViewController` and the route returned to the
+top, either Compose pointer input or later recomposition/redraw stopped. A
+diagnostic run confirmed that the window hit-test reached the correct route's
+`OverlayInputView` while the visible Compose label did not refresh. The host
+therefore owns the child's appearance sequence:
+
+- On a route's first appearance it forwards the initial transition with
+  `beginAppearanceTransition`/`endAppearanceTransition`.
+- On each later appearance of that retained route it removes the Compose
+  child from the route (the route still retains it through its content
+  holder), waits 0.9 s, then adds it with constraints again and delivers a
+  fresh appearance transition. Removing the child from its parent lets CMP's
+  own periodic window-hierarchy check see the route as stopped, dispose the
+  old scene, and build a fresh scene on the current window when it is added
+  back. The native route controller, token, stack entry, and the sample's
+  external Kotlin state holder stay the same.
+
+This is a sample-level workaround for the pinned CMP 1.12.2 runtime, not a
+claim that CMP generally behaves this way. A consequence is that
+composition-local state (for example plain `remember`) is lost when a retained
+route is shown again; state that must survive reappearance lives outside
+composition (as the sample's state holder does) or in its own saved-state
+mechanism, which this probe does not attempt. The host does not own any
+`UIWindow` and only contains a `UITabBarController` child.
 
 Every created route controller gets a monotonically increasing token. The host
 stores a tracked record with **weak** references to the native route controller
@@ -175,8 +198,10 @@ later GC cycle. This is a sample evidence aid, not a host cleanup mechanism,
 not a timing guarantee for consumers and not proof of absence of leaks.
 
 Push creates a new route token and Compose controller even when the same route
-id is already in the stack. A duplicate tab tap does not change the tab's
-stack. A tab switch only changes `selectedIndex`; each tab keeps its own
+id is already in the stack. A duplicate tap on the already-selected tab is
+rejected in `shouldSelect`: the stack and its Compose content do not change
+(`selectAsked` still records the ask; `didSelect`/`tabSelected` does not fire).
+A tab switch only changes `selectedIndex`; each tab keeps its own
 `viewControllers` stack, so returning to a tab restores its parked screen.
 `rebuild(restoring:)` replaces all tab/navigation/route controllers from the
 snapshot; all old tokens should be released and new tokens should exist.
@@ -219,10 +244,13 @@ latest host inspection string.
 
 1. `testAppleNavigationHost` covers real tab switching, selected state,
    per-tab stack retention, idempotent duplicate tab selection, native push and
-   pop, the system navigation back button, a reproducible left-edge interactive
-   pop gesture (at most one retry is recorded in the action log if the first
-   drag is not recognized), a Compose theme-button interaction after returning
-   to an already-created route, duplicate-route pushes, the host-pop
+   pop, the system navigation back button, and a left-edge interactive pop
+   gesture. The gesture tries at most four recorded start-offset/hold-duration
+   combinations; on the recorded green run iOS 26.4.1 succeeded on attempt 1
+   (dx 0.01, hold 0.05 s) and iOS 17.5 succeeded on attempt 2 after starting
+   exactly at the edge with a 0.15 s hold. It also covers a Compose
+   theme-button interaction after returning to an already-created route,
+   duplicate-route pushes, the host-pop
    intent, two repeated push/pop cycles, light/dark host and bar traits,
    non-zero host/Compose safe-area values with content laid out below the
    native navigation bar and matching bottom insets, labels/selected
@@ -253,9 +281,9 @@ Android CI job and by local development.
 
 | Area | Status |
 | --- | --- |
-| iOS 26.4.1 Simulator UI tests, light + dark host override, safe area, rebuild, relaunch restore | See evidence below after automatic CI |
-| iOS 17.5 Simulator same targeted tests | See evidence below after automatic CI |
-| iOS arm64 unsigned Device compile/link | See evidence below after automatic CI |
+| iOS 26.4.1 Simulator UI tests, light + dark host override, safe area, rebuild, relaunch restore | **Pass** — 14/14 UI tests in the light suite (including both `AppleNavigationHostTests`); dark suite 4/4. See [evidence and logs](evidence/rin-53/README.md). |
+| iOS 17.5 Simulator same targeted tests | **Pass** — 7/7 legacy UI tests including both new tests; legacy dark suite 2/2. See [evidence and logs](evidence/rin-53/README.md). |
+| iOS arm64 unsigned Device compile/link | **Pass** — unsigned arm64 build finished; minimum OS 17.5, weak `UIGlassEffect` import, factory symbol present. Not installed or run. |
 | Physical iPhone run, actual VoiceOver traversal, Reduce Motion/Transparency, long-duration soak | **Not tested** — outside this targeted G3.2 scope; deferred items remain under RIN-95/96 |
 | iOS 18–25 intermediate runtimes, iPad, landscape/RTL, Dynamic Type matrix | **Not tested** |
 | UIKit scene state restoration across termination using `UIStateRestoring` | **Not implemented** — the sample demonstrates host snapshot rebuild and a sample-level persisted snapshot relaunch, not scene restoration |

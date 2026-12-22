@@ -492,7 +492,6 @@ final class AppleNativeNavigationHostController: UIViewController,
         logEvent("did-show:#\(route?.token ?? 0):\(route?.routeID ?? "unknown")")
         applyState()
         notifyStateChange()
-        scheduleVisibilityDiagnostic()
     }
 
     // MARK: - Inspection for the sample's targeted verification
@@ -501,7 +500,6 @@ final class AppleNativeNavigationHostController: UIViewController,
         precondition(Thread.isMainThread, "AppleNativeNavigationHostController must be used on the main thread")
         inspectionCount += 1
         reapReleasedRoutes()
-        logEvent("inspect-request:#\(inspectionCount)")
         let tab = currentTab
         let selectedIndex = currentTabIndex
         let navigation = navigations[tab.id]
@@ -707,44 +705,5 @@ final class AppleNativeNavigationHostController: UIViewController,
     private func logEvent(_ line: String) {
         eventLog.append(line)
         appleNativeNavigationLog.notice("\(line, privacy: .public)")
-    }
-
-    /// Sample diagnostics for the post-pop interaction check. Logged as a
-    /// notice so CI's unified log shows where a hit test lands.
-    private func scheduleVisibilityDiagnostic() {
-        Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 800_000_000)
-            self?.logVisibilityDiagnostic()
-        }
-    }
-
-    private func logVisibilityDiagnostic() {
-        guard let navigation = navigations[currentTab.id],
-              let route = navigation.topViewController as? AppleNativeNavigationRouteController
-        else {
-            return
-        }
-        let content = route.content.viewController
-        let contentInWindow = content.isViewLoaded && content.view.window != nil
-        var hitChain: [String] = []
-        var hitRoute = "none"
-        if let window = route.view.window {
-            var hit: UIView? = window.hitTest(CGPoint(x: 103, y: 624), with: nil)
-            var responder: UIResponder? = hit
-            while let current = responder {
-                if let hitRouteController = current as? AppleNativeNavigationRouteController {
-                    hitRoute = "#\(hitRouteController.token)"
-                    break
-                }
-                responder = current.next
-            }
-            while let view = hit {
-                hitChain.append(String(describing: type(of: view)))
-                hit = view.superview
-            }
-        }
-        logEvent(
-            "visibility:token:\(route.token):routeWindow:\(route.view.window != nil):contentWindow:\(contentInWindow):navSubviews:\(navigation.view.subviews.count):hitRoute:\(hitRoute):hit:\(hitChain.joined(separator: "<"))"
-        )
     }
 }

@@ -1,0 +1,85 @@
+Attributes: Application, 0x115f2ebc0, pid: 42028, label: 'AdaptiveGlass'
+Element subtree:
+ →Application, 0x115f2ebc0, pid: 42028, label: 'AdaptiveGlass'
+    Window (Main), 0x115f2ed00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x115f2ee40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x115f2ef80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x115f2f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115f2f200, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115f2f340, {{0.0, 62.0}, {402.0, 778.0}}
+                Other, 0x115f2f480, {{0.0, 62.0}, {402.0, 778.0}}
+                  Other, 0x115f2f5c0, {{0.0, 62.0}, {402.0, 778.0}}
+                    Other, 0x115f2f700, {{0.0, 62.0}, {402.0, 778.0}}
+                      Other, 0x115f2f840, {{0.0, 62.0}, {402.0, 778.0}}
+                        NavigationBar, 0x115f2f980, {{0.0, 72.0}, {402.0, 54.0}}, identifier: 'Detail'
+                          Button, 0x115f2fac0, {{16.0, 72.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Gallery'
+                          StaticText, 0x115f2fc00, {{178.0, 83.7}, {46.0, 20.7}}, label: 'Detail'
+                        Other, 0x115f2fd40, {{0.0, 62.0}, {402.0, 778.0}}
+                          Other, 0x115f2fe80, {{0.0, 62.0}, {402.0, 778.0}}
+                            Other, 0x115f2e940, {{0.0, 62.0}, {402.0, 778.0}}
+                              Other, 0x115f2e580, {{0.0, 62.0}, {402.0, 778.0}}
+                                Other, 0x115f2e6c0, {{0.0, 62.0}, {402.0, 778.0}}
+                                Other, 0x115f2e300, {{0.0, 62.0}, {402.0, 778.0}}
+                                ScrollView, 0x115f2c3c0, {{0.0, 62.0}, {402.0, 778.0}}
+                                  Other, 0x115f2c280, {{0.0, 62.0}, {402.0, 778.0}}
+                                    Other, 0x115f2c000, {{0.0, 62.0}, {402.0, 778.0}}
+                                      Other, 0x115f2c140, {{0.0, 62.0}, {402.0, 778.0}}
+                                      Other, 0x115f2d180, {{0.0, 126.0}, {402.0, 631.0}}
+                                        StaticText, 0x115f2c500, {{14.0, 134.0}, {241.7, 28.0}}, label: 'Apple native navigation'
+                                        StaticText, 0x115f2c780, {{14.0, 168.0}, {374.0, 72.0}}, label: 'Host: tab=gallery selected=gallery route=detail depth=1 theme=dark generation=1'
+                                        StaticText, 0x115f2cb40, {{14.0, 246.0}, {374.0, 48.0}}, label: 'Safe area: host top=64 bottom=83 Compose top=64 bottom=83'
+                                        StaticText, 0x115f2c8c0, {{14.0, 300.0}, {374.0, 48.0}}, label: 'Raw taps: push=0 nested=0 pop=0 theme=0 rebuild=0 inspect=1'
+                                        Button, 0x115f2e1c0, {{14.0, 354.0}, {127.0, 48.0}}, label: 'Open detail'
+                                          StaticText, 0x115f2ea80, {{38.0, 368.0}, {79.0, 20.0}}, label: 'Open detail'
+                                        Button, 0x115f2cdc0, {{14.0, 408.0}, {177.7, 48.0}}, label: 'Open nested detail'
+                                          StaticText, 0x115f288c0, {{38.0, 422.0}, {129.7, 20.0}}, label: 'Open nested detail'
+                                        Button, 0x115f2af80, {{14.0, 462.0}, {132.0, 48.0}}, label: 'Pop via host'
+                                          StaticText, 0x115f2b0c0, {{38.0, 476.0}, {84.0, 20.0}}, label: 'Pop via host'
+                                        Button, 0x115f28000, {{14.0, 516.0}, {141.3, 48.0}}, label: 'Toggle theme'
+                                          StaticText, 0x115f28140, {{38.0, 530.0}, {93.3, 20.0}}, label: 'Toggle theme'
+                                        Button, 0x115f28280, {{14.0, 570.0}, {133.7, 48.0}}, label: 'Rebuild host'
+                                          StaticText, 0x115f283c0, {{38.0, 584.0}, {85.7, 20.0}}, label: 'Rebuild host'
+                                        Button, 0x115f28500, {{14.0, 624.0}, {178.7, 48.0}}, label: 'Inspect native host'
+                                          StaticText, 0x115f28640, {{38.0, 638.0}, {130.7, 20.0}}, label: 'Inspect native host'
+                                        StaticText, 0x115f28780, {{14.0, 678.0}, {374.0, 79.0}}, label: 'Native: gen=1 style=dark tab=gallery tabIndex=1 route=detail depth=1 stack=gallery/detail stackTokens=2/3 tabs=3 navStyle=dark tabStyle=dark navBar=UINavigationBar tabBar=UITabBar navHidden=false tabHidden=false popGesture=true busy=false created=4 released=0 alive=4 aliveTokens=1,2,3,4 liveControllers=4 liveContents=4 inspectCount=1 willAppear=1 didAppear=1 willDisappear=0 didDisappear=0 selectAsked=0 tabSelected=0 navWillShow=1 navDidShow=1 pushReq=0 pushOk=0 pushRejected=0 popReq=0 popOk=0 popRejected=0 themeSet=0 rebuilds=0 events=create:#1:home/home|create:#2:gallery/gallery|create:#3:gallery/detail|create:#4:settings/settings|install:gen:1:tabs:3|lifecycle:willAppear:#3|did-show:#3:detail|lifecycle:didAppear:#3|visibility:token:3:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#3:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepresentableAdaptor<NativeNavigationProbeView>><_UIHostingView<ModifiedContent<AnyView, RootModifier>><UIDropShadowView<UITransitionView<UIWindow|inspect-request:#1'
+                        Other, 0x1159c4a00, {{0.0, 62.0}, {402.0, 778.0}}
+                          Other, 0x1159c4b40, {{0.0, 62.0}, {402.0, 778.0}}
+                  Other, 0x1159c7700, {{0.0, 757.0}, {402.0, 83.0}}
+                    Other, 0x1159c7e80, {{0.0, 62.0}, {402.0, 778.0}}
+                      TabBar, 0x1159c7d40, {{0.0, 757.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x1159c4dc0, {{64.0, 757.0}, {274.0, 62.0}}
+                          Other, 0x1159c4f00, {{64.0, 757.0}, {94.0, 54.0}}
+                          Other, 0x1159c4c80, {{64.0, 757.0}, {274.0, 62.0}}
+                            Button, 0x1159c4780, {{68.0, 761.0}, {94.0, 54.0}}, label: 'Home'
+                              Image, 0x1159c48c0, {{98.0, 767.0}, {33.3, 28.0}}, identifier: 'house', label: 'home'
+                            Button, 0x1159c4500, {{154.0, 761.0}, {94.0, 54.0}}, label: 'Gallery', Selected
+                              Image, 0x1159c4640, {{184.0, 767.3}, {34.7, 27.3}}, identifier: 'photo.on.rectangle', label: 'photo.on.rectangle'
+                            Button, 0x1159c43c0, {{240.0, 761.0}, {94.0, 54.0}}, label: 'Settings'
+                              Image, 0x1159c6e40, {{273.0, 766.3}, {28.7, 28.7}}, identifier: 'gearshape', label: 'gearshape'
+                          Other, 0x1159c6f80, {{154.0, 761.0}, {94.0, 54.0}}
+                            Other, 0x1159c70c0, {{154.0, 761.0}, {94.0, 54.0}}
+                              Other, 0x1159c7200, {{154.0, 761.0}, {94.0, 54.0}}
+                              Other, 0x1159c5cc0, {{154.0, 761.0}, {94.0, 54.0}}
+                                Other, 0x1159c5e00, {{154.0, 761.0}, {94.0, 54.0}}
+                                  Other, 0x1159c5f40, {{154.0, 761.0}, {94.0, 54.0}}
+                                    Other, 0x1159c6080, {{154.0, 761.0}, {94.0, 54.0}}
+                                  Other, 0x1159c61c0, {{154.0, 761.0}, {94.0, 54.0}}
+                                Other, 0x1159c7480, {{154.0, 761.0}, {94.0, 54.0}}
+                    Other, 0x1159c75c0, {{0.0, 757.0}, {402.0, 83.0}}
+                      Other, 0x1159c6300, {{0.0, 757.0}, {402.0, 83.0}}
+                        Other, 0x1159c6440, {{0.0, 757.0}, {402.0, 83.0}}
+                          Other, 0x1159c6580, {{0.0, 757.0}, {402.0, 83.0}}
+                            Other, 0x1159c66c0, {{0.0, 757.0}, {402.0, 83.0}}
+                              Other, 0x1159c6800, {{0.0, 757.0}, {402.0, 83.0}}
+                          Other, 0x1159c6940, {{0.0, 757.0}, {402.0, 83.0}}
+                            Other, 0x1159c6a80, {{0.0, 757.0}, {402.0, 83.0}}
+    Window, 0x1159c6bc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1159c6d00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x115db3840, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x115f2ebc0, pid: 42028, label: 'AdaptiveGlass'
+Query chain:
+ →Find: Target Application 'moe.rinn.adaptiveglass.sample.ios'
+  Output: {
+    Application, 0x115db3700, pid: 42028, label: 'AdaptiveGlass'
+  }

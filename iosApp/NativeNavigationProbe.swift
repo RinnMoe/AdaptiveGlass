@@ -47,16 +47,13 @@ private func makeNativeNavigationContent(host: AppleNativeNavigationHostControll
             _ = host?.pop()
         },
         onToggleThemeRequest: { [weak host] in
-            nativeNavigationProbeLog.notice("toggle request received")
             guard let host = host else { return }
             host.setDarkInterfaceStyle(!host.isDark)
         },
         onRebuildRequest: { [weak host] in
-            nativeNavigationProbeLog.notice("rebuild request received")
             host?.rebuild()
         },
         onInspectRequest: { [weak host] in
-            nativeNavigationProbeLog.notice("inspect request received")
             AppleNavigationHostContentKt.collectAppleNavigationProbeGarbageForInspection()
             return host?.inspectionSummary() ?? "host released"
         }
