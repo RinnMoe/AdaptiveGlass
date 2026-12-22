@@ -1,0 +1,35 @@
+11:51:00 tap 224,876
+11:51:05 tap 421,2234
+11:51:11 swipe content 540,1584 -> 540,744 300ms
+11:51:14 tap 421,2234
+11:51:18 swipe 421,2234 -> 657,2234 800ms
+11:51:23 drag DOWN 657,2234 MOVE 893,2234 CANCEL
+11:51:31 press KEYCODE_BACK
+11:51:31 press KEYCODE_BACK
+11:51:39 tap 625,739
+11:51:45 tap 186,2234
+11:51:45 tap 421,2234
+11:51:46 tap 657,2234
+11:51:48 tap 893,2234
+11:51:49 swipe 186,2234 -> 893,2234 800ms
+11:51:55 tap 618,739
+11:52:01 tap 657,2234
+11:52:05 tap 216,739
+11:52:12 tap 793,876
+11:52:16 tap 657,2234
+11:52:17 press KEYCODE_BACK
+11:52:41 tap 421,2234
+11:52:43 lock user rotation to 90 degrees
+11:52:54 enable three-button navigation overlay
+11:53:17 tap 421,2171
+11:53:18 restore gesture navigation overlay
+11:53:19 wm size 720x1600
+11:53:43 tap 286,1434
+11:53:50 tap 421,2234
+11:53:53 tap 625,739
+11:53:56 tap 186,2234
+11:53:57 tap 421,2234
+11:53:57 tap 657,2234
+11:53:58 tap 893,2234
+11:54:04 tap 421,2234
+11:54:10 tap 421,2234

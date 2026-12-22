@@ -1,0 +1,2079 @@
+{
+  "layout": "Floating",
+  "api": 24,
+  "deviceModel": "Android SDK built for x86_64",
+  "isEmulator": true,
+  "expectedMaterial": "AndroidVisualFallback",
+  "source": {
+    "commit": "f42064046a7a9c64924d2945e6b4a045feea2002",
+    "trackedDirty": false
+  },
+  "apkSha256": "12ad7bb721dcf7ad7b952b060451c4bb91224f41df7a62e2c30b2941110679ca",
+  "installedApkSha256": "12ad7bb721dcf7ad7b952b060451c4bb91224f41df7a62e2c30b2941110679ca",
+  "checks": {
+    "initial": {
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ],
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "geometry": {
+        "windowPx": [
+          0,
+          0,
+          1080,
+          2400
+        ],
+        "outerBarPx": [
+          0,
+          2069,
+          1080,
+          2400
+        ],
+        "capsulePx": [
+          52,
+          2090,
+          1028,
+          2253
+        ],
+        "capsuleHeightPx": 163,
+        "capsuleCornerShape": "RoundedCornerShape(percent = 50); radius = capsule height / 2",
+        "itemRowPx": [
+          68,
+          2090,
+          1012,
+          2253
+        ],
+        "insetsPx": {
+          "statusTop": 63,
+          "navLeft": 0,
+          "navRight": 0,
+          "navBottom": 126,
+          "safeLeft": 0,
+          "safeTop": 63,
+          "safeRight": 0,
+          "safeBottom": 126
+        },
+        "paddingPx": {
+          "start": 0,
+          "top": 63,
+          "end": 0,
+          "bottom": 331
+        },
+        "density": 2.625,
+        "minTargetPx": 126.0
+      }
+    },
+    "backdropSampling": {
+      "expected": "not sampled (visual fallback)",
+      "meanAbsDiffInterior": 0.624,
+      "cornerShiftMae": 45.3335,
+      "interiorPx": [
+        133,
+        2094,
+        947,
+        2249
+      ],
+      "cornerSquaresPx": [
+        [
+          52,
+          2090,
+          60,
+          2098
+        ],
+        [
+          1020,
+          2090,
+          1028,
+          2098
+        ],
+        [
+          52,
+          2245,
+          60,
+          2253
+        ],
+        [
+          1020,
+          2245,
+          1028,
+          2253
+        ]
+      ],
+      "note": "API 24-32 upstream fallback does not sample: interior change is small; rounded corners still show the shifted backdrop."
+    },
+    "navigation": {
+      "afterDiscover": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "afterReselect": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "reselect": 1,
+        "back": 0
+      },
+      "scrollAfterSwipe": 1387,
+      "scrollAfterReselect": 0,
+      "afterBack1": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "reselect": 1,
+        "back": 1
+      },
+      "afterBack2": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "reselect": 1,
+        "back": 2
+      }
+    },
+    "dragCommit": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 2,
+        "history": [
+          0,
+          1
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "reselect": 1,
+        "back": 0
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ]
+    },
+    "dragCancel": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 2,
+        "history": [
+          0,
+          1
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "reselect": 1,
+        "back": 0
+      },
+      "supported": true,
+      "previewScreenshot": "drag-lens-preview.png"
+    },
+    "disabled": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": false,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "reselect": 1,
+        "back": 2
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": false,
+          "clickable": false,
+          "focusable": false,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": false,
+          "clickable": false,
+          "focusable": false,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": false,
+          "clickable": false,
+          "focusable": false,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": false,
+          "clickable": false,
+          "focusable": false,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ],
+      "rawAfterTaps": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": false,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "reselect": 1,
+        "back": 2
+      },
+      "dragState": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": false,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "reselect": 1,
+        "back": 2
+      }
+    },
+    "reenabled": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 2,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "reselect": 1,
+        "back": 2
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ]
+    },
+    "dark": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 2,
+        "history": [
+          0
+        ],
+        "dark": true,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "reselect": 1,
+        "back": 2
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ]
+    },
+    "recreation": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 2,
+        "history": [
+          0
+        ],
+        "dark": true,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "reselect": 1,
+        "back": 2
+      },
+      "afterTap": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 2,
+        "history": [
+          0
+        ],
+        "dark": true,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          3,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          3,
+          0
+        ],
+        "reselect": 2,
+        "back": 2
+      },
+      "afterBack": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": true,
+        "enabled": true,
+        "phase": 1,
+        "raw": [
+          0,
+          2,
+          3,
+          0
+        ],
+        "accepted": [
+          0,
+          2,
+          3,
+          0
+        ],
+        "reselect": 2,
+        "back": 3
+      },
+      "hostCreatedRestored": true
+    },
+    "largeFont": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ],
+      "geometry": {
+        "windowPx": [
+          0,
+          0,
+          1080,
+          2400
+        ],
+        "outerBarPx": [
+          0,
+          2069,
+          1080,
+          2400
+        ],
+        "capsulePx": [
+          52,
+          2090,
+          1028,
+          2253
+        ],
+        "capsuleHeightPx": 163,
+        "capsuleCornerShape": "RoundedCornerShape(percent = 50); radius = capsule height / 2",
+        "itemRowPx": [
+          68,
+          2090,
+          1012,
+          2253
+        ],
+        "insetsPx": {
+          "statusTop": 63,
+          "navLeft": 0,
+          "navRight": 0,
+          "navBottom": 126,
+          "safeLeft": 0,
+          "safeTop": 63,
+          "safeRight": 0,
+          "safeBottom": 126
+        },
+        "paddingPx": {
+          "start": 0,
+          "top": 63,
+          "end": 0,
+          "bottom": 331
+        },
+        "density": 2.625,
+        "minTargetPx": 126.0
+      },
+      "tapState": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      }
+    },
+    "landscape": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            69,
+            896,
+            603,
+            1059
+          ],
+          "widthPx": 534,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            603,
+            896,
+            1137,
+            1059
+          ],
+          "widthPx": 534,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            1137,
+            896,
+            1671,
+            1059
+          ],
+          "widthPx": 534,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            1671,
+            896,
+            2205,
+            1059
+          ],
+          "widthPx": 534,
+          "heightPx": 163
+        }
+      ],
+      "geometry": {
+        "windowPx": [
+          0,
+          0,
+          2400,
+          1080
+        ],
+        "outerBarPx": [
+          0,
+          875,
+          2400,
+          1080
+        ],
+        "capsulePx": [
+          52,
+          896,
+          2222,
+          1059
+        ],
+        "capsuleHeightPx": 163,
+        "capsuleCornerShape": "RoundedCornerShape(percent = 50); radius = capsule height / 2",
+        "itemRowPx": [
+          68,
+          896,
+          2206,
+          1059
+        ],
+        "insetsPx": {
+          "statusTop": 63,
+          "navLeft": 0,
+          "navRight": 126,
+          "navBottom": 0,
+          "safeLeft": 0,
+          "safeTop": 63,
+          "safeRight": 126,
+          "safeBottom": 0
+        },
+        "paddingPx": {
+          "start": 0,
+          "top": 63,
+          "end": 126,
+          "bottom": 205
+        },
+        "density": 2.625,
+        "minTargetPx": 126.0
+      },
+      "horizontalInsets": {
+        "navLeft": 0,
+        "navRight": 126,
+        "safeLeft": 0,
+        "safeRight": 126
+      }
+    },
+    "narrow": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            69,
+            1290,
+            214,
+            1453
+          ],
+          "widthPx": 145,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            214,
+            1290,
+            359,
+            1453
+          ],
+          "widthPx": 145,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            359,
+            1290,
+            505,
+            1453
+          ],
+          "widthPx": 146,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": null,
+          "semanticStyle": "accessible-overlay",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            505,
+            1290,
+            651,
+            1453
+          ],
+          "widthPx": 146,
+          "heightPx": 163
+        }
+      ],
+      "geometry": {
+        "windowPx": [
+          0,
+          0,
+          720,
+          1600
+        ],
+        "outerBarPx": [
+          0,
+          1269,
+          720,
+          1600
+        ],
+        "capsulePx": [
+          52,
+          1290,
+          668,
+          1453
+        ],
+        "capsuleHeightPx": 163,
+        "capsuleCornerShape": "RoundedCornerShape(percent = 50); radius = capsule height / 2",
+        "itemRowPx": [
+          68,
+          1290,
+          652,
+          1453
+        ],
+        "insetsPx": {
+          "statusTop": 63,
+          "navLeft": 0,
+          "navRight": 0,
+          "navBottom": 126,
+          "safeLeft": 0,
+          "safeTop": 63,
+          "safeRight": 0,
+          "safeBottom": 126
+        },
+        "paddingPx": {
+          "start": 0,
+          "top": 63,
+          "end": 0,
+          "bottom": 331
+        },
+        "density": 2.625,
+        "minTargetPx": 126.0
+      },
+      "tapState": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      }
+    },
+    "hostNone": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "None",
+        "actual": "Unavailable",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": "Home",
+          "semanticStyle": "selectable-ancestor",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": "Discover",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": "Reading list",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": "Profile",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ],
+      "geometry": {
+        "windowPx": [
+          0,
+          0,
+          1080,
+          2400
+        ],
+        "outerBarPx": [
+          0,
+          2069,
+          1080,
+          2400
+        ],
+        "capsulePx": [
+          52,
+          2090,
+          1028,
+          2253
+        ],
+        "capsuleHeightPx": 163,
+        "capsuleCornerShape": "RoundedCornerShape(percent = 50); radius = capsule height / 2",
+        "itemRowPx": [
+          68,
+          2090,
+          1012,
+          2253
+        ],
+        "insetsPx": {
+          "statusTop": 63,
+          "navLeft": 0,
+          "navRight": 0,
+          "navBottom": 126,
+          "safeLeft": 0,
+          "safeTop": 63,
+          "safeRight": 0,
+          "safeBottom": 126
+        },
+        "paddingPx": {
+          "start": 0,
+          "top": 63,
+          "end": 0,
+          "bottom": 331
+        },
+        "density": 2.625,
+        "minTargetPx": 126.0
+      },
+      "tapState": {
+        "platform": "AndroidVisualFallback",
+        "host": "None",
+        "actual": "Unavailable",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "disabled": {
+        "state": {
+          "platform": "AndroidVisualFallback",
+          "host": "None",
+          "actual": "Unavailable",
+          "selected": 1,
+          "history": [
+            0
+          ],
+          "dark": false,
+          "enabled": false,
+          "phase": 0,
+          "raw": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "accepted": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reselect": 0,
+          "back": 0
+        },
+        "items": [
+          {
+            "label": "Home",
+            "contentDescription": "Home destination",
+            "accessibleName": "Home destination",
+            "text": "Home",
+            "semanticStyle": "selectable-ancestor",
+            "selected": false,
+            "enabled": false,
+            "clickable": true,
+            "focusable": false,
+            "bounds": [
+              69,
+              2090,
+              304,
+              2253
+            ],
+            "widthPx": 235,
+            "heightPx": 163
+          },
+          {
+            "label": "Discover",
+            "contentDescription": "Discover destination",
+            "accessibleName": "Discover destination",
+            "text": "Discover",
+            "semanticStyle": "selectable-ancestor",
+            "selected": true,
+            "enabled": false,
+            "clickable": false,
+            "focusable": false,
+            "bounds": [
+              304,
+              2090,
+              539,
+              2253
+            ],
+            "widthPx": 235,
+            "heightPx": 163
+          },
+          {
+            "label": "Reading list",
+            "contentDescription": "Reading list destination",
+            "accessibleName": "Reading list destination",
+            "text": "Reading list",
+            "semanticStyle": "selectable-ancestor",
+            "selected": false,
+            "enabled": false,
+            "clickable": true,
+            "focusable": false,
+            "bounds": [
+              539,
+              2090,
+              775,
+              2253
+            ],
+            "widthPx": 236,
+            "heightPx": 163
+          },
+          {
+            "label": "Profile",
+            "contentDescription": "Profile destination",
+            "accessibleName": "Profile destination",
+            "text": "Profile",
+            "semanticStyle": "selectable-ancestor",
+            "selected": false,
+            "enabled": false,
+            "clickable": true,
+            "focusable": false,
+            "bounds": [
+              775,
+              2090,
+              1011,
+              2253
+            ],
+            "widthPx": 236,
+            "heightPx": 163
+          }
+        ]
+      }
+    },
+    "hostUikit": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "UIKitOverlay",
+        "actual": "Unavailable",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": "Home",
+          "semanticStyle": "selectable-ancestor",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": "Discover",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": "Reading list",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": "Profile",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ],
+      "geometry": {
+        "windowPx": [
+          0,
+          0,
+          1080,
+          2400
+        ],
+        "outerBarPx": [
+          0,
+          2069,
+          1080,
+          2400
+        ],
+        "capsulePx": [
+          52,
+          2090,
+          1028,
+          2253
+        ],
+        "capsuleHeightPx": 163,
+        "capsuleCornerShape": "RoundedCornerShape(percent = 50); radius = capsule height / 2",
+        "itemRowPx": [
+          68,
+          2090,
+          1012,
+          2253
+        ],
+        "insetsPx": {
+          "statusTop": 63,
+          "navLeft": 0,
+          "navRight": 0,
+          "navBottom": 126,
+          "safeLeft": 0,
+          "safeTop": 63,
+          "safeRight": 0,
+          "safeBottom": 126
+        },
+        "paddingPx": {
+          "start": 0,
+          "top": 63,
+          "end": 0,
+          "bottom": 331
+        },
+        "density": 2.625,
+        "minTargetPx": 126.0
+      },
+      "tapState": {
+        "platform": "AndroidVisualFallback",
+        "host": "UIKitOverlay",
+        "actual": "Unavailable",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      }
+    },
+    "missingBackdrop": {
+      "state": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 0,
+        "history": [],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      },
+      "items": [
+        {
+          "label": "Home",
+          "contentDescription": "Home destination",
+          "accessibleName": "Home destination",
+          "text": "Home",
+          "semanticStyle": "selectable-ancestor",
+          "selected": true,
+          "enabled": true,
+          "clickable": false,
+          "focusable": true,
+          "bounds": [
+            69,
+            2090,
+            304,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Discover",
+          "contentDescription": "Discover destination",
+          "accessibleName": "Discover destination",
+          "text": "Discover",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            304,
+            2090,
+            539,
+            2253
+          ],
+          "widthPx": 235,
+          "heightPx": 163
+        },
+        {
+          "label": "Reading list",
+          "contentDescription": "Reading list destination",
+          "accessibleName": "Reading list destination",
+          "text": "Reading list",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            539,
+            2090,
+            775,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        },
+        {
+          "label": "Profile",
+          "contentDescription": "Profile destination",
+          "accessibleName": "Profile destination",
+          "text": "Profile",
+          "semanticStyle": "selectable-ancestor",
+          "selected": false,
+          "enabled": true,
+          "clickable": true,
+          "focusable": true,
+          "bounds": [
+            775,
+            2090,
+            1011,
+            2253
+          ],
+          "widthPx": 236,
+          "heightPx": 163
+        }
+      ],
+      "geometry": {
+        "windowPx": [
+          0,
+          0,
+          1080,
+          2400
+        ],
+        "outerBarPx": [
+          0,
+          2069,
+          1080,
+          2400
+        ],
+        "capsulePx": [
+          52,
+          2090,
+          1028,
+          2253
+        ],
+        "capsuleHeightPx": 163,
+        "capsuleCornerShape": "RoundedCornerShape(percent = 50); radius = capsule height / 2",
+        "itemRowPx": [
+          68,
+          2090,
+          1012,
+          2253
+        ],
+        "insetsPx": {
+          "statusTop": 63,
+          "navLeft": 0,
+          "navRight": 0,
+          "navBottom": 126,
+          "safeLeft": 0,
+          "safeTop": 63,
+          "safeRight": 0,
+          "safeBottom": 126
+        },
+        "paddingPx": {
+          "start": 0,
+          "top": 63,
+          "end": 0,
+          "bottom": 331
+        },
+        "density": 2.625,
+        "minTargetPx": 126.0
+      },
+      "upstreamNoThemeWarningSeen": true,
+      "note": "Matching host without GlassControlsBackdrop: upstream logs the no-theme warning and draws its stand-in; the GlassOverlay semantic adapter is intentionally gated off in this misuse.",
+      "tapState": {
+        "platform": "AndroidVisualFallback",
+        "host": "AndroidBackdrop",
+        "actual": "AndroidVisualFallback",
+        "selected": 1,
+        "history": [
+          0
+        ],
+        "dark": false,
+        "enabled": true,
+        "phase": 0,
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "accepted": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reselect": 0,
+        "back": 0
+      }
+    },
+    "deviceConfig": {
+      "is_emulator": true,
+      "sdk": 24,
+      "expectedMaterial": "AndroidVisualFallback",
+      "layout": "Floating"
+    }
+  },
+  "failures": [],
+  "skipped": [
+    "three-button overlay switch: emulator with original gesture navigation_mode=2 only; is_emulator=True navigation_mode=null"
+  ],
+  "passed": true,
+  "screenshots": {
+    "dark.png": "b1cb7f3887a25a621c6841f22d538d7e2495d960d3abef98aee91b0c40b9ec82",
+    "disabled.png": "5ae6cfc52a9806161e7ab39c98f3dfab97a1692c63212326721a85d13be0dcf5",
+    "drag-lens-preview.png": "3e437688ae9789bac9ddff64e8bb856c7bee26bb57be04c6af365220dd6ab361",
+    "font-large.png": "fcfeea4d4e3f17ae96e0051d6c623eb929b9d3426c6c6987a110463c0f53d490",
+    "host-none.png": "07c39af418e425736cc68484f6a7d28f31a489fded5ab35f4eaa0e75250c6928",
+    "host-uikit.png": "636a3ef2bc97f88f6be22858d15eee985483dda83221469616e2cb2fe55e4873",
+    "initial.png": "28e7c39b1260e1e67312ee1425170d48cab37fa62946954a4b7405d11f0bd184",
+    "landscape.png": "80a83555bbf5208fd51b1759f23fa411afa88d6b2d5a7c1b49dcc79ad0948fcc",
+    "narrow.png": "196cd56511cc9d3d0877800c4f6246694989665689b03a986f747c25363ba588",
+    "no-backdrop.png": "db4c95f34842eda590c1aab6fe2938335063b69ddfe48570f7beca5780b8af73",
+    "shift-backdrop.png": "7420fd19476f8968fede4419f93f199b145b3d17b0b76f9b31d352fb5bfde4b7"
+  },
+  "xml": {
+    "after-back.xml": "78537dcf1a864cba1c20b44085255327f9a48ca4456b10ee46420cbf433e224c",
+    "after-discover.xml": "76f0f737351d3abf9001bd084f8817dd389f44a394e5c7a4d75f472fc08182b6",
+    "after-drag-cancel.xml": "7d4969983b26dbff9d22f4bd45e56c83ffcba640b32ac8b595b9ae57e4b19d70",
+    "after-drag.xml": "7d4969983b26dbff9d22f4bd45e56c83ffcba640b32ac8b595b9ae57e4b19d70",
+    "after-recreate.xml": "feca941e272dfca119997490bbbdeab66ce174854f5ffbaacceec6059dd131eb",
+    "after-reenable.xml": "78537dcf1a864cba1c20b44085255327f9a48ca4456b10ee46420cbf433e224c",
+    "dark.xml": "feca941e272dfca119997490bbbdeab66ce174854f5ffbaacceec6059dd131eb",
+    "disabled.xml": "881c6162e8281e5bca61385b942f352d1e9daf82a426534256046236f243e0d8",
+    "font-large.xml": "b63a4426902613f2cf5dfaad84a878595e4e93ec2ffaaa093154cf0523ce5092",
+    "host-none-disabled.xml": "67a235012166664e682d0b80b7b5f52de69920aa57958e59b24197094e40dba0",
+    "host-none.xml": "34a190f5070ec5da056301cd6d616ed025615656527ae7fa74b60124e2d38cbe",
+    "host-uikit.xml": "0d6f8aeb762f56d5caf8754935268ca20809774d2c9022cb413445e2c1256071",
+    "initial.xml": "8a8b6fd0fae5e1873bd5e437a2ae2c730734f1ffe6745d72541a24da3680b5cb",
+    "landscape.xml": "230c188cbdb25b59069b1643a85c394f4e761598c8694ba99293451890aeab06",
+    "narrow.xml": "330203063b814cfe1593610b1e6b6204b16d23ec8f150810d4871b0414a23385",
+    "no-backdrop.xml": "0b5362fb85adddd641880a04468551320e77e9acaeea62257df92c2c3bec6e7a",
+    "reenabled-button.xml": "881c6162e8281e5bca61385b942f352d1e9daf82a426534256046236f243e0d8"
+  }
+}
