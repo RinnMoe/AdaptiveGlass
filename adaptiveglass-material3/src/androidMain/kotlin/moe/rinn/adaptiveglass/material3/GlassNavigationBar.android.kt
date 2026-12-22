@@ -3,20 +3,62 @@
 package moe.rinn.adaptiveglass.material3
 
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar as MaterialNavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem as MaterialNavigationBarItem
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.wexpa.liquidglass.GlassOverlay
+import com.wexpa.liquidglass.GlassTabBar
+import com.wexpa.liquidglass.GlassTabBarStyle
 import com.wexpa.liquidglass.material3.GlassLayout
 import com.wexpa.liquidglass.material3.NavigationBar as UpstreamNavigationBar
 import com.wexpa.liquidglass.material3.NavigationBarItem as UpstreamNavigationBarItem
@@ -24,6 +66,21 @@ import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
 import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.GlassMaterial
 import moe.rinn.adaptiveglass.glassMaterialFor
+import kotlin.math.roundToInt
+
+/**
+ * Layout of a [GlassNavigationBar].
+ *
+ * [Material] is the default: the full-width bottom bar that delegates to Material 3's layout
+ * and keeps the API and behaviour of the original `GlassNavigationBar` entry point.
+ * [Floating] is the upstream iOS-style capsule: a rounded, horizontally inset bar with a
+ * draggable glass selection lens and a tap, hold, drag and fling interaction.
+ */
+@ExperimentalAdaptiveGlassApi
+public enum class GlassNavigationLayout {
+    Material,
+    Floating,
+}
 
 /**
  * One destination of a [GlassNavigationBar].
@@ -48,6 +105,11 @@ public class GlassNavigationItem(
 
 /**
  * An experimental Android-only Material 3 glass navigation bar.
+ *
+ * This four-parameter entry point is the original default and always selects the
+ * [GlassNavigationLayout.Material] layout. Use the overload that takes a
+ * [GlassNavigationLayout] to select [GlassNavigationLayout.Floating] explicitly without
+ * changing this function's JVM/Compose signature.
  *
  * This is a Material 3 bottom navigation bar, not a cross-platform navigation framework or a
  * router. The caller owns destinations, selected state, the back stack, routing and every
@@ -96,6 +158,71 @@ public fun GlassNavigationBar(
     modifier: Modifier = Modifier,
     windowInsets: WindowInsets = NavigationBarDefaults.windowInsets,
 ) {
+    GlassNavigationBar(
+        host = host,
+        items = items,
+        layout = GlassNavigationLayout.Material,
+        modifier = modifier,
+        windowInsets = windowInsets,
+    )
+}
+
+/**
+ * Selects the [GlassNavigationLayout] explicitly without changing the original default entry
+ * point's JVM/Compose signature.
+ *
+ * [GlassNavigationLayout.Material] is exactly the [GlassNavigationBar] default above.
+ * [GlassNavigationLayout.Floating] delegates to LiquidGlass 1.0.0's `GlassTabBar`, using the
+ * same row, insets, 62 dp height and Calm style as its `NavigationBar(layout = GlassLayout.Ios)`
+ * adapter: a floating glass capsule
+ * with horizontal/bottom safe spacing, a resting selection pill, and the upstream tap, hold,
+ * drag and fling lens. The lens is real upstream glass on API 33+ and the same non-sampling
+ * fallback on API 24-32; the capsule layout and interactions remain available there. With an
+ * unsupported or mismatched [host] the Floating layout renders a non-glass Material capsule
+ * with the same geometry and item contract.
+ *
+ * Floating has the same consumer-owned state contract as Material: per-item [selected],
+ * [enabled] and [onClick] are supplied by the caller, one enabled activation is delivered
+ * once, an already-selected item is still delivered, and this component never changes state,
+ * handles back or navigates. Floating uses the upstream lens for selection when every item is
+ * enabled. Upstream's `GlassTabBar` has no per-item `enabled` for its selectable or drag
+ * target; this wrapper disables the motion/drag path while any item is disabled
+ * (`motionEnabled = false`) and disables the visual and semantic item state, rather than
+ * letting a disabled destination become a drag preview target. Re-enabling every item
+ * restores the upstream lens. Floating is presentational: it expects exactly one selected
+ * item (none falls back to upstream index 0; multiple use the first). It has the same
+ * single-line label, no-overflow and caller-fits width contract as Material.
+ * Because the real upstream tab bar is composed in LiquidGlassTheme's portal above the call
+ * site, a same-bounds public `GlassOverlay` layer supplies the Floating accessibility nodes
+ * (role, selected, enabled, focus and OnClick). That layer has no pointer input, so touch and
+ * lens gestures stay with the upstream `GlassTabBar`; it is withheld when there is no theme
+ * (the upstream missing-backdrop fallback remains in place with a warning).
+ * [windowInsets] is applied by the upstream outer row before its 20 dp horizontal / 8 dp
+ * vertical capsule spacing, so the capsule clears the system bars and keeps the same safe
+ * margins. See the repository documentation for the measured geometry and limitations.
+ */
+@ExperimentalAdaptiveGlassApi
+@Composable
+public fun GlassNavigationBar(
+    host: GlassHost,
+    items: List<GlassNavigationItem>,
+    layout: GlassNavigationLayout,
+    modifier: Modifier = Modifier,
+    windowInsets: WindowInsets = NavigationBarDefaults.windowInsets,
+) {
+    when (layout) {
+        GlassNavigationLayout.Material -> MaterialGlassNavigationBar(host, items, modifier, windowInsets)
+        GlassNavigationLayout.Floating -> FloatingGlassNavigationBar(host, items, modifier, windowInsets)
+    }
+}
+
+@Composable
+private fun MaterialGlassNavigationBar(
+    host: GlassHost,
+    items: List<GlassNavigationItem>,
+    modifier: Modifier,
+    windowInsets: WindowInsets,
+) {
     val material = glassMaterialFor(host)
     val contentColor = MaterialTheme.colorScheme.onSurface
     val content: @Composable RowScope.() -> Unit = {
@@ -107,7 +234,7 @@ public fun GlassNavigationBar(
                     icon = item.icon,
                     modifier = Modifier,
                     enabled = item.enabled,
-                    label = { NavigationLabel(item.label, item.contentDescription) },
+                    label = { NavigationLabel(item.label, item.contentDescription, item.enabled) },
                 )
             } else {
                 UpstreamNavigationBarItem(
@@ -116,7 +243,7 @@ public fun GlassNavigationBar(
                     icon = item.icon,
                     modifier = Modifier,
                     enabled = item.enabled,
-                    label = { NavigationLabel(item.label, item.contentDescription) },
+                    label = { NavigationLabel(item.label, item.contentDescription, item.enabled) },
                 )
             }
         }
@@ -146,12 +273,235 @@ public fun GlassNavigationBar(
 }
 
 @Composable
-private fun NavigationLabel(text: String, accessibleName: String) {
+private fun FloatingGlassNavigationBar(
+    host: GlassHost,
+    items: List<GlassNavigationItem>,
+    modifier: Modifier,
+    windowInsets: WindowInsets,
+) {
+    if (glassMaterialFor(host) == GlassMaterial.Unavailable) {
+        FloatingMaterialFallback(items, modifier, windowInsets)
+        return
+    }
+    if (items.isEmpty()) return
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val selectedIndex = items.indexOfFirst { it.selected }.coerceAtLeast(0)
+    val allEnabled = items.all { it.enabled }
+    val itemBounds = remember(items.size) { mutableStateMapOf<Int, Rect>() }
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(windowInsets)
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.weight(1f).height(62.dp)) {
+            GlassTabBar(
+                itemCount = items.size,
+                selectedIndex = selectedIndex,
+                // GlassTabBar has no per-item enabled target. Gate the callback at this adapter
+                // and disable the motion/drag path while any item is disabled below.
+                onSelected = { index ->
+                    items.getOrNull(index)?.let { item -> if (item.enabled) item.onClick() }
+                },
+                modifier = Modifier.fillMaxSize(),
+                style = GlassTabBarStyle.Calm(dark).copy(height = 62.dp),
+                motionEnabled = allEnabled,
+            ) { index, isSelected ->
+                items.getOrNull(index)?.let { item -> FloatingItemContent(item, isSelected) }
+            }
+            FloatingItemGeometry(
+                items = items,
+                modifier = Modifier.matchParentSize().padding(horizontal = 6.dp),
+            ) { index, rect -> itemBounds[index] = rect }
+        }
+    }
+    if (itemBounds.size == items.size) {
+        FloatingItemSemantics(items, itemBounds)
+    }
+}
+
+@Composable
+private fun FloatingItemGeometry(
+    items: List<GlassNavigationItem>,
+    modifier: Modifier,
+    onBounds: (Int, Rect) -> Unit,
+) {
+    Row(modifier = modifier) {
+        items.forEachIndexed { index, _ ->
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .onGloballyPositioned { onBounds(index, it.boundsInRoot()) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun FloatingItemSemantics(
+    items: List<GlassNavigationItem>,
+    bounds: Map<Int, Rect>,
+) {
+    // Upstream GlassTabBar's internal selectable does not receive per-item enabled. Compose's
+    // accessibility tree also drops semantics from the call-site subtree because GlassTabBar
+    // draws its real, portal-composed content above it. This public GlassOverlay layer is
+    // composed above that portal content and mirrors the item slots with correct Tab semantics.
+    // It has no pointerInput: touch, drag and the upstream lens remain owned by GlassTabBar.
+    Box(Modifier.size(0.dp)) {
+        GlassOverlay {
+            var overlayBounds by remember { mutableStateOf(Rect.Zero) }
+            val density = LocalDensity.current
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .onGloballyPositioned { overlayBounds = it.boundsInRoot() },
+            ) {
+                items.forEachIndexed { index, item ->
+                    val rect = bounds[index] ?: return@forEachIndexed
+                    // Without a theme GlassOverlay composes in place inside the zero-size guard
+                    // above. Its root then does not cover the real item rects: skip the overlay
+                    // semantics rather than adding mispositioned duplicate accessibility nodes.
+                    if (rect.left < overlayBounds.left || rect.top < overlayBounds.top ||
+                        rect.right > overlayBounds.right || rect.bottom > overlayBounds.bottom
+                    ) {
+                        return@forEachIndexed
+                    }
+                    val left = (rect.left - overlayBounds.left).roundToInt()
+                    val top = (rect.top - overlayBounds.top).roundToInt()
+                    val width = with(density) { rect.width.toDp() }
+                    val height = with(density) { rect.height.toDp() }
+                    Box(
+                        modifier = Modifier
+                            .offset { IntOffset(left, top) }
+                            .size(width, height)
+                            .focusable(enabled = item.enabled)
+                            .semantics {
+                                role = Role.Tab
+                                selected = item.selected
+                                contentDescription = item.contentDescription
+                                if (item.enabled) {
+                                    onClick(label = item.label) {
+                                        item.onClick()
+                                        true
+                                    }
+                                } else {
+                                    disabled()
+                                }
+                            },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FloatingMaterialFallback(
+    items: List<GlassNavigationItem>,
+    modifier: Modifier,
+    windowInsets: WindowInsets,
+) {
+    if (items.isEmpty()) return
+    val colors = MaterialTheme.colorScheme
+    val capsule = RoundedCornerShape(percent = 50)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(windowInsets)
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .height(62.dp)
+                .clip(capsule)
+                .background(colors.surface)
+                .selectableGroup()
+                .padding(horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            items.forEach { item ->
+                val iconColor = when {
+                    !item.enabled -> colors.onSurface.copy(alpha = 0.38f)
+                    item.selected -> colors.onSecondaryContainer
+                    else -> colors.onSurface
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .background(
+                            if (item.selected) colors.secondaryContainer else Color.Transparent,
+                            capsule,
+                        )
+                        .selectable(
+                            selected = item.selected,
+                            enabled = item.enabled,
+                            role = Role.Tab,
+                            onClick = item.onClick,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        CompositionLocalProvider(LocalContentColor provides iconColor) {
+                            Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+                                item.icon()
+                            }
+                        }
+                        Spacer(Modifier.height(2.dp))
+                        CompositionLocalProvider(LocalContentColor provides iconColor) {
+                            ProvideTextStyle(MaterialTheme.typography.labelSmall) {
+                                NavigationLabel(item.label, item.contentDescription, item.enabled)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FloatingItemContent(item: GlassNavigationItem, selected: Boolean) {
+    val colors = MaterialTheme.colorScheme
+    val contentColor = when {
+        !item.enabled -> colors.onSurface.copy(alpha = 0.38f)
+        selected -> colors.primary
+        else -> colors.onSurface
+    }
+    Column(
+        modifier = Modifier.semantics { if (!item.enabled) disabled() },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        CompositionLocalProvider(LocalContentColor provides contentColor) {
+            Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) { item.icon() }
+        }
+        Spacer(Modifier.height(2.dp))
+        CompositionLocalProvider(LocalContentColor provides contentColor) {
+            ProvideTextStyle(MaterialTheme.typography.labelSmall) {
+                NavigationLabel(item.label, item.contentDescription, item.enabled)
+            }
+        }
+    }
+}
+
+@Composable
+private fun NavigationLabel(text: String, accessibleName: String, enabled: Boolean) {
     // The visible label carries the localized accessible name; the enclosing Material 3
     // selectable item owns the role, selected and disabled semantics.
     Text(
         text = text,
-        modifier = Modifier.semantics { contentDescription = accessibleName },
+        modifier = Modifier.semantics {
+            contentDescription = accessibleName
+            if (!enabled) disabled()
+        },
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         textAlign = TextAlign.Center,

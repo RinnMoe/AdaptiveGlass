@@ -107,8 +107,8 @@ Simulator CI selection. See
 [G2.3 regression](g2-regression.md) for the evidence and limitations.
 
 For the Android-only glass navigation bar, launch `MainActivity` with
-`--ez navigation-probe true` (optional `--es navigation-host android|none|uikit`
-and `--ez navigation-no-backdrop true`) and run:
+`--ez navigation-probe true` (optional `--es navigation-layout material|floating`,
+`--es navigation-host android|none|uikit` and `--ez navigation-no-backdrop true`) and run:
 
 ```sh
 python androidApp/verify-navigation-probe.py --serial <device-or-emulator> \
@@ -124,6 +124,20 @@ temporarily changes `wm size` and the gesture/three-button navigation overlay;
 it temporarily changes font scale and rotation on all targets and restores
 them in `finally`. See [Android glass navigation](glass-navigation-android.md)
 for the contract and evidence limitations.
+
+For the Floating increment use the dedicated verifier (same helper parsers, new
+geometry/semantics/drag checks; it still launches the same probe):
+
+```sh
+python androidApp/verify-navigation-floating.py --serial <device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52-floating/<target>
+```
+
+It temporarily changes the emulator's navigation overlay and `wm size` as well as
+font scale/rotation, and restores them in `finally`. The optional Material regression
+reuses `verify-navigation-probe.py` without the layout extra. See
+[Floating glass navigation](glass-navigation-floating.md).
 
 ## iOS
 

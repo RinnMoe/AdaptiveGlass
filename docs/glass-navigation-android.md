@@ -6,6 +6,14 @@ RIN-52 · G3.1. The fixed baseline is
 **Android-only** component in `adaptiveglass-material3`. It does not add a
 common API, an iOS component, a navigation framework or a router.
 
+> **Floating increment (2026-12-22):** a second, floating capsule layout is now available
+> through `GlassNavigationBar(host, items, layout = GlassNavigationLayout.Floating)`.
+> The original four-parameter entry point and the Material implementation described below
+> are unchanged and remain the default. See [Floating glass navigation](glass-navigation-floating.md)
+> for the additive API, upstream `GlassTabBar` investigation, disabled/accessibility
+> adaptation, geometry and evidence. The Material evidence under `docs/evidence/rin-52/`
+> is retained unchanged; the increment's evidence is under `docs/evidence/rin-52-floating/`.
+
 ## Scope and public contract
 
 `GlassNavigationBar` is a Material 3 bottom navigation bar with LiquidGlass

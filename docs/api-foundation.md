@@ -193,9 +193,13 @@ flag and `onClick`; the caller owns routing and the back stack. The component
 has no back handler and still calls `onClick` for the already-selected item.
 `host = GlassHost.AndroidBackdrop` inside `GlassControlsBackdrop` selects the
 AGSL path on API 33+ and the upstream non-sampling fallback on API 24–32.
-Mismatched hosts render the same items in a stock Material 3 navigation bar
-without glass. See [Android glass navigation](glass-navigation-android.md) for
-the full contract, insets guidance, limits and evidence.
+The additive `GlassNavigationLayout` overload keeps that original four-parameter
+entry point as the Material default and selects `Floating` for the upstream
+`GlassTabBar` capsule with its real lens, or a non-glass Floating capsule for a
+mismatched host. Mismatched hosts render the Material items in stock Material 3
+without glass. See [Android glass navigation](glass-navigation-android.md) for the
+Material contract, and [Floating glass navigation](glass-navigation-floating.md)
+for the increment's insets, disabled/accessibility adapter, limits and evidence.
 
 RIN-47 can independently use the capability and host APIs. Its supported
 content, placement and shape need component-specific verification.

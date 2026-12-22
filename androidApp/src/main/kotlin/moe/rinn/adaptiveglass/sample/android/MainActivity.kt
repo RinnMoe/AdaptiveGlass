@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
                 }
                 AndroidNavigationProbe(
                     host = navigationHost,
+                    floating = intent.getStringExtra("navigation-layout") == "floating",
                     useBackdrop = !intent.getBooleanExtra("navigation-no-backdrop", false),
                     onDarkChanged = { dark ->
                         bars.isAppearanceLightStatusBars = !dark

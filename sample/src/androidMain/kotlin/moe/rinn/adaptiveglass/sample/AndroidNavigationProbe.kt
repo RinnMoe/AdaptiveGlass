@@ -71,6 +71,7 @@ import moe.rinn.adaptiveglass.glassMaterialFor
 import moe.rinn.adaptiveglass.material3.GlassControlsBackdrop
 import moe.rinn.adaptiveglass.material3.GlassNavigationBar
 import moe.rinn.adaptiveglass.material3.GlassNavigationItem
+import moe.rinn.adaptiveglass.material3.GlassNavigationLayout
 import moe.rinn.adaptiveglass.platformGlassMaterial
 import kotlin.math.roundToInt
 
@@ -99,6 +100,8 @@ private val navigationProbeStateSaver: Saver<AndroidNavigationProbeState, String
  * [useBackdrop] lets a caller omit [GlassControlsBackdrop] to observe the upstream no-theme
  * behavior with a matching [GlassHost.AndroidBackdrop]. Pass [GlassHost.None] or
  * [GlassHost.UIKitOverlay] to exercise the component's non-glass Material 3 host fallback.
+ * [floating] selects the floating capsule instead of the original bottom Material bar for the
+ * same host state and raw/accepted callback counters.
  */
 @Composable
 public fun AndroidNavigationProbe(
@@ -107,6 +110,7 @@ public fun AndroidNavigationProbe(
     onDarkChanged: ((Boolean) -> Unit)? = null,
     onRequestRecreate: (() -> Unit)? = null,
     onLog: ((String) -> Unit)? = null,
+    floating: Boolean = false,
 ) {
     var state by rememberSaveable(stateSaver = navigationProbeStateSaver) {
         mutableStateOf(AndroidNavigationProbeState())
@@ -116,13 +120,15 @@ public fun AndroidNavigationProbe(
     val scheme = if (state.dark) darkColorScheme() else lightColorScheme()
     val platform = platformGlassMaterial()
     val material = glassMaterialFor(host)
+    val layout = if (floating) GlassNavigationLayout.Floating else GlassNavigationLayout.Material
 
     SideEffect {
         onDarkChanged?.invoke(state.dark)
         onLog?.invoke(
             "state platform=$platform host=${host.name} actual=${material.name} " +
                 "selected=${state.selected} history=${state.historySummary()} dark=${state.dark} " +
-                "enabled=${state.enabled} phase=${state.backdropPhase} ${state.countsSummary()}",
+                "enabled=${state.enabled} phase=${state.backdropPhase} ${state.countsSummary()} " +
+                "layout=${layout.name}",
         )
     }
     LaunchedEffect(scrollState, onLog) {
@@ -143,6 +149,7 @@ public fun AndroidNavigationProbe(
                 host = host,
                 platform = platform,
                 material = material,
+                layout = layout,
                 onSelect = selectDestination,
                 onToggleEnabled = { state = state.toggleEnabled() },
                 onToggleDark = { state = state.toggleDark() },
@@ -169,6 +176,7 @@ private fun NavigationProbeScaffold(
     host: GlassHost,
     platform: moe.rinn.adaptiveglass.GlassMaterial,
     material: moe.rinn.adaptiveglass.GlassMaterial,
+    layout: GlassNavigationLayout,
     onSelect: (Int) -> Unit,
     onToggleEnabled: () -> Unit,
     onToggleDark: () -> Unit,
@@ -207,11 +215,20 @@ private fun NavigationProbeScaffold(
                         onClick = { onSelect(index) },
                     )
                 }
-                GlassNavigationBar(
-                    host = host,
-                    items = items,
-                    modifier = Modifier.logWindowRect("bar", onLog),
-                )
+                if (layout == GlassNavigationLayout.Floating) {
+                    GlassNavigationBar(
+                        host = host,
+                        items = items,
+                        layout = layout,
+                        modifier = Modifier.logWindowRect("bar", onLog),
+                    )
+                } else {
+                    GlassNavigationBar(
+                        host = host,
+                        items = items,
+                        modifier = Modifier.logWindowRect("bar", onLog),
+                    )
+                }
             },
         ) { padding ->
             LogPadding(padding, onLog)
@@ -220,6 +237,7 @@ private fun NavigationProbeScaffold(
                 host = host,
                 platform = platform,
                 material = material,
+                layout = layout,
                 padding = padding,
                 scrollState = scrollState,
                 onToggleEnabled = onToggleEnabled,
@@ -251,6 +269,7 @@ private fun ProbeContent(
     host: GlassHost,
     platform: moe.rinn.adaptiveglass.GlassMaterial,
     material: moe.rinn.adaptiveglass.GlassMaterial,
+    layout: GlassNavigationLayout,
     padding: PaddingValues,
     scrollState: androidx.compose.foundation.ScrollState,
     onToggleEnabled: () -> Unit,
@@ -278,7 +297,7 @@ private fun ProbeContent(
         Text(state.countsSummary(), style = MaterialTheme.typography.bodyMedium)
         Text(
             "host=${host.name} · actual=${material.name} · platform=${platform.name}" +
-                " · phase=${state.backdropPhase} · enabled=${state.enabled}",
+                " · phase=${state.backdropPhase} · enabled=${state.enabled} · layout=${layout.name}",
             style = MaterialTheme.typography.bodySmall,
         )
         FlowRow(
