@@ -83,13 +83,13 @@ final class AppleNativeNavigationRouteController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        content.viewController.beginAppearanceTransition(true, animated: animated)
+        content.viewController.viewWillAppear(animated)
         onLifecycle("willAppear", token)
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        content.viewController.endAppearanceTransition()
+        content.viewController.viewDidAppear(animated)
         onLifecycle("didAppear", token)
     }
 
