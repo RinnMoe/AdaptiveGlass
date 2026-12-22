@@ -231,20 +231,27 @@ final class AppleNavigationHostTests: XCTestCase {
         )
         settle(0.9)
         let beforeGesture = inspectHost(app, "before-edge-swipe")
-        let gestureStart = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.5))
-        let gestureEnd = app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+        let gestureSpecs: [(dx: CGFloat, hold: TimeInterval, endDX: CGFloat)] = [
+            (0.01, 0.05, 0.9),
+            (0.0, 0.15, 0.9),
+            (0.0, 0.05, 0.8),
+            (0.004, 0.2, 0.9),
+        ]
         var gestureAttempts = 0
-        for attempt in 1...2 {
+        for (index, spec) in gestureSpecs.enumerated() {
+            let attempt = index + 1
             gestureAttempts = attempt
-            record("edge swipe attempt \(attempt): dx 0.01 -> 0.9 at dy 0.5")
-            gestureStart.press(forDuration: 0.05, thenDragTo: gestureEnd)
+            record("edge swipe attempt \(attempt): dx \(spec.dx) -> \(spec.endDX) at dy 0.5 hold \(spec.hold)")
+            let gestureStart = app.coordinate(withNormalizedOffset: CGVector(dx: spec.dx, dy: 0.5))
+            let gestureEnd = app.coordinate(withNormalizedOffset: CGVector(dx: spec.endDX, dy: 0.5))
+            gestureStart.press(forDuration: spec.hold, thenDragTo: gestureEnd)
             if text(
                 containing: "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
                 in: app
             ).waitForExistence(timeout: 3) {
                 break
             }
-            settle(0.4)
+            settle(0.5)
         }
         record("edge swipe attempts=\(gestureAttempts)")
         XCTAssertTrue(text(

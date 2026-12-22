@@ -454,6 +454,13 @@ final class AppleNativeNavigationHostController: UIViewController,
         shouldSelect viewController: UIViewController?
     ) -> Bool {
         selectAskedCount += 1
+        if let viewController = viewController, viewController === tabBarController.selectedViewController {
+            // Re-selecting the current tab must not make UIKit pop its
+            // navigation stack to root. Keep the route stack (and its content)
+            // untouched; the didSelect callback is not delivered for this tap.
+            logEvent("tab-reselect-ignored:\(currentTab.id)")
+            return false
+        }
         return true
     }
 
