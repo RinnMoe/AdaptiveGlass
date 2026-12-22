@@ -139,10 +139,10 @@ font scale/rotation, and restores them in `finally`. The optional Material regre
 reuses `verify-navigation-probe.py` without the layout extra. See
 [Floating glass navigation](glass-navigation-floating.md).
 
-The small P2 revision verifier reuses the same probe helpers on one existing AGSL target.
-It launches `--ez navigation-mixed true` (one disabled slot plus `Enable all items`) and
-`--ez navigation-rtl true` (probe-only `LocalLayoutDirection.Rtl` override), without rerunning
-the full matrix:
+The historical P2 revision verifier below reuses the same probe helpers on one existing AGSL
+target. It launches `--ez navigation-mixed true` and the pre-policy
+`--ez navigation-rtl true` upstream-glass scenario; keep it as the P2 evidence generator,
+not as the current RTL-policy verifier:
 
 ```sh
 python androidApp/verify-navigation-floating-revision.py --serial <AGSL-device-or-emulator> \
@@ -153,6 +153,21 @@ python androidApp/verify-navigation-floating-revision.py --serial <AGSL-device-o
 It records the pinned upstream RTL selection-ink/drag limitation separately from the
 semantic-overlay alignment check; see the P2 revision section of
 [Floating glass navigation](glass-navigation-floating.md).
+
+The current policy verifier checks the maintainer-approved **RTL automatic FloatingMaterialFallback**
+on one existing AGSL target plus a minimal LTR glass-path smoke (no full matrix rerun):
+
+```sh
+python androidApp/verify-navigation-floating-rtl-fallback.py --serial <AGSL-device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52-floating-rtl-fallback
+```
+
+Its RTL scenario launches `--ez navigation-rtl true --ez navigation-mixed true` and asserts
+non-sampling fallback semantics/geometry, disabled zero raw, enabled click/reselect and
+no-commit horizontal drags; its LTR smoke asserts real GlassOverlay semantics, AGSL backdrop
+sampling and one real lens drag commit. It distinguishes RTL fallback support from the still
+unsupported native upstream glass RTL.
 
 ## iOS
 

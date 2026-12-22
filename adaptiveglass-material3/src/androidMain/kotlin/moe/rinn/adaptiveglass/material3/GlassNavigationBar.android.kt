@@ -183,6 +183,13 @@ public fun GlassNavigationBar(
  * fallback on API 24-32; the capsule layout and interactions remain available there. With an
  * unsupported or mismatched [host] the Floating layout renders a non-glass Material capsule
  * with the same geometry and item contract.
+ * Under an RTL [LocalLayoutDirection] Floating automatically uses that same non-glass
+ * Floating Material capsule and does not compose the pinned upstream `GlassTabBar` (whose
+ * lens geometry is LTR-indexed and would mis-map selection ink and drags). The fallback keeps
+ * the floating capsule geometry, MaterialTheme colors, insets and per-item Tab semantics,
+ * with lens dragging disabled. This is RTL degradation support, not upstream glass RTL
+ * support. The Material layout is unchanged in both directions, and LTR Floating continues
+ * to use the real upstream glass path.
  *
  * Floating has the same consumer-owned state contract as Material: per-item [selected],
  * [enabled] and [onClick] are supplied by the caller, one enabled activation is delivered
@@ -282,7 +289,9 @@ private fun FloatingGlassNavigationBar(
     modifier: Modifier,
     windowInsets: WindowInsets,
 ) {
-    if (glassMaterialFor(host) == GlassMaterial.Unavailable) {
+    if (LocalLayoutDirection.current == LayoutDirection.Rtl ||
+        glassMaterialFor(host) == GlassMaterial.Unavailable
+    ) {
         FloatingMaterialFallback(items, modifier, windowInsets)
         return
     }

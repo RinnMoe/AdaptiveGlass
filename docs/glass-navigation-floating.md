@@ -159,6 +159,7 @@ full accessibility compliance.
 | Situation | Floating result |
 | --- | --- |
 | `GlassHost.AndroidBackdrop` inside `GlassControlsBackdrop`/`LiquidGlassTheme`, API 33+ | real upstream `GlassTabBar` AGSL path: capsule, resting pill and lens; backdrop sampling measured |
+| **`LocalLayoutDirection.Rtl`** (any API/host, Floating only) | **automatic RTL degradation to the existing non-glass `FloatingMaterialFallback`**: same floating capsule geometry, MaterialTheme colors, insets and per-item enabled/Tab semantics; mirrored item order; no upstream `GlassTabBar`, no lens or drag. This is RTL fallback support, **not native upstream glass RTL support** |
 | Same host/theme, API 24–32 | the same upstream `GlassTabBar` non-sampling visual fallback; capsule/layout/controls remain, no backdrop read/refract (upstream `GlassStyle.fallbackSurface = 0xF2141416`, ~94.9% alpha, gives a tiny bleed) |
 | `GlassHost.None` or `GlassHost.UIKitOverlay` (Android mismatch, `glassMaterialFor(host) == Unavailable`) | non-glass **Floating** Material capsule fallback: same outer Row/insets/62 dp/6 dp content padding, `surface` capsule, capsule `secondaryContainer` selection and `onSurface`/`onSecondaryContainer` content; same item contract and one-callback taps |
 | Correct host but no enclosing `GlassControlsBackdrop`/`LiquidGlassTheme` | upstream logs `LiquidGlass: glassEffect has no LiquidGlassTheme above it...` and draws its stand-in in place; the layout stays at the bottom after the zero-size guard, but the GlassOverlay accessibility adapter is skipped and this is **not** real glass. Do not use; add the backdrop |
@@ -281,8 +282,8 @@ finger gesture is held before CANCEL). Additive files only; the earlier
   and Linear delivery record.
 - **Fail:** none in the final Floating evidence or the targeted Material regression.
 - **Not tested / not claimed:** real TalkBack traversal, selected-node assistive activation,
-  keyboard focus order; full RTL support (only the semantic alignment in the P2 revision was
-  targeted; the pinned upstream RTL limitation below is unresolved); custom `windowInsets`;
+  keyboard focus order; native upstream glass RTL (RTL uses automatic non-glass
+  `FloatingMaterialFallback`, see the RTL policy section below); custom `windowInsets`;
   IME/multi-window/split-screen,
   foldables/tablets, other cutout shapes; dynamic item counts other than four, >4/overflow,
   zero/multiple selected state; fling velocity thresholds or long-duration lens interaction;
@@ -367,7 +368,7 @@ enabled/focusable; no mirrored/offscreen duplicates remain. A tap at the physica
 slot reaches Home (index 0), not index 3, which independently confirms the overlay matches
 the real item hit targets once the fix is applied.
 
-**Upstream RTL limitation (not caused by the overlay fix; maintainer decision requested):**
+**Upstream RTL limitation (not caused by the overlay fix; historical evidence retained):**
 the pinned LiquidGlass 1.0.0 `GlassTabBar` only uses `LayoutDirection` for its trailing
 accessory. Its `GlassTabBarGeometry.centreOf` / `nearestIndex` remain LTR-indexed while its
 `ItemRow` `Row` is mirrored by Compose in RTL. On the same run:
@@ -382,12 +383,13 @@ accessory. Its `GlassTabBarGeometry.centreOf` / `nearestIndex` remain LTR-indexe
   sequence, raw/accepted changed from `[1,1,1,1]` to `[2,1,1,1]`, selected returned to 0,
   history `[0,1,2,3]`. This matches `nearestIndex` using unprefixed LTR geometry.
 
-Therefore **RTL Floating is not claimed as supported** while this pinned upstream limitation
-is unresolved: the semantic coordinate bug is fixed and verified, but the upstream selection
-ink and drag index mapping are not RTL-correct. This is submitted for maintainer decision
-(e.g. accept a documented unsupported-RTL boundary, or authorize a separate upstream-fix /
-RTL policy change). The verifier records `upstreamRtlSupported=false` and the limitation
-explicitly; it does not hide it behind the semantic-alignment pass.
+At the time of that P2 revision this pinned upstream limitation was unresolved, so RTL
+Floating was not claimed as supported and the matter was submitted for maintainer decision.
+The maintainer then approved an **automatic RTL degradation policy** (below). The historical
+evidence in `docs/evidence/rin-52-floating-revision/` is retained unchanged: its
+`upstreamRtlSupported=false` and wrong-index reproduction remain valid evidence about the
+pinned upstream `GlassTabBar`, and must not be read as native glass RTL support. The
+semantic-overlay coordinate fix itself remains valid.
 
 ### CI summary correction for the reviewed HEAD
 
@@ -397,6 +399,54 @@ The previous delivery comment said 8/9 jobs; that was an arithmetic error. For b
 failure), PR External distribution 2/2. ABI baseline/drift steps passed. The revised HEAD's
 own automatic CI is recorded in the PR and Linear delivery record; this increment does not
 manually rerun the old failed iOS Simulator job.
+
+### RTL automatic fallback — maintainer-approved policy (2026-12-22)
+
+`FloatingGlassNavigationBar` checks `LocalLayoutDirection.current`. When it is
+`LayoutDirection.Rtl` it immediately renders the existing `FloatingMaterialFallback`
+(the same non-glass floating Material capsule already used for a mismatched host), before the
+host-capability check and without composing `GlassTabBar` or `GlassOverlay`. This applies to
+every host and API level. The Material layout branch and the normal LTR Floating glass path
+are unchanged; no public API/ABI changed.
+
+The fallback keeps the floating outer Row, 20 dp/8 dp spacing, 62 dp capsule, 6 dp content
+padding, `windowInsets`/safe area, 48 dp item targets, MaterialTheme surface and
+`secondaryContainer` selection pill, per-item `enabled`/`selected`/role Tab semantics through
+the standard `selectable` tree, and the same consumer callback contract. It has no lens and
+no drag gesture; a horizontal swipe must not commit any index. It is **RTL degradation
+support**, not native upstream liquid-glass RTL support: the pinned LiquidGlass 1.0.0
+`GlassTabBar` still has the LTR-indexed selection ink and drag geometry documented above and
+is not made RTL-aware by this change.
+
+Targeted verification on the same physical API34 AGSL Redmi used for the P2 revision (no
+full matrix rerun; earlier evidence reused):
+
+- launch `--ez navigation-rtl true --ez navigation-mixed true`; the host capability state is
+  still `actual=AndroidAgsl` but the capsule interior shifts by **MAE 0.0** on a backdrop
+  shift (non-sampling threshold 2.0), and the accessibility tree is the fallback shape:
+  each destination has exactly one label `TextView` with its `contentDescription` under a
+  selectable root, not a GlassOverlay slot View;
+- mirrored physical bounds match the actual item order: Home (0, selected) rightmost
+  `[774,2207][1008,2378]`, Discover (1, disabled) `[540,2207][774,2378]`, Reading list (2)
+  `[306,2207][540,2378]`, Profile (3) `[72,2207][306,2378]` leftmost; the disabled root is
+  `enabled=false/focusable=false` and all four entries have a unique accessible node;
+- tap disabled Discover leaves raw=accepted `[0,0,0,0]`; enabled Reading list tap gives
+  selected 2/history `[0]` and raw=accepted `[0,0,1,0]`; reselect gives `[0,0,2,0]` with
+  reselect 1; enabled Profile gives selected 3/history `[0,2]` and `[0,0,2,1]`;
+- horizontal drags before and after `Enable all items` commit nothing (state unchanged);
+  after restore all four roots are enabled/focusable, Home click and reselect increment
+  raw=accepted exactly once each (`[1,0,2,1]`, then `[2,0,2,1]`), and the formerly disabled
+  Discover click selects 1 with raw=accepted `[2,1,2,1]`;
+- LTR smoke with the same APK: GlassOverlay slot semantics are present, backdrop shift MAE
+  is **16.486** (real AGSL sampling), and a real Home→Discover drag commits once:
+  selected 1/history `[0]`, raw=accepted `[0,1,0,0]`.
+
+Evidence: `docs/evidence/rin-52-floating-rtl-fallback/` (README/provenance, `rtl-fallback/`
+and `ltr-smoke/` run.json, inputs, raw probe logs, UI XML, screenshots). Verifier:
+`androidApp/verify-navigation-floating-rtl-fallback.py`. The pre-policy
+`verify-navigation-floating-revision.py` is kept as the historical P2 evidence generator;
+its rtl-semantics scenario expected the upstream GlassTabBar limitation and is not the
+current RTL-policy verifier.
 
 ## ABI and integration
 

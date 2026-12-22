@@ -11,6 +11,12 @@ Covers only the two review findings on ONE existing AGSL device/AVD:
   GlassTabBar has its own RTL limitation (selection ink / drag geometry); that is recorded
   as a maintainer decision and is NOT counted as supported.
 
+HISTORICAL (pre-policy): after the maintainer approved RTL automatic FloatingMaterialFallback,
+current HEAD no longer composes the upstream GlassTabBar in RTL. This script is kept only as
+the evidence generator for the pre-policy P2 revision; do not run its RTL scenario against
+current HEAD. Use androidApp/verify-navigation-floating-rtl-fallback.py for the current
+policy (RTL fallback support is not native upstream glass RTL support).
+
 This does not rerun the full Floating/Material matrix. Reuse docs/evidence/rin-52-floating/
 and docs/evidence/rin-52/ for the original evidence.
 
