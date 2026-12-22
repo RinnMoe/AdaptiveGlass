@@ -1,0 +1,89 @@
+{
+  "task": "RIN-53",
+  "revision": "P2-1/P2-2 independent-review revision",
+  "review_comment": "https://linear.app/rinncode/issue/RIN-53#comment-b580f260-3588-4cea-9ba2-972615882793",
+  "revision_base": "13d8966414c1ef45fdf6e84b3d3cbd8afb63bcf3",
+  "code_tested_commit": "698eebc68baaab687aa324207caa75fb50ccc6c5",
+  "source_commits": [
+    {
+      "sha": "55ca146108c094f65f72c1f13521b3002a45b54c",
+      "summary": "explicit remount state machine + native-state gesture retry decision + two P2-1 regression tests"
+    },
+    {
+      "sha": "698eebc68baaab687aa324207caa75fb50ccc6c5",
+      "summary": "test-only helper argument-label fix; no product change"
+    }
+  ],
+  "ci": {
+    "pull_request_build_samples": {
+      "run_id": 51080673737,
+      "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51080673737",
+      "conclusion": "success",
+      "jobs": {
+        "android": {
+          "id": 157724664702,
+          "conclusion": "success"
+        },
+        "device": {
+          "id": 157724665164,
+          "conclusion": "success"
+        },
+        "simulator": {
+          "id": 157724665328,
+          "conclusion": "success"
+        }
+      }
+    },
+    "external_distribution_experiment": {
+      "run_id": 51080673938,
+      "conclusion": "success"
+    },
+    "push_build_samples_attempt": {
+      "run_id": 51080651770,
+      "conclusion": "failure",
+      "note": "Android and Device succeeded; iOS 17.5 Simulator failed once in the pre-existing testAppleNavigationRestoresStateAcrossRelaunch when the first synthesized Gallery tab tap did not reach the host (no shouldSelect/didSelect notice in host log). Same-code pull_request run passed 7/7 legacy tests including that test. Reported as an unrelated XCUITest interaction flake; see README."
+    }
+  },
+  "evidence_source": "ios-evidence-Simulator artifact from passing pull_request Build samples run 51080673737 on code-tested commit 698eebc (all tests re-ran automatically on push; no manual dispatch/rerun). Previous fce44d2/13d8966 evidence reused for unchanged surfaces.",
+  "environment": {
+    "runner_os": "macOS 26.7.3 (25G342) arm64",
+    "xcode": "Xcode 26.4.1 (17E202)",
+    "ios_sdk": "26.4",
+    "java": "Temurin 21.0.13.1+2",
+    "gradle": "9.5.0",
+    "kotlin": {
+      "embedded_in_gradle": "2.3.20",
+      "project": "2.4.21"
+    }
+  },
+  "github_artifact_digests": {
+    "ios-evidence-Simulator": "sha256:7f19afc0688c9052e6175d692e41866b795bba2514d666cb7fee2f3b4c5fe9ae",
+    "ios-device-arm64": "sha256:0a272743bdc6272f39a4a854aa620f0e322e27cedca5724f5b05af266aae2664",
+    "ios-evidence-Device": "sha256:dfe66f81dc656800ae073e7242920097ab8c4ca2f687f585536217d40e9a94e4",
+    "android-build-evidence": "sha256:ba691f5ec8344185e9c2891ddbaeb5b1cf656ccd268b7bdc3441e9b0d0044685"
+  },
+  "app_archive_sha256": {
+    "AdaptiveGlass-simulator-arm64.zip": "2a5dc9a671e427574449dc6c5934d122b57187fd5a16515c2632b91136d3005b"
+  },
+  "evidence_sha256": {
+    "ios17.5-simulator/action-logs/full-main-test-action-log.txt": "2bdbb2d193d98676513ee59ee88eb7a8cdb057034848baec3282ef7e8e69f9b0",
+    "ios26.4-simulator/action-logs/11-fast-tab-remount-action-log.txt": "9db6765e25a87631f19faf42dbf79171a49f359a577c65c3c2093ba45fb72711",
+    "ios26.4-simulator/action-logs/12-consecutive-back-remount-action-log.txt": "adc9aa2c373518cbf80cd318be1f772fae00e15d965fe20ffa705766996d357d",
+    "ios26.4-simulator/action-logs/full-consecutive-back-remount-action-log.txt": "adc9aa2c373518cbf80cd318be1f772fae00e15d965fe20ffa705766996d357d",
+    "ios26.4-simulator/action-logs/full-fast-tab-remount-action-log.txt": "9db6765e25a87631f19faf42dbf79171a49f359a577c65c3c2093ba45fb72711",
+    "ios26.4-simulator/action-logs/full-main-test-action-log.txt": "1241feaad14e498da5b4db35d5815bc05c3a156cf0821e9053f9cbd3407c194b",
+    "logs/ios17.5-simulator-legacy.log": "9e47846e3847a58f6d68b5710721a4914654d147b1b2177e75d6d8f38f442afb",
+    "logs/ios26.4-host-events.txt": "b06a7b3c95a6cbec85f54a27d1a07662555d65463a3214aa76fac3082165cdcc",
+    "logs/ios26.4-remount-host-events.txt": "0367cae0797d23ba4063b8c6039b5239e4a4bc1aee7ee0d53f23ec3682f432bb",
+    "logs/ios26.4-simulator-light.log": "56b4d3876de96d12c851afe38600a66b57950ae8debde66bb3b33ae2a5fd1444",
+    "logs/new-test-summary.txt": "3d644274a3d8191df61c7bab24f9be8aeea3fc9f6c3fe25c5699273cc045e0f8",
+    "logs/toolchain.txt": "e460e5f1d657e7b5b28ce42e367b9ab6f9bea368c0ccab32b2d432d261a8dcb9",
+    "README.md": "798430f1aedf91d46a8e08ee329d3d5172fe11425fddc860c505ad3dc8beffbe"
+  },
+  "counts": {
+    "ios26_light": "16/16 tests, 4/4 AppleNavigationHostTests",
+    "ios17_5_legacy": "7/7 tests",
+    "ios26_dark": "4/4",
+    "ios17_5_legacy_dark": "2/2"
+  }
+}

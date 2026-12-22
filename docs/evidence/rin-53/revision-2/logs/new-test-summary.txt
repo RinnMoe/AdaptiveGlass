@@ -1,0 +1,19 @@
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover]' passed (99.791 seconds).
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationFastTabSwitchDuringPendingRemountRecovers]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationFastTabSwitchDuringPendingRemountRecovers]' passed (107.408 seconds).
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' passed (197.845 seconds).
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' passed (57.777 seconds).
+light: Executed 4 tests, with 0 failures (0 unexpected) in 462.821 (462.836) seconds
+light: Executed 16 tests, with 0 failures (0 unexpected) in 920.255 (920.294) seconds
+light: Executed 16 tests, with 0 failures (0 unexpected) in 920.255 (920.298) seconds
+light: ** TEST EXECUTE SUCCEEDED **
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' started.
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' passed (162.801 seconds).
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' started.
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' passed (37.446 seconds).
+legacy: Executed 7 tests, with 0 failures (0 unexpected) in 446.081 (446.096) seconds
+legacy: Executed 7 tests, with 0 failures (0 unexpected) in 446.081 (446.098) seconds
+legacy: ** TEST EXECUTE SUCCEEDED **

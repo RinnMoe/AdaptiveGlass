@@ -3,7 +3,8 @@
 **Task:** RIN-53 · G3.2 Apple native navigation host adaptation  
 **Branch:** `codex/rin-53-apple-native-navigation`  
 **Fixed baseline:** `9efe4721c4f9b4bea2c10665019f96a92b262bd9`  
-**Code-tested commit:** `fce44d2c72c8f9576dbab8f5460b1829cfad49cf`  
+**Initial code-tested commit:** `fce44d2c72c8f9576dbab8f5460b1829cfad49cf`  
+**Independent-review revision code-tested commit:** `698eebc68baaab687aa324207caa75fb50ccc6c5`  
 **Gate:** Draft PR; RIN-53 moves to **In Review** — no merge, no release, independent review pending.
 
 A docs/evidence cleanup commit (`40ce058730cce76331e9f2743885709a355f85af`) follows the
@@ -11,6 +12,92 @@ code-tested commit, then a test-stability follow-up raises the edge-swipe wait t
 3 s to 8 s. It changes no product code. The 3 s wait was a test race: a PR-triggered duplicate
 run recorded a successful gesture pop (`willAppear #4 → did-show #4`) but missed the
 reinitialized Compose text, so the next gesture attempt popped again. See the evidence README.
+
+## Independent-review revision — P2-1 and P2-2 (current)
+
+Independent review [comment b580f260](https://linear.app/rinncode/issue/RIN-53#comment-b580f260-3588-4cea-9ba2-972615882793)
+accepted the baseline and listed two P2 items. This revision, on base
+`13d8966414c1ef45fdf6e84b3d3cbd8afb63bcf3`, addresses only those items:
+
+- `55ca146108c094f65f72c1f13521b3002a45b54c` — explicit remount state machine,
+  native-stack-based swipe retry decision, two P2-1 regression tests.
+- `698eebc68baaab687aa324207caa75fb50ccc6c5` — test-only correction of helper argument
+  labels in the new regression tests; no product change.
+
+No published API/ABI, dependency, toolchain, deployment target or navigation architecture
+changed. The only initializer addition is a **sample-only** defaulted `reattachDelay`
+parameter on the host/route (default 0.9 s); existing callers are source-compatible. The
+probe-only launch argument `--native-navigation-reattach-delay-ms=4000` is used by the two
+new regressions to make the pending window deterministic.
+
+### P2-1 — delayed remount race
+
+The old closure returned when `view.window == nil` at its deadline, leaving the child
+detached while a later `viewWillAppear` hit the `child.parent === self` guard and returned
+without rescheduling. The route now models the child explicitly as `attached`,
+`pendingReattach` or `detachedAwaitingAppearance`. A pending job:
+
+- is keyed by a generation and cancelled/invalidation on `viewWillDisappear`,
+  `viewDidDisappear` and `deinit` (weak self also makes a late callback harmless);
+- only installs when this route is the selected tab's top view controller, its view is in a
+  window, and the navigation controller has no active `transitionCoordinator`;
+- defers and retries shortly while a transition is active, and moves to
+  `detachedAwaitingAppearance` if no longer visible;
+- is re-armed by the next `viewWillAppear`, including after a cancelled interactive pop
+  (which follows the same cancel/re-arm path); `viewDidAppear` resumes an awaiting route;
+- installs the single child instance at most once (`addChild` guard) and delivers a fresh
+  appearance only when it is actually visible.
+
+Inspection telemetry (`topChildren`, `remountsScheduled`, `remountsInstalled`,
+`remountsCancelled`, `remountsDeferred`) is sample-only diagnostics. New regressions:
+
+- `testAppleNavigationFastTabSwitchDuringPendingRemountRecovers`
+  (iOS 26.4.1 light, passed 107.4 s): waits for detached content, taps Gallery before the
+  4 s delay expires, waits 4.5 s beyond the old deadline, returns Home, and verifies the
+  original `stackTokens=1/4` and `created=5`, `alive=4`, `topChildren=1`,
+  `remountsCancelled=1`, `remountsInstalled=1`, then a real theme callback (`style=dark`).
+- `testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover`
+  (iOS 26.4.1 light, passed 99.8 s): two native backs during the pending window cancel
+  `#5`, schedule `#4`, and recover `stackTokens=1/4`, `created=6 released=2 alive=4`,
+  `topChildren=1`, `remountsCancelled=1`, `remountsInstalled=1`, plus theme callback.
+
+### P2-2 — gesture retry decision
+
+The retry loop no longer uses Compose's label. It reads UIKit's navigation-bar back-button
+title, which comes from the previous controller in the native stack: `Detail` at depth 2,
+`Home` at depth 1. If the native title is still `Detail` after the bounded wait, it records
+that and retries; once it is `Home`, it stops sending gestures and only then waits for
+Compose. Recorded on the revision run: iOS 26.4.1 attempt 1 passed
+(`attempts=1 nativePopConfirmed=true`); iOS 17.5 attempt 1 was refused by the native stack
+(`back button label=Detail; retrying`) and attempt 2 succeeded
+(`attempts=2 nativePopConfirmed=true`). The legacy selection stays at the original two
+`AppleNavigationHostTests` methods; the two new P2-1 tests run only in the iOS 26 light suite.
+
+### Revision verification (automatic, no manual rerun)
+
+Passing `pull_request` **Build samples** [51080673737](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51080673737)
+on `698eebc` (all jobs success): iOS 26.4.1 light **16/16** (including all four
+`AppleNavigationHostTests`), iOS 17.5 legacy **7/7**, dark **4/4** and legacy dark **2/2**,
+Android and iOS arm64 unsigned Device build. PR External distribution experiment
+[51080673938](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51080673938) passed.
+Raw logs, action logs, host event extracts and digests are in
+[evidence/revision-2](evidence/rin-53/revision-2/README.md).
+
+CI transparency: the same-commit push run [51080651770](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51080651770)
+passed Android and Device but the legacy Simulator job failed once in the old
+`testAppleNavigationRestoresStateAcrossRelaunch` because the first synthesized Gallery tab
+tap did not reach the host (host log has no tab-select/shouldSelect notice after the tap).
+The same code's PR run passed that test; this is recorded as an XCUITest interaction flake,
+not a P2-1/P2-2 regression. The final docs/evidence-only commit is the delivered HEAD; its
+automatic CI is reported on RIN-53.
+
+Residual risk notes for the revision: the state machine is still a sample-level CMP 1.12.2
+workaround (composition-local `remember` is lost on reappear; 0.9 s or configured delay).
+The cancelled-interactive-pop path shares the `viewWillDisappear` cancel/re-arm path; it was
+not separately driven with a cancelled drag in XCUITest (the fast-tab and consecutive-back
+regressions cover the interruption/cancel state). The old `fce44d2`/13d8966 evidence and
+limitations above remain for the unchanged two-runtime baseline; the P2 revision only adds
+targeted iOS 26 regressions and uses the same native architecture.
 
 ## Scope and boundaries
 

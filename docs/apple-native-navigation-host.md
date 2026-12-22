@@ -170,6 +170,30 @@ therefore owns the child's appearance sequence:
   back. The native route controller, token, stack entry, and the sample's
   external Kotlin state holder stay the same.
 
+The delayed remount is a small explicit state machine, not a fire-and-forget
+closure. The route's mount state is `attached`, `pendingReattach` or
+`detachedAwaitingAppearance`; a pending job has a generation and there is at
+most one `DispatchWorkItem` for a route. A pending job only installs the child
+when the route is the selected tab's top view controller, its view is in a
+window, and the navigation controller has no active `transitionCoordinator`.
+If a transition is still running, the job defers and retries briefly; if the
+route is no longer visible it moves to `detachedAwaitingAppearance`. A new
+`viewWillAppear` always re-arms a detached route, `viewWillDisappear` cancels
+pending work and invalidates its generation, and `deinit` cancels a leftover
+item. This covers leaving the tab, a second native back, or a cancelled
+interactive pop during the 0.9 s window: a stale timer cannot install a child
+into a hidden route, and a retained route that becomes visible again gets a
+fresh scheduling. The child is installed at most once (`addChild` guards
+against a duplicate attachment); inspection exposes `topChildren` plus
+`remountsScheduled`/`remountsInstalled`/`remountsCancelled`/
+`remountsDeferred` counters for the targeted regression tests.
+
+The default delay remains 0.9 s. The sample-only host initializer has a
+defaulted `reattachDelay` parameter and the probe accepts
+`--native-navigation-reattach-delay-ms=<milliseconds>` (used only by the two
+P2-1 regression tests) so the pending window can be made deterministic without
+changing the production-compatible default flow.
+
 This is a sample-level workaround for the pinned CMP 1.12.2 runtime, not a
 claim that CMP generally behaves this way. A consequence is that
 composition-local state (for example plain `remember`) is lost when a retained
@@ -240,15 +264,19 @@ The Compose screen displays `Host: tab=... selected=... route=... depth=...
 theme=... generation=...`, safe-area values, raw intent tap counts and the
 latest host inspection string.
 
-`iosApp/UITests/AppleNavigationHostTests.swift` adds two tests:
+`iosApp/UITests/AppleNavigationHostTests.swift` adds four tests:
 
 1. `testAppleNavigationHost` covers real tab switching, selected state,
    per-tab stack retention, idempotent duplicate tab selection, native push and
    pop, the system navigation back button, and a left-edge interactive pop
    gesture. The gesture tries at most four recorded start-offset/hold-duration
-   combinations; on the recorded green run iOS 26.4.1 succeeded on attempt 1
-   (dx 0.01, hold 0.05 s) and iOS 17.5 succeeded on attempt 2 after starting
-   exactly at the edge with a 0.15 s hold. It also covers a Compose
+   combinations; whether to retry is decided from UIKit's native navigation
+   bar back-button title (the previous stack item: `Detail` at depth 2, `Home`
+   at depth 1), never from whether Compose's label has rendered. Once the
+   native stack shows depth 1 the test only waits for Compose and never sends
+   another swipe. In the original recorded runs iOS 26.4.1 succeeded on
+   attempt 1 (dx 0.01, hold 0.05 s) and iOS 17.5 succeeded on attempt 2 after
+   starting exactly at the edge with a 0.15 s hold. It also covers a Compose
    theme-button interaction after returning to an already-created route,
    duplicate-route pushes, the host-pop
    intent, two repeated push/pop cycles, light/dark host and bar traits,
@@ -262,6 +290,20 @@ latest host inspection string.
    selection (Gallery → Detail, dark), terminates and relaunches the sample
    with `--native-navigation-restore`, verifies the tab, native stack and
    appearance come back, and then exercises host pop on the restored stack.
+3. `testAppleNavigationFastTabSwitchDuringPendingRemountRecovers` (iOS 26.4.1
+   only, part of the light suite) uses the probe's 4 s reattach-delay launch
+   argument, confirms the retained depth-1 route is detached while pending,
+   switches to Gallery before the old deadline, waits beyond it, returns to
+   Home, and verifies the same `stackTokens`/`created` count, a single mounted
+   Compose child (`topChildren=1`), a real `Toggle theme` callback/refresh and
+   `remountsCancelled`/`remountsInstalled` counters.
+4. `testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover`
+   (same representative iOS 26.4.1 light suite) pushes to depth 3, sends a
+   native back, then a second native back while depth 2 is still in its 4 s
+   detach window, and verifies the retained depth-1 token recovers with
+   `alive=4`, one mounted child and a working Compose theme callback. The
+   17.5 legacy selection stays at its original two AppleNavigationHostTests
+   methods and reuses the earlier two-runtime matrix evidence.
 
 The tests run automatically through the existing `Build samples` workflow:
 
@@ -281,9 +323,9 @@ Android CI job and by local development.
 
 | Area | Status |
 | --- | --- |
-| iOS 26.4.1 Simulator UI tests, light + dark host override, safe area, rebuild, relaunch restore | **Pass** — 14/14 UI tests in the light suite (including both `AppleNavigationHostTests`); dark suite 4/4. See [evidence and logs](evidence/rin-53/README.md). |
-| iOS 17.5 Simulator same targeted tests | **Pass** — 7/7 legacy UI tests including both new tests; legacy dark suite 2/2. See [evidence and logs](evidence/rin-53/README.md). |
-| iOS arm64 unsigned Device compile/link | **Pass** — unsigned arm64 build finished; minimum OS 17.5, weak `UIGlassEffect` import, factory symbol present. Not installed or run. |
+| iOS 26.4.1 Simulator UI tests, light + dark host override, safe area, rebuild, relaunch restore | **Pass** — revision `698eebc` run [51080673737](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51080673737): 16/16 light UI tests (all four `AppleNavigationHostTests`, including the two P2-1 regressions); dark 4/4. The earlier `fce44d2` run had 14/14 light. See [revision-2 evidence](evidence/rin-53/revision-2/README.md) and [original evidence](evidence/rin-53/README.md). |
+| iOS 17.5 Simulator same targeted tests | **Pass** — 7/7 legacy UI tests including both `AppleNavigationHostTests` (original selection, no new tests added there); legacy dark 2/2 in the same revision run. Native-state retry recorded: attempt 1 did not pop, attempt 2 did. See [revision-2 evidence](evidence/rin-53/revision-2/README.md). |
+| iOS arm64 unsigned Device compile/link | **Pass** — unsigned arm64 build finished (also success in the revision run); minimum OS 17.5, weak `UIGlassEffect` import, factory symbol present. Not installed or run. |
 | Physical iPhone run, actual VoiceOver traversal, Reduce Motion/Transparency, long-duration soak | **Not tested** — outside this targeted G3.2 scope; deferred items remain under RIN-95/96 |
 | iOS 18–25 intermediate runtimes, iPad, landscape/RTL, Dynamic Type matrix | **Not tested** |
 | UIKit scene state restoration across termination using `UIStateRestoring` | **Not implemented** — the sample demonstrates host snapshot rebuild and a sample-level persisted snapshot relaunch, not scene restoration |

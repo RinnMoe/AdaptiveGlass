@@ -9,6 +9,15 @@ A test-stability follow-up after that cleanup only raises the edge-swipe wait ti
 3 s to 8 s so it cannot race the Compose scene reinitialization (~0.9 s). No product code or
 recorded evidence changes with that follow-up.
 
+> **Independent-review revision (P2-1 / P2-2, 2026-12-23):** the current revision is
+> code-tested at `698eebc68baaab687aa324207caa75fb50ccc6c5` on base
+> `13d8966414c1ef45fdf6e84b3d3cbd8afb63bcf3`. The revision adds the remount state machine,
+> native-stack-based swipe retry decision, and two targeted iOS 26.4.1 regressions. Raw
+> evidence from its passing automatic pull_request run (51080673737; 16/16 light, 7/7
+> legacy) is in [revision-2/README.md](revision-2/README.md) and
+> [revision-2/provenance.json](revision-2/provenance.json). The older fce44d2/13d8966
+> evidence below is retained for the unchanged two-runtime matrix and host baseline.
+
 ## Result
 
 | Check | Result | Evidence |
@@ -28,7 +37,8 @@ Run jobs (all `success`): [Simulator 157414120127](https://github.com/RinnMoe/Ad
 
 Environment from [toolchain.txt](logs/toolchain.txt): macOS 26.7.3 (25G342), arm64;
 Xcode 26.4.1 (17E202); iOS SDK 26.4; iOS Simulator SDK 26.4; iOS 26.4.1 (23E254a) and
-downloaded iOS 17.5 runtimes; Temurin 21.0.13.1+2; Gradle 9.5.0; Kotlin 2.3.20.
+downloaded iOS 17.5 runtimes; Temurin 21.0.13.1+2; Gradle 9.5.0 with its embedded
+Kotlin 2.3.20 (the project version catalog remains Kotlin 2.4.21).
 
 ## Evidence contents
 
