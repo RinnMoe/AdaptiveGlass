@@ -553,10 +553,10 @@ final class AppleNavigationHostTests: XCTestCase {
         )
         settle(0.9)
         let beforePending = inspectHost(app, "pending-tab-before-nested")
-        let originalTokens = field(beforePending, "stackTokens") ?? ""
-        let originalCreated = intField(beforePending, "created") ?? -1
+        let originalTokens = field("stackTokens", in: beforePending) ?? ""
+        let originalCreated = intField("created", in: beforePending) ?? -1
         let expectedCreated = originalCreated + 1
-        XCTAssertEqual(field(beforePending, "topChildren"), "1")
+        XCTAssertEqual(field("topChildren", in: beforePending), "1")
 
         appButton("Open nested detail", in: app).tap()
         waitForContent(
@@ -607,11 +607,11 @@ final class AppleNavigationHostTests: XCTestCase {
         expectField(afterReturn, "route", "detail")
         expectField(afterReturn, "depth", "1")
         expectField(afterReturn, "stackTokens", originalTokens)
-        XCTAssertEqual(intField(afterReturn, "created"), expectedCreated)
-        XCTAssertEqual(intField(afterReturn, "alive"), 4)
-        XCTAssertEqual(intField(afterReturn, "topChildren"), 1)
-        XCTAssertGreaterThanOrEqual(intField(afterReturn, "remountsCancelled") ?? 0, 1)
-        XCTAssertGreaterThanOrEqual(intField(afterReturn, "remountsInstalled") ?? 0, 1)
+        XCTAssertEqual(intField("created", in: afterReturn), expectedCreated)
+        XCTAssertEqual(intField("alive", in: afterReturn), 4)
+        XCTAssertEqual(intField("topChildren", in: afterReturn), 1)
+        XCTAssertGreaterThanOrEqual(intField("remountsCancelled", in: afterReturn) ?? 0, 1)
+        XCTAssertGreaterThanOrEqual(intField("remountsInstalled", in: afterReturn) ?? 0, 1)
 
         appButton("Toggle theme", in: app).tap()
         waitForContent(
@@ -622,8 +622,8 @@ final class AppleNavigationHostTests: XCTestCase {
         let afterTheme = inspectHost(app, "after-fast-tab-return-theme")
         expectField(afterTheme, "style", "dark")
         expectField(afterTheme, "navStyle", "dark")
-        XCTAssertEqual(intField(afterTheme, "topChildren"), 1)
-        XCTAssertEqual(intField(afterTheme, "created"), expectedCreated)
+        XCTAssertEqual(intField("topChildren", in: afterTheme), 1)
+        XCTAssertEqual(intField("created", in: afterTheme), expectedCreated)
         attachAutomationLog("11-fast-tab-remount")
     }
 
@@ -648,8 +648,8 @@ final class AppleNavigationHostTests: XCTestCase {
         )
         settle(0.9)
         let beforeNested = inspectHost(app, "consecutive-before-nested")
-        let originalTokens = field(beforeNested, "stackTokens") ?? ""
-        XCTAssertEqual(field(beforeNested, "topChildren"), "1")
+        let originalTokens = field("stackTokens", in: beforeNested) ?? ""
+        XCTAssertEqual(field("topChildren", in: beforeNested), "1")
 
         appButton("Open nested detail", in: app).tap()
         waitForContent(
@@ -665,7 +665,7 @@ final class AppleNavigationHostTests: XCTestCase {
         settle(0.9)
         let depthThree = inspectHost(app, "consecutive-before-back")
         expectField(depthThree, "depth", "3")
-        let expectedCreated = intField(depthThree, "created") ?? -1
+        let expectedCreated = intField("created", in: depthThree) ?? -1
 
         let detailBar = app.navigationBars["Detail"]
         XCTAssertTrue(detailBar.buttons.firstMatch.waitForExistence(timeout: 5))
@@ -698,11 +698,11 @@ final class AppleNavigationHostTests: XCTestCase {
         expectField(recovered, "depth", "1")
         expectField(recovered, "stack", "home/detail")
         expectField(recovered, "stackTokens", originalTokens)
-        XCTAssertEqual(intField(recovered, "created"), expectedCreated)
-        XCTAssertEqual(intField(recovered, "alive"), 4)
-        XCTAssertEqual(intField(recovered, "topChildren"), 1)
-        XCTAssertGreaterThanOrEqual(intField(recovered, "remountsCancelled") ?? 0, 1)
-        XCTAssertGreaterThanOrEqual(intField(recovered, "remountsInstalled") ?? 0, 1)
+        XCTAssertEqual(intField("created", in: recovered), expectedCreated)
+        XCTAssertEqual(intField("alive", in: recovered), 4)
+        XCTAssertEqual(intField("topChildren", in: recovered), 1)
+        XCTAssertGreaterThanOrEqual(intField("remountsCancelled", in: recovered) ?? 0, 1)
+        XCTAssertGreaterThanOrEqual(intField("remountsInstalled", in: recovered) ?? 0, 1)
 
         appButton("Toggle theme", in: app).tap()
         waitForContent(
@@ -712,8 +712,8 @@ final class AppleNavigationHostTests: XCTestCase {
         settle(0.6)
         let afterTheme = inspectHost(app, "after-consecutive-native-back-theme")
         expectField(afterTheme, "style", "dark")
-        XCTAssertEqual(intField(afterTheme, "topChildren"), 1)
-        XCTAssertEqual(intField(afterTheme, "created"), expectedCreated)
+        XCTAssertEqual(intField("topChildren", in: afterTheme), 1)
+        XCTAssertEqual(intField("created", in: afterTheme), expectedCreated)
         attachAutomationLog("12-consecutive-back-remount")
     }
 
