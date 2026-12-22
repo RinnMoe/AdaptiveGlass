@@ -5,6 +5,9 @@ on code-tested commit **`fce44d2c72c8f9576dbab8f5460b1829cfad49cf`**, based on f
 `9efe4721c4f9b4bea2c10665019f96a92b262bd9`. No workflow was manually dispatched or rerun.
 The following docs/diagnostics-only commit removes temporary hit-test notices and a temporary
 quick workflow; product behavior is unchanged from `fce44d2`.
+A test-stability follow-up after that cleanup only raises the edge-swipe wait timeout from
+3 s to 8 s so it cannot race the Compose scene reinitialization (~0.9 s). No product code or
+recorded evidence changes with that follow-up.
 
 ## Result
 
@@ -93,6 +96,9 @@ This is an unsigned link check, not a physical-device or release validation.
 - The simulator screenshots show the native tab bar and navigation bar on both runtimes and
   are not performance or long-duration evidence. All iOS results are Simulator-only except
   the unsigned Device compile/link.
+- A PR-triggered duplicate run hit a test-side race: the edge gesture did pop (host log shows
+  `willAppear #4 → did-show #4`), but the 3 s wait missed the reinitialized Compose text and the
+  next attempt popped again; the wait was raised to 8 s in a test-only follow-up commit.
 - Temporary hit-test diagnostics (`visibility:token…`, per-tap notices) are present in the
   recorded `fce44d2` runtime extracts and were removed in the docs cleanup commit.
 - Known limitations are documented in the host guide: CMP 1.12.2 reappearance workaround requires

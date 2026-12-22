@@ -248,7 +248,7 @@ final class AppleNavigationHostTests: XCTestCase {
             if text(
                 containing: "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
                 in: app
-            ).waitForExistence(timeout: 3) {
+            ).waitForExistence(timeout: 8) {
                 break
             }
             settle(0.5)

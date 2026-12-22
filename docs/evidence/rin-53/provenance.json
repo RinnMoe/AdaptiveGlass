@@ -2,7 +2,7 @@
   "task": "RIN-53",
   "baseline": "9efe4721c4f9b4bea2c10665019f96a92b262bd9",
   "code_tested_commit": "fce44d2c72c8f9576dbab8f5460b1829cfad49cf",
-  "evidence_note": "Evidence was exported from the automatic Build samples run for fce44d2; the following docs-only cleanup commit removes temporary tap-visibility diagnostics and a temporary quick workflow. No product behavior changes after fce44d2.",
+  "evidence_note": "Evidence was exported from the automatic Build samples run for fce44d2. The following docs/cleanup commit 40ce058 removes temporary diagnostics and a temporary quick workflow; a later test-stability follow-up only raises the edge-swipe wait timeout from 3 s to 8 s. No product behavior changes after fce44d2.",
   "ci": {
     "build_samples": {
       "run_id": 50988797298,
@@ -365,7 +365,8 @@
     "logs/kotlin-device.log": "7df60a1e7c892f29feda2e715a73558a32604a830d596bc2fb00336e41761938",
     "logs/simulator-factory.txt": "944bd0d2fb45c2cb7020663c518e1d2d708e3f97374798fedaaffe7a53d14be3",
     "logs/toolchain.txt": "3957ef5a220904c2668e43073d388591a137f95474fc4b3528cb61d441033d92",
-    "README.md": "277b8871a585f408efab29e8b0f0c485f3330818309acebffb1fdaeae8406dfc",
+    "README.md": "579b8ee859782decc6afc879a26c7e144d8640923b5b683f6aa1535bf014147b",
     "provenance.json": "see SHA256SUMS.txt"
-  }
+  },
+  "test_stability_follow_up": "Raised AppleNavigationHostTests edge-swipe waitForExistence timeout from 3 s to 8 s after a PR-triggered duplicate run showed the gesture popped (willAppear #4 -> did-show #4) but the 3 s wait raced the ~0.9 s Compose scene reinit and the next attempt popped again. Product code unchanged."
 }

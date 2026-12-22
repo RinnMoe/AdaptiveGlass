@@ -6,6 +6,12 @@
 **Code-tested commit:** `fce44d2c72c8f9576dbab8f5460b1829cfad49cf`  
 **Gate:** Draft PR; RIN-53 moves to **In Review** — no merge, no release, independent review pending.
 
+A docs/evidence cleanup commit (`40ce058730cce76331e9f2743885709a355f85af`) follows the
+code-tested commit, then a test-stability follow-up raises the edge-swipe wait timeout from
+3 s to 8 s. It changes no product code. The 3 s wait was a test race: a PR-triggered duplicate
+run recorded a successful gesture pop (`willAppear #4 → did-show #4`) but missed the
+reinitialized Compose text, so the next gesture attempt popped again. See the evidence README.
+
 ## Scope and boundaries
 
 - New independent UIKit host plus a sample-only Compose probe and XCUITest coverage for
@@ -145,7 +151,9 @@ Key contract as delivered:
   via host override and trait refresh, not system appearance changes during the probe.
 - **Gesture evidence is bounded retry:** on iOS 17.5 the first drag did not pop; a second exact-
   edge/0.15 s hold gesture did. This is recorded in the action log and should be considered a
-  reliability caveat, not a deterministic first-try guarantee.
+  reliability caveat, not a deterministic first-try guarantee. The gesture wait after a pop
+  was raised from 3 s to 8 s because the Compose scene reinit needs ~0.9 s and a 3 s wait
+  raced it in a PR-triggered duplicate run (the gesture itself had popped correctly).
 - **State restoration** is sample-level snapshot persistence, not `UIStateRestoring`; route
   arguments, deeper stacks and arbitrary Compose state are not restored.
 - **Shared-file integration:** additive edits to `AdaptiveGlassApp.swift`, Xcode project,
@@ -158,5 +166,6 @@ Key contract as delivered:
 ## Review gate
 
 Ready for independent review as a **Draft PR**; do not merge until review is complete. The
-evidence was collected from an automatic CI run on `fce44d2`; the final commit after it contains
-only docs/evidence and removal of temporary diagnostics/workflow.
+evidence was collected from an automatic CI run on `fce44d2`; the commits after it contain
+docs/evidence, removal of temporary diagnostics/workflow, and the test-only gesture wait
+timeout fix described above.
