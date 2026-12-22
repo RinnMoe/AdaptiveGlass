@@ -139,6 +139,21 @@ font scale/rotation, and restores them in `finally`. The optional Material regre
 reuses `verify-navigation-probe.py` without the layout extra. See
 [Floating glass navigation](glass-navigation-floating.md).
 
+The small P2 revision verifier reuses the same probe helpers on one existing AGSL target.
+It launches `--ez navigation-mixed true` (one disabled slot plus `Enable all items`) and
+`--ez navigation-rtl true` (probe-only `LocalLayoutDirection.Rtl` override), without rerunning
+the full matrix:
+
+```sh
+python androidApp/verify-navigation-floating-revision.py --serial <AGSL-device-or-emulator> \
+  --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-52-floating-revision
+```
+
+It records the pinned upstream RTL selection-ink/drag limitation separately from the
+semantic-overlay alignment check; see the P2 revision section of
+[Floating glass navigation](glass-navigation-floating.md).
+
 ## iOS
 
 ```sh

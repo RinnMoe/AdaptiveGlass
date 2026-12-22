@@ -275,12 +275,15 @@ finger gesture is held before CANCEL). Additive files only; the earlier
 - **Pass:** the Floating runs and the Material regression table above; there were no final
   `failures` entries. Local `:androidApp:assembleDebug`, `:androidApp:checkDebugAarMetadata`,
   `:sample:testAndroidHostTest`, `:adaptiveglass-core:testAndroidHostTest`, Python helper
-  tests (44 discovered, including 5 new Floating helper tests; 8 existing Kotlin state tests)
-  passed. The automatic GitHub Actions runs for the final commit are recorded in the PR
+  tests (47 discovered: 5 Floating helper tests + 3 P2-revision helper tests; 8 existing
+  Kotlin state tests) passed. The automatic GitHub Actions runs for the final commit are
+  recorded in the PR
   and Linear delivery record.
 - **Fail:** none in the final Floating evidence or the targeted Material regression.
 - **Not tested / not claimed:** real TalkBack traversal, selected-node assistive activation,
-  keyboard focus order; RTL; custom `windowInsets`; IME/multi-window/split-screen,
+  keyboard focus order; full RTL support (only the semantic alignment in the P2 revision was
+  targeted; the pinned upstream RTL limitation below is unresolved); custom `windowInsets`;
+  IME/multi-window/split-screen,
   foldables/tablets, other cutout shapes; dynamic item counts other than four, >4/overflow,
   zero/multiple selected state; fling velocity thresholds or long-duration lens interaction;
   performance, GPU timing, memory or soak; physical API 33+ devices other than the Redmi;
@@ -293,6 +296,107 @@ finger gesture is held before CANCEL). Additive files only; the earlier
   no accessory in this API, and cannot forward an `interactionSource` through `NavigationBar`.
   `GlassTabBar`'s portal composition is why the semantics adapter is an overlay layer rather
   than a modifier on the call site.
+
+## P2 revision after independent review (2026-12-22)
+
+The independent review of `d920bcc8aa0ad13c801e0a2344f494472149b09f` recorded two P2 items
+and one CI arithmetic correction. This revision only addresses those items on the same
+physical API 34 Android 14 AGSL device; it does not rerun the original three-target Floating
+matrix or Material regression. The full Floating evidence above stays at its original
+commits, and the new targeted evidence is under
+`docs/evidence/rin-52-floating-revision/`.
+
+### P2-1 mixed enabled/disabled probe and result
+
+The probe has a verification-only `mixedEnabled` flag (launch with
+`--ez navigation-mixed true`). While it is on, destination 0 (Home) is selected, **destination
+1 (Discover) is disabled**, and destinations 2 (Reading list) and 3 (Profile) are enabled.
+`state.enabled` stays true, so the probe's host-side accepted gate does **not** reject a
+leaked disabled callback; the component adapter's own callback gate is what must keep raw
+unchanged. The usual enable/disable button is replaced by `Enable all items` / `Restore
+mixed items`, which toggles only this probe mode. `mixed=partial`/`restored`/`off` is logged
+and shown in the probe status.
+
+The targeted run observed (raw and accepted counters are independent):
+
+| Step | Host state / evidence |
+| --- | --- |
+| initial `mixed=partial` | selected 0; Home selected/enabled/focusable, Discover `enabled=false/focusable=false/clickable=false`, Reading list + Profile enabled/focusable; raw=accepted `[0,0,0,0]` |
+| tap disabled Discover | host state unchanged, raw=accepted `[0,0,0,0]` (no raw callback) |
+| tap enabled Reading list | selected 2, history `[0]`, raw=accepted `[0,0,1,0]` |
+| tap Reading list again | selected 2, reselect 1, raw=accepted `[0,0,2,0]`, history `[0]` |
+| tap enabled Profile | selected 3, history `[0,2]`, raw=accepted `[0,0,2,1]` |
+| horizontal drag while mixed | selected 3 and raw=accepted `[0,0,2,1]` unchanged; `motionEnabled=false` path does not navigate |
+| tap `Enable all items` | `mixed=restored`; all four roots enabled/focusable; state unchanged (raw=accepted `[0,0,2,1]`, selected 3) |
+| drag Profile → Discover after restore | selected 1, history `[0,2,3]`, raw=accepted `[0,1,2,1]` — exactly one commit, lens path is back |
+| tap now-enabled Discover again | selected 1, reselect 2, raw=accepted `[0,2,2,1]` |
+
+`GlassNavigationBar.android.kt`'s adapter remains the gate: all-enabled uses the real upstream
+`GlassTabBar` motion path; any disabled item passes `motionEnabled=false` and an adapter
+`onSelected` gate rejects disabled indices before the consumer's callback. This is not a
+host-accepted gate: in the mixed scenario `state.enabled` remains true and a leaked callback
+would have incremented both raw and accepted counters.
+
+### P2-2 RTL semantic coordinates: fixed and verified; upstream limitation escalated
+
+`FloatingItemSemantics` used the physical root bounds `rect.left` with direction-aware
+`Modifier.offset`, which mirrors again under RTL. It now uses physical `absoluteOffset`.
+During the targeted RTL check an additional RTL-sensitive default was found and fixed: the
+overlay `Box`'s default `contentAlignment = TopStart` is also direction-aware and aligned
+every child to the right edge, adding the physical left offset on top. The transparent
+semantic subtree is now measured with an explicit `LocalLayoutDirection.Ltr` provider,
+while `absoluteOffset` stays physical; this provider affects only the overlay semantics,
+not the real `GlassTabBar` or touch tree.
+
+On the same physical API34 AGSL device with the probe's `--ez navigation-rtl true`
+(`CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl)`; system
+locale/strings unchanged), all four semantic nodes now equal the actual mirrored item
+slots, and tapping each node's physical center selects that node's logical destination:
+
+| Logical destination | Semantic node physical bounds | enabled / selected after tap |
+| --- | --- | --- |
+| Home (index 0) | `[774,2207][1008,2378]` (rightmost) | enabled; initial selected |
+| Discover (index 1) | `[540,2207][774,2378]` | after tap: selected |
+| Reading list (index 2) | `[306,2207][540,2378]` | after tap: selected |
+| Profile (index 3) | `[72,2207][306,2378]` (leftmost) | after tap: selected |
+
+RTL tap sequence raw counters were Home `[1,0,0,0]` (reselect), then Discover
+`[1,1,0,0]`, Reading list `[1,1,1,0]`, Profile `[1,1,1,1]`; selected went 0→1→2→3 with the
+matching history. Initial semantics were Home selected at the rightmost slot, all four
+enabled/focusable; no mirrored/offscreen duplicates remain. A tap at the physical rightmost
+slot reaches Home (index 0), not index 3, which independently confirms the overlay matches
+the real item hit targets once the fix is applied.
+
+**Upstream RTL limitation (not caused by the overlay fix; maintainer decision requested):**
+the pinned LiquidGlass 1.0.0 `GlassTabBar` only uses `LayoutDirection` for its trailing
+accessory. Its `GlassTabBarGeometry.centreOf` / `nearestIndex` remain LTR-indexed while its
+`ItemRow` `Row` is mirrored by Compose in RTL. On the same run:
+
+- the visual order is correctly mirrored (Home rightmost), and our semantic nodes/taps are
+  aligned, but after tapping Discover the state is `Selected: Discover` with the selected
+  semantic at `[540,2207][774,2378]`, while the pinned upstream selection ink in the lens
+  area shows the wrong item (screenshot `rtl-selected-discover.png`: Reading list ink in the
+  Discover slot); and
+- a real 800 ms swipe from the rightmost Home slot to the leftmost Profile slot commits
+  **index 0 (Home)** instead of the physically targeted index 3 (Profile): after the tap
+  sequence, raw/accepted changed from `[1,1,1,1]` to `[2,1,1,1]`, selected returned to 0,
+  history `[0,1,2,3]`. This matches `nearestIndex` using unprefixed LTR geometry.
+
+Therefore **RTL Floating is not claimed as supported** while this pinned upstream limitation
+is unresolved: the semantic coordinate bug is fixed and verified, but the upstream selection
+ink and drag index mapping are not RTL-correct. This is submitted for maintainer decision
+(e.g. accept a documented unsupported-RTL boundary, or authorize a separate upstream-fix /
+RTL policy change). The verifier records `upstreamRtlSupported=false` and the limitation
+explicitly; it does not hide it behind the semantic-alignment pass.
+
+### CI summary correction for the reviewed HEAD
+
+The previous delivery comment said 8/9 jobs; that was an arithmetic error. For baseline
+`d920bcc8aa0ad13c801e0a2344f494472149b09f`, the automatic runs have exactly **8 jobs:
+7 success + 1 failure** — push Build samples 3/3, PR Build samples 2/3 (iOS Simulator
+failure), PR External distribution 2/2. ABI baseline/drift steps passed. The revised HEAD's
+own automatic CI is recorded in the PR and Linear delivery record; this increment does not
+manually rerun the old failed iOS Simulator job.
 
 ## ABI and integration
 

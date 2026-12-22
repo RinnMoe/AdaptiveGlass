@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -64,6 +65,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.launch
 import moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi
 import moe.rinn.adaptiveglass.GlassHost
@@ -102,6 +104,11 @@ private val navigationProbeStateSaver: Saver<AndroidNavigationProbeState, String
  * [GlassHost.UIKitOverlay] to exercise the component's non-glass Material 3 host fallback.
  * [floating] selects the floating capsule instead of the original bottom Material bar for the
  * same host state and raw/accepted callback counters.
+ * [mixedEnabled] is a minimal adapter-contract probe: while its local "mixed" switch is on,
+ * only destination 1 is disabled and the ordinary enable toggle becomes an
+ * "Enable all items"/"Restore mixed items" switch. [rtl] overrides this probe's composition
+ * layout direction to RTL for targeted mirrored-coordinate verification without changing the
+ * device locale. Both are verification-only flags, not production navigation features.
  */
 @Composable
 public fun AndroidNavigationProbe(
@@ -111,9 +118,17 @@ public fun AndroidNavigationProbe(
     onRequestRecreate: (() -> Unit)? = null,
     onLog: ((String) -> Unit)? = null,
     floating: Boolean = false,
+    mixedEnabled: Boolean = false,
+    rtl: Boolean = false,
 ) {
     var state by rememberSaveable(stateSaver = navigationProbeStateSaver) {
         mutableStateOf(AndroidNavigationProbeState())
+    }
+    var mixedDisabled by rememberSaveable(mixedEnabled) { mutableStateOf(mixedEnabled) }
+    val mixedLabel = when {
+        !mixedEnabled -> "off"
+        mixedDisabled -> "partial"
+        else -> "restored"
     }
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
@@ -128,7 +143,7 @@ public fun AndroidNavigationProbe(
             "state platform=$platform host=${host.name} actual=${material.name} " +
                 "selected=${state.selected} history=${state.historySummary()} dark=${state.dark} " +
                 "enabled=${state.enabled} phase=${state.backdropPhase} ${state.countsSummary()} " +
-                "layout=${layout.name}",
+                "layout=${layout.name} mixed=$mixedLabel",
         )
     }
     LaunchedEffect(scrollState, onLog) {
@@ -142,30 +157,36 @@ public fun AndroidNavigationProbe(
         if (accepted) scope.launch { scrollState.scrollTo(0) }
     }
 
-    MaterialTheme(colorScheme = scheme) {
-        val probeContent: @Composable () -> Unit = {
-            NavigationProbeScaffold(
-                state = state,
-                host = host,
-                platform = platform,
-                material = material,
-                layout = layout,
-                onSelect = selectDestination,
-                onToggleEnabled = { state = state.toggleEnabled() },
-                onToggleDark = { state = state.toggleDark() },
-                onShiftBackdrop = { state = state.shiftBackdrop() },
-                onBack = { state = state.onBackPressed() },
-                onRecreate = onRequestRecreate,
-                scrollState = scrollState,
-                onLog = onLog,
-            )
-        }
-        if (useBackdrop) {
-            GlassControlsBackdrop(background = scheme.surface, dark = state.dark) {
+    val resolvedLayoutDirection = if (rtl) LayoutDirection.Rtl else LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides resolvedLayoutDirection) {
+        MaterialTheme(colorScheme = scheme) {
+            val probeContent: @Composable () -> Unit = {
+                NavigationProbeScaffold(
+                    state = state,
+                    host = host,
+                    platform = platform,
+                    material = material,
+                    layout = layout,
+                    onSelect = selectDestination,
+                    onToggleEnabled = { state = state.toggleEnabled() },
+                    mixedEnabled = mixedEnabled,
+                    mixedDisabled = mixedDisabled,
+                    onToggleMixed = { mixedDisabled = !mixedDisabled },
+                    onToggleDark = { state = state.toggleDark() },
+                    onShiftBackdrop = { state = state.shiftBackdrop() },
+                    onBack = { state = state.onBackPressed() },
+                    onRecreate = onRequestRecreate,
+                    scrollState = scrollState,
+                    onLog = onLog,
+                )
+            }
+            if (useBackdrop) {
+                GlassControlsBackdrop(background = scheme.surface, dark = state.dark) {
+                    probeContent()
+                }
+            } else {
                 probeContent()
             }
-        } else {
-            probeContent()
         }
     }
 }
@@ -179,6 +200,9 @@ private fun NavigationProbeScaffold(
     layout: GlassNavigationLayout,
     onSelect: (Int) -> Unit,
     onToggleEnabled: () -> Unit,
+    mixedEnabled: Boolean,
+    mixedDisabled: Boolean,
+    onToggleMixed: () -> Unit,
     onToggleDark: () -> Unit,
     onShiftBackdrop: () -> Unit,
     onBack: () -> Unit,
@@ -211,7 +235,7 @@ private fun NavigationProbeScaffold(
                         label = destination.label,
                         contentDescription = destination.accessibleName,
                         selected = state.selected == index,
-                        enabled = state.enabled,
+                        enabled = if (mixedEnabled && mixedDisabled) index != 1 else state.enabled,
                         onClick = { onSelect(index) },
                     )
                 }
@@ -241,6 +265,9 @@ private fun NavigationProbeScaffold(
                 padding = padding,
                 scrollState = scrollState,
                 onToggleEnabled = onToggleEnabled,
+                mixedEnabled = mixedEnabled,
+                mixedDisabled = mixedDisabled,
+                onToggleMixed = onToggleMixed,
                 onToggleDark = onToggleDark,
                 onShiftBackdrop = onShiftBackdrop,
                 onBack = onBack,
@@ -273,6 +300,9 @@ private fun ProbeContent(
     padding: PaddingValues,
     scrollState: androidx.compose.foundation.ScrollState,
     onToggleEnabled: () -> Unit,
+    mixedEnabled: Boolean,
+    mixedDisabled: Boolean,
+    onToggleMixed: () -> Unit,
     onToggleDark: () -> Unit,
     onShiftBackdrop: () -> Unit,
     onBack: () -> Unit,
@@ -297,7 +327,8 @@ private fun ProbeContent(
         Text(state.countsSummary(), style = MaterialTheme.typography.bodyMedium)
         Text(
             "host=${host.name} · actual=${material.name} · platform=${platform.name}" +
-                " · phase=${state.backdropPhase} · enabled=${state.enabled} · layout=${layout.name}",
+                " · phase=${state.backdropPhase} · enabled=${state.enabled} · layout=${layout.name}" +
+                if (mixedEnabled) " · mixed=${if (mixedDisabled) "partial" else "restored"}" else "",
             style = MaterialTheme.typography.bodySmall,
         )
         FlowRow(
@@ -305,8 +336,14 @@ private fun ProbeContent(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             OutlinedButton(onClick = onToggleDark) { Text("Switch theme") }
-            OutlinedButton(onClick = onToggleEnabled) {
-                Text(if (state.enabled) "Disable navigation" else "Enable navigation")
+            if (mixedEnabled) {
+                OutlinedButton(onClick = onToggleMixed) {
+                    Text(if (mixedDisabled) "Enable all items" else "Restore mixed items")
+                }
+            } else {
+                OutlinedButton(onClick = onToggleEnabled) {
+                    Text(if (state.enabled) "Disable navigation" else "Enable navigation")
+                }
             }
             OutlinedButton(onClick = onShiftBackdrop) { Text("Shift backdrop") }
             OutlinedButton(onClick = onBack, enabled = state.history.isNotEmpty()) { Text("Back") }

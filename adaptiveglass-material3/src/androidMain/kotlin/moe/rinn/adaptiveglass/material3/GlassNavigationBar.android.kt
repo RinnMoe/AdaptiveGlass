@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -31,6 +31,7 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +46,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
@@ -55,6 +57,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.wexpa.liquidglass.GlassOverlay
 import com.wexpa.liquidglass.GlassTabBar
@@ -353,44 +356,53 @@ private fun FloatingItemSemantics(
         GlassOverlay {
             var overlayBounds by remember { mutableStateOf(Rect.Zero) }
             val density = LocalDensity.current
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .onGloballyPositioned { overlayBounds = it.boundsInRoot() },
-            ) {
-                items.forEachIndexed { index, item ->
-                    val rect = bounds[index] ?: return@forEachIndexed
-                    // Without a theme GlassOverlay composes in place inside the zero-size guard
-                    // above. Its root then does not cover the real item rects: skip the overlay
-                    // semantics rather than adding mispositioned duplicate accessibility nodes.
-                    if (rect.left < overlayBounds.left || rect.top < overlayBounds.top ||
-                        rect.right > overlayBounds.right || rect.bottom > overlayBounds.bottom
-                    ) {
-                        return@forEachIndexed
-                    }
-                    val left = (rect.left - overlayBounds.left).roundToInt()
-                    val top = (rect.top - overlayBounds.top).roundToInt()
-                    val width = with(density) { rect.width.toDp() }
-                    val height = with(density) { rect.height.toDp() }
-                    Box(
-                        modifier = Modifier
-                            .offset { IntOffset(left, top) }
-                            .size(width, height)
-                            .focusable(enabled = item.enabled)
-                            .semantics {
-                                role = Role.Tab
-                                selected = item.selected
-                                contentDescription = item.contentDescription
-                                if (item.enabled) {
-                                    onClick(label = item.label) {
-                                        item.onClick()
-                                        true
+            // absoluteOffset is physical, but Box's default TopStart content alignment is
+            // direction-aware; without Ltr here RTL aligns every overlay child to the right
+            // edge and adds the physical left offset on top of it. This provider affects only
+            // the transparent semantic boxes, not the real GlassTabBar/touch tree.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .onGloballyPositioned { overlayBounds = it.boundsInRoot() },
+                ) {
+                    items.forEachIndexed { index, item ->
+                        val rect = bounds[index] ?: return@forEachIndexed
+                        // Without a theme GlassOverlay composes in place inside the zero-size guard
+                        // above. Its root then does not cover the real item rects: skip the overlay
+                        // semantics rather than adding mispositioned duplicate accessibility nodes.
+                        if (rect.left < overlayBounds.left || rect.top < overlayBounds.top ||
+                            rect.right > overlayBounds.right || rect.bottom > overlayBounds.bottom
+                        ) {
+                            return@forEachIndexed
+                        }
+                        val left = (rect.left - overlayBounds.left).roundToInt()
+                        val top = (rect.top - overlayBounds.top).roundToInt()
+                        val width = with(density) { rect.width.toDp() }
+                        val height = with(density) { rect.height.toDp() }
+                        Box(
+                            modifier = Modifier
+                                // rect bounds are physical root pixels. The direction-aware
+                                // offset() would mirror these again in RTL and put the semantic
+                                // node on a different tab; absoluteOffset stays physical.
+                                .absoluteOffset { IntOffset(left, top) }
+                                .size(width, height)
+                                .focusable(enabled = item.enabled)
+                                .semantics {
+                                    role = Role.Tab
+                                    selected = item.selected
+                                    contentDescription = item.contentDescription
+                                    if (item.enabled) {
+                                        onClick(label = item.label) {
+                                            item.onClick()
+                                            true
+                                        }
+                                    } else {
+                                        disabled()
                                     }
-                                } else {
-                                    disabled()
-                                }
-                            },
-                    )
+                                },
+                        )
+                    }
                 }
             }
         }
