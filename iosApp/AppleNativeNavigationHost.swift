@@ -40,6 +40,7 @@ final class AppleNativeNavigationRouteController: UIViewController {
     let content: AppleNativeNavigationContent
     private let onLifecycle: @MainActor (String, Int) -> Void
     private let onLayout: @MainActor () -> Void
+    private var forwardedInitialComposeAppearance = false
 
     init(
         token: Int,
@@ -83,11 +84,18 @@ final class AppleNativeNavigationRouteController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        if !forwardedInitialComposeAppearance {
+            content.viewController.beginAppearanceTransition(true, animated: animated)
+        }
         onLifecycle("willAppear", token)
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        if !forwardedInitialComposeAppearance {
+            content.viewController.endAppearanceTransition()
+            forwardedInitialComposeAppearance = true
+        }
         onLifecycle("didAppear", token)
     }
 
@@ -101,13 +109,14 @@ final class AppleNativeNavigationRouteController: UIViewController {
         onLifecycle("didDisappear", token)
     }
 
-    // Compose Multiplatform 1.12.2 pauses its scene when the child receives
-    // viewDidDisappear, and in this nested UINavigationController stack the
-    // retained child did not become interactive again after a native pop
-    // (the window hit-test still reached its OverlayInputView). Do not forward
-    // UIKit appearance callbacks to the Compose child: CMP still starts and
-    // stops its scene through the child's window callbacks. The route
-    // controller keeps the lifecycle/observability counters above for the host.
+    // Compose Multiplatform 1.12.2 needs the initial appearance callbacks to
+    // initialize its window content, but pauses its scene on viewDidDisappear
+    // and did not become interactive again after returning to a retained route
+    // in this nested UINavigationController stack (the window hit-test still
+    // reached its OverlayInputView). Forward only the first appearance pair;
+    // the child then keeps its scene active across native stack transitions
+    // while the route controller keeps the lifecycle/observability counters
+    // above for the host.
     override var shouldAutomaticallyForwardAppearanceMethods: Bool {
         false
     }
