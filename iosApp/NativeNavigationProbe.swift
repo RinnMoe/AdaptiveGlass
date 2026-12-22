@@ -74,6 +74,17 @@ private func makeNativeNavigationHost() -> AppleNativeNavigationHostController {
     let arguments = ProcessInfo.processInfo.arguments
     let persist = arguments.contains("--native-navigation-persist")
     let restore = arguments.contains("--native-navigation-restore")
+    let configuredReattachDelay: TimeInterval = {
+        let prefix = "--native-navigation-reattach-delay-ms="
+        guard let argument = arguments.first(where: { $0.hasPrefix(prefix) }),
+              let milliseconds = Double(argument.dropFirst(prefix.count)),
+              milliseconds.isFinite,
+              milliseconds > 0
+        else {
+            return 0.9
+        }
+        return milliseconds / 1000
+    }()
     let storedSnapshot: AppleNativeNavigationHostController.Snapshot? = {
         guard restore,
               let data = UserDefaults.standard.data(forKey: nativeNavigationSnapshotKey)
@@ -83,12 +94,13 @@ private func makeNativeNavigationHost() -> AppleNativeNavigationHostController {
         return try? JSONDecoder().decode(AppleNativeNavigationHostController.Snapshot.self, from: data)
     }()
     nativeNavigationProbeLog.info(
-        "Native navigation probe created persist=\(persist, privacy: .public) restore=\(restore, privacy: .public) stored=\(storedSnapshot != nil, privacy: .public)"
+        "Native navigation probe created persist=\(persist, privacy: .public) restore=\(restore, privacy: .public) stored=\(storedSnapshot != nil, privacy: .public) reattachDelayMs=\(Int((configuredReattachDelay * 1000).rounded()), privacy: .public)"
     )
     let host = AppleNativeNavigationHostController(
         tabs: tabs,
         routes: routes,
-        restoring: storedSnapshot
+        restoring: storedSnapshot,
+        reattachDelay: configuredReattachDelay
     ) { _, _, _, host in
         makeNativeNavigationContent(host: host)
     }

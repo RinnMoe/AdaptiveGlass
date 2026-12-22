@@ -40,9 +40,17 @@ final class AppleNativeNavigationRouteController: UIViewController {
     let content: AppleNativeNavigationContent
     private let onLifecycle: @MainActor (String, Int) -> Void
     private let onLayout: @MainActor () -> Void
+    private let reattachDelay: TimeInterval
     private var hasCompletedInitialAppearance = false
     private var initialAppearancePending = false
     private var reattachWorkItem: DispatchWorkItem?
+    private var reattachGeneration = 0
+    private enum ComposeMountState {
+        case attached
+        case pendingReattach
+        case detachedAwaitingAppearance
+    }
+    private var composeMountState: ComposeMountState = .attached
 
     init(
         token: Int,
@@ -50,6 +58,7 @@ final class AppleNativeNavigationRouteController: UIViewController {
         routeID: String,
         routeTitle: String,
         content: AppleNativeNavigationContent,
+        reattachDelay: TimeInterval = 0.9,
         onLifecycle: @escaping @MainActor (String, Int) -> Void,
         onLayout: @escaping @MainActor () -> Void
     ) {
@@ -58,6 +67,7 @@ final class AppleNativeNavigationRouteController: UIViewController {
         self.routeID = routeID
         self.routeTitle = routeTitle
         self.content = content
+        self.reattachDelay = reattachDelay
         self.onLifecycle = onLifecycle
         self.onLayout = onLayout
         super.init(nibName: nil, bundle: nil)
@@ -65,7 +75,11 @@ final class AppleNativeNavigationRouteController: UIViewController {
     }
 
     required init?(coder: NSCoder) {
-        fatalError("Use init(token:tabID:routeID:routeTitle:content:onLifecycle:onLayout:)")
+        fatalError("Use init(token:tabID:routeID:routeTitle:content:reattachDelay:onLifecycle:onLayout:)")
+    }
+
+    deinit {
+        reattachWorkItem?.cancel()
     }
 
     override func viewDidLoad() {
@@ -75,6 +89,7 @@ final class AppleNativeNavigationRouteController: UIViewController {
     }
 
     private func installComposeChild(_ child: UIViewController) {
+        guard child.parent !== self else { return }
         addChild(child)
         child.view.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(child.view)
@@ -85,6 +100,7 @@ final class AppleNativeNavigationRouteController: UIViewController {
             child.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
         child.didMove(toParent: self)
+        composeMountState = .attached
     }
 
     /// Compose Multiplatform 1.12.2 does not reliably resume a scene that was
@@ -94,29 +110,110 @@ final class AppleNativeNavigationRouteController: UIViewController {
     /// The external content/state holder survives and the fresh scene is built
     /// against the route's current window and state.
     private func detachComposeChildForReattach() {
-        let child = content.viewController
-        guard child.parent === self else { return }
         reattachWorkItem?.cancel()
-        child.view.removeFromSuperview()
-        child.willMove(toParent: nil)
-        child.removeFromParent()
-        let item = DispatchWorkItem { [weak self, weak child] in
-            guard let self = self, let child = child, self.isViewLoaded, self.view.window != nil else {
-                return
-            }
-            self.installComposeChild(child)
-            child.beginAppearanceTransition(true, animated: false)
-            child.endAppearanceTransition()
-            self.reattachWorkItem = nil
+        reattachWorkItem = nil
+        reattachGeneration += 1
+        let child = content.viewController
+        if child.parent === self {
+            child.view.removeFromSuperview()
+            child.willMove(toParent: nil)
+            child.removeFromParent()
+        }
+        composeMountState = .pendingReattach
+    }
+
+    private var isRouteVisibleForComposeReattach: Bool {
+        guard isViewLoaded, view.window != nil,
+              let navigation = navigationController,
+              navigation.topViewController === self,
+              navigation.viewControllers.contains(where: { $0 === self })
+        else {
+            return false
+        }
+        if let tabs = tabBarController, tabs.selectedViewController !== navigation {
+            return false
+        }
+        return true
+    }
+
+    /// A previously shown route needs a fresh CMP scene each time it appears
+    /// again. Mounting is deferred until the route's transition has finished
+    /// and the route is actually the selected top view. The work item is
+    /// harmless if the route is released (it captures only weak self), and is
+    /// cancelled on disappear/deinit so it cannot install a child into a
+    /// hidden route.
+    private func scheduleComposeReattach(after delay: TimeInterval) {
+        reattachWorkItem?.cancel()
+        reattachGeneration += 1
+        let generation = reattachGeneration
+        let item = DispatchWorkItem { [weak self] in
+            self?.performScheduledComposeReattach(generation: generation)
         }
         reattachWorkItem = item
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9, execute: item)
+        onLifecycle("remountScheduled", token)
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
+    }
+
+    private func requestComposeReattachOnAppearance() {
+        if composeMountState == .attached {
+            detachComposeChildForReattach()
+        }
+        if composeMountState == .detachedAwaitingAppearance {
+            composeMountState = .pendingReattach
+        }
+        guard composeMountState == .pendingReattach, reattachWorkItem == nil else { return }
+        scheduleComposeReattach(after: reattachDelay)
+    }
+
+    private func performScheduledComposeReattach(generation: Int) {
+        guard generation == reattachGeneration else { return }
+        reattachWorkItem = nil
+        guard composeMountState == .pendingReattach else { return }
+        guard isRouteVisibleForComposeReattach else {
+            composeMountState = .detachedAwaitingAppearance
+            onLifecycle("remountDeferred", token)
+            return
+        }
+        if navigationController?.transitionCoordinator != nil {
+            // An interactive or animated transition is still running. Leave the
+            // route pending and poll again shortly; a cancelled transition will
+            // cancel this work through viewWillDisappear.
+            onLifecycle("remountDeferred", token)
+            scheduleComposeReattach(after: min(reattachDelay, 0.25))
+            return
+        }
+        let child = content.viewController
+        installComposeChild(child)
+        child.beginAppearanceTransition(true, animated: false)
+        child.endAppearanceTransition()
+        onLifecycle("remountInstalled", token)
+    }
+
+    private func resumeComposeReattachIfNeeded() {
+        guard hasCompletedInitialAppearance,
+              composeMountState == .detachedAwaitingAppearance,
+              reattachWorkItem == nil,
+              isRouteVisibleForComposeReattach
+        else {
+            return
+        }
+        composeMountState = .pendingReattach
+        scheduleComposeReattach(after: reattachDelay)
+    }
+
+    private func cancelPendingComposeReattachForHiddenRoute() {
+        guard composeMountState == .pendingReattach else { return }
+        reattachWorkItem?.cancel()
+        reattachWorkItem = nil
+        reattachGeneration += 1
+        composeMountState = .detachedAwaitingAppearance
+        onLifecycle("remountCancelled", token)
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         if hasCompletedInitialAppearance {
-            detachComposeChildForReattach()
+            requestComposeReattachOnAppearance()
         } else if !initialAppearancePending {
             initialAppearancePending = true
             content.viewController.beginAppearanceTransition(true, animated: animated)
@@ -130,17 +227,21 @@ final class AppleNativeNavigationRouteController: UIViewController {
             initialAppearancePending = false
             content.viewController.endAppearanceTransition()
             hasCompletedInitialAppearance = true
+        } else {
+            resumeComposeReattachIfNeeded()
         }
         onLifecycle("didAppear", token)
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        cancelPendingComposeReattachForHiddenRoute()
         onLifecycle("willDisappear", token)
     }
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        cancelPendingComposeReattachForHiddenRoute()
         onLifecycle("didDisappear", token)
     }
 
@@ -202,6 +303,7 @@ final class AppleNativeNavigationHostController: UIViewController,
 
     private let tabs: [Tab]
     private let routes: [String: Route]
+    private let reattachDelay: TimeInterval
     private let contentFactory: @MainActor (Tab, Route, Int, AppleNativeNavigationHostController) -> AppleNativeNavigationContent
 
     private var pendingSnapshot: Snapshot?
@@ -241,6 +343,10 @@ final class AppleNativeNavigationHostController: UIViewController,
     private var popRejectedCount = 0
     private var themeSetCount = 0
     private var rebuildCount = 0
+    private var remountScheduledCount = 0
+    private var remountInstalledCount = 0
+    private var remountCancelledCount = 0
+    private var remountDeferredCount = 0
     private var inspectionCount = 0
     private var willAppearCount = 0
     private var didAppearCount = 0
@@ -253,6 +359,7 @@ final class AppleNativeNavigationHostController: UIViewController,
         tabs: [Tab],
         routes: [Route],
         restoring snapshot: Snapshot? = nil,
+        reattachDelay: TimeInterval = 0.9,
         contentFactory: @escaping @MainActor (Tab, Route, Int, AppleNativeNavigationHostController) -> AppleNativeNavigationContent
     ) {
         precondition(!tabs.isEmpty, "The navigation host requires at least one tab.")
@@ -268,6 +375,8 @@ final class AppleNativeNavigationHostController: UIViewController,
         }
         self.tabs = tabs
         self.routes = routeMap
+        precondition(reattachDelay > 0, "The Compose reattach delay must be positive.")
+        self.reattachDelay = reattachDelay
         self.contentFactory = contentFactory
         self.pendingSnapshot = snapshot
         super.init(nibName: nil, bundle: nil)
@@ -277,7 +386,7 @@ final class AppleNativeNavigationHostController: UIViewController,
     }
 
     required init?(coder: NSCoder) {
-        fatalError("Use init(tabs:routes:restoring:contentFactory:)")
+        fatalError("Use init(tabs:routes:restoring:reattachDelay:contentFactory:)")
     }
 
     // MARK: - State exposed to content and observers
@@ -526,12 +635,13 @@ final class AppleNativeNavigationHostController: UIViewController,
             : aliveTracks.map { String($0.token) }.joined(separator: ",")
         let liveControllers = trackedRoutes.values.filter { !$0.released && $0.controller != nil }.count
         let liveContents = trackedRoutes.values.filter { !$0.released && $0.content != nil }.count
+        let topChildren = top?.children.count ?? 0
         let events = eventLog.suffix(96).joined(separator: "|")
         return [
             "gen=\(generation) style=\(style) tab=\(tab.id) tabIndex=\(selectedIndex) route=\(top?.routeID ?? "none") depth=\(max(0, stackControllers.count - 1)) stack=\(stack) stackTokens=\(stackTokens) tabs=\(tabs.count)",
             "navStyle=\(navStyle) tabStyle=\(tabStyle) navBar=\(navBarType) tabBar=\(tabBarType) navHidden=\(navHidden) tabHidden=\(tabHidden) popGesture=\(popEnabled) busy=\(busy)",
-            "created=\(createdCount) released=\(releasedCount) alive=\(aliveTracks.count) aliveTokens=\(aliveTokens) liveControllers=\(liveControllers) liveContents=\(liveContents) inspectCount=\(inspectionCount) willAppear=\(willAppearCount) didAppear=\(didAppearCount) willDisappear=\(willDisappearCount) didDisappear=\(didDisappearCount)",
-            "selectAsked=\(selectAskedCount) tabSelected=\(tabDidSelectCount) navWillShow=\(navWillShowCount) navDidShow=\(navDidShowCount) pushReq=\(pushRequestCount) pushOk=\(pushAcceptedCount) pushRejected=\(pushRejectedCount) popReq=\(popRequestCount) popOk=\(popAcceptedCount) popRejected=\(popRejectedCount) themeSet=\(themeSetCount) rebuilds=\(rebuildCount)",
+            "created=\(createdCount) released=\(releasedCount) alive=\(aliveTracks.count) aliveTokens=\(aliveTokens) liveControllers=\(liveControllers) liveContents=\(liveContents) topChildren=\(topChildren) inspectCount=\(inspectionCount) willAppear=\(willAppearCount) didAppear=\(didAppearCount) willDisappear=\(willDisappearCount) didDisappear=\(didDisappearCount)",
+            "selectAsked=\(selectAskedCount) tabSelected=\(tabDidSelectCount) navWillShow=\(navWillShowCount) navDidShow=\(navDidShowCount) pushReq=\(pushRequestCount) pushOk=\(pushAcceptedCount) pushRejected=\(pushRejectedCount) popReq=\(popRequestCount) popOk=\(popAcceptedCount) popRejected=\(popRejectedCount) themeSet=\(themeSetCount) rebuilds=\(rebuildCount) remountsScheduled=\(remountScheduledCount) remountsInstalled=\(remountInstalledCount) remountsCancelled=\(remountCancelledCount) remountsDeferred=\(remountDeferredCount)",
             "events=\(events.isEmpty ? "none" : events)",
         ].joined(separator: " ")
     }
@@ -616,6 +726,7 @@ final class AppleNativeNavigationHostController: UIViewController,
             routeID: routeID,
             routeTitle: title,
             content: content,
+            reattachDelay: reattachDelay,
             onLifecycle: { [weak self] event, token in
                 self?.recordLifecycle(event, token: token)
             },
@@ -673,6 +784,14 @@ final class AppleNativeNavigationHostController: UIViewController,
             willDisappearCount += 1
         case "didDisappear":
             didDisappearCount += 1
+        case "remountScheduled":
+            remountScheduledCount += 1
+        case "remountInstalled":
+            remountInstalledCount += 1
+        case "remountCancelled":
+            remountCancelledCount += 1
+        case "remountDeferred":
+            remountDeferredCount += 1
         default:
             break
         }

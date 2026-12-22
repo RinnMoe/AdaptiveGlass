@@ -231,6 +231,9 @@ final class AppleNavigationHostTests: XCTestCase {
         )
         settle(0.9)
         let beforeGesture = inspectHost(app, "before-edge-swipe")
+        let beforeGestureBackLabel = nativeDetailBackButtonLabel(app) ?? "missing"
+        record("edge swipe before: native back button label=\(beforeGestureBackLabel)")
+        XCTAssertEqual(beforeGestureBackLabel, "Detail", "A depth-2 Detail stack should have the previous Detail as its native back title")
         let gestureSpecs: [(dx: CGFloat, hold: TimeInterval, endDX: CGFloat)] = [
             (0.01, 0.05, 0.9),
             (0.0, 0.15, 0.9),
@@ -238,6 +241,7 @@ final class AppleNavigationHostTests: XCTestCase {
             (0.004, 0.2, 0.9),
         ]
         var gestureAttempts = 0
+        var gesturePopped = false
         for (index, spec) in gestureSpecs.enumerated() {
             let attempt = index + 1
             gestureAttempts = attempt
@@ -245,20 +249,28 @@ final class AppleNavigationHostTests: XCTestCase {
             let gestureStart = app.coordinate(withNormalizedOffset: CGVector(dx: spec.dx, dy: 0.5))
             let gestureEnd = app.coordinate(withNormalizedOffset: CGVector(dx: spec.endDX, dy: 0.5))
             gestureStart.press(forDuration: spec.hold, thenDragTo: gestureEnd)
-            if text(
-                containing: "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
-                in: app
-            ).waitForExistence(timeout: 8) {
+            // The native navigation bar's back-button title is derived from
+            // the previous controller in UINavigationController's stack
+            // ("Detail" at depth 2, "Home" at depth 1). Decide whether the
+            // gesture popped from this native state, not from Compose, which
+            // is intentionally detached while its scene remounts.
+            if waitForNativeDetailBackButtonLabel(app, expected: "Home", timeout: 4) {
+                gesturePopped = true
                 break
             }
+            let currentBackLabel = nativeDetailBackButtonLabel(app) ?? "missing"
+            record("edge swipe attempt \(attempt) did not pop the native stack (back button label=\(currentBackLabel)); retrying")
             settle(0.5)
         }
-        record("edge swipe attempts=\(gestureAttempts)")
-        XCTAssertTrue(text(
-            containing: "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
-            in: app
-        ).exists)
+        record("edge swipe attempts=\(gestureAttempts) nativePopConfirmed=\(gesturePopped)")
+        XCTAssertTrue(gesturePopped, "System edge gesture did not pop the native navigation stack")
         XCTAssertTrue(app.navigationBars["Detail"].waitForExistence(timeout: 6))
+        // The stack has already returned to depth 1. Do not send another
+        // gesture while waiting for Compose to remount its detached scene.
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
+            in: app
+        )
         settle(1.0)
         let afterGesture = inspectHost(app, "after-edge-swipe")
         expectField(afterGesture, "depth", "1")
@@ -517,6 +529,194 @@ final class AppleNavigationHostTests: XCTestCase {
         attachAutomationLog("08-final")
     }
 
+    /// P2-1 regression: leave the Home tab while a retained detail route is
+    /// detached for its Compose remount, cross the old deadline, then return.
+    /// The same route token must recover, accept a Compose button callback and
+    /// expose exactly one mounted Compose child.
+    func testAppleNavigationFastTabSwitchDuringPendingRemountRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "--native-navigation-probe",
+            "--native-navigation-reattach-delay-ms=4000",
+        ]
+        app.launch()
+        record("launch args: --native-navigation-probe --native-navigation-reattach-delay-ms=4000")
+        XCTAssertTrue(app.staticTexts["Apple native navigation"].waitForExistence(timeout: 30))
+
+        let homeTab = app.tabBars.buttons["Home"]
+        let galleryTab = app.tabBars.buttons["Gallery"]
+        XCTAssertTrue(homeTab.waitForExistence(timeout: 10))
+        appButton("Open detail", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
+            in: app
+        )
+        settle(0.9)
+        let beforePending = inspectHost(app, "pending-tab-before-nested")
+        let originalTokens = field(beforePending, "stackTokens") ?? ""
+        let originalCreated = intField(beforePending, "created") ?? -1
+        let expectedCreated = originalCreated + 1
+        XCTAssertEqual(field(beforePending, "topChildren"), "1")
+
+        appButton("Open nested detail", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=2 theme=light generation=1",
+            in: app
+        )
+        settle(0.9)
+        let detailBar = app.navigationBars["Detail"]
+        XCTAssertTrue(detailBar.buttons.firstMatch.waitForExistence(timeout: 5))
+        detailBar.buttons.firstMatch.tap()
+        XCTAssertTrue(
+            waitForNativeDetailBackButtonLabel(app, expected: "Home", timeout: 8),
+            "Native navigation did not pop from depth 2 to depth 1"
+        )
+
+        let pendingText = text(
+            containing: "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
+            in: app
+        )
+        XCTAssertTrue(
+            waitForDisappearance(pendingText, timeout: 2),
+            "Retained detail route should be detached while its Compose scene remounts"
+        )
+        XCTAssertTrue(detailBar.exists, "Native detail bar should remain while Compose is detached")
+
+        galleryTab.tap()
+        waitForContent(
+            "Host: tab=gallery selected=gallery route=gallery depth=0 theme=light generation=1",
+            in: app
+        )
+        record("left the Home tab while the detail Compose remount was pending; crossing the old deadline")
+        settle(4.5)
+        XCTAssertTrue(galleryTab.isSelected)
+
+        homeTab.tap()
+        XCTAssertTrue(
+            waitForNativeDetailBackButtonLabel(app, expected: "Home", timeout: 8),
+            "Returning to Home should restore the retained depth-1 detail route"
+        )
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
+            in: app,
+            timeout: 15
+        )
+        settle(0.6)
+        let afterReturn = inspectHost(app, "after-fast-tab-return")
+        expectField(afterReturn, "tab", "home")
+        expectField(afterReturn, "route", "detail")
+        expectField(afterReturn, "depth", "1")
+        expectField(afterReturn, "stackTokens", originalTokens)
+        XCTAssertEqual(intField(afterReturn, "created"), expectedCreated)
+        XCTAssertEqual(intField(afterReturn, "alive"), 4)
+        XCTAssertEqual(intField(afterReturn, "topChildren"), 1)
+        XCTAssertGreaterThanOrEqual(intField(afterReturn, "remountsCancelled") ?? 0, 1)
+        XCTAssertGreaterThanOrEqual(intField(afterReturn, "remountsInstalled") ?? 0, 1)
+
+        appButton("Toggle theme", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=dark generation=1",
+            in: app
+        )
+        settle(0.6)
+        let afterTheme = inspectHost(app, "after-fast-tab-return-theme")
+        expectField(afterTheme, "style", "dark")
+        expectField(afterTheme, "navStyle", "dark")
+        XCTAssertEqual(intField(afterTheme, "topChildren"), 1)
+        XCTAssertEqual(intField(afterTheme, "created"), expectedCreated)
+        attachAutomationLog("11-fast-tab-remount")
+    }
+
+    /// P2-1 regression: two native back taps during the first pop's pending
+    /// remount must cancel the hidden route's pending work, then remount only
+    /// the new top route (depth 2 -> depth 1) without the old timer installing
+    /// or duplicating the Compose child.
+    func testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "--native-navigation-probe",
+            "--native-navigation-reattach-delay-ms=4000",
+        ]
+        app.launch()
+        record("launch args: --native-navigation-probe --native-navigation-reattach-delay-ms=4000")
+        XCTAssertTrue(app.staticTexts["Apple native navigation"].waitForExistence(timeout: 30))
+
+        appButton("Open detail", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
+            in: app
+        )
+        settle(0.9)
+        let beforeNested = inspectHost(app, "consecutive-before-nested")
+        let originalTokens = field(beforeNested, "stackTokens") ?? ""
+        XCTAssertEqual(field(beforeNested, "topChildren"), "1")
+
+        appButton("Open nested detail", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=2 theme=light generation=1",
+            in: app
+        )
+        settle(0.9)
+        appButton("Open nested detail", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=3 theme=light generation=1",
+            in: app
+        )
+        settle(0.9)
+        let depthThree = inspectHost(app, "consecutive-before-back")
+        expectField(depthThree, "depth", "3")
+        let expectedCreated = intField(depthThree, "created") ?? -1
+
+        let detailBar = app.navigationBars["Detail"]
+        XCTAssertTrue(detailBar.buttons.firstMatch.waitForExistence(timeout: 5))
+        detailBar.buttons.firstMatch.tap()
+        let depthThreeText = text(
+            containing: "Host: tab=home selected=home route=detail depth=3 theme=light generation=1",
+            in: app
+        )
+        XCTAssertTrue(
+            waitForDisappearance(depthThreeText, timeout: 2),
+            "First native back should expose the pending depth-2 guest route"
+        )
+        XCTAssertTrue(detailBar.buttons.firstMatch.exists)
+        record("first native back reached depth 2; sending the second native back during the pending remount")
+        detailBar.buttons.firstMatch.tap()
+
+        XCTAssertTrue(
+            waitForNativeDetailBackButtonLabel(app, expected: "Home", timeout: 8),
+            "Consecutive native back taps should reach depth 1"
+        )
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=light generation=1",
+            in: app,
+            timeout: 15
+        )
+        settle(0.6)
+        let recovered = inspectHost(app, "after-consecutive-native-back")
+        expectField(recovered, "tab", "home")
+        expectField(recovered, "route", "detail")
+        expectField(recovered, "depth", "1")
+        expectField(recovered, "stack", "home/detail")
+        expectField(recovered, "stackTokens", originalTokens)
+        XCTAssertEqual(intField(recovered, "created"), expectedCreated)
+        XCTAssertEqual(intField(recovered, "alive"), 4)
+        XCTAssertEqual(intField(recovered, "topChildren"), 1)
+        XCTAssertGreaterThanOrEqual(intField(recovered, "remountsCancelled") ?? 0, 1)
+        XCTAssertGreaterThanOrEqual(intField(recovered, "remountsInstalled") ?? 0, 1)
+
+        appButton("Toggle theme", in: app).tap()
+        waitForContent(
+            "Host: tab=home selected=home route=detail depth=1 theme=dark generation=1",
+            in: app
+        )
+        settle(0.6)
+        let afterTheme = inspectHost(app, "after-consecutive-native-back-theme")
+        expectField(afterTheme, "style", "dark")
+        XCTAssertEqual(intField(afterTheme, "topChildren"), 1)
+        XCTAssertEqual(intField(afterTheme, "created"), expectedCreated)
+        attachAutomationLog("12-consecutive-back-remount")
+    }
+
     func testAppleNavigationRestoresStateAcrossRelaunch() {
         let app = XCUIApplication()
         app.launchArguments = ["--native-navigation-probe", "--native-navigation-persist"]
@@ -622,6 +822,36 @@ final class AppleNavigationHostTests: XCTestCase {
             file: file,
             line: line
         )
+    }
+
+    /// Native state used for the edge-gesture retry decision: the system
+    /// navigation bar's back button title is the previous stack item's title.
+    private func nativeDetailBackButtonLabel(_ app: XCUIApplication) -> String? {
+        let button = app.navigationBars["Detail"].buttons.firstMatch
+        guard button.exists else { return nil }
+        return button.label
+    }
+
+    private func waitForNativeDetailBackButtonLabel(
+        _ app: XCUIApplication,
+        expected: String,
+        timeout: TimeInterval
+    ) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
+            if nativeDetailBackButtonLabel(app) == expected { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.15))
+        } while Date() < deadline
+        return nativeDetailBackButtonLabel(app) == expected
+    }
+
+    private func waitForDisappearance(_ element: XCUIElement, timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
+            if !element.exists { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.15))
+        } while Date() < deadline
+        return !element.exists
     }
 
     @discardableResult
