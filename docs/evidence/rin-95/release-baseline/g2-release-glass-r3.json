@@ -1,0 +1,85 @@
+{
+  "round": 3,
+  "mode": "glass",
+  "label": "g2-release-glass-r3",
+  "seconds": 8.0,
+  "pid": 9710,
+  "total_frames": 380,
+  "janky_frames": 124,
+  "janky_percent": 32.63,
+  "frames_per_second": 47.5,
+  "system_percentiles_ms": {
+    "p50": 48,
+    "p90": 73,
+    "p95": 77,
+    "p99": 85
+  },
+  "framestats": {
+    "count": 119,
+    "min": 51.13,
+    "p50": 73.33,
+    "p90": 88.41,
+    "p95": 89.88,
+    "p99": 91.12,
+    "max": 91.12,
+    "mean": 74.52,
+    "rows": 120,
+    "valid_rows": 119
+  },
+  "missed_vsync": 58,
+  "slow_ui_thread": 91,
+  "slow_draw_commands": 124,
+  "pss_kb": 95771,
+  "rss_kb": 199804,
+  "battery_temperature_c": 34.2,
+  "cpu_ticks_delta": 539,
+  "clk_tck": 100,
+  "process_cpu_percent_one_core": 67.38,
+  "time_driven_marker": true,
+  "workload": {
+    "stateLogs": 17,
+    "layoutSequence": [
+      "Separated",
+      "Adjacent",
+      "Overlap",
+      "Separated",
+      "Adjacent",
+      "Overlap"
+    ],
+    "layoutChanges": 5,
+    "shiftChanges": 11
+  },
+  "state": {
+    "material": "AndroidAgsl",
+    "host": "AndroidBackdrop",
+    "platform": "AndroidAgsl",
+    "dark": false,
+    "enabled": true,
+    "baseline": false,
+    "visible": true,
+    "layout": "Overlap",
+    "shift": false,
+    "stress": true,
+    "fontScale": 100,
+    "counts": {
+      "backdrop": 0,
+      "action": 0,
+      "icon": 0,
+      "nav": 0,
+      "toolbar": 0,
+      "fab": 0
+    },
+    "raw": {
+      "action": 0,
+      "icon": 0,
+      "nav": 0,
+      "toolbar": 0,
+      "fab": 0
+    }
+  },
+  "files": {
+    "gfxinfo": "g2-release-glass-r3-gfxinfo.txt",
+    "meminfo": "g2-release-glass-r3-meminfo.txt",
+    "stateLog": "g2-release-glass-r3-state.log"
+  }
+}
