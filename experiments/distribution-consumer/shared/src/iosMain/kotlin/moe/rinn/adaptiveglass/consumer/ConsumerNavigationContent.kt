@@ -27,7 +27,7 @@ import androidx.compose.ui.window.ComposeUIViewController
 import kotlin.math.roundToInt
 import kotlin.native.runtime.GC
 import kotlin.native.runtime.NativeRuntimeApi
-import platform.UIViewController
+import platform.UIKit.UIViewController
 
 /**
  * Host-facing wrapper for one Compose screen in the independent Apple consumer.
