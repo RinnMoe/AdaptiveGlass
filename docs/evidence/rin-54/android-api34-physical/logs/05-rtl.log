@@ -1,0 +1,18 @@
+--------- beginning of main
+I/AGConsumerNav(18154): state selected=2 route=library depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3 dark=true layout=Floating rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=1,1,3,1 accepted=1,1,3,1 reselect=1 back=5 lifecycleCreated=16 lifecycleDisposed=15 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Floating rtl=false theme=dark
+I/AGConsumerNav(18154): Selected: Library route=library depth=0 stack=library
+I/AGConsumerNav(18154): state selected=2 route=library depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=1,1,3,1 accepted=1,1,3,1 reselect=1 back=5 lifecycleCreated=16 lifecycleDisposed=15 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Floating rtl=false theme=light
+I/AGConsumerNav(18154): Selected: Library route=library depth=0 stack=library
+I/AGConsumerNav(18154): state selected=2 route=library depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3 dark=false layout=Floating rtl=true host=AndroidBackdrop actual=AndroidAgsl raw=1,1,3,1 accepted=1,1,3,1 reselect=1 back=5 lifecycleCreated=16 lifecycleDisposed=15 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Floating rtl=true theme=light
+I/AGConsumerNav(18154): Selected: Library route=library depth=0 stack=library
+I/AGConsumerNav(18154): resource disposed id=16 route=library:library created=16 disposed=16 active=0
+I/AGConsumerNav(18154): resource created id=17 route=discover:discover created=17 disposed=16 active=1
+I/AGConsumerNav(18154): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2 dark=false layout=Floating rtl=true host=AndroidBackdrop actual=AndroidAgsl raw=1,2,3,1 accepted=1,2,3,1 reselect=1 back=5 lifecycleCreated=17 lifecycleDisposed=16 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Floating rtl=true theme=light
+I/AGConsumerNav(18154): Selected: Discover route=discover depth=0 stack=discover
+I/AGConsumerNav(18154): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=1,2,3,1 accepted=1,2,3,1 reselect=1 back=5 lifecycleCreated=17 lifecycleDisposed=16 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Floating rtl=false theme=light
+I/AGConsumerNav(18154): Selected: Discover route=discover depth=0 stack=discover

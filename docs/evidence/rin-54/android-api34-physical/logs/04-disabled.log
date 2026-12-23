@@ -1,0 +1,13 @@
+--------- beginning of main
+I/AGConsumerNav(18154): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=5 lifecycleCreated=14 lifecycleDisposed=13 lifecycleActive=1
+I/AGConsumerNav(18154): resource disposed id=14 route=home:home created=14 disposed=14 active=0
+I/AGConsumerNav(18154): resource created id=15 route=profile:profile created=15 disposed=14 active=1
+I/AGConsumerNav(18154): state selected=3 route=profile depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=1,1,2,1 accepted=1,1,2,1 reselect=1 back=5 lifecycleCreated=15 lifecycleDisposed=14 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Floating rtl=false theme=light
+I/AGConsumerNav(18154): Selected: Profile route=profile depth=0 stack=profile
+I/AGConsumerNav(18154): state selected=3 route=profile depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=1,1,2,1 accepted=1,1,2,1 reselect=1 back=5 lifecycleCreated=15 lifecycleDisposed=14 lifecycleActive=1
+I/AGConsumerNav(18154): resource disposed id=15 route=profile:profile created=15 disposed=15 active=0
+I/AGConsumerNav(18154): resource created id=16 route=library:library created=16 disposed=15 active=1
+I/AGConsumerNav(18154): state selected=2 route=library depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=1,1,3,1 accepted=1,1,3,1 reselect=1 back=5 lifecycleCreated=16 lifecycleDisposed=15 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Floating rtl=false theme=light
+I/AGConsumerNav(18154): Selected: Library route=library depth=0 stack=library

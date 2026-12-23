@@ -1,0 +1,14 @@
+Test Suite 'Selected tests' started at 2026-12-23 13:22:46.659.
+Test Suite 'DistributionConsumerUITests.xctest' started at 2026-12-23 13:22:46.659.
+Test Suite 'ConsumerNavigationTests' started at 2026-12-23 13:22:46.660.
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationIntegration]' started.
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationIntegration]' passed (131.750 seconds).
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]' started.
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]' passed (41.379 seconds).
+Test Suite 'ConsumerNavigationTests' passed at 2026-12-23 13:25:39.793.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 173.129 (173.134) seconds
+Test Suite 'DistributionConsumerUITests.xctest' passed at 2026-12-23 13:25:39.794.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 173.129 (173.134) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 13:25:39.795.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 173.129 (173.136) seconds
+** TEST EXECUTE SUCCEEDED **

@@ -43,8 +43,10 @@ jobs:
           cp -R experiments/distribution-consumer "$RUNNER_TEMP/distribution-consumer"
           cd "$RUNNER_TEMP/distribution-consumer"
           export GRADLE_USER_HOME="$RUNNER_TEMP/distribution-consumer-gradle"
-          ./gradlew :androidApp:checkDebugAarMetadata \
+          ./gradlew :shared:testAndroidHostTest :androidApp:checkDebugAarMetadata \
             :androidApp:assembleDebug --console=plain 2>&1 | tee "$evidence/consumer.txt"
+          mkdir -p "$evidence/consumer-host-tests"
+          cp shared/build/test-results/testAndroidHostTest/*.xml "$evidence/consumer-host-tests/"
           ./gradlew :androidApp:dependencies --configuration debugRuntimeClasspath --console=plain \
             | tee "$evidence/android-dependencies.txt"
           ! grep -q FAILED "$evidence/android-dependencies.txt"
@@ -63,7 +65,7 @@ jobs:
   apple:
     name: Clean Maven publication and iOS consumer
     runs-on: macos-26
-    timeout-minutes: 55
+    timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
     steps:

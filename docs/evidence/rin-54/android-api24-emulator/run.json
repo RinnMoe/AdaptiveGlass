@@ -1,0 +1,2103 @@
+{
+  "task": "RIN-54",
+  "consumer": "independent Android Maven consumer",
+  "platform": "android",
+  "api": 24,
+  "expected_material": "AndroidVisualFallback",
+  "apk_sha256": "208a27c0b82860b75011e1efe28e40e67d0ffed6de3bd4b442284be3ef51d2b1",
+  "passed": true,
+  "failures": [],
+  "skipped": [],
+  "checks": [
+    {
+      "check": "supported Android API 24",
+      "passed": true
+    },
+    {
+      "check": "installed APK hash matches local candidate (208a27c0b82860b75011e1efe28e40e67d0ffed6de3bd4b442284be3ef51d2b1)",
+      "passed": true
+    },
+    {
+      "check": "initial host AndroidBackdrop",
+      "passed": true
+    },
+    {
+      "check": "initial platform capability path",
+      "passed": true
+    },
+    {
+      "check": "initial actual material",
+      "passed": true
+    },
+    {
+      "check": "initial layout Floating",
+      "passed": true
+    },
+    {
+      "check": "initial LTR",
+      "passed": true
+    },
+    {
+      "check": "initial light theme",
+      "passed": true
+    },
+    {
+      "check": "initial selected Home",
+      "passed": true
+    },
+    {
+      "check": "initial home root",
+      "passed": true
+    },
+    {
+      "check": "initial empty tab history",
+      "passed": true
+    },
+    {
+      "check": "initial raw counts zero",
+      "passed": true
+    },
+    {
+      "check": "initial accepted counts zero",
+      "passed": true
+    },
+    {
+      "check": "initial entry created",
+      "passed": true
+    },
+    {
+      "check": "initial one active content entry",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "status bar inset visible to consumer",
+      "passed": true
+    },
+    {
+      "check": "Scaffold top inset equals status bar once",
+      "passed": true
+    },
+    {
+      "check": "Scaffold bottom padding matches bar once (331 vs 331)",
+      "passed": true
+    },
+    {
+      "check": "navigation insets reported",
+      "passed": true
+    },
+    {
+      "check": "floating initial material semantics, geometry and insets verified",
+      "passed": true
+    },
+    {
+      "check": "raw callback counters [0, 1, 0, 0]",
+      "passed": true
+    },
+    {
+      "check": "accepted callback counters [0, 1, 0, 0]",
+      "passed": true
+    },
+    {
+      "check": "Discover records Home in host history",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "raw callback counters [0, 1, 1, 0]",
+      "passed": true
+    },
+    {
+      "check": "accepted callback counters [0, 1, 1, 0]",
+      "passed": true
+    },
+    {
+      "check": "Library records Discover in host history",
+      "passed": true
+    },
+    {
+      "check": "raw callback counters [0, 1, 2, 0]",
+      "passed": true
+    },
+    {
+      "check": "accepted callback counters [0, 1, 2, 0]",
+      "passed": true
+    },
+    {
+      "check": "repeated selection keeps tab history",
+      "passed": true
+    },
+    {
+      "check": "repeated selection does not recreate the current content entry",
+      "passed": true
+    },
+    {
+      "check": "selection, reselect and independent raw/accepted counters verified",
+      "passed": true
+    },
+    {
+      "check": "raw callback counters [1, 1, 2, 0]",
+      "passed": true
+    },
+    {
+      "check": "accepted callback counters [1, 1, 2, 0]",
+      "passed": true
+    },
+    {
+      "check": "Home records Library in host history",
+      "passed": true
+    },
+    {
+      "check": "entry accounting before push",
+      "passed": true
+    },
+    {
+      "check": "detail stack home/detail",
+      "passed": true
+    },
+    {
+      "check": "push creates one route entry",
+      "passed": true
+    },
+    {
+      "check": "one active entry after push",
+      "passed": true
+    },
+    {
+      "check": "nested detail stack",
+      "passed": true
+    },
+    {
+      "check": "nested push creates another entry",
+      "passed": true
+    },
+    {
+      "check": "system Back pops native route",
+      "passed": true
+    },
+    {
+      "check": "single active entry after Back",
+      "passed": true
+    },
+    {
+      "check": "two host back presses counted",
+      "passed": true
+    },
+    {
+      "check": "detail Back preserved tabs",
+      "passed": true
+    },
+    {
+      "check": "Back button dispatches host back",
+      "passed": true
+    },
+    {
+      "check": "two cycles create four content entries",
+      "passed": true
+    },
+    {
+      "check": "two cycles dispose four content entries",
+      "passed": true
+    },
+    {
+      "check": "one content entry remains active after cycles",
+      "passed": true
+    },
+    {
+      "check": "entry accounting",
+      "passed": true
+    },
+    {
+      "check": "push, nested push, system Back, consumer Back and two entry/exit cycles verified",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "disabled Library tap leaves raw and accepted counters and selection unchanged",
+      "passed": true
+    },
+    {
+      "check": "raw callback counters [1, 1, 2, 1]",
+      "passed": true
+    },
+    {
+      "check": "accepted callback counters [1, 1, 2, 1]",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "raw callback counters [1, 1, 3, 1]",
+      "passed": true
+    },
+    {
+      "check": "accepted callback counters [1, 1, 3, 1]",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "disabled item zero-raw gate and re-enable recovery verified",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "consumer theme toggle verified",
+      "passed": true
+    },
+    {
+      "check": "RTL keeps capability query while using adapter fallback",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "RTL mirrors Home to the right and Profile to the left",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "RTL mirrors Home to the right and Profile to the left",
+      "passed": true
+    },
+    {
+      "check": "RTL fallback horizontal drag does not dispatch or change selection",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "RTL mirrors Home to the right and Profile to the left",
+      "passed": true
+    },
+    {
+      "check": "RTL remains active after selection",
+      "passed": true
+    },
+    {
+      "check": "RTL mirrored Discover tap dispatches once",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "RTL mirrors Home to the right and Profile to the left",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "Floating RTL automatic non-glass fallback verified through consumer",
+      "passed": true
+    },
+    {
+      "check": "status bar inset visible to consumer",
+      "passed": true
+    },
+    {
+      "check": "Scaffold top inset equals status bar once",
+      "passed": true
+    },
+    {
+      "check": "Scaffold bottom padding matches bar once (331 vs 331)",
+      "passed": true
+    },
+    {
+      "check": "navigation insets reported",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "non-glass Floating fallback dispatches tap",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (235x163)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (236x163)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Floating capsule is inset from both horizontal edges",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (255x210)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Material navigation spans the full width",
+      "passed": true
+    },
+    {
+      "check": "status bar inset visible to consumer",
+      "passed": true
+    },
+    {
+      "check": "Scaffold top inset equals status bar once",
+      "passed": true
+    },
+    {
+      "check": "Scaffold bottom padding matches bar once (336 vs 336)",
+      "passed": true
+    },
+    {
+      "check": "navigation insets reported",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (255x210)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Material navigation spans the full width",
+      "passed": true
+    },
+    {
+      "check": "status bar inset visible to consumer",
+      "passed": true
+    },
+    {
+      "check": "Scaffold top inset equals status bar once",
+      "passed": true
+    },
+    {
+      "check": "Scaffold bottom padding matches bar once (336 vs 336)",
+      "passed": true
+    },
+    {
+      "check": "navigation insets reported",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (255x210)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Material navigation spans the full width",
+      "passed": true
+    },
+    {
+      "check": "Material layout and unsupported-host non-glass fallbacks verified",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (255x210)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Material navigation spans the full width",
+      "passed": true
+    },
+    {
+      "check": "Android logged restored activity after Recreate",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved host",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved actual",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved layout",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved rtl",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved theme",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved selected_label",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved route",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved depth",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved stacks",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved history",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved raw",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved accepted",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved reselect",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved back",
+      "passed": true
+    },
+    {
+      "check": "Recreate preserved disabled Library control",
+      "passed": true
+    },
+    {
+      "check": "Home item target at least 48dp (255x210)",
+      "passed": true
+    },
+    {
+      "check": "Home root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Home root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Discover root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Discover root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Library item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Library root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Library root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile item target at least 48dp (254x210)",
+      "passed": true
+    },
+    {
+      "check": "Profile root selected semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root enabled semantics",
+      "passed": true
+    },
+    {
+      "check": "Profile root focusable semantics",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "navigation item roots do not overlap",
+      "passed": true
+    },
+    {
+      "check": "LTR orders Home to the left and Profile to the right",
+      "passed": true
+    },
+    {
+      "check": "Material navigation spans the full width",
+      "passed": true
+    },
+    {
+      "check": "status bar inset visible to consumer",
+      "passed": true
+    },
+    {
+      "check": "Scaffold top inset equals status bar once",
+      "passed": true
+    },
+    {
+      "check": "Scaffold bottom padding matches bar once (336 vs 336)",
+      "passed": true
+    },
+    {
+      "check": "navigation insets reported",
+      "passed": true
+    },
+    {
+      "check": "callback works once after recreation",
+      "passed": true
+    },
+    {
+      "check": "post-recreate entry accounting",
+      "passed": true
+    },
+    {
+      "check": "Activity recreation preserved host state and accepted one callback",
+      "passed": true
+    },
+    {
+      "check": "relaunch starts with one active entry",
+      "passed": true
+    },
+    {
+      "check": "relaunch starts with one active entry",
+      "passed": true
+    },
+    {
+      "check": "two force-stop/relaunch cycles started with clean host state",
+      "passed": true
+    },
+    {
+      "check": "no crash buffer entries for consumer package",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "01-floating-initial.png",
+    "02-floating-detail.png",
+    "03-floating-after-cycles.png",
+    "04-floating-dark.png",
+    "05-floating-rtl-fallback.png",
+    "06-floating-host-none.png",
+    "07-material-host-none.png",
+    "08-material-glass.png",
+    "09-recreated-dark-material.png",
+    "10-final.png"
+  ],
+  "finished_at": "2026-12-23T11:34:16.531+00:00",
+  "scope_note": "Targeted consumer paths only. Component Material/Floating/AGSL/fallback/RTL matrices are reused from RIN-52. Entry accounting observes Compose DisposableEffect disposal, not heap retention or a leak proof."
+}

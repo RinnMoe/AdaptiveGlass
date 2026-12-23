@@ -1,0 +1,190 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.5.0-bin.zip
+.............10%.............20%..............30%.............40%.............50%..............60%.............70%..............80%.............90%.............100%
+
+Welcome to Gradle 9.5.0!
+
+Here are the highlights of this release:
+ - Task provenance in reports and failure messages
+ - Type-safe accessors for precompiled Kotlin Settings plugins
+
+For more details see https://docs.gradle.org/9.5.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :adaptiveglass-core
+w: Native task 'iosSimulatorArm64Test' is disabled
+Task 'iosSimulatorArm64Test' for target 'ios_simulator_arm64' cannot run on the current host (windows-x86_64).
+Reason: simulator tests require macOS
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+w: Cross Compilation with Cinterop Not Supported in Project 'adaptiveglass-core'
+In project 'adaptiveglass-core', cross compilation to target 'iosArm64' has been disabled because it contains cinterops: 'glassEffect' which cannot be processed on host 'mingw_x64'.
+Cinterop libraries require platform-specific native toolchains that aren't available on the current host system.
+Solutions:
+ * Remove the cinterop dependencies 'glassEffect' from target 'iosArm64'
+ * Build on a compatible host platform for this target/cinterop combination
+ * To disable klib cross compilation entirely, add 'kotlin.native.enableKlibsCrossCompilation=false' to your Gradle properties
+
+w: Cross Compilation with Cinterop Not Supported in Project 'adaptiveglass-core'
+In project 'adaptiveglass-core', cross compilation to target 'iosSimulatorArm64' has been disabled because it contains cinterops: 'glassEffect' which cannot be processed on host 'mingw_x64'.
+Cinterop libraries require platform-specific native toolchains that aren't available on the current host system.
+Solutions:
+ * Remove the cinterop dependencies 'glassEffect' from target 'iosSimulatorArm64'
+ * Build on a compatible host platform for this target/cinterop combination
+ * To disable klib cross compilation entirely, add 'kotlin.native.enableKlibsCrossCompilation=false' to your Gradle properties
+
+w: Disabled Kotlin/Native Targets
+The following Kotlin/Native targets cannot be built on this machine and are disabled:
+iosArm64, iosSimulatorArm64
+Solution: To hide this message, add 'kotlin.native.ignoreDisabledTargets=true' to the Gradle properties.
+
+
+> Task :adaptiveglass-core:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-core:generateComposeResClass SKIPPED
+> Task :adaptiveglass-core:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :adaptiveglass-core:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :adaptiveglass-core:generateProjectStructureMetadata UP-TO-DATE
+> Task :adaptiveglass-core:metadataCommonMainProcessResources NO-SOURCE
+> Task :adaptiveglass-core:metadataCommonMainClasses UP-TO-DATE
+> Task :adaptiveglass-core:allMetadataJar UP-TO-DATE
+> Task :adaptiveglass-core:buildKotlinToolingMetadata UP-TO-DATE
+> Task :adaptiveglass-core:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForAppleMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForIosMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForNativeMain SKIPPED
+> Task :adaptiveglass-core:sourcesJar UP-TO-DATE
+> Task :adaptiveglass-core:generateMetadataFileForKotlinMultiplatformPublication
+> Task :adaptiveglass-core:generatePomFileForKotlinMultiplatformPublication
+> Task :adaptiveglass-core:licenses UP-TO-DATE
+> Task :adaptiveglass-core:publishKotlinMultiplatformPublicationToDistributionRepository
+> Task :adaptiveglass-core:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :adaptiveglass-core:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :adaptiveglass-core:androidSourcesJar UP-TO-DATE
+> Task :adaptiveglass-core:androidPreBuild UP-TO-DATE
+> Task :adaptiveglass-core:preAndroidMainBuild UP-TO-DATE
+> Task :adaptiveglass-core:checkAndroidMainAarMetadata UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :adaptiveglass-core:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :adaptiveglass-core:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :adaptiveglass-core:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :adaptiveglass-core:packageAndroidMainResources UP-TO-DATE
+> Task :adaptiveglass-core:parseAndroidMainLocalResources UP-TO-DATE
+> Task :adaptiveglass-core:generateAndroidMainRFile UP-TO-DATE
+> Task :adaptiveglass-core:extractAndroidMainAnnotations
+> Task :adaptiveglass-core:generateAndroidMainAssets UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainAssets UP-TO-DATE
+> Task :adaptiveglass-core:compileAndroidMain UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainGeneratedProguardFiles UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainConsumerProguardFiles UP-TO-DATE
+> Task :adaptiveglass-core:prepareAndroidMainArtProfile UP-TO-DATE
+> Task :adaptiveglass-core:prepareLintJarForPublish UP-TO-DATE
+> Task :adaptiveglass-core:processAndroidMainManifest UP-TO-DATE
+> Task :adaptiveglass-core:processAndroidMainJavaRes UP-TO-DATE
+> Task :adaptiveglass-core:mergeAndroidMainJavaResource UP-TO-DATE
+> Task :adaptiveglass-core:syncAndroidMainLibJars UP-TO-DATE
+> Task :adaptiveglass-core:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :adaptiveglass-core:bundleAndroidMainAar UP-TO-DATE
+> Task :adaptiveglass-core:generateMetadataFileForAndroidPublication
+> Task :adaptiveglass-core:generatePomFileForAndroidPublication
+> Task :adaptiveglass-core:publishAndroidPublicationToDistributionRepository
+> Task :adaptiveglass-material3:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-material3:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-material3:generateComposeResClass SKIPPED
+> Task :adaptiveglass-material3:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:compileNativeMainKotlinMetadata SKIPPED
+> Task :adaptiveglass-core:metadataNativeMainProcessResources NO-SOURCE
+> Task :adaptiveglass-core:metadataNativeMainClasses UP-TO-DATE
+> Task :adaptiveglass-core:compileAppleMainKotlinMetadata SKIPPED
+> Task :adaptiveglass-core:metadataAppleMainProcessResources NO-SOURCE
+> Task :adaptiveglass-core:metadataAppleMainClasses UP-TO-DATE
+> Task :adaptiveglass-core:compileIosMainKotlinMetadata SKIPPED
+> Task :adaptiveglass-core:metadataIosMainProcessResources NO-SOURCE
+> Task :adaptiveglass-core:metadataIosMainClasses UP-TO-DATE
+> Task :adaptiveglass-core:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64MetadataElements SKIPPED
+> Task :adaptiveglass-core:iosSimulatorArm64MetadataElements SKIPPED
+> Task :adaptiveglass-material3:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :adaptiveglass-material3:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :adaptiveglass-core:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :adaptiveglass-material3:generateProjectStructureMetadata UP-TO-DATE
+> Task :adaptiveglass-material3:metadataCommonMainProcessResources NO-SOURCE
+> Task :adaptiveglass-material3:metadataCommonMainClasses UP-TO-DATE
+> Task :adaptiveglass-material3:allMetadataJar UP-TO-DATE
+> Task :adaptiveglass-material3:buildKotlinToolingMetadata UP-TO-DATE
+> Task :adaptiveglass-material3:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForAppleMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForIosMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForNativeMain SKIPPED
+> Task :adaptiveglass-material3:sourcesJar UP-TO-DATE
+> Task :adaptiveglass-material3:generateMetadataFileForKotlinMultiplatformPublication
+> Task :adaptiveglass-material3:generatePomFileForKotlinMultiplatformPublication
+> Task :adaptiveglass-material3:licenses UP-TO-DATE
+> Task :adaptiveglass-material3:publishKotlinMultiplatformPublicationToDistributionRepository
+> Task :adaptiveglass-material3:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :adaptiveglass-material3:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :adaptiveglass-material3:androidSourcesJar UP-TO-DATE
+> Task :adaptiveglass-material3:androidPreBuild UP-TO-DATE
+> Task :adaptiveglass-material3:preAndroidMainBuild UP-TO-DATE
+> Task :adaptiveglass-material3:checkAndroidMainAarMetadata UP-TO-DATE
+> Task :adaptiveglass-material3:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :adaptiveglass-material3:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :adaptiveglass-material3:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :adaptiveglass-core:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :adaptiveglass-material3:extractAndroidMainAnnotations
+> Task :adaptiveglass-material3:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :adaptiveglass-material3:compileAndroidMain UP-TO-DATE
+> Task :adaptiveglass-material3:mergeAndroidMainGeneratedProguardFiles UP-TO-DATE
+> Task :adaptiveglass-material3:mergeAndroidMainConsumerProguardFiles UP-TO-DATE
+> Task :adaptiveglass-material3:prepareAndroidMainArtProfile UP-TO-DATE
+> Task :adaptiveglass-material3:prepareLintJarForPublish UP-TO-DATE
+> Task :adaptiveglass-material3:processAndroidMainManifest UP-TO-DATE
+> Task :adaptiveglass-material3:processAndroidMainJavaRes UP-TO-DATE
+> Task :adaptiveglass-material3:mergeAndroidMainJavaResource UP-TO-DATE
+> Task :adaptiveglass-material3:syncAndroidMainLibJars UP-TO-DATE
+> Task :adaptiveglass-material3:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :adaptiveglass-material3:bundleAndroidMainAar UP-TO-DATE
+> Task :adaptiveglass-material3:generateMetadataFileForAndroidPublication
+> Task :adaptiveglass-core:exportTargetPublicationCoordinatesForAndroidApiElements UP-TO-DATE
+> Task :adaptiveglass-core:exportTargetPublicationCoordinatesForAndroidRuntimeElements UP-TO-DATE
+> Task :adaptiveglass-material3:generatePomFileForAndroidPublication
+> Task :adaptiveglass-material3:publishAndroidPublicationToDistributionRepository
+
+[Incubating] Problems report is available at: file:///E:/Sync/Github/AdaptiveGlass/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 26s
+72 actionable tasks: 16 executed, 56 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html

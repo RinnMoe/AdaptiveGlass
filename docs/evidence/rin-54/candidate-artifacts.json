@@ -1,0 +1,105 @@
+{
+  "coordinates": [
+    "moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin67.1",
+    "moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1",
+    "moe.rinn.adaptiveglass:adaptiveglass-core-android:0.0.0-rin67.1",
+    "moe.rinn.adaptiveglass:adaptiveglass-material3-android:0.0.0-rin67.1"
+  ],
+  "repository": "temporary local filesystem Maven repository (not published)",
+  "note": "Android-only local publication; macOS CI also publishes iosArm64/iosSimulatorArm64 variants of the unchanged core/material3 library modules.",
+  "artifacts": [
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1-licenses.zip",
+      "sha256": "0f680dc17f8b21ae497ebb7d009351bc8dbd21873a7da7f93ba2e8c4322bf115"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1-sources.jar",
+      "sha256": "9044ecf4f311c61f8ecd08de6a7e243bd6a53eb060f2df354965ce88c2e4fb30"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1.jar",
+      "sha256": "167cefef942c0a0e07215838f62ede4f555283d72ef06ae0cc0dbfff21752ec2"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1.module",
+      "sha256": "19daa475bda4ad6788465ba3a828467874b749d8ca77df86728bcb205e1da9fc"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1.pom",
+      "sha256": "55a0392abfe177cdcfe1d905fab027df5185e0a9e50e30095b1ea54695cc61e7"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/maven-metadata.xml",
+      "sha256": "3431dbb31918b6e0ae0875e4d90ebfd9c230fe1bbfd180019f34836167de78aa"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1-sources.jar",
+      "sha256": "cc9636863d61d090b352485aa32a1dc0ac110fe8d284e1e4867e594ac67b523b"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1.aar",
+      "sha256": "203dc30ae2acca8b176355f79def2e24e8b329bfc1c45a72787d577cfae912fc"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1.module",
+      "sha256": "736b6dfd37b86df14d30c43aaff63ba784397849d041a1a93c69913b8f226a5e"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1.pom",
+      "sha256": "c9c751bb323ec226f00ddd66906eea4ec201a92ebf249343655c19c89293d730"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/maven-metadata.xml",
+      "sha256": "c168ed7c1f3c0927a7475ca63c51a0e70dbf4ceb21b27beef87a136fb767c538"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1-licenses.zip",
+      "sha256": "0f680dc17f8b21ae497ebb7d009351bc8dbd21873a7da7f93ba2e8c4322bf115"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1-sources.jar",
+      "sha256": "ef6871a784a1f590bc89954423d5657757813fc4c7e976c031b5f349a2ac8550"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1.jar",
+      "sha256": "827589ac05354edc759d08a90eea1571897dc5f1fd1ad732a60b458a266cc8b7"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1.module",
+      "sha256": "f13d0709d564aa0471b831ccca1ee8b2a1ce7807d06381a18b9c245fa799dc15"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1.pom",
+      "sha256": "76041f7bb2ba3ec0e7aa34b649e02d3698e118ae42095802418fc3f4247662e1"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/maven-metadata.xml",
+      "sha256": "24c6569a26a24b222d4d87345e5386ff930c2ee7a4d696c67234bb10a25f885b"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1-sources.jar",
+      "sha256": "0a141cdb9abe3965a1de71bb5822ecb046e05a1508cc92bd7e091b527c61c186"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1.aar",
+      "sha256": "8ca71c0ba4bb46f2bd7cc6e41fe0e1a74ab01e1b2f94d72473b7859f51811d1e"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1.module",
+      "sha256": "cd5cd66f9bea20b9d21919670045a717621d5075baa20ffcd5fbf40aa905f3b2"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1.pom",
+      "sha256": "b1ad92ea7a613457b31677e70c4cef9ff7f66e1467c4b59fb2560440d6f5773d"
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/maven-metadata.xml",
+      "sha256": "4dd5e8ac9781a7c9f8cfe5461d5dff6714e62da41cc985883abb8c36c23eb712"
+    }
+  ],
+  "publication_run_source_commit": "05049961a194e65f1b07488dfd02091809839b93",
+  "final_code_commit": "b6951e2d9f61c2d09aab44b4ffdb4afebb886ba2",
+  "library_source_unchanged_between_commits": true,
+  "subsequent_change_note": "After 9ef04a6 only Apple UI test expectations, verifier log-path redaction and docs changed; Android consumer runtime source and APK bytes were unchanged and the rebuilt APK hash matched.",
+  "android_consumer_runtime_source_commit": "9ef04a6c922bb99af3341a3342e80204171b4004"
+}

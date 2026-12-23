@@ -1,0 +1,37 @@
+5a5aa8578cf2a179ad10be6b2da12979fbdab819
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+Xcode 26.4.1
+Build version 17E202
+DriverKit SDKs:
+	DriverKit 25.4                	-sdk driverkit25.4
+
+iOS SDKs:
+	iOS 26.4                      	-sdk iphoneos26.4
+
+iOS Simulator SDKs:
+	Simulator - iOS 26.4          	-sdk iphonesimulator26.4
+
+macOS SDKs:
+	macOS 26.4                    	-sdk macosx26.4
+	macOS 26.4                    	-sdk macosx26.4
+
+tvOS SDKs:
+	tvOS 26.4                     	-sdk appletvos26.4
+
+tvOS Simulator SDKs:
+	Simulator - tvOS 26.4         	-sdk appletvsimulator26.4
+
+visionOS SDKs:
+	visionOS 26.4                 	-sdk xros26.4
+
+visionOS Simulator SDKs:
+	Simulator - visionOS 26.4     	-sdk xrsimulator26.4
+
+watchOS SDKs:
+	watchOS 26.4                  	-sdk watchos26.4
+
+watchOS Simulator SDKs:
+	Simulator - watchOS 26.4      	-sdk watchsimulator26.4
+

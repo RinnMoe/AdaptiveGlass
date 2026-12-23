@@ -1,0 +1,41 @@
+2026-12-23T11:27:56.418+00:00 install external consumer APK: adb install -r <isolated-consumer>/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+2026-12-23T11:27:57.963+00:00 force stop consumer: adb shell am force-stop moe.rinn.adaptiveglass.consumer.android
+2026-12-23T11:27:58.172+00:00 launch consumer navigation Floating AndroidBackdrop: adb shell am start -W -n moe.rinn.adaptiveglass.consumer.android/.MainActivity --ez consumer-navigation true --es navigation-layout floating --es navigation-host android
+2026-12-23T11:28:06.920+00:00 tap navigation destination Discover: adb shell input tap 423 2292
+2026-12-23T11:28:13.798+00:00 tap navigation destination Library: adb shell input tap 657 2292
+2026-12-23T11:28:20.248+00:00 tap navigation destination Library: adb shell input tap 657 2292
+2026-12-23T11:28:26.982+00:00 tap navigation destination Home: adb shell input tap 189 2292
+2026-12-23T11:28:35.018+00:00 tap Open detail: adb shell input tap 218 1077
+2026-12-23T11:28:43.007+00:00 tap Open detail: adb shell input tap 218 1033
+2026-12-23T11:28:45.965+00:00 system Back pops depth 2 -> 1: adb shell input keyevent 4
+2026-12-23T11:28:48.684+00:00 system Back pops depth 1 -> 0: adb shell input keyevent 4
+2026-12-23T11:28:55.190+00:00 tap Open detail: adb shell input tap 218 1077
+2026-12-23T11:29:01.782+00:00 tap Back: adb shell input tap 524 1033
+2026-12-23T11:29:08.174+00:00 tap Open detail: adb shell input tap 218 1077
+2026-12-23T11:29:14.076+00:00 tap Back: adb shell input tap 524 1033
+2026-12-23T11:29:20.028+00:00 tap Open detail: adb shell input tap 218 1077
+2026-12-23T11:29:27.316+00:00 tap Back: adb shell input tap 524 1033
+2026-12-23T11:29:39.375+00:00 tap Disable Library: adb shell input tap 658 1220
+2026-12-23T11:29:47.398+00:00 tap navigation destination Library: adb shell input tap 657 2292
+2026-12-23T11:29:54.197+00:00 tap navigation destination Profile: adb shell input tap 891 2292
+2026-12-23T11:30:01.498+00:00 tap Enable Library: adb shell input tap 652 1220
+2026-12-23T11:30:07.416+00:00 tap navigation destination Library: adb shell input tap 657 2292
+2026-12-23T11:30:13.609+00:00 tap Toggle theme: adb shell input tap 239 1220
+2026-12-23T11:30:20.374+00:00 tap Toggle theme: adb shell input tap 239 1220
+2026-12-23T11:30:26.127+00:00 tap Toggle RTL: adb shell input tap 616 1363
+2026-12-23T11:30:30.127+00:00 horizontal drag across RTL floating fallback must not commit: adb shell input swipe 891 2292 189 2292 450
+2026-12-23T11:30:38.493+00:00 tap navigation destination Discover: adb shell input tap 657 2292
+2026-12-23T11:30:44.811+00:00 tap Toggle RTL: adb shell input tap 463 1451
+2026-12-23T11:30:51.678+00:00 tap Toggle host: adb shell input tap 218 1594
+2026-12-23T11:30:59.641+00:00 tap navigation destination Home: adb shell input tap 189 2292
+2026-12-23T11:31:07.783+00:00 tap Switch layout: adb shell input tap 234 1363
+2026-12-23T11:31:15.684+00:00 tap Toggle host: adb shell input tap 218 1506
+2026-12-23T11:31:23.853+00:00 tap navigation destination Discover: adb shell input tap 401 2290
+2026-12-23T11:31:31.849+00:00 tap Toggle theme: adb shell input tap 239 1308
+2026-12-23T11:31:38.509+00:00 tap Disable Library: adb shell input tap 658 1308
+2026-12-23T11:31:45.208+00:00 tap Recreate: adb shell input tap 564 1594
+2026-12-23T11:31:52.140+00:00 tap navigation destination Profile: adb shell input tap 953 2290
+2026-12-23T11:31:56.040+00:00 force-stop relaunch cycle 1: adb shell am force-stop moe.rinn.adaptiveglass.consumer.android
+2026-12-23T11:31:56.706+00:00 launch consumer navigation Floating AndroidBackdrop: adb shell am start -W -n moe.rinn.adaptiveglass.consumer.android/.MainActivity --ez consumer-navigation true --es navigation-layout floating --es navigation-host android
+2026-12-23T11:32:00.413+00:00 force-stop relaunch cycle 2: adb shell am force-stop moe.rinn.adaptiveglass.consumer.android
+2026-12-23T11:32:01.087+00:00 launch consumer navigation Floating AndroidBackdrop: adb shell am start -W -n moe.rinn.adaptiveglass.consumer.android/.MainActivity --ez consumer-navigation true --es navigation-layout floating --es navigation-host android

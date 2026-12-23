@@ -1,0 +1,10 @@
+--------- beginning of main
+--------- beginning of system
+I/AGConsumerNav( 5744): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2 dark=false layout=Floating rtl=false host=None actual=Unavailable raw=1,2,3,1 accepted=1,2,3,1 reselect=1 back=5 lifecycleCreated=17 lifecycleDisposed=16 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: None path=AndroidVisualFallback actual=Unavailable layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Discover route=discover depth=0 stack=discover
+I/AGConsumerNav( 5744): resource disposed id=17 route=discover:discover created=17 disposed=17 active=0
+I/AGConsumerNav( 5744): resource created id=18 route=home:home created=18 disposed=17 active=1
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1 dark=false layout=Floating rtl=false host=None actual=Unavailable raw=2,2,3,1 accepted=2,2,3,1 reselect=1 back=5 lifecycleCreated=18 lifecycleDisposed=17 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: None path=AndroidVisualFallback actual=Unavailable layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home

@@ -1,0 +1,6 @@
+--------- beginning of main
+I/AGConsumerNav(18154): resource disposed id=1 route=discover:discover created=1 disposed=1 active=0
+I/AGConsumerNav(18154): resource created id=2 route=profile:profile created=2 disposed=1 active=1
+I/AGConsumerNav(18154): state selected=3 route=profile depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1,0,1 dark=true layout=Material rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=2,3,3,2 accepted=2,3,3,2 reselect=1 back=5 lifecycleCreated=2 lifecycleDisposed=1 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Material rtl=false theme=dark
+I/AGConsumerNav(18154): Selected: Profile route=profile depth=0 stack=profile

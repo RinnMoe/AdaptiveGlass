@@ -8,6 +8,9 @@
 /* Begin PBXBuildFile section */
 		AB0000000000000000000001 /* DistributionConsumerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* DistributionConsumerApp.swift */; };
 		AB0000000000000000000017 /* DistributionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000018 /* DistributionTests.swift */; };
+		AB0000000000000000000033 /* ConsumerNativeNavigationHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000034 /* ConsumerNativeNavigationHost.swift */; };
+		AB0000000000000000000035 /* ConsumerNativeNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000036 /* ConsumerNativeNavigationView.swift */; };
+		AB0000000000000000000037 /* ConsumerNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000038 /* ConsumerNavigationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -17,12 +20,15 @@
 		AB0000000000000000000028 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AB0000000000000000000018 /* DistributionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/DistributionTests.swift; sourceTree = "<group>"; };
 		AB0000000000000000000019 /* DistributionConsumerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = DistributionConsumerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000034 /* ConsumerNativeNavigationHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsumerNativeNavigationHost.swift; sourceTree = "<group>"; };
+		AB0000000000000000000036 /* ConsumerNativeNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsumerNativeNavigationView.swift; sourceTree = "<group>"; };
+		AB0000000000000000000038 /* ConsumerNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/ConsumerNavigationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		AB0000000000000000000004 = {
 			isa = PBXGroup;
-			children = (AB0000000000000000000002 /* DistributionConsumerApp.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000028 /* Info.plist */, AB0000000000000000000018 /* DistributionTests.swift */, AB0000000000000000000005 /* Products */);
+			children = (AB0000000000000000000002 /* DistributionConsumerApp.swift */, AB0000000000000000000034 /* ConsumerNativeNavigationHost.swift */, AB0000000000000000000036 /* ConsumerNativeNavigationView.swift */, AB0000000000000000000016 /* App.xcconfig */, AB0000000000000000000028 /* Info.plist */, AB0000000000000000000018 /* DistributionTests.swift */, AB0000000000000000000038 /* ConsumerNavigationTests.swift */, AB0000000000000000000005 /* Products */);
 			sourceTree = "<group>";
 		};
 		AB0000000000000000000005 /* Products */ = {
@@ -93,7 +99,7 @@
 		AB0000000000000000000009 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (AB0000000000000000000001 /* DistributionConsumerApp.swift in Sources */);
+			files = (AB0000000000000000000001 /* DistributionConsumerApp.swift in Sources */, AB0000000000000000000033 /* ConsumerNativeNavigationHost.swift in Sources */, AB0000000000000000000035 /* ConsumerNativeNavigationView.swift in Sources */);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -101,7 +107,7 @@
 		AB0000000000000000000021 /* UI test sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (AB0000000000000000000017 /* DistributionTests.swift in Sources */);
+			files = (AB0000000000000000000017 /* DistributionTests.swift in Sources */, AB0000000000000000000037 /* ConsumerNavigationTests.swift in Sources */);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AB0000000000000000000025 /* DistributionConsumer */ = {
