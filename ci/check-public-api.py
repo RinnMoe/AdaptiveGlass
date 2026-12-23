@@ -20,6 +20,12 @@ def sha256(content):
     return hashlib.sha256(content).hexdigest()
 
 
+def canonical_text_bytes(content):
+    # ABI dumps are text. Normalize checkout CRLF to canonical LF so Windows
+    # autocrlf checkouts and Linux/macOS checkouts verify the same digest.
+    return content.replace(b"\r\n", b"\n")
+
+
 def verify(root, manifest_path=MANIFEST):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema") != 1:
@@ -40,7 +46,7 @@ def verify(root, manifest_path=MANIFEST):
         if not path.is_file():
             failures.append(f"{entry['path']}: missing")
             continue
-        content = path.read_bytes()
+        content = canonical_text_bytes(path.read_bytes())
         if not content.strip():
             failures.append(f"{entry['path']}: empty")
             continue
@@ -83,7 +89,7 @@ def self_test(root, manifest_path=MANIFEST):
     with tempfile.TemporaryDirectory(prefix="adaptiveglass-api-freeze-") as temp:
         temp_root = Path(temp)
         for entry in entries:
-            source = (root / entry["path"]).read_bytes()
+            source = canonical_text_bytes((root / entry["path"]).read_bytes())
             for kind in ("append", "remove", "alter"):
                 fixture = temp_root / entry["path"]
                 fixture.parent.mkdir(parents=True, exist_ok=True)

@@ -8,25 +8,25 @@
       "module": "adaptiveglass-core",
       "target": "Android/JVM",
       "path": "adaptiveglass-core/api/android/adaptiveglass-core.api",
-      "sha256": "f6cbfa81575906e6418535e6ac246a3e0e36e626850540aeba2f4d70a20c203d"
+      "sha256": "0769acdc2e0d136a40d3ff6389a79c3858ec33984ddcc39efbabb078859ab49d"
     },
     {
       "module": "adaptiveglass-core",
       "target": "iosArm64 + iosSimulatorArm64",
       "path": "adaptiveglass-core/api/adaptiveglass-core.klib.api",
-      "sha256": "219bd18411cf7626070d528ec064ef0e8a74ec629595ee5965edb5cbc1fd6f54"
+      "sha256": "ca227f66a7bba0b77400bbe91352618a56c54c070b664658c5b93924ff491b1e"
     },
     {
       "module": "adaptiveglass-material3",
       "target": "Android/JVM",
       "path": "adaptiveglass-material3/api/android/adaptiveglass-material3.api",
-      "sha256": "2b779e6d444c745754b34cee0f6dd86a1f7e4513cf6cea7cdf3fadc50477de4d"
+      "sha256": "e3722fe4cd62cb5970ad707f4081bf86af39a555d8a9c8c992b5c9bb4fea9160"
     },
     {
       "module": "adaptiveglass-material3",
       "target": "iosArm64 + iosSimulatorArm64",
       "path": "adaptiveglass-material3/api/adaptiveglass-material3.klib.api",
-      "sha256": "1d179ff8fc45031b882b6c26352655815104743beded8d930fa102ebc9721098"
+      "sha256": "b5cc2c4e8421e5f6167b237fa8fef656fc5e64bbab594fe87527d744cec97642"
     }
   ]
 }

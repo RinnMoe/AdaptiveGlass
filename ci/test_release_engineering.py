@@ -1,6 +1,7 @@
 """Unit tests for release policy, API freeze detection and reproducibility checks."""
 import importlib.util
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
@@ -9,16 +10,19 @@ CI = ROOT / "ci"
 
 spec = importlib.util.spec_from_file_location("release_policy", CI / "release_policy.py")
 release_policy = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = release_policy
 spec.loader.exec_module(release_policy)
 
 spec = importlib.util.spec_from_file_location("check_public_api", CI / "check-public-api.py")
 check_public_api = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = check_public_api
 spec.loader.exec_module(check_public_api)
 
 spec = importlib.util.spec_from_file_location(
     "verify_reproducible", CI / "verify-reproducible-publication.py"
 )
 verify_reproducible = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = verify_reproducible
 spec.loader.exec_module(verify_reproducible)
 
 

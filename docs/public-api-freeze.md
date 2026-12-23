@@ -26,10 +26,10 @@ The freeze means that an accidental public binary change fails CI. It does
 
 | Module | Platform | File | SHA-256 |
 | --- | --- | --- | --- |
-| core | Android/JVM | `adaptiveglass-core/api/android/adaptiveglass-core.api` | `f6cbfa81575906e6418535e6ac246a3e0e36e626850540aeba2f4d70a20c203d` |
-| core | Apple arm64 KLIB | `adaptiveglass-core/api/adaptiveglass-core.klib.api` | `219bd18411cf7626070d528ec064ef0e8a74ec629595ee5965edb5cbc1fd6f54` |
-| material3 | Android/JVM | `adaptiveglass-material3/api/android/adaptiveglass-material3.api` | `2b779e6d444c745754b34cee0f6dd86a1f7e4513cf6cea7cdf3fadc50477de4d` |
-| material3 | Apple arm64 KLIB | `adaptiveglass-material3/api/adaptiveglass-material3.klib.api` | `1d179ff8fc45031b882b6c26352655815104743beded8d930fa102ebc9721098` |
+| core | Android/JVM | `adaptiveglass-core/api/android/adaptiveglass-core.api` | `0769acdc2e0d136a40d3ff6389a79c3858ec33984ddcc39efbabb078859ab49d` |
+| core | Apple arm64 KLIB | `adaptiveglass-core/api/adaptiveglass-core.klib.api` | `ca227f66a7bba0b77400bbe91352618a56c54c070b664658c5b93924ff491b1e` |
+| material3 | Android/JVM | `adaptiveglass-material3/api/android/adaptiveglass-material3.api` | `e3722fe4cd62cb5970ad707f4081bf86af39a555d8a9c8c992b5c9bb4fea9160` |
+| material3 | Apple arm64 KLIB | `adaptiveglass-material3/api/adaptiveglass-material3.klib.api` | `b5cc2c4e8421e5f6167b237fa8fef656fc5e64bbab594fe87527d744cec97642` |
 
 No API dump or library source was changed in RIN-55. The freeze pins the
 already reviewed Android/iOS surface after RIN-54.
@@ -101,8 +101,9 @@ exactly.
    samples.
 2. **Frozen baseline manifest.** `python ci/check-public-api.py check` requires
    all four files to be present, non-empty, valid ABI dump formats and to
-   match the reviewed SHA-256 manifest. It also fails on an added, removed
-   or edited dump.
+   match the reviewed SHA-256 manifest (line endings normalized to LF before
+   hashing so checkout autocrlf settings do not change the digest). It also
+   fails on an added, removed or edited dump.
 3. **Manifest negative tests.** `python ci/check-public-api.py self-test`
    mutates temporary copies of every dump in three ways (append, remove last
    declaration, alter trailing signature text) and requires all 12 cases to
