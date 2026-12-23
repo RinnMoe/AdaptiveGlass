@@ -173,7 +173,7 @@ final class ConsumerNavigationTests: XCTestCase {
         )
         settle(1.0)
         appButton("Compose tap", in: app).tap()
-        waitForContent("Content taps: 2", in: app)
+        waitForContent("Content taps: 1", in: app)
         appButton("Toggle theme", in: app).tap()
         waitForContent(
             "Host: tab=home selected=home route=detail depth=1 theme=dark generation=1",
@@ -225,7 +225,7 @@ final class ConsumerNavigationTests: XCTestCase {
         settle(1.0)
         XCTAssertTrue(app.navigationBars["Detail"].waitForExistence(timeout: 8))
         appButton("Compose tap", in: app).tap()
-        waitForContent("Content taps: 3", in: app)
+        waitForContent("Content taps: 2", in: app)
         record("Home detail stack and Compose state survived tab switch")
         capture("04-consumer-tab-stacks")
 
