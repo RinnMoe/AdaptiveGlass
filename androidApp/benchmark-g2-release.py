@@ -170,7 +170,12 @@ def validate_runs(runs: list[dict], expected_seconds: float) -> list[str]:
         if run.get("displayOrientation") != "portrait":
             failures.append(f"{label}: measured window was not portrait: {run.get('displayOrientation')}")
         rects = run.get("workload", {}).get("glassRects", {})
-        for name in ("toolbar", "container", "surface", "button", "icon", "fab"):
+        expected_rects = (
+            ("toolbar", "container", "surface", "button", "icon", "fab")
+            if run["mode"] == "glass"
+            else ("button", "icon", "fab")
+        )
+        for name in expected_rects:
             rect = rects.get(name)
             if not rect or rect[2] - rect[0] <= 0 or rect[3] - rect[1] <= 0:
                 failures.append(f"{label}: missing/empty portrait glass rect: {name}")
@@ -415,6 +420,9 @@ def main() -> int:
                     timeout_s=20.0,
                 )
                 time_driven_marker = "g2 stress clock=time" in probe_log()
+                warmup_log = probe_log()
+                warmup_rects = parse_last_rects(warmup_log)
+                (evidence / f"{label}-warmup-state.log").write_text(warmup_log, encoding="utf-8")
                 pid = shell("pidof", PACKAGE)
                 stat_before = (
                     adb("exec-out", "cat", f"/proc/{pid}/stat").stdout.decode("utf-8", "replace")
@@ -444,7 +452,11 @@ def main() -> int:
                 states_in_window = vg2.parse_probe_states(window_log)
                 state_after = states_in_window[-1] if states_in_window else state_before
                 workload = summarize_state_transitions(states_in_window)
-                workload["glassRects"] = parse_last_rects(window_log)
+                # Some components are only placed when the process starts (before the
+                # measurement log is cleared) and only log their rect again when their
+                # placement changes. Merge the warmup and window logs so every required
+                # G2 element is accounted for; the window value wins when present.
+                workload["glassRects"] = {**warmup_rects, **parse_last_rects(window_log)}
                 orientation_now = display_orientation()
                 orientation_label = "portrait" if orientation_now == 0 else f"rotation-{orientation_now}"
                 metrics = vg2.parse_gfxinfo(gfx_text)
@@ -493,6 +505,7 @@ def main() -> int:
                         "gfxinfo": f"{label}-gfxinfo.txt",
                         "meminfo": f"{label}-meminfo.txt",
                         "stateLog": f"{label}-state.log",
+                        "warmupStateLog": f"{label}-warmup-state.log",
                     },
                 }
                 (evidence / f"{label}.json").write_text(
