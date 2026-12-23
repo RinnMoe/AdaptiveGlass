@@ -273,10 +273,12 @@ On Apple silicon use `publishAllPublicationsToDistributionRepository` for both
 modules, pass `apple` to the audit script and run
 `bash iosApp/ci/verify.sh "$scratch/ios-evidence"` from the copied consumer.
 The copied consumer uses only the material3 AdaptiveGlass coordinate. Its retained
-`DistributionTests` cover the original controls, callback replacement, theme changes
-and view recreation. The RIN-54 runner executes the targeted
-`ConsumerNavigationTests` on the iOS 26 and 17.5 Simulators and links the unsigned
-device build. It checks the archive platform, iOS 17.5 minimum, weak import and
+`DistributionTests` cover the original glass controls, callback replacement, theme changes
+and view recreation; the original `test_on`/`test_runtime` gate and its factory/release
+log assertions are preserved in External Distribution CI. The RIN-54 runner **adds**
+the targeted `ConsumerNavigationTests` after that original gate on both the iOS 26 and
+17.5 Simulators, and still links the unsigned device build. It checks the archive platform,
+iOS 17.5 minimum, weak import and
 single linked factory symbol. On Windows, use the copied consumer's
 `androidApp/verify-emulator.ps1` with its APK and a dedicated booted AVD.
 See [G0 distribution](spikes/distribution.md)
@@ -306,10 +308,12 @@ python experiments/distribution-consumer/androidApp/verify-navigation-emulator.p
   --evidence docs/evidence/rin-54/<android-target>
 ```
 
-The existing distribution experiment's Apple verifier now runs the independent
-consumer's targeted `ConsumerNavigationTests` on the iOS 26.4.1 and 17.5
-Simulators and keeps the unsigned arm64 device compile/link checks. The copied
-consumer uses `--consumer-navigation` to mount the native UIKit host + Compose
+The existing distribution experiment's Apple verifier keeps the original independent
+consumer glass-control gate (`DistributionTests`, including factory/release log checks
+and light/dark appearance) and incrementally runs the new `ConsumerNavigationTests`
+on the iOS 26.4.1 and 17.5 Simulators; it also keeps the unsigned arm64 device
+compile/link checks. The two gates share the same isolated publication/build in one
+Apple job. The copied consumer uses `--consumer-navigation` to mount the native UIKit host + Compose
 screens, and `--consumer-navigation-persist` / `--consumer-navigation-restore`
 only for its sample-level relaunch test. See
 [the consumer navigation guide](consumer-navigation-integration.md) for state

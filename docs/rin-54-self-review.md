@@ -7,6 +7,37 @@
 **Draft PR:** https://github.com/RinnMoe/AdaptiveGlass/pull/16  
 **Gate:** Draft / OPEN; Linear RIN-54 → **In Review**. No merge, close, release, G4 or MyCHU production change.
 
+## P1-01 remediation — restore the original Apple consumer glass-control gate
+
+The independent review of `6653969e1b2fb235b1e6ea70572907505072873d` blocked merge on
+**P1-01**: the first RIN-54 revision replaced the existing External Distribution Apple
+consumer gate (`DistributionTests.testGlassOverChangingComposeContent` and
+`testDarkAppearance`, run by `test_on`/`test_runtime`) with `ConsumerNavigationTests`.
+Although the old test source stayed in the repository, CI no longer ran its native-material
+factory logs, light/dark appearance checks, or light-mode release logs. Historical pass
+evidence does not authorize removing the continuing regression gate.
+
+This revision is **CI/documentation-only**:
+
+- `experiments/distribution-consumer/iosApp/ci/verify.sh` restores the original
+  `test_on`/`test_runtime` block and its assertions from the baseline (factory logs for
+  `Glass +1`, `Add drop`, `GlassSurface`; `UIGlassEffect` on iOS 26 and `UIBlurEffect` on
+  iOS 17.5; dark appearance; light-mode release log; attachment/runtime-log export and
+  `Executed 1 test, with 0 failures`). After that original gate it incrementally runs the
+  new `ConsumerNavigationTests` (`Executed 2 tests, with 0 failures`) on both runtimes.
+  Relative to baseline, the verifier diff is exactly **27 insertions / 0 deletions**: only
+  the new `run_consumer_navigation_tests` helper and its two invocations were added; every
+  original `test_on`/`test_runtime` line is byte-identical to the baseline gate.
+- Both gates run in the same External Distribution Apple job and share its single isolated
+  producer publication and copied-consumer build. No duplicate producer job or build chain
+  was added. The Apple job timeout is raised from 55 to 90 minutes to fit both suites.
+- No Android or Apple consumer product source/test implementation was changed by this
+  remediation. Existing RIN-54 Android runs (519 + 519 checks, 9/9 host tests) and the
+  historical Apple navigation-only runs (`51335960917`, `51349144780`) are reused as the
+  navigation evidence; those historical Apple runs are explicitly **navigation-only** and
+  are not cited as proof of the restored legacy gate. The remediation HEAD's automatic
+  CI result is recorded in Draft PR #16 and Linear RIN-54.
+
 ## 1. S0 audit and minimum implementation plan
 
 The repository already had one independent consumer at `experiments/distribution-consumer`,
@@ -134,6 +165,7 @@ Module Metadata to the published Android artifact and upstream LiquidGlass 1.0.0
 | Android API24 emulator (visual fallback) | **Pass** — 519 checks; same consumer paths on non-sampling fallback | `docs/evidence/rin-54/android-api24-emulator/run.json` |
 | Apple consumer iOS 26.4.1 Simulator | **Pass** — 2/2 tests, 0 failures (229.443s) | External run `51335960917`, `ios26.4.1-simulator/` |
 | Apple consumer iOS 17.5 Simulator | **Pass** — 2/2 tests, 0 failures (173.129s) | External run `51335960917`, `ios17.5-simulator/` |
+| P1-01: preserved existing Apple glass-control gate | **Restored in `verify.sh`** — original `test_on`/`test_runtime`, light/dark runs, `UIGlassEffect`/`UIBlurEffect`, factory/release logs and both runtimes retained; automatically executed alongside navigation in the remediation HEAD CI | `experiments/distribution-consumer/iosApp/ci/verify.sh`; remediation result in PR #16 / Linear |
 | Apple unsigned arm64 Device compile/link | **Pass** — minos 17.5, sdk 26.4, weak UIGlassEffect import, single factory symbol; **not a physical device run** | `logs/ios-device-*.txt` |
 | Apple consumer CI (prompt macro: both jobs) | **Pass** — External distribution 2/2 jobs success; Android host tests also pass in CI | [run 51335960917](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51335960917) |
 | Automatic Build samples on tested code commit (push) | **Pass 3/3** — Android, Device, Simulator | [run 51335952497](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51335952497) |
@@ -143,6 +175,9 @@ Module Metadata to the published Android artifact and upstream LiquidGlass 1.0.0
 Pass/fail table excludes historical RIN-52/53 component matrices: RIN-52's four-target Material
 matrix, Floating/AGSL/fallback/RTL matrix, and RIN-53's full sample host tests are reused as
 accepted evidence. RIN-54 re-executed no manual full matrix and no manually dispatched CI.
+The original independent-consumer glass-control gate is a **preserved automatic regression
+gate** in External Distribution, not a manual historical rerun; after P1-01 it runs together
+with the incremental navigation gate rather than being replaced by it.
 
 ### Explicitly Not tested / not claimed
 
@@ -180,10 +215,13 @@ accepted evidence. RIN-54 re-executed no manual full matrix and no manually disp
    outstanding flake/regression signal for the existing RIN-53 test suite, not evidence of a
    RIN-54 consumer failure. It is recorded, not hidden or fixed in scope.
 
-**Self-review conclusion:** all RIN-54 acceptance-targeted new consumer paths are implemented and
-verified, no public API/ABI or library behavior was changed, and no new merge-blocking defect was
-found in the RIN-54 paths at tested code commit `b6951e2`. Keep PR #16 **Draft**; stop at the
-independent review gate. RIN-54 is moved to **In Review**; no merge, close, release or G4.
+**Self-review conclusion (after P1-01 remediation):** all RIN-54 acceptance-targeted new consumer
+paths are implemented and verified, the original independent-consumer Apple glass-control CI
+gate has been restored as an additive regression gate, no public API/ABI or library behavior
+was changed, and no consumer product source was changed by the remediation. The remediation
+HEAD is a CI/documentation-only revision awaiting the independent review's incremental check.
+Keep PR #16 **Draft**; stop at the independent review gate. RIN-54 remains **In Review**;
+no merge, close, release or G4.
 
 ## 6. Reproduction pointers
 

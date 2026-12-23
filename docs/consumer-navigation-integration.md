@@ -210,18 +210,33 @@ bash iosApp/ci/verify.sh "$PWD/ios-evidence"
 
 `verify.sh` 先从隔离 Maven 仓库链接 `DistributionConsumerShared` 的两个 arm64 静态 slice，
 检查 iOS 17.5 最低版本、弱 `UIGlassEffect` 导入和单一工厂符号，再做 unsigned arm64 device
-编译链接；它们只是**编译/链接**，不是物理 iPhone 运行。然后它在 iOS 26.4.1 与 iOS 17.5
-Simulator 上运行 `ConsumerNavigationTests` 的两条定向测试
-（`testConsumerNavigationIntegration`、`testConsumerNavigationRestoresStateAcrossRelaunch`），
-导出截图/原生树等附件并检查 `Executed 2 tests, with 0 failures`。`--consumer-navigation-persist`
-与 `--consumer-navigation-restore` 只用于测试重启恢复场景，不是公共 API。
+编译链接；它们只是**编译/链接**，不是物理 iPhone 运行。随后它在同一 job、同一次隔离发布与
+构建中**先运行原有门禁，再增量运行新增导航门禁**，两类测试都必须在 iOS 26.4.1 与 iOS 17.5
+Simulator 通过：
+
+- **保留的原独立消费者玻璃控件门禁**：`DistributionTests.testGlassOverChangingComposeContent`
+  与 `testDarkAppearance`（由 `test_on`/`test_runtime` 执行）。它在两代运行时断言
+  `UIGlassEffect`/`UIBlurEffect` 的 `Glass +1`、`Add drop`、`GlassSurface` factory 日志、
+  浅色释放日志、深色真实运行、各自 `Executed 1 test, with 0 failures`，并导出测试附件与
+  `AdaptiveGlass distribution` 日志。这是既有 External Distribution CI 回归门禁，不能以
+  Mach-O 符号检查或 sample CI 替代，也未因新增导航测试而退役。
+- **新增导航门禁**：`ConsumerNavigationTests` 的
+  `testConsumerNavigationIntegration`、`testConsumerNavigationRestoresStateAcrossRelaunch`
+  各代运行一次，导出附件并检查 `Executed 2 tests, with 0 failures`。它只增加覆盖，不替换
+  原有玻璃控件门禁；原 `DistributionTests` 的断言、两代运行时与 factory/release 日志验证
+  保持有效，job timeout 由 55 分钟调整为 90 分钟以容纳两套自动门禁，仍只做一次 producer
+  发布与消费者构建。
+
+`--consumer-navigation-persist` 与 `--consumer-navigation-restore` 只用于导航重启恢复场景，
+不是公共 API。
 
 ## 4. 已知限制与未验证范围
 
-本任务只验证新增双平台消费者集成路径，复用 RIN-52/RIN-53 已验收组件证据：
+本任务的新增验收证据只针对新增双平台消费者集成路径，复用 RIN-52/RIN-53 已验收组件证据：
 
-- RIN-54 不重新执行组件级完整矩阵、像素/性能测量或 ABI 正负门禁的重复运行；当前无公共
-  API/ABI 改动，不更新 dump。
+- 不以手动重跑组件级完整矩阵、像素/性能测量或 ABI 正负门禁作为新增验收依据；当前无公共
+  API/ABI 改动，不更新 dump。**但 External Distribution 中既有的独立消费者 Apple 玻璃
+  控件门禁仍保留为自动回归门禁**，会在后续自动 CI 中与新增导航门禁一同执行。
 - Android 真机/模拟器证据覆盖代表性 API 34 AGSL 物理设备和 API 24 非采样回退；其他 API
   和设备矩阵沿用 RIN-52。没有新的 TalkBack 遍历、键盘焦点顺序、RTL 上游玻璃支持、性能或
   soak 结论。`DisposableEffect` entry 计数不是泄漏证明。
@@ -231,4 +246,3 @@ Simulator 上运行 `ConsumerNavigationTests` 的两条定向测试
 - 物理 iPhone、真实 TalkBack/VoiceOver、长时 soak、性能/GPU 时间等仍属于
   RIN-95/RIN-96 或后续验证，不是本任务通过条件。未发布正式制品，未启用 MyCHU 生产
   AdaptiveGlass，未实现 RIN-55 的公共 API 冻结。
-
