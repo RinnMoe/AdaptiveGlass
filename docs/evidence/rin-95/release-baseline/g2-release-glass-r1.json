@@ -3,41 +3,42 @@
   "mode": "glass",
   "label": "g2-release-glass-r1",
   "seconds": 8.0,
-  "pid": 8104,
-  "total_frames": 366,
-  "janky_frames": 132,
-  "janky_percent": 36.07,
-  "frames_per_second": 45.75,
+  "pid": 28832,
+  "total_frames": 345,
+  "janky_frames": 142,
+  "janky_percent": 41.16,
+  "frames_per_second": 43.12,
   "system_percentiles_ms": {
-    "p50": 53,
-    "p90": 77,
-    "p95": 77,
-    "p99": 85
+    "p50": 57,
+    "p90": 81,
+    "p95": 93,
+    "p99": 101
   },
   "framestats": {
-    "count": 119,
-    "min": 61.3,
-    "p50": 74.41,
-    "p90": 90.33,
-    "p95": 91.66,
-    "p99": 93.59,
-    "max": 94.3,
-    "mean": 75.78,
+    "count": 118,
+    "min": 67.11,
+    "p50": 82.84,
+    "p90": 93.35,
+    "p95": 98.2,
+    "p99": 116.61,
+    "max": 118.69,
+    "mean": 82.09,
     "rows": 120,
-    "valid_rows": 119
+    "valid_rows": 118
   },
-  "missed_vsync": 83,
-  "slow_ui_thread": 91,
-  "slow_draw_commands": 132,
-  "pss_kb": 95716,
-  "rss_kb": 199564,
-  "battery_temperature_c": 34.0,
-  "cpu_ticks_delta": 545,
+  "missed_vsync": 70,
+  "slow_ui_thread": 39,
+  "slow_draw_commands": 142,
+  "pss_kb": 99727,
+  "rss_kb": 207848,
+  "battery_temperature_c": 32.7,
+  "cpu_ticks_delta": 550,
   "clk_tck": 100,
-  "process_cpu_percent_one_core": 68.12,
+  "process_cpu_percent_one_core": 68.75,
   "time_driven_marker": true,
+  "displayOrientation": "portrait",
   "workload": {
-    "stateLogs": 17,
+    "stateLogs": 16,
     "layoutSequence": [
       "Separated",
       "Adjacent",
@@ -47,7 +48,51 @@
       "Overlap"
     ],
     "layoutChanges": 5,
-    "shiftChanges": 11
+    "shiftChanges": 10,
+    "glassRects": {
+      "toolbar": [
+        0,
+        0,
+        1080,
+        263
+      ],
+      "stage": [
+        33,
+        1253,
+        1047,
+        1792
+      ],
+      "surface": [
+        375,
+        1632,
+        705,
+        1764
+      ],
+      "button": [
+        33,
+        1803,
+        473,
+        1935
+      ],
+      "icon": [
+        506,
+        1803,
+        638,
+        1935
+      ],
+      "fab": [
+        871,
+        2191,
+        1025,
+        2345
+      ],
+      "container": [
+        100,
+        1270,
+        980,
+        1534
+      ]
+    }
   },
   "state": {
     "material": "AndroidAgsl",
@@ -80,6 +125,7 @@
   "files": {
     "gfxinfo": "g2-release-glass-r1-gfxinfo.txt",
     "meminfo": "g2-release-glass-r1-meminfo.txt",
-    "stateLog": "g2-release-glass-r1-state.log"
+    "stateLog": "g2-release-glass-r1-state.log",
+    "warmupStateLog": "g2-release-glass-r1-warmup-state.log"
   }
 }

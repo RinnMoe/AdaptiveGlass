@@ -1,0 +1,14 @@
+{
+  "deviceGeometry": "portrait 1080x2400 @ 440dpi (ROTATION_0 locked during capture; original rotation settings restored after)",
+  "baselineApkSha256": "69e234a1d763ef2b40febfd9ff0f2b14d2f213cfb0a44cf8f23c560c55a16b74",
+  "afterApkSha256": "6f2999c91d4a71857f17cfcbbe6919ac2b5fc1defaf18dbfa42908983f5c198d",
+  "baselineSourceCommit": "4107d4fb601e13e50044e30ef355d2b6d57b7ba4",
+  "afterSourceCommit": "5562fa1b0a017f9b6f1d6cd1f83dd0b28ebf8c88",
+  "states": [
+    "initial (light, Adjacent)",
+    "overlap (light)",
+    "separated (light)",
+    "dark (Adjacent)"
+  ],
+  "note": "Screens are not pixel-identical for reasons outside glass (status-bar clock/icons); region MAE is computed only inside the probe-logged glass rectangles. The GlassContainer pass is unchanged by renderScale in upstream LiquidGlass 1.0.0 (MAE 0.0)."
+}

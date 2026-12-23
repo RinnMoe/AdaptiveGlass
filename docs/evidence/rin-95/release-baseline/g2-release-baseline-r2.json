@@ -3,39 +3,40 @@
   "mode": "baseline",
   "label": "g2-release-baseline-r2",
   "seconds": 8.0,
-  "pid": 9269,
-  "total_frames": 493,
+  "pid": 29411,
+  "total_frames": 486,
   "janky_frames": 8,
-  "janky_percent": 1.62,
-  "frames_per_second": 61.62,
+  "janky_percent": 1.65,
+  "frames_per_second": 60.75,
   "system_percentiles_ms": {
-    "p50": 14,
-    "p90": 26,
-    "p95": 28,
-    "p99": 44
+    "p50": 15,
+    "p90": 27,
+    "p95": 29,
+    "p99": 48
   },
   "framestats": {
-    "count": 118,
-    "min": 7.75,
-    "p50": 15.12,
-    "p90": 15.38,
-    "p95": 16.31,
-    "p99": 39.83,
-    "max": 44.91,
-    "mean": 15.86,
+    "count": 119,
+    "min": 31.66,
+    "p50": 31.89,
+    "p90": 32.07,
+    "p95": 32.14,
+    "p99": 35.19,
+    "max": 35.78,
+    "mean": 31.96,
     "rows": 120,
-    "valid_rows": 118
+    "valid_rows": 119
   },
   "missed_vsync": 0,
   "slow_ui_thread": 8,
   "slow_draw_commands": 0,
-  "pss_kb": 88587,
-  "rss_kb": 193144,
-  "battery_temperature_c": 34.2,
-  "cpu_ticks_delta": 434,
+  "pss_kb": 89248,
+  "rss_kb": 196708,
+  "battery_temperature_c": 33.0,
+  "cpu_ticks_delta": 477,
   "clk_tck": 100,
-  "process_cpu_percent_one_core": 54.25,
+  "process_cpu_percent_one_core": 59.62,
   "time_driven_marker": true,
+  "displayOrientation": "portrait",
   "workload": {
     "stateLogs": 17,
     "layoutSequence": [
@@ -47,7 +48,33 @@
       "Overlap"
     ],
     "layoutChanges": 5,
-    "shiftChanges": 11
+    "shiftChanges": 11,
+    "glassRects": {
+      "stage": [
+        33,
+        1253,
+        1047,
+        1792
+      ],
+      "button": [
+        33,
+        1803,
+        278,
+        1935
+      ],
+      "icon": [
+        311,
+        1803,
+        577,
+        1935
+      ],
+      "fab": [
+        871,
+        2191,
+        1025,
+        2345
+      ]
+    }
   },
   "state": {
     "material": "AndroidAgsl",
@@ -80,6 +107,7 @@
   "files": {
     "gfxinfo": "g2-release-baseline-r2-gfxinfo.txt",
     "meminfo": "g2-release-baseline-r2-meminfo.txt",
-    "stateLog": "g2-release-baseline-r2-state.log"
+    "stateLog": "g2-release-baseline-r2-state.log",
+    "warmupStateLog": "g2-release-baseline-r2-warmup-state.log"
   }
 }

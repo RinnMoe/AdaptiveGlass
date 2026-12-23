@@ -1,0 +1,272 @@
+{
+  "metadata": {
+    "serial": "<redacted>",
+    "apk": "rin95-5562fa1-release-debugsigned.apk",
+    "apk_sha256": "6f2999c91d4a71857f17cfcbbe6919ac2b5fc1defaf18dbfa42908983f5c198d",
+    "source": {
+      "commit": "f33c8e180a14bba1c5a43b334214009fa2c915a1",
+      "working_tree_dirty": true,
+      "changed_paths": [
+        "M docs/evidence/rin-95/release-baseline/g2-release-baseline-r1-gfxinfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r1-meminfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r1-state.log",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r1.json",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r2-gfxinfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r2-meminfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r2-state.log",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r2.json",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r3-gfxinfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r3-meminfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r3-state.log",
+        " M docs/evidence/rin-95/release-baseline/g2-release-baseline-r3.json",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r1-gfxinfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r1-meminfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r1-state.log",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r1.json",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r2-gfxinfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r2-meminfo.txt",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r2-state.log",
+        " M docs/evidence/rin-95/release-baseline/g2-release-glass-r2.json"
+      ]
+    },
+    "model": "Redmi K30 Pro Zoom Edition",
+    "manufacturer": "Xiaomi",
+    "android_release": "14",
+    "sdk": 34,
+    "fingerprint": "Redmi/lmipro/lmipro:14/UKQ1.240510.002/V816.0.35.0.UJKCNXM:user/release-keys",
+    "build_type": "user",
+    "abi": "arm64-v8a",
+    "hardware": "qcom",
+    "soc_model": "SM8250",
+    "emulator_flag": "",
+    "wm_size": "Physical size: 1080x2400",
+    "wm_density": "Physical density: 440",
+    "font_scale": "1.0",
+    "animator_duration_scale": "1",
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "battery": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Dock powered: false\r\n  Max charging current: 2000000\r\n  Max charging voltage: 5000000\r\n  Charge counter: 4724000\r\n  status: 5\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 4427\r\n  temperature: 330\r\n  technology: Li-poly",
+    "gles": "------------RE GLES------------",
+    "is_emulator": false,
+    "battery_temperature_c": 33.0,
+    "expected_material": "AndroidAgsl",
+    "installed_apk_sha256": "6f2999c91d4a71857f17cfcbbe6919ac2b5fc1defaf18dbfa42908983f5c198d",
+    "installed_apk_path": "<redacted-installed-base.apk>",
+    "readback_method": "adb-pull",
+    "installed_build_type": "user"
+  },
+  "checks": {
+    "initial": {
+      "counts": {
+        "backdrop": 0,
+        "action": 0,
+        "icon": 0,
+        "nav": 0,
+        "toolbar": 0,
+        "fab": 0
+      },
+      "raw": {
+        "action": 0,
+        "icon": 0,
+        "nav": 0,
+        "toolbar": 0,
+        "fab": 0
+      },
+      "rects": {
+        "toolbar": [
+          0,
+          0,
+          1080,
+          263
+        ],
+        "stage": [
+          33,
+          1253,
+          1047,
+          1792
+        ],
+        "surface": [
+          375,
+          1632,
+          705,
+          1764
+        ],
+        "button": [
+          33,
+          1803,
+          473,
+          1935
+        ],
+        "icon": [
+          506,
+          1803,
+          638,
+          1935
+        ],
+        "fab": [
+          871,
+          2191,
+          1025,
+          2345
+        ],
+        "container": [
+          100,
+          1270,
+          980,
+          1534
+        ]
+      }
+    },
+    "singleActivations": {
+      "counts": {
+        "backdrop": 1,
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "raw": {
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "passed": true
+    },
+    "disabledState": {
+      "countsAfterDisabledTaps": {
+        "backdrop": 1,
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "rawAfterDisabledTaps": {
+        "action": 2,
+        "icon": 1,
+        "nav": 2,
+        "toolbar": 2,
+        "fab": 1
+      },
+      "rawCounterSource": "unconditional onClick lambdas in G2RegressionProbe",
+      "passed": true
+    },
+    "themeAndLayout": {
+      "path": "AndroidAgsl",
+      "layoutCycle": [
+        "Adjacent",
+        "Overlap",
+        "Separated",
+        "Adjacent"
+      ]
+    },
+    "removal": {
+      "removedStageMae": 18.345,
+      "restoredStageMae": 0.0
+    },
+    "lifecycleCycles": {
+      "pssKb": [
+        106798,
+        97033,
+        96951,
+        97015
+      ],
+      "deltaKb": -9783
+    },
+    "baseline": {
+      "stageMaeVsGlass": 4.478
+    },
+    "recreate": {
+      "countsReset": true,
+      "rawReset": true
+    },
+    "stressInteraction": {
+      "collectTap": 1,
+      "rawActionCallbacks": 1,
+      "swipePerformed": true,
+      "scrollBefore": 0,
+      "scrollAfter": 239,
+      "currentFocus": "moe.rinn.adaptiveglass.sample.android/moe.rinn.adaptiveglass.sample.android.MainActivity",
+      "focusRetained": true
+    },
+    "largeFont": {
+      "fontScale": 150,
+      "nodesPresent": true,
+      "rawActionCallbacks": 1
+    },
+    "animatorScalesZero": {
+      "animatorScales": 0,
+      "controlsAndLayoutStillWork": true,
+      "diagnosticStressLoopAdvanced": true,
+      "note": "diagnostic withFrameNanos stress loop is a benchmark generator and is not asserted to honor system animator scale; no reduced-motion animation compliance claim"
+    },
+    "performance": {
+      "baseline": {
+        "rounds": 3,
+        "median_ms_across_rounds": [
+          31.76,
+          15.15,
+          22.57
+        ],
+        "p90_ms_across_rounds": [
+          31.96,
+          15.74,
+          32.2
+        ],
+        "total_frames_across_rounds": [
+          486,
+          484,
+          485
+        ],
+        "janky_percent_across_rounds": [
+          1.44,
+          1.65,
+          1.65
+        ],
+        "pss_kb_across_rounds": [
+          87647,
+          87499,
+          87277
+        ]
+      },
+      "glass": {
+        "rounds": 3,
+        "median_ms_across_rounds": [
+          62.57,
+          47.94,
+          46.04
+        ],
+        "p90_ms_across_rounds": [
+          82.6,
+          67.46,
+          75.62
+        ],
+        "total_frames_across_rounds": [
+          454,
+          460,
+          468
+        ],
+        "janky_percent_across_rounds": [
+          8.15,
+          7.17,
+          5.34
+        ],
+        "pss_kb_across_rounds": [
+          97257,
+          97972,
+          97474
+        ]
+      },
+      "comparison": {
+        "baseline_median_of_round_medians_ms": 22.57,
+        "glass_median_of_round_medians_ms": 47.94,
+        "glass_over_baseline_median_ratio": 2.12
+      }
+    }
+  },
+  "failures": [],
+  "passed": true
+}

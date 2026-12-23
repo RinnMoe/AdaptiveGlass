@@ -1,0 +1,44 @@
+--------- beginning of main
+I/AGProbe ( 3329): t=483411700535668 g2 rect toolbar 0 0 1080 263
+I/AGProbe ( 3329): t=483411700852855 g2 rect stage 33 1253 1047 1792
+I/AGProbe ( 3329): t=483411700998533 g2 rect surface 375 1632 705 1764
+I/AGProbe ( 3329): t=483411701153585 g2 rect button 33 1803 473 1935
+I/AGProbe ( 3329): t=483411701297699 g2 rect icon 506 1803 638 1935
+I/AGProbe ( 3329): t=483411701461345 g2 rect fab 871 2191 1025 2345
+I/AGProbe ( 3329): t=483411728182230 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe ( 3329): t=483411728267908 g2 scroll value=0
+I/AGProbe ( 3329): t=483411757205824 g2 rect container 540 1270 1080 1534
+I/AGProbe ( 3329): t=483411864606866 g2 rect container 540 1270 1080 1534
+I/AGProbe ( 3329): t=483411864991137 g2 rect stage 33 1253 1047 1792
+I/AGProbe ( 3329): t=483411865384470 g2 rect surface 375 1632 705 1764
+I/AGProbe ( 3329): t=483411881205147 g2 rect container 100 1270 980 1534
+I/AGProbe ( 3329): t=483417451586655 g2 rect stage 33 1253 1047 1792
+I/AGProbe ( 3329): t=483417451790614 g2 rect surface 375 1632 705 1764
+I/AGProbe ( 3329): t=483417451957385 g2 rect button 33 1803 473 1935
+I/AGProbe ( 3329): t=483417452103374 g2 rect icon 506 1803 638 1935
+I/AGProbe ( 3329): t=483417452232228 g2 rect fab 871 2191 1025 2345
+I/AGProbe ( 3329): t=483417461227957 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Overlap shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe ( 3329): t=483423412197799 g2 rect stage 33 1253 1047 1792
+I/AGProbe ( 3329): t=483423412396445 g2 rect surface 375 1632 705 1764
+I/AGProbe ( 3329): t=483423412558736 g2 rect button 33 1803 473 1935
+I/AGProbe ( 3329): t=483423412697486 g2 rect icon 506 1803 638 1935
+I/AGProbe ( 3329): t=483423412825768 g2 rect fab 871 2191 1025 2345
+I/AGProbe ( 3329): t=483423419705091 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Separated shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe ( 3329): t=483427894925141 g2 rect stage 33 1253 1047 1792
+I/AGProbe ( 3329): t=483427895304724 g2 rect surface 375 1632 705 1764
+I/AGProbe ( 3329): t=483427895447120 g2 rect button 33 1803 473 1935
+I/AGProbe ( 3329): t=483427895572901 g2 rect icon 506 1803 638 1935
+I/AGProbe ( 3329): t=483427895693214 g2 rect fab 871 2191 1025 2345
+I/AGProbe ( 3329): t=483427902907953 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe ( 3329): t=483431355189775 g2 rect toolbar 0 0 1080 263
+I/AGProbe ( 3329): t=483431355505504 g2 rect stage 33 1253 1047 1792
+I/AGProbe ( 3329): t=483431355673577 g2 rect surface 375 1632 705 1764
+I/AGProbe ( 3329): t=483431355845608 g2 rect button 33 1803 473 1935
+I/AGProbe ( 3329): t=483431355999254 g2 rect icon 506 1803 638 1935
+I/AGProbe ( 3329): t=483431356175765 g2 rect fab 871 2191 1025 2345
+I/AGProbe ( 3329): t=483431364834150 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=true enabled=true baseline=false visible=true layout=Adjacent shift=false stress=false fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe ( 3329): t=483431379242431 g2 rect container 540 1270 1080 1534
+I/AGProbe ( 3329): t=483431397020088 g2 rect container 540 1270 1080 1534
+I/AGProbe ( 3329): t=483431397257900 g2 rect stage 33 1253 1047 1792
+I/AGProbe ( 3329): t=483431397525660 g2 rect surface 375 1632 705 1764
+I/AGProbe ( 3329): t=483431410334567 g2 rect container 100 1270 980 1534

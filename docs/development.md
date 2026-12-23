@@ -116,13 +116,17 @@ against a dedicated physical device:
 ```sh
 python androidApp/benchmark-g2-release.py --serial <device> \
   --apk <locally-signed-release.apk> --evidence <output-dir> \
-  --rounds 3 --seconds 8 --precondition-seconds 30 --build-type release
+  --rounds 3 --seconds 8 --precondition-seconds 30 --build-type release \
+  --apk-source-commit <commit-that-built-the-apk>
 ```
 
-See [RIN-95 performance](rin-95-performance.md) for the method, the recorded
-physical API 34 Release baseline, its limitations and the pending maintainer
-decision. Do not compare the frame-driven Debug RIN-51 numbers directly with
-these time-driven Release numbers.
+The script locks the dedicated device to portrait for the run, restores its
+rotation settings afterwards and verifies that all required glass rects were
+placed. See [RIN-95 performance](rin-95-performance.md) for the method, the
+recorded physical API 34 Release before/after data, the approved 0.85 internal
+AGSL render scale, visual comparison and limitations. Do not compare the
+frame-driven Debug RIN-51 numbers directly with these time-driven Release
+numbers.
 
 For the Android-only glass navigation bar, launch `MainActivity` with
 `--ez navigation-probe true` (optional `--es navigation-layout material|floating`,

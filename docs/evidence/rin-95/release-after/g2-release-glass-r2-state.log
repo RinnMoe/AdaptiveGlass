@@ -1,0 +1,81 @@
+--------- beginning of main
+I/AGProbe (30852): t=483120199304998 g2 rect stage 33 1253 1047 1792
+I/AGProbe (30852): t=483120199485310 g2 rect surface 375 1632 705 1764
+I/AGProbe (30852): t=483120199546717 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483120199606560 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483120199764946 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483120202418748 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Separated shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483120401020102 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483120401232654 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483120401356300 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483120403516456 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Separated shift=false stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483121202471508 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483121202730570 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483121202798748 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483121204206352 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Separated shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483121696158852 g2 rect stage 33 1253 1047 1792
+I/AGProbe (30852): t=483121696474685 g2 rect surface 375 1632 705 1764
+I/AGProbe (30852): t=483121696560518 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483121696661820 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483121696888695 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483121701783227 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483121986824945 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483121986966195 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483121987051976 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483121988447966 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483122789044580 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483122789172445 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483122789237028 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483122790686664 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483123190480882 g2 rect stage 33 1253 1047 1792
+I/AGProbe (30852): t=483123190642132 g2 rect surface 375 1632 705 1764
+I/AGProbe (30852): t=483123190710257 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483123190770986 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483123190932288 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483123193512653 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Overlap shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483123584644945 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483123584843330 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483123584962445 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483123586908382 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Overlap shift=false stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483124426948538 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483124427162600 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483124427245986 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483124430486350 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Overlap shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483124708389892 g2 rect stage 33 1253 1047 1792
+I/AGProbe (30852): t=483124708523538 g2 rect surface 375 1632 705 1764
+I/AGProbe (30852): t=483124708588121 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483124708661559 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483124708805152 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483124711756871 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Separated shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483125196975048 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483125197184163 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483125197310465 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483125200602496 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Separated shift=false stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483126005403225 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483126005603537 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483126005690777 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483126008237027 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Separated shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483126213581610 g2 rect stage 33 1253 1047 1792
+I/AGProbe (30852): t=483126213703850 g2 rect surface 375 1632 705 1764
+I/AGProbe (30852): t=483126213768433 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483126213827287 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483126214004944 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483126216809891 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483126795941298 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483126796159475 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483126796240464 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483126800085777 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=false stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483127610852026 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483127611133068 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483127611215047 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483127613926974 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Adjacent shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483127701136714 g2 rect stage 33 1253 1047 1792
+I/AGProbe (30852): t=483127701236818 g2 rect surface 375 1632 705 1764
+I/AGProbe (30852): t=483127701318797 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483127701389162 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483127701539474 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483127704126662 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Overlap shift=true stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0
+I/AGProbe (30852): t=483128415468849 g2 rect fab 871 2191 1025 2345
+I/AGProbe (30852): t=483128415676974 g2 rect icon 506 1803 638 1935
+I/AGProbe (30852): t=483128415758745 g2 rect button 33 1803 473 1935
+I/AGProbe (30852): t=483128418303536 g2 state material=AndroidAgsl host=AndroidBackdrop platform=AndroidAgsl dark=false enabled=true baseline=false visible=true layout=Overlap shift=false stress=true fontScale=100 Counts: backdrop=0 action=0 icon=0 nav=0 toolbar=0 fab=0 Raw callbacks: action=0 icon=0 nav=0 toolbar=0 fab=0

@@ -1,0 +1,113 @@
+{
+  "round": 3,
+  "mode": "baseline",
+  "label": "g2-release-baseline-r3",
+  "seconds": 8.0,
+  "pid": 2090,
+  "total_frames": 490,
+  "janky_frames": 6,
+  "janky_percent": 1.22,
+  "frames_per_second": 61.25,
+  "system_percentiles_ms": {
+    "p50": 15,
+    "p90": 26,
+    "p95": 28,
+    "p99": 44
+  },
+  "framestats": {
+    "count": 118,
+    "min": 6.94,
+    "p50": 15.18,
+    "p90": 32.0,
+    "p95": 32.39,
+    "p99": 46.19,
+    "max": 49.25,
+    "mean": 20.09,
+    "rows": 120,
+    "valid_rows": 118
+  },
+  "missed_vsync": 0,
+  "slow_ui_thread": 6,
+  "slow_draw_commands": 0,
+  "pss_kb": 89444,
+  "rss_kb": 197320,
+  "battery_temperature_c": 34.0,
+  "cpu_ticks_delta": 461,
+  "clk_tck": 100,
+  "process_cpu_percent_one_core": 57.63,
+  "time_driven_marker": true,
+  "displayOrientation": "portrait",
+  "workload": {
+    "stateLogs": 17,
+    "layoutSequence": [
+      "Separated",
+      "Adjacent",
+      "Overlap",
+      "Separated",
+      "Adjacent",
+      "Overlap"
+    ],
+    "layoutChanges": 5,
+    "shiftChanges": 11,
+    "glassRects": {
+      "stage": [
+        33,
+        1253,
+        1047,
+        1792
+      ],
+      "button": [
+        33,
+        1803,
+        278,
+        1935
+      ],
+      "icon": [
+        311,
+        1803,
+        577,
+        1935
+      ],
+      "fab": [
+        871,
+        2191,
+        1025,
+        2345
+      ]
+    }
+  },
+  "state": {
+    "material": "AndroidAgsl",
+    "host": "AndroidBackdrop",
+    "platform": "AndroidAgsl",
+    "dark": false,
+    "enabled": true,
+    "baseline": true,
+    "visible": true,
+    "layout": "Overlap",
+    "shift": false,
+    "stress": true,
+    "fontScale": 100,
+    "counts": {
+      "backdrop": 0,
+      "action": 0,
+      "icon": 0,
+      "nav": 0,
+      "toolbar": 0,
+      "fab": 0
+    },
+    "raw": {
+      "action": 0,
+      "icon": 0,
+      "nav": 0,
+      "toolbar": 0,
+      "fab": 0
+    }
+  },
+  "files": {
+    "gfxinfo": "g2-release-baseline-r3-gfxinfo.txt",
+    "meminfo": "g2-release-baseline-r3-meminfo.txt",
+    "stateLog": "g2-release-baseline-r3-state.log",
+    "warmupStateLog": "g2-release-baseline-r3-warmup-state.log"
+  }
+}

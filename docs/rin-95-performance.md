@@ -1,247 +1,318 @@
 # RIN-95 Android AGSL combined-scene performance
 
-Status: **Release baseline recorded; maintainer decision requested before any product-code
-optimization.** This branch adds only a time-driven benchmark harness and evidence so far. No
-published library behavior, public API/ABI, dependency, version, CI or release configuration is
-changed.
+Status: **implemented for independent review** (2026-12-24). Maintainer approved the internal
+Android AGSL `renderScale` trade-off: first 0.90, then, after a required portrait correction,
+**0.85**. No public API/ABI, dependency, version, CI, release configuration or MyCHU setting is
+changed. The branch is not merged and no release is published.
 
 - Starting `main`: `1803438b030e4b294f79964a13cfe716cf33ee18` (RIN-54 merged).
-- Branch / worktree: `codex/rin-95-agsl-perf` (independent worktree).
-- Benchmark harness commit: `4107d4fb601e13e50044e30ef355d2b6d57b7ba4`.
-- Release APK under test: `rin95-4107d4f-release-debugsigned.apk`, SHA-256
+- Branch / independent worktree: `codex/rin-95-agsl-perf`.
+- Harness: `4107d4fb601e13e50044e30ef355d2b6d57b7ba4`, later portrait/rect validation in
+  `7fef94c` and `c099977`, metadata in `5562fa1`; RIN-51 verifier font fix in `f33c8e1`.
+- Implemented quality lever: `5da7b3e` (0.85; an intermediate `d0902da` used 0.90 and is
+  superseded). Final code/benchmark tree for the recorded after runs: `5562fa1`.
+- Release APK after (`5562fa1`, signed locally for installation only): SHA-256
+  `6f2999c91d4a71857f17cfcbbe6919ac2b5fc1defaf18dbfa42908983f5c198d`.
+- Release APK before (`4107d4f`, same signing procedure): SHA-256
   `69e234a1d763ef2b40febfd9ff0f2b14d2f213cfb0a44cf8f23c560c55a16b74`.
-  The device-side SHA-256 read back from the installed path matched.
+- Both APK hashes were also read back from the installed path and matched.
 
-## Why a new baseline was needed
+Evidence: [release-baseline](evidence/rin-95/release-baseline/performance.json),
+[release-after](evidence/rin-95/release-after/performance.json),
+[release-after-replication](evidence/rin-95/release-after-replication/performance.json),
+[visual comparison](evidence/rin-95/visual/comparison-initial.png),
+[G2 regression run.json](evidence/rin-95/g2-regression-after/run.json), and
+[superseded 0.90 portrait run](evidence/rin-95/superseded-0.90-portrait/performance.json).
+Per-run raw gfxinfo/meminfo/logs are beside each `performance.json`.
 
-RIN-51 measured the combined G2 scene in a **Debug** build with a frame-count stress loop. Over
-the same 8 s wall-clock window the two modes therefore performed a different amount of
-state-change work, and the Debug build carried Debug overhead. Its `15.12 / 74.53 ms` p50 and
-`3.19% / 41.07%` janky diagnostic remains valid for that build, but is not a Release baseline or a
-release performance gate.
+## Approved change
 
-RIN-95 adds the missing equal-work comparison. The scene is the same G2 combined probe; only the
-stress clock changes to a wall-clock schedule.
+`adaptiveglass-core` Android `GlassBackdrop` now calls the existing upstream
+`LiquidGlassTheme(renderScale = AndroidAgslRenderScale)` with a private `0.85f` constant. The
+public `GlassBackdrop(background, dark, content)` signature is unchanged; only its KDoc now
+states the 85% internal AGSL layer scale and the visual trade-off. API 24–32 fallback is
+unaffected. No upstream shader is copied/edited; LiquidGlass 1.0.0 is reused.
+
+Why this is the only applicable no-API-change lever (see below): upstream records the backdrop
+once and caches effects, and each standalone glass panel is already one minimal AGSL pass. The
+only per-panel cost knob exposed by the pinned upstream is `renderScale`; it renders shader
+layers smaller and scales the result back up, softening fine rim/refraction detail. That visual
+change was explicitly approved.
+
+Note from upstream source: `LiquidGlassContainer` does not use `renderScale`; its shared pass
+stays at full resolution. The lever therefore reduces the five standalone `glassEffect` passes
+(toolbar, standalone surface, button, icon button, FAB), not the container pass. This matches
+the visual diff below (container region MAE exactly 0.0).
 
 ## Benchmark method
 
-Device: Redmi K30 Pro Zoom Edition (`lmipro`), Android 14 / API 34, arm64 `SM8250`, Adreno
-(`ro.hardware.egl=adreno`), `user` build, 1080x2400 @ 440 dpi, 60 Hz-class panel.
+- Device: Redmi K30 Pro Zoom Edition (`lmipro`), Android 14 / API 34, arm64 `SM8250`, Adreno
+  (`ro.hardware.egl=adreno`), `user` build, 1080x2400 @ 440 dpi, 60 Hz-class panel.
+- Build: repository Release build type (`:androidApp:assembleRelease`, non-debuggable). R8 /
+  minification is not enabled by the existing configuration and was **not** changed (CI/release
+  engineering belongs to RIN-55). The unsigned APK was signed locally with the standard Android
+  debug key only for installation; no signing/build config was added to the repository.
+- Scene: the same RIN-51 combined `G2RegressionProbe` composition — striped animated backdrop,
+  `GlassToolbar` (navigation + two actions), `GlassContainer` (two passive `GlassSurface`
+  members; Adjacent/Overlap/Separated), standalone `GlassSurface`, `GlassButton`,
+  `GlassIconButton`, `GlassFloatingActionButton`. Baseline mode uses plain Material 3 controls
+  and plain surfaces with no glass host, as in RIN-51.
+- Equal-work driver: `G2TimeDrivenBenchmarkProbe` (sample-only) wraps the existing probe and
+  supplies `LocalG2TimeDrivenStress`. Backdrop phase is a function of the frame timestamp
+  (`1.08` phase/s, equal to the old `0.018/frame × 60 Hz`); layout steps every 1.5 s and backdrop
+  shift toggles every 0.8 s. RIN-51's original frame-driven path is unchanged when the extra is
+  absent. Every measured window logged 5 layout changes and 10–11 shift changes in both modes.
+- Run sequence: 30 s AGSL precondition, then 3 alternating rounds (fresh process per run, 2 s
+  warmup, 8 s window). The after result was repeated as an independent second 3-round set on the
+  same APK (`release-after` and `release-after-replication`). Screen awake/unlocked; animator
+  scales 1.0, font scale 1.0, brightness mode 0 / brightness 45, screen-off timeout 900000.
+  Battery 32.7–34.2 °C across windows; no rising thermal trend.
+- Orientation: the harness saves the rotation settings, locks `accelerometer_rotation=0` and
+  `user_rotation=0`, waits for `mCurrentOrientation=0` (portrait), and restores the settings
+  afterwards (including on failure via `atexit`). Validity requires every glass-mode window to
+  show positive probe rects for all six glass components plus the stage, and baseline-mode
+  windows to show the positive button/icon/FAB rects; all official runs passed. Every run
+  records `displayOrientation=portrait`.
+- Metrics: raw `dumpsys gfxinfo <pkg> framestats` rows (`FrameCompleted − IntendedVsync`), the
+  system janky percentage, total frames, `totalFrames / windowSeconds`, PSS/RSS from `meminfo`,
+  app-process CPU ticks from `/proc/<pid>/stat` over the window, battery temperature. GPU time
+  is not available on this API 34 user build and is not asserted.
 
-Build: `:androidApp:assembleRelease` from the committed source. This is the repository's Release
-build type (non-debuggable). R8/minification is not enabled by the existing build configuration
-and was **not** changed: CI and release-engineering configuration belong to RIN-55. The Release
-APK is unsigned by default; it was signed locally with the standard Android debug key **only for
-installation** (`apksigner sign ...`) and the resulting bytes were used for the measurement. No
-signing or build configuration was added to the repository.
+### Metric caveats
 
-Harness:
+- `p50` is frame-completion **latency**, not frame rate. The no-glass baseline's p50 alternates
+  between ~15.1–15.3 ms and ~31.8 ms with the launch's buffer/vsync phase while its throughput
+  stays ~61 fps and janky ~1.6%. Several official baseline rounds show the 31.8 ms variant. Use
+  janky and rendered throughput as the primary regression signals; RIN-96 owns release
+  thresholds. Do not cherry-pick the lowest baseline p50 (a ratio against 15 ms looks worse than
+  one against 32 ms for the same work).
+- `dumpsys gfxinfo framestats` retains only the last ≤120 frames; raw rows are stored. PSS is a
+  single snapshot at the end of each short window, not a leak test. CPU is app-process ticks in
+  percent of one core, not a per-thread profile.
 
-- `G2TimeDrivenBenchmarkProbe` (sample-only) wraps the existing `G2RegressionProbe` and provides
-  `LocalG2TimeDrivenStress`; `MainActivity --ez g2-regression-probe true --ez g2-stress true
-  --ez g2-time-driven true --ez g2-baseline <true|false>` selects it. The original RIN-51
-  frame-driven path is unchanged when the extra is absent.
-- The same striped backdrop, `GlassToolbar` (navigation + two actions), `GlassContainer` (two
-  passive `GlassSurface` members; Adjacent / Overlap / Separated), standalone `GlassSurface`,
-  `GlassButton`, `GlassIconButton` and `GlassFloatingActionButton` are composed as in RIN-51.
-  Baseline mode substitutes plain Material 3 controls and plain surfaces and omits the glass
-  backdrop, as in RIN-51.
-- Time-driven workload (`androidApp/benchmark-g2-release.py`): backdrop phase comes from the
-  frame timestamp (`1.08` phase/s, equal to the old `0.018/frame × 60 Hz`); layout steps every
-  1.5 s; backdrop shift toggles every 0.8 s. The driver was active in both modes. Every measured
-  window logged 5 layout changes and 10–11 shift changes in both modes (table below), confirming
-  that the state-change schedule, not the number of rendered frames, sets the workload.
-- Sequence: 30 s AGSL precondition (to reach a stable device/GPU load state), then 3 rounds,
-  alternating no-glass baseline and AGSL order; each run starts a fresh process, has a 2 s
-  warmup and a window of 8 s. Screen awake/unlocked; animator scales 1.0, font scale 1.0,
-  brightness mode 0/brightness 45, screen-off timeout 900000. Battery 34.0–34.2 °C during the
-  official baseline rounds (no rising thermal trend).
-- Metrics: `dumpsys gfxinfo <pkg> framestats` raw rows (`FrameCompleted − IntendedVsync`), the
-  system janky percentage, total frames rendered, `totalFrames / windowSeconds`, PSS/RSS from
-  `meminfo`, app-process CPU ticks from `/proc/<pid>/stat` over the same window, battery
-  temperature. Raw `gfxinfo`, `meminfo` and probe logs are stored beside each run. GPU timing was
-  not available on this API 34 user build; no GPU time is asserted.
+### Correction history (kept explicit)
 
-### Metric caveat: latency p50 is not frame rate
+An earlier local baseline/sweep was accidentally collected in **landscape** (2400x1080): the
+device's auto-rotate was on and some G2 elements were not laid out, so it described an
+incomplete scene and was discarded. The harness now locks portrait and validates rect presence;
+a first portrait attempt also failed validity because component rects logged only at process
+start were not merged with the measurement-window log (fixed by merging warmup + window logs).
+Only the locked-portrait valid runs in this document are used. The initial 0.90 approval used
+the discarded numbers; after locked-portrait re-measurement showed 0.90 missed the agreed
+targets (p50 66.41 ms, p90 84.12 ms, janky 21.79%, 51.62 fps; see
+`superseded-0.90-portrait/`), the maintainer approved 0.85. Earlier Linear comments with
+the landscape figures are superseded by the final RIN-95 comment.
 
-The RIN-51/RIN-95 `p50` is frame-completion **latency** from the intended vsync to
-`FrameCompleted`, not the inter-frame interval. On the no-glass baseline, the same scene can
-show a p50 of ~15.1 ms or ~31.9 ms depending on the launch's buffer/vsync phase, while still
-rendering ~61 fps with ~2% janky frames. This was observed on repeated runs of the same baseline
-APK (not on the official 3-round set, whose baseline p50 was 15.10/15.12/15.13 ms). Therefore:
+## Before (Release, 1.00 render scale, locked portrait)
 
-- report all per-round p50 values and do not cherry-pick the lowest baseline;
-- use janky percentage and rendered-frame throughput as the primary no-regression signals for
-  release decisions (RIN-96 owns the actual thresholds);
-- treat the latency-p50 ratio as a directional indicator that needs RIN-96 threshold agreement.
+Baseline APK `69e2…16b74`, built at `4107d4f`, 3 rounds:
 
-## Official Release baseline (commit `4107d4f`, 3 rounds)
-
-All runs passed the benchmark validity checks (window length, ≥30 valid framestats rows, mode
-state, time-driven marker, observed layout transitions). Raw evidence is in
-[`docs/evidence/rin-95/release-baseline/`](evidence/rin-95/release-baseline/performance.json).
-
-Per-round values:
-
-| Round | Mode | p50 ms | p90 ms | p95 ms | Janky % | Frames | fps | PSS kB | CPU % one core | Battery °C |
+| Round | Mode | p50 ms | p90 ms | p95 ms | Janky % | Frames | fps | PSS kB | CPU % 1 core | Battery °C |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | baseline | 15.10 | 15.22 | 15.81 | 1.64 | 489 | 61.12 | 87,448 | 58.75 | 34.0 |
-| 1 | glass AGSL | 74.41 | 90.33 | 91.66 | 36.07 | 366 | 45.75 | 95,716 | 68.12 | 34.0 |
-| 2 | glass AGSL | 70.16 | 89.06 | 90.40 | 29.16 | 391 | 48.88 | 95,553 | 62.38 | 34.0 |
-| 2 | baseline | 15.12 | 15.38 | 16.31 | 1.62 | 493 | 61.62 | 88,587 | 54.25 | 34.2 |
-| 3 | baseline | 15.13 | 15.45 | 31.61 | 2.04 | 491 | 61.38 | 87,692 | 63.50 | 34.2 |
-| 3 | glass AGSL | 73.33 | 88.41 | 89.88 | 32.63 | 380 | 47.50 | 95,771 | 67.38 | 34.2 |
+| 1 | baseline | 15.17 | 15.49 | 33.22 | 1.63 | 491 | 61.38 | 89,009 | 55.00 | 32.7 |
+| 1 | glass AGSL | 82.84 | 93.35 | 98.20 | 41.16 | 345 | 43.12 | 99,727 | 68.75 | 32.7 |
+| 2 | baseline | 31.89 | 32.07 | 32.14 | 1.65 | 486 | 60.75 | 89,248 | 59.62 | 33.0 |
+| 2 | glass AGSL | 82.61 | 104.49 | 110.53 | 40.52 | 348 | 43.50 | 99,789 | 67.50 | 33.0 |
+| 3 | baseline | 15.29 | 32.05 | 32.22 | 1.64 | 488 | 61.00 | 89,478 | 57.50 | 33.0 |
+| 3 | glass AGSL | 82.75 | 102.44 | 105.66 | 42.57 | 343 | 42.88 | 99,413 | 69.50 | 33.0 |
 
-Median of the three round values:
+Medians: baseline `p50 15.29 / p90 32.05 / p95 32.22 / p99 47.20 ms`, janky `1.64%`, `61.00 fps`,
+PSS `89,248 kB`, CPU `57.50%`; glass `p50 82.75 / p90 102.44 / p95 105.66 / p99 119.78 ms`,
+janky `41.16%`, `43.12 fps`, PSS `99,727 kB`, CPU `68.75%`. Before comparison: p50 `5.41×`,
+p90 `3.20×`, p95 `3.28×`, janky `+39.52 pp`, throughput `0.71×` baseline.
 
-| Mode | p50 ms | p90 ms | p95 ms | p99 ms | Janky % | fps | PSS kB | CPU % one core | Battery °C |
+## After (Release, approved 0.85 render scale, locked portrait)
+
+### Set A (first 3-round run, same APK `6f29…c198d`)
+
+| Round | Mode | p50 ms | p90 ms | p95 ms | Janky % | Frames | fps | PSS kB | CPU % 1 core | Battery °C |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | baseline | 31.76 | 32.24 | 32.48 | 1.43 | 490 | 61.25 | 89,705 | 57.75 | 33.2 |
+| 1 | glass 0.85 | 62.34 | 71.57 | 81.97 | 5.31 | 471 | 58.88 | 99,371 | 78.88 | 33.2 |
+| 2 | glass 0.85 | 45.79 | 70.09 | 78.47 | 5.94 | 471 | 58.88 | 99,154 | 79.75 | 33.2 |
+| 2 | baseline | 31.89 | 32.15 | 32.30 | 1.44 | 487 | 60.88 | 88,952 | 59.75 | 33.5 |
+| 3 | baseline | 15.17 | 15.48 | 29.21 | 2.05 | 487 | 60.88 | 89,693 | 58.63 | 33.5 |
+| 3 | glass 0.85 | 48.49 | 62.90 | 77.80 | 5.27 | 474 | 59.25 | 101,867 | 79.62 | 33.5 |
+
+Medians: baseline `p50 31.76 / p90 32.15 / p95 32.30 / p99 44.66 ms`, janky `1.44%`, `60.88 fps`,
+PSS `89,693 kB`, CPU `58.63%`; glass `p50 48.49 / p90 70.09 / p95 78.47 / p99 86.31 ms`,
+janky `5.31%`, `58.88 fps`, PSS `99,371 kB`, CPU `79.62%`.
+
+### Set B (independent replication, same APK)
+
+| Round | Mode | p50 ms | p90 ms | p95 ms | Janky % | Frames | fps | PSS kB | CPU % 1 core | Battery °C |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | baseline | 15.29 | 31.99 | 32.33 | 1.64 | 488 | 61.00 | 89,330 | 58.00 | 33.7 |
+| 1 | glass 0.85 | 45.91 | 68.37 | 82.23 | 6.17 | 470 | 58.75 | 99,735 | 79.50 | 33.7 |
+| 2 | glass 0.85 | 46.07 | 65.03 | 67.04 | 4.17 | 480 | 60.00 | 99,798 | 79.62 | 33.7 |
+| 2 | baseline | 15.24 | 15.63 | 28.74 | 2.06 | 486 | 60.75 | 89,280 | 56.25 | 34.0 |
+| 3 | baseline | 15.18 | 32.00 | 32.39 | 1.22 | 490 | 61.25 | 89,444 | 57.63 | 34.0 |
+| 3 | glass 0.85 | 47.45 | 69.73 | 78.00 | 7.07 | 467 | 58.38 | 99,558 | 80.75 | 34.0 |
+
+Medians: baseline `p50 15.24 / p90 31.99 / p95 32.33 / p99 46.18 ms`, janky `1.64%`, `61.00 fps`,
+PSS `89,330 kB`, CPU `57.63%`; glass `p50 46.07 / p90 68.37 / p95 78.00 / p99 84.77 ms`,
+janky `6.17%`, `58.75 fps`, PSS `99,735 kB`, CPU `79.62%`.
+
+### Summary (median of the listed rounds)
+
+| Series | p50 ms | p90 ms | p95 ms | p99 ms | Janky % | fps | PSS kB | CPU % 1 core | Battery °C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| No-glass baseline | 15.12 | 15.38 | 16.31 | 45.31 | 1.64 | 61.38 | 87,692 | 58.75 | 34.2 |
-| AGSL glass | 73.33 | 89.06 | 90.40 | 92.22 | 32.63 | 47.50 | 95,716 | 67.38 | 34.0 |
+| No-glass baseline, 6 paired runs (A+B) | 15.27 | 31.99 | 32.31 | 45.18 | 1.54 | 60.94 | 89,387 | 57.88 | 33.6 |
+| Glass before, 1.00, 3 rounds | 82.75 | 102.44 | 105.66 | 119.78 | 41.16 | 43.12 | 99,727 | 68.75 | 33.0 |
+| Glass after, 0.85, set A (3) | 48.49 | 70.09 | 78.47 | 86.31 | 5.31 | 58.88 | 99,371 | 79.62 | 33.2 |
+| Glass after, 0.85, set B (3) | 46.07 | 68.37 | 78.00 | 84.77 | 6.17 | 58.75 | 99,735 | 79.62 | 33.7 |
+| Glass after, 0.85, pooled A+B (6) | 46.76 | 69.05 | 78.23 | 85.54 | 5.62 | 58.88 | 99,647 | 79.62 | 33.6 |
 
-Derived comparison: p50 ratio `4.85×`, p90 `5.79×`, p95 `5.54×`, janky `+30.99` percentage
-points, rendered throughput `0.77×` baseline. (RIN-51 Debug report used `4.93×` and
-`+37.88 pp`; those are a different build and clock, so do not mix them into a before/after
-comparison.)
+Before → after (pooled medians): p50 `82.75 → 46.76 ms` (−43.5%); p90 `102.44 → 69.05 ms`
+(−32.6%); p95 `105.66 → 78.23 ms` (−26.0%); janky `41.16% → 5.62%` (−35.54 pp, −86.3%
+relative); rendered throughput `43.12 → 58.88 fps` (+36.6%, ×1.37). PSS is effectively
+unchanged (`99.7 → 99.6 MB`); CPU increased (`68.75 → 79.62%` of one core) while delivering
+36% more frames per second and remains below one core. After vs no-glass baseline (pooled):
+p50 ratio `3.06×`, janky delta `+4.08 pp`, throughput `0.966×`.
 
-Workload evidence: every official window logged 5 layout changes; shift changes were
-11/11/10 baseline and 11/11/11 glass. The time-driven stress marker was present in every run.
+### Candidate target check (maintainer-approved targets, RIN-96 still owns the release gate)
 
-## Where the time goes
+| Criterion | Target | Pooled 0.85 result (6 rounds) | Assessment |
+| --- | --- | --- | --- |
+| Glass janky | ≤10% and ≤+8 pp vs baseline | 5.62%; +4.08 pp | met |
+| Rendered throughput | ≥55 fps and ≥0.90× baseline | 58.88 fps; 0.966× | met |
+| Glass p50 latency | ≤50 ms | 46.76 ms | met |
+| Glass p90 latency | ≤70 ms | 69.05 ms | met |
+| Public API/ABI | unchanged | no public signature changed; library diff is one private constant + KDoc (CI ABI check pending) | intended met |
+| Visual | reviewed | self-review + pixel diff recorded; **independent visual acceptance pending** | open |
+| Existing Android validation | pass | helper tests + full G2 verifier on physical API 34 passed | met |
 
-Median timestamps from the same official raw framestats rows (ms; 360 rows per mode):
+Caveats on the margin: set A alone had p90 median `70.09 ms` (0.09 ms above the suggested 70 ms
+limit) and its first round had p50 `62.34 ms` (above 50 ms); set B passed every numeric limit,
+and the pooled six-round medians meet all of them. The candidate gate did not pre-define how
+rounds are aggregated; the independent reviewer should confirm the pooled-median reading. The
+targets are RIN-95 optimization targets, not a released SLA; RIN-96 remains the release gate.
 
-| Stage (timestamp pair) | Baseline | AGSL glass |
+## Bottleneck analysis
+
+The combined scene has six AGSL draws per frame: toolbar (1), `GlassContainer` (1 for its two
+members), standalone `GlassSurface` (1), `GlassButton` (1), `GlassIconButton` (1),
+`GlassFloatingActionButton` (1). Upstream LiquidGlass 1.0.0 (Maven sources jars, hashes match
+[`glass-container-fusion.md`](glass-container-fusion.md)) records the backdrop once per frame
+into one layer, caches effects/uniforms in `GlassEffectCache`, and draws each standalone panel
+as its own overlay; AdaptiveGlass adds no extra glass pass or per-frame re-creation. No
+pure-internal fix preserving full-resolution AGSL output was found.
+
+Median framestats stages (ms, same official raw rows):
+
+| Stage | Before baseline | Before glass 1.00 | After glass 0.85 (set A) |
+| --- | ---: | ---: | ---: |
+| IntendedVsync → FrameCompleted | 15.41 | 82.76 | 55.06 |
+| Vsync → AnimationStart | 0.74 | 5.67 | 0.87 |
+| DrawStart → SyncQueued (record) | 1.76 | 0.97 | 0.95 |
+| SyncQueued → SyncStart | 0.41 | 18.58 | 11.31 |
+| IssueDrawCommandsStart → SwapBuffers | 4.89 | 15.34 | 15.05 |
+| SwapBuffers → FrameCompleted | 7.38 | 25.28 | 17.83 |
+
+The Compose/HWUI record portion (`DrawStart → SyncQueued`) was not the bottleneck. Glass cost
+appears in the sync/issue/swap and pre-animation stages, consistent with AGSL render-pass and
+GPU/RenderThread backpressure; app CPU was not saturated before or after. `renderScale`
+reduces the five standalone-pass layer pixel counts (the upstream container pass ignores it),
+which cuts the pre-animation stall, sync wait and swap completion; `Issue → SwapBuffers` is
+nearly unchanged. GPU time is inferred from framestats plus the controlled lever, not a hardware
+counter.
+
+## Visual comparison (self-review, independent review pending)
+
+[`evidence/rin-95/visual/`](evidence/rin-95/visual/) contains full-resolution before/after
+screenshots for light Adjacent, Overlap, Separated and dark Adjacent states, a
+`comparison-initial.png` / `comparison-dark.png` sheet, and `visual-diff.json`. Same locked
+portrait device, same probe state and fresh launch per APK; glass-rect coordinates are identical
+for both APKs. Region mean absolute error (0–255 scale, before 1.00 vs after 0.85):
+
+| Region | Initial state MAE | Range over 4 states |
 | --- | ---: | ---: |
-| Total: IntendedVsync → FrameCompleted | 15.12 | 73.15 |
-| Vsync → AnimationStart | 0.72 | 7.37 |
-| AnimationStart → PerformTraversalsStart | 0.43 | 0.27 |
-| DrawStart → SyncQueued | 1.95 | 1.32 |
-| SyncQueued → SyncStart | 0.17 | 16.20 |
-| SyncStart → IssueDrawCommandsStart | 0.19 | 0.23 |
-| IssueDrawCommandsStart → SwapBuffers | 3.52 | 13.31 |
-| SwapBuffers → FrameCompleted | 7.45 | 23.53 |
+| Toolbar | 4.067 | 3.952–4.067 |
+| Container (2 members) | 0.000 | 0.000–0.000 |
+| Standalone surface | 0.930 | 0.727–0.930 |
+| Collect button | 0.552 | 0.552–0.732 |
+| Icon button | 1.254 | 0.945–1.254 |
+| FAB | 0.619 | 0.619–0.981 |
 
-The DrawStart→SyncQueued stage (the Compose/HWUI record portion visible in these timestamps) is
-not larger for glass; the glass cost appears in the sync/issue/swap and pre-animation stages,
-where the render pipeline is dominated by the AGSL passes and the resulting GPU/RenderThread
-backpressure. The app-process CPU is 67.38% of one core for glass vs 58.75% baseline, i.e. the
-process is not CPU-saturated. Forty-percent-plus janky at ~48 fps throughput is consistent with
-GPU/presentation cost rather than recomposition.
+Full-screen MAE is 0.49–0.51 (includes changed status-bar clock/network icons outside glass).
+The side-by-side sheet shows no obvious artifact at normal viewing; the expected effect is the
+documented slight softening of fine rim/refraction detail. The container is pixel-identical
+because upstream does not apply `renderScale` to its pass. This is a self-check, not a claim of
+independent visual acceptance; screenshots are the G2 probe, not a production app.
 
-Upstream LiquidGlass 1.0.0 source (Maven Central sources JARs; hashes checked against
-[`glass-container-fusion.md`](glass-container-fusion.md)) shows:
+## Regression validation
 
-- `LiquidGlassTheme` records the backdrop once per frame into one layer; each standalone
-  `glassEffect` (or the single container portal) draws in the overlay as a separate AGSL pass.
-  Effects/uniforms are cached in `GlassEffectCache`; the wrapper code in AdaptiveGlass adds no
-  extra glass pass or per-frame re-creation.
-- The combined scene therefore has **six AGSL draws per frame**: toolbar (1), `GlassContainer`
-  (1 for its two members), standalone `GlassSurface` (1), `GlassButton` (1),
-  `GlassIconButton` (1), `GlassFloatingActionButton` (1).
-- `LiquidGlassTheme` exposes `renderScale` (0.25..1, default 1.0): the shader layers are
-  recorded at `size × renderScale` and scaled back up. The upstream KDoc calls it "the one knob
-  that changes the cost by a large factor rather than a small one". AdaptiveGlass's public
-  `GlassBackdrop(background, dark, content)` does not expose it.
+- `.\gradlew.bat :androidApp:assembleDebug :androidApp:assembleRelease :sample:testAndroidHostTest
+  :adaptiveglass-core:testAndroidHostTest --console=plain` — `BUILD SUCCESSFUL` (also run from
+  the final tree). No library `api/` dump file or dependency/version file changed.
+- `python -m unittest discover -s androidApp -p 'test_verify_*.py' -v` — **51 tests passed**
+  (including four new RIN-95 benchmark helper tests).
+- Full existing `androidApp/verify-g2-regression.py` on the physical API 34 device, locked
+  portrait, with the after APK (`6f29…c198d`): **PASS** — `"G2 regression PASS: Redmi K30 Pro
+  Zoom Edition API 34 (AndroidAgsl)"`, `failures=[]`. It covered initial state, single
+  callbacks, disabled semantics/raw callbacks, theme + Adjacent/Overlap/Separated, shifted
+  backdrop, removal/restore, three lifecycle cycles, baseline mode, recreate, stress interaction
+  (Collect tap + swipe 0→239 px, exact focus kept), 150% font, animator scales zero, and its
+  legacy frame-driven performance sub-check. Its performance sub-check reported a baseline
+  median 22.57 ms vs glass median 47.94 ms (2.12×) under the old frame-driven mix; use the
+  RIN-95 time-driven numbers above for the RIN-95 conclusion. `run.json` and `performance.json`
+  are in `evidence/rin-95/g2-regression-after/`.
+- Verifier-only correction (`f33c8e1`): at 150% font the RIN-51 `Raw callbacks` line makes the
+  action row fall below the fold in portrait, so the old `ui_nodes` wait for an off-screen
+  `Counts:` node timed out. The verifier now validates the top labels with `require_counts=False`,
+  scrolls the probe's own scroll container, then validates Collect / Quick add / Create item,
+  captures the action state and taps Collect. Reachability assertions are not weakened; no
+  production code changed for this test fix. The failing first run's evidence is not used.
 
-No pure-internal fix that preserves the exact full-resolution AGSL visual result was found in the
-AdaptiveGlass layer: the cost is in upstream's per-panel render passes, and changing grouping,
-resolution or fallback changes the visual contract. Per the RIN-95 gate, those choices need a
-maintainer decision before code changes.
+## Decision history
 
-## Diagnostic quality/cost lever (not a committed change)
-
-To size the decision, a temporary one-line local change passed upstream `renderScale` from
-`GlassBackdrop` (`LiquidGlassTheme(..., renderScale = X)`). The change was reverted and is not in
-the branch. Each entry below is **one round** with the same Release build path and 30 s
-precondition; it is a diagnostic sweep, not acceptance evidence. The 1.0 control was re-run after
-the sweep using the unmodified APK and reproduced the slow result (`77.12 ms`, 34.58%), so the
-effect is not just device warm-up. GPU timing is not available; the exact non-linear threshold is
-not explained.
-
-| `renderScale` | Glass p50 ms | Glass p90 ms | Janky % | fps | Same-run baseline p50 ms |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 1.00 official 3-round | 73.33 | 89.06 | 32.63 | 47.50 | 15.12 |
-| 1.00 control, single | 77.12 | 91.71 | 34.58 | 46.62 | 15.12 |
-| 0.95 | 47.49 | 69.98 | 8.01 | 57.75 | 15.14 |
-| 0.90 | 45.21 | 52.65 | 6.18 | 58.62 | 15.17 |
-| 0.85 | 44.50 | 61.13 | 3.52 | 60.38 | 15.14 |
-| 0.75 | 45.26 | 63.78 | 4.39 | 59.75 | 31.79 |
-| 0.50 | 41.76 | 43.92 | 2.46 | 61.00 | 31.82 |
-
-Reading: moving off full resolution recovers most of the gap on this device; the gain is already
-large at 0.95 and most of the remaining benefit is gone by 0.85. The 0.75/0.50 baseline p50
-values are the 31.8 ms latency-phase variant described above, not a slower baseline in fps/janky.
-
-Quality trade-off: upstream documents that the result is scaled back up and fine rim detail is
-lost when `renderScale` is lowered. That is a visible fidelity change and **was not visually
-accepted**. Screenshots and a side-by-side quality review would be required for any chosen value.
-The upstream default is 1.0 because a library should not quietly trade away the material's
-signature.
-
-## Decision requested from the maintainer (RIN-95 gate)
-
-No optimization change has been made yet. Please decide:
-
-1. **Quality/cost trade-off.** Is an internal Android AGSL `renderScale` reduction acceptable,
-   and at what value? A candidate for visual review is **0.90** (single-round diagnostic:
-   p50 45.21 ms, p90 52.65 ms, janky 6.18%, 58.62 fps vs baseline 1.84% janky / 61.0 fps).
-   0.85 is the better measured point (3.52% janky, 60.38 fps) at a larger fidelity change.
-2. **Proposed candidate gate (not adopted; suggestion only).** On this physical API 34 Release
-   scene: AGSL glass janky ≤ 10% (from 32.63%) and ≤ 8 percentage points above baseline;
-   sustained rendered throughput ≥ 55 fps (≥ 0.90× no-glass baseline); p50 latency ≤ 50 ms and
-   p90 ≤ 70 ms; no public API/ABI change; visual quality reviewed; existing Android validation
-   suite passes. RIN-96 still owns the actual release gate and any broader device matrix.
-3. **Scope of the fix.** If approved, the minimal change is an internal argument on the existing
-   `LiquidGlassTheme` call in `GlassBackdrop`; public `GlassBackdrop(background, dark, content)`
-   and every public signature stay unchanged. No dependency, shader copy, CI or build-config
-   change. If a fixed internal value is unacceptable, the alternatives are: (a) defer the
-   optimization and accept the current diagnostic cost; (b) add an opt-in public quality knob —
-   this would extend public API/ABI and conflicts with RIN-55's freeze, so it is not done here;
-   (c) group interactive controls into one container pass or switch AGSL to the non-sampling
-   fallback — both change the visual/component contract and need an explicit product decision.
-4. **Degradation policy.** If allowed: lower `renderScale` further for dense AGSL scenes or under
-   an explicit user/device preference; the fallback path on API 24–32 must remain unchanged.
-   AGSL→fallback switching is not recommended without an explicit semantics decision because it
-   removes real backdrop sampling/fusion.
-
-After approval, the next step is: implement the chosen minimal internal change, rerun the same
-3-round Release benchmark (before/after, same harness/APK hash), rerun the Android validation
-suite (including the adjusted functional verifier if needed), record the drafted diff and results
-here and in RIN-95, then open a Draft PR.
+1. Initial baseline/sweep was measured while the device auto-rotated to landscape; that
+   incomplete-scene data was discarded (see Correction history). The first Linear proposal
+   (0.90) was based on it.
+2. Locked-portrait 0.90 result: baseline p50 15.19 ms / janky 1.43% / 61.0 fps; glass p50
+   66.41 ms / p90 84.12 ms / janky 21.79% / 51.62 fps — clearly missed the candidate targets.
+   Evidence: `evidence/rin-95/superseded-0.90-portrait/`.
+3. Maintainer then approved switching to 0.85. The final 3-round + 3-round replication results
+   above are the accepted implementation evidence. `0.90` remains only as a superseded commit in
+   the branch history; the tree diff versus `main` implements `0.85`.
 
 ## Not established here / deferred to RIN-96
 
-- No GPU hardware counters/timestamps (API 34 `user` build exposes no reliable per-frame GPU
-  timing here); the GPU attribution is inferred from framestats stages plus controlled
-  `renderScale` diagnostics, not a counter.
-- No R8/minified Release build; no userdebug/eng build; one physical device (SM8250/Adreno 650),
-  API 34 only. API 33, other Adreno/Mali/PowerVR devices, API 24–32 fallback, emulators and
-  thermal throttling/soak are not covered.
-- No iOS or other-platform performance claim. No visual-quality acceptance for any renderScale
-  candidate; no screenshot diff or perceptual study was done.
-- The 8 s windows ×3 and 30 s precondition are short diagnostics, not long-duration soak/memory
-  leak proof. PSS is a snapshot; CPU is app-process ticks (one core), not a per-thread profile.
-- TalkBack/VoiceOver, real-device iOS, Reduce Transparency/Motion and other RIN-51 deferred items
-  remain deferred here and belong to RIN-96; none is marked passed.
+- No GPU hardware counters or per-frame GPU timestamps (API 34 `user` build exposes none
+  reliably); GPU attribution is inferred from framestats stages and the controlled renderScale
+  lever. No R8/minified Release build; no userdebug/eng build. One physical device
+  (SM8250/Adreno 650), API 34 only; no API 33, other Adreno/Mali/PowerVR devices, API 24–32
+  fallback rerun, emulator performance, iOS/other platforms, thermal-throttle/soak or long-run
+  memory-leak proof. No production-app visual/screenshot acceptance; independent visual review
+  of the G2 probe comparison is still pending. TalkBack/VoiceOver, real iPhone, iOS Reduce
+  Transparency/Motion and other RIN-51 deferrals remain deferred and unpassed.
+- RIN-96 still owns the agreed release thresholds, broader matrix, and any stable-release
+  performance sign-off. No merge, version bump, publication, MyCHU production switch or
+  RIN-55-owned CI/API/ABI configuration was touched.
 
 ## Reproduce
 
+The baseline APK was built from `4107d4f`; the after APK from `5562fa1`. The benchmark script at
+the final tree locks portrait, runs the time-driven probe, checks installed APK SHA-256 and
+glass-rect validity, and writes raws + `performance.json`.
+
 ```powershell
-git switch --detach 4107d4fb601e13e50044e30ef355d2b6d57b7ba4
+# After (current branch): build and local install-only signing
 .\gradlew.bat :androidApp:assembleRelease --console=plain
-# Local install-only signature (keep the keystore out of the repository):
 & "$env:ANDROID_HOME\build-tools\36.0.0\apksigner.bat" sign `
   --ks "$env:USERPROFILE\.android\debug.keystore" --ks-pass pass:android `
   --key-pass pass:android --ks-key-alias androiddebugkey `
-  --out build\rin95-release.apk androidApp\build\outputs\apk\release\androidApp-release-unsigned.apk
+  --out build\rin95-after.apk androidApp\build\outputs\apk\release\androidApp-release-unsigned.apk
 python androidApp\benchmark-g2-release.py --serial <dedicated-physical-device> `
-  --apk build\rin95-release.apk --evidence docs\evidence\rin-95\release-baseline `
-  --rounds 3 --seconds 8 --precondition-seconds 30 --build-type release
+  --apk build\rin95-after.apk --evidence <output-dir> --rounds 3 --seconds 8 `
+  --precondition-seconds 30 --build-type release `
+  --apk-source-commit 5562fa1b0a017f9b6f1d6cd1f83dd0b28ebf8c88
+
+# Before: check out 4107d4f in another worktree, build assembleRelease the same way,
+# sign with the same local-only key, then run the final benchmark script with that APK
+# (the script reads the artifact commit from --apk-source-commit for the report).
 ```
 
-The script installs with `adb install -r`, compares the installed APK SHA-256 with the local
-file, wakes/unlocks the screen, runs the above sequence, and writes per-run raws plus
-`performance.json`. It requests a dedicated, explicitly selected device; it does not alter
-animator scales, font scale or display settings. Use `--precondition-seconds 0` only for
-exploration; without precondition, first runs measured 83–89 ms glass p50 before settling.
+The script restores rotation settings and force-stops the probe in `finally`/`atexit`; it does
+not alter animator scales, font scale or display settings. It requires an explicitly selected
+dedicated device.
