@@ -197,6 +197,11 @@ def main() -> int:
         help="glass stress run before rounds to reach a stable device/GPU load state; 0 disables",
     )
     parser.add_argument("--build-type", default="release")
+    parser.add_argument(
+        "--apk-source-commit",
+        default=None,
+        help="optional git commit that produced the APK, recorded in artifact provenance",
+    )
     parser.add_argument("--adb", default="adb")
     parser.add_argument("--repo-root", type=Path, default=SCRIPT_DIR.parent)
     args = parser.parse_args()
@@ -403,6 +408,7 @@ def main() -> int:
         "apkSha256": local_sha,
         "installedPathSha256": printed_sha,
         "buildType": args.build_type,
+        "sourceCommit": args.apk_source_commit,
     }
 
     runs = []
