@@ -458,9 +458,6 @@ class Consumer:
         self.check(state["raw"] == raw, f"raw callback counters {raw}")
         self.check(state["accepted"] == accepted, f"accepted callback counters {accepted}")
 
-    def set_disabled_flag(self, state: dict) -> None:
-        state["disabled"] = False
-
     def run(self) -> None:
         adb = self.adb
         local_apk = Path(self.args.apk).resolve()
@@ -516,6 +513,7 @@ class Consumer:
             pulled = self.evidence / "installed-base.apk"
             adb.run("pull", installed_path, str(pulled), check=True)
             installed_sha = hashlib.sha256(pulled.read_bytes()).hexdigest()
+            pulled.unlink()
         self.check(
             installed_sha == local_sha,
             f"installed APK hash matches local candidate ({local_sha})",
