@@ -5,6 +5,7 @@
 **Fixed baseline:** `9efe4721c4f9b4bea2c10665019f96a92b262bd9`  
 **Initial code-tested commit:** `fce44d2c72c8f9576dbab8f5460b1829cfad49cf`  
 **Independent-review revision code-tested commit:** `698eebc68baaab687aa324207caa75fb50ccc6c5`  
+**Rebased main-integration code-tested commit:** `5d473b1eaf723417e6950edfee064c48f4255974`  
 **Gate:** Draft PR; RIN-53 moves to **In Review** — no merge, no release, independent review pending.
 
 A docs/evidence cleanup commit (`40ce058730cce76331e9f2743885709a355f85af`) follows the
@@ -13,7 +14,40 @@ code-tested commit, then a test-stability follow-up raises the edge-swipe wait t
 run recorded a successful gesture pop (`willAppear #4 → did-show #4`) but missed the
 reinitialized Compose text, so the next gesture attempt popped again. See the evidence README.
 
-## Independent-review revision — P2-1 and P2-2 (current)
+## Main-integration revision — rebase onto RIN-52 main + final P2-2 guard (current)
+
+On 2026-12-23, after RIN-52 merged as actual main
+`4017759af71b1af10999e543ec4210b451e0f139`, the branch was rebased (19 commits, no
+conflict) onto that main and code-tested at
+`5d473b1eaf723417e6950edfee064c48f4255974`. Review gate remains **In Review / Draft PR
+#15**; no merge, no RIN-54/95/96, no release.
+
+- Integration preserved every RIN-52 increment: main's delta from the old baseline is 340
+  files (`+27,395 / −3`); zero RIN-52 paths differ from main except the shared
+  `docs/development.md`, where RIN-52's content is kept exactly and the RIN-53 paragraph is
+  appended. No ABI dump/API file differs from main; no dependency/toolchain changes.
+  `git diff origin/main 5d473b1`: 89 files, `+17,477 / −5`. Local post-rebase
+  `:sample:testAndroidHostTest` succeeded in 50 s.
+- Minimal P2-2 test-only guard: `waitForNativeSwipeOutcome` is now the only retry decision.
+  `Home` at any read (including just after timeout) succeeds and ends the gesture loop; a
+  retry requires an explicitly observed, stable `Detail`; missing/unexpected titles get a
+  short confirmation window and then fail without another gesture. After a would-be retry
+  the test settles and reads again: late `Home` succeeds; any non-`Detail` result fails
+  without another swipe. This closes the prior gap where any label at timeout allowed a
+  retry.
+- Automatic CI on `5d473b1`: push Build samples
+  [51250153594](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51250153594) 3/3,
+  pull_request Build samples
+  [51250159625](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51250159625) 3/3,
+  PR External distribution
+  [51250159640](https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51250159640) success.
+  iOS 26.4.1 light **16/16**, legacy **7/7**, dark 4/4, legacy dark 2/2; Android/ABI gate and
+  unsigned arm64 Device build success. The earlier fce44d2/698eebc evidence is reused for
+  unchanged surfaces; the new run automatically re-ran the complete suite.
+- New evidence: [revision-3 README](evidence/rin-53/revision-3/README.md). The obsolete
+  pre-rebase history/evidence remains intact under `docs/evidence/rin-53/`.
+
+## Independent-review revision — P2-1 and P2-2 (pre-rebase history, retained)
 
 Independent review [comment b580f260](https://linear.app/rinncode/issue/RIN-53#comment-b580f260-3588-4cea-9ba2-972615882793)
 accepted the baseline and listed two P2 items. This revision, on base

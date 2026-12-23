@@ -1,0 +1,84 @@
+{
+  "task": "RIN-53",
+  "revision": "rebase onto RIN-52 main + P2-2 minimal test guard",
+  "main_base": "4017759af71b1af10999e543ec4210b451e0f139",
+  "previous_head": "494b95203f57500ec828703def6ac468e11886cc",
+  "code_tested_commit": "5d473b1eaf723417e6950edfee064c48f4255974",
+  "code_tested_commit_parent": "25d6f0e",
+  "scope": "Only P2-2 test guard + rebase; P2-1/product code unchanged except rebase context. Published ABI/deps/toolchain unchanged.",
+  "integration": {
+    "main_is_ancestor": true,
+    "main_delta_from_old_baseline": {
+      "files": 340,
+      "insertions": 27395,
+      "deletions": 3
+    },
+    "branch_delta_vs_main_at_code_commit": {
+      "files": 89,
+      "insertions": 17477,
+      "deletions": 5
+    },
+    "rin52_paths_changed_from_old_baseline": 340,
+    "rin52_paths_modified_vs_main_except_shared_docs_development_md": 0,
+    "shared_paths": [
+      "docs/development.md"
+    ],
+    "shared_path_resolution": "RIN-52 content preserved exactly; RIN-53 appended its 8-line probe/doc link paragraph. No whole-file ours/theirs overwrite.",
+    "public_abi_or_api_dump_files_changed_vs_main": [],
+    "commands_run_locally": [
+      ":sample:testAndroidHostTest BUILD SUCCESSFUL in 50s after rebase"
+    ]
+  },
+  "ci": {
+    "push_build_samples": {
+      "run_id": 51250153594,
+      "conclusion": "success",
+      "jobs": {
+        "simulator": 158307300277,
+        "device": 158307300790,
+        "android": 158307300774
+      }
+    },
+    "pull_request_build_samples": {
+      "run_id": 51250159625,
+      "conclusion": "success",
+      "jobs": {
+        "simulator": 158307320666,
+        "device": 158307320715,
+        "android": 158307320230
+      }
+    },
+    "pull_request_external_distribution": {
+      "run_id": 51250159640,
+      "conclusion": "success"
+    }
+  },
+  "counts": {
+    "ios26.4_light": "16/16 tests; 4/4 AppleNavigationHostTests",
+    "ios17.5_legacy": "7/7 tests",
+    "ios26.4_dark": "4/4",
+    "ios17.5_legacy_dark": "2/2"
+  },
+  "artifact_digests_from_github": {
+    "ios-evidence-Simulator": "sha256:f2e4c2430c7d3d000b006bebf4326d89fe6500a4ed6f95f965b0959f6ecfe950",
+    "ios-evidence-Device": "sha256:ad877c2a70111ba1f9ce32114b32fec210048c53c13e5eaefedd2a8d8ada7231",
+    "ios-device-arm64": "sha256:287b7a1462e19e68c72094363262a225f79a742065b21ac5f1fdbb4d1cbe1df0",
+    "android-build-evidence": "sha256:e5f6a8e2fe38cc04ffece4ed4ca2a82e3137fe291ddd10f14e0fff65b8fac8a1"
+  },
+  "app_archive_sha256": {
+    "AdaptiveGlass-simulator-arm64.zip": "0ea9b9ed6940e5ab9488800b7f1d38f1146815c2c1895328a30a2824429424ed"
+  },
+  "evidence_sha256": {
+    "ios17.5-simulator/action-logs/full-main-test-action-log.txt": "2b44a30c827abb092a9a8cb3c023f1cb213e19ff1a6705bbf0bb3e71b66c5753",
+    "ios26.4-simulator/action-logs/11-fast-tab-remount-action-log.txt": "9db6765e25a87631f19faf42dbf79171a49f359a577c65c3c2093ba45fb72711",
+    "ios26.4-simulator/action-logs/12-consecutive-back-remount-action-log.txt": "adc9aa2c373518cbf80cd318be1f772fae00e15d965fe20ffa705766996d357d",
+    "ios26.4-simulator/action-logs/full-main-test-action-log.txt": "1241feaad14e498da5b4db35d5815bc05c3a156cf0821e9053f9cbd3407c194b",
+    "logs/ios17.5-legacy-dark.log": "1924bc5fa1f5c858da97be0e9a6c3a4c5e628aecf23fec142596dbec6cec309f",
+    "logs/ios17.5-simulator-legacy.log": "570f18a22820ea921000497114af524447c9fa33fb29c4dc194908f39e4fe803",
+    "logs/ios26.4-dark.log": "8dbbb1c860eb617a4c0efa2df3e3c974ad955f10e6795fb522fc84a9af66cb38",
+    "logs/ios26.4-simulator-light.log": "73a7b6b93862f765fe8e1f1bf56b2ea9c74cdc22ecf47206cca89a38db079bf3",
+    "logs/test-summary.txt": "9d88262ba9ecf1d27526548dcb1e7e99c9a63c0a74033b273b927e7a2ece28da",
+    "logs/toolchain.txt": "0c98ed59e476d4cae5afe2ab0419ad4994432f47e55c20ad7d9162169f07beef",
+    "README.md": "7a5f12221fae08a2d147479ac6616c2124da12e21a1d67988932b080c7e8da94"
+  }
+}

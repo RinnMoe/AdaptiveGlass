@@ -9,7 +9,7 @@ A test-stability follow-up after that cleanup only raises the edge-swipe wait ti
 3 s to 8 s so it cannot race the Compose scene reinitialization (~0.9 s). No product code or
 recorded evidence changes with that follow-up.
 
-> **Independent-review revision (P2-1 / P2-2, 2026-12-23):** the current revision is
+> **Independent-review revision (P2-1 / P2-2, 2026-12-22/23):** this revision is
 > code-tested at `698eebc68baaab687aa324207caa75fb50ccc6c5` on base
 > `13d8966414c1ef45fdf6e84b3d3cbd8afb63bcf3`. The revision adds the remount state machine,
 > native-stack-based swipe retry decision, and two targeted iOS 26.4.1 regressions. Raw
@@ -17,6 +17,17 @@ recorded evidence changes with that follow-up.
 > legacy) is in [revision-2/README.md](revision-2/README.md) and
 > [revision-2/provenance.json](revision-2/provenance.json). The older fce44d2/13d8966
 > evidence below is retained for the unchanged two-runtime matrix and host baseline.
+
+> **Main-integration revision (2026-12-23, current):** after RIN-52 became actual main
+> `4017759af71b1af10999e543ec4210b451e0f139`, the branch was rebased (19 commits, no
+> conflict) and code-tested at `5d473b1eaf723417e6950edfee064c48f4255974`. RIN-52's 340-file
+> delta is preserved exactly; only shared `docs/development.md` differs from main by the
+> appended RIN-53 paragraph. The final P2-2 test-only guard refuses to retry on missing or
+> unexpected native back-button state and handles a late `Home`; see
+> [revision-3/README.md](revision-3/README.md) and
+> [revision-3/provenance.json](revision-3/provenance.json). Automatic runs on `5d473b1`:
+> push 51250153594 3/3, PR 51250159625 3/3, External distribution 51250159640 success;
+> iOS 26.4.1 16/16 light, legacy 7/7, dark 4/4, legacy dark 2/2.
 
 ## Result
 
