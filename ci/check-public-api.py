@@ -26,6 +26,19 @@ def canonical_text_bytes(content):
     return content.replace(b"\r\n", b"\n")
 
 
+def disk_api_paths(root):
+    """Return every *.api file under the two publishable modules' api trees."""
+    paths = set()
+    for module in ("adaptiveglass-core", "adaptiveglass-material3"):
+        api_root = root / module / "api"
+        if not api_root.is_dir():
+            continue
+        for path in api_root.rglob("*"):
+            if path.is_file() and path.name.endswith(".api"):
+                paths.add(path.relative_to(root).as_posix())
+    return paths
+
+
 def verify(root, manifest_path=MANIFEST):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema") != 1:
@@ -40,6 +53,16 @@ def verify(root, manifest_path=MANIFEST):
     actual_paths = {entry["path"] for entry in entries}
     if actual_paths != expected_paths or len(entries) != len(expected_paths):
         raise AssertionError(f"unexpected API dump set: {sorted(actual_paths)}")
+    on_disk = disk_api_paths(root)
+    if on_disk != expected_paths:
+        missing = sorted(expected_paths - on_disk)
+        extra = sorted(on_disk - expected_paths)
+        details = []
+        if missing:
+            details.append("missing=" + ",".join(missing))
+        if extra:
+            details.append("extra=" + ",".join(extra))
+        raise AssertionError("unexpected API dump set: " + "; ".join(details))
     failures = []
     for entry in entries:
         path = root / entry["path"]
@@ -66,9 +89,9 @@ def mutate(content, kind, path):
     text = content.decode("utf-8")
     if kind == "append":
         addition = (
-            "\npublic fun unacceptedPublicApiDrift(): Unit = Unit\n"
-            if path.suffix == ".api"
-            else "\nfinal fun unacceptedPublicApiDrift()\n"
+            "\nfinal fun unacceptedPublicApiDrift()\n"
+            if path.name.endswith(".klib.api")
+            else "\npublic fun unacceptedPublicApiDrift(): Unit = Unit\n"
         )
         return (text + addition).encode()
     if kind == "remove":
@@ -88,26 +111,43 @@ def self_test(root, manifest_path=MANIFEST):
     checks = 0
     with tempfile.TemporaryDirectory(prefix="adaptiveglass-api-freeze-") as temp:
         temp_root = Path(temp)
+        baseline = {}
         for entry in entries:
-            source = canonical_text_bytes((root / entry["path"]).read_bytes())
+            relative = entry["path"]
+            source = canonical_text_bytes((root / relative).read_bytes())
+            fixture = temp_root / relative
+            fixture.parent.mkdir(parents=True, exist_ok=True)
+            fixture.write_bytes(source)
+            baseline[relative] = source
+        verify(temp_root, manifest_path)
+        for entry in entries:
+            relative = entry["path"]
+            source = baseline[relative]
             for kind in ("append", "remove", "alter"):
-                fixture = temp_root / entry["path"]
-                fixture.parent.mkdir(parents=True, exist_ok=True)
-                original = fixture.read_bytes() if fixture.exists() else None
-                fixture.write_bytes(mutate(source, kind, Path(entry["path"])))
+                fixture = temp_root / relative
+                fixture.write_bytes(mutate(source, kind, Path(relative)))
                 try:
                     verify(temp_root, manifest_path)
-                except AssertionError:
+                except AssertionError as error:
+                    message = str(error)
+                    expected = f"{relative}: public ABI drift against frozen digest"
+                    if (
+                        relative not in message
+                        or "public ABI drift against frozen digest" not in message
+                        or "missing" in message
+                        or message != expected
+                    ):
+                        raise AssertionError(
+                            f"self-test {kind} mutation of {relative} failed for the wrong reason: {message!r}"
+                        ) from error
                     checks += 1
                 else:
                     raise AssertionError(
-                        f"ABI drift self-test failed to reject {kind} mutation of {entry['path']}"
+                        f"ABI drift self-test failed to reject {kind} mutation of {relative}"
                     )
                 finally:
-                    if original is None:
-                        fixture.unlink(missing_ok=True)
-                    else:
-                        fixture.write_bytes(original)
+                    fixture.write_bytes(source)
+        verify(temp_root, manifest_path)
     return checks
 
 

@@ -77,6 +77,49 @@ class ApiFreezeTests(unittest.TestCase):
     def test_negative_drift_mutations_are_rejected_in_every_format(self):
         self.assertEqual(check_public_api.self_test(ROOT), 12)
 
+    def test_append_mutation_uses_format_specific_declaration(self):
+        android = check_public_api.mutate(b"// android\n", "append", Path("x.api")).decode()
+        klib = check_public_api.mutate(
+            b"// klib\n", "append", Path("x.klib.api")
+        ).decode()
+        self.assertIn("public fun unacceptedPublicApiDrift", android)
+        self.assertNotIn("final fun unacceptedPublicApiDrift", android)
+        self.assertIn("final fun unacceptedPublicApiDrift", klib)
+        self.assertNotIn("public fun unacceptedPublicApiDrift", klib)
+
+    def _copy_clean_fixture(self, destination):
+        for entry in check_public_api.verify(ROOT):
+            source = (
+                ROOT / entry["path"]
+            ).read_bytes()
+            target = destination / entry["path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(check_public_api.canonical_text_bytes(source))
+
+    def test_clean_fixture_verifies_and_extra_dumps_are_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fixture = Path(folder)
+            self._copy_clean_fixture(fixture)
+            self.assertEqual(len(check_public_api.verify(fixture)), 4)
+
+        extra_paths = (
+            "adaptiveglass-core/api/android/unexpected.api",
+            "adaptiveglass-material3/api/unexpected.klib.api",
+        )
+        for relative in extra_paths:
+            with self.subTest(extra=relative), tempfile.TemporaryDirectory() as folder:
+                fixture = Path(folder)
+                self._copy_clean_fixture(fixture)
+                extra = fixture / relative
+                extra.parent.mkdir(parents=True, exist_ok=True)
+                extra.write_text("extra unrecorded public ABI dump\n", encoding="utf-8")
+                with self.assertRaises(AssertionError) as caught:
+                    check_public_api.verify(fixture)
+                message = str(caught.exception)
+                self.assertIn("unexpected API dump set:", message)
+                self.assertIn("extra=" + relative, message)
+                self.assertNotIn("missing", message)
+
 
 class ReproducibilityTests(unittest.TestCase):
     def _payload(self, root, name, content):

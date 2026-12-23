@@ -99,16 +99,19 @@ exactly.
    This runs Kotlin Gradle Plugin ABI validation against all checked-in
    Android and arm64 Apple dumps. It executes in the Simulator job of Build
    samples.
-2. **Frozen baseline manifest.** `python ci/check-public-api.py check` requires
-   all four files to be present, non-empty, valid ABI dump formats and to
+2. **Frozen baseline manifest.** `python ci/check-public-api.py check` scans
+   every `*.api` file under both modules' `api/` trees (including any
+   `*.klib.api`) and requires the exact four reviewed paths—no missing or
+   extra dumps. Each file must be non-empty, use a valid ABI dump format and
    match the reviewed SHA-256 manifest (line endings normalized to LF before
-   hashing so checkout autocrlf settings do not change the digest). It also
-   fails on an added, removed or edited dump.
+   hashing so checkout autocrlf settings do not change the digest).
 3. **Manifest negative tests.** `python ci/check-public-api.py self-test`
-   mutates temporary copies of every dump in three ways (append, remove last
-   declaration, alter trailing signature text) and requires all 12 cases to
-   be rejected. This is a secondary check; it does not replace compiled ABI
-   validation.
+   materializes all four valid baselines in a temporary tree, proves the clean
+   tree verifies, then mutates one dump at a time in three ways (append,
+   remove last declaration, alter trailing text). For all 12 cases it requires
+   the failure to name exactly that path with `public ABI drift against frozen
+   digest` and no `missing` error, restoring the clean baseline after each
+   case. This secondary check does not replace compiled ABI validation.
 4. **Compiled negative drift test.** CI injects an unrecorded public function
    into `GlassMaterial.kt` and `GlassSurface.kt`, runs both
    `checkKotlinAbi` tasks with `--continue`, requires a non-zero result and

@@ -18,15 +18,13 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from release_policy import parse_semver  # noqa: E402
+
 GROUP = "moe.rinn.adaptiveglass"
 UPSTREAM = "dev.shayxo.liquidglass"
 PLATFORMS = {"iosarm64": "IOS", "iossimulatorarm64": "IOSSIMULATOR"}
 POM_NS = {"m": "http://maven.apache.org/POM/4.0.0"}
-SEMVER = re.compile(
-    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
-    r"(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
-    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
-)
 
 
 def fail(message):
@@ -281,8 +279,10 @@ class PublicationAudit:
                 fail(f"{artifact} unexpectedly publishes cinterops: {interops}")
 
     def run(self):
-        if not SEMVER.fullmatch(self.version):
-            fail(f"version is not SemVer: {self.version}")
+        try:
+            parse_semver(self.version)
+        except ValueError as error:
+            fail(str(error))
         self.forbidden_paths = {
             str(self.checkout).encode(),
             str(self.repository).encode(),
