@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-23T11:32:19.500+00:00",
+  "package": "moe.rinn.adaptiveglass.consumer.android",
+  "apk_sha256": "208a27c0b82860b75011e1efe28e40e67d0ffed6de3bd4b442284be3ef51d2b1",
+  "installed_apk_sha256": "208a27c0b82860b75011e1efe28e40e67d0ffed6de3bd4b442284be3ef51d2b1",
+  "api": 24,
+  "android_release": "7.0",
+  "model": "Android SDK built for x86_64",
+  "manufacturer": "unknown",
+  "device": "generic_x86_64",
+  "product": "sdk_google_phone_x86_64",
+  "abi": "x86_64",
+  "build_type": "userdebug",
+  "fingerprint": "Android/sdk_google_phone_x86_64/generic_x86_64:7.0/NYC/6696031:userdebug/dev-keys",
+  "build_id": "NYC",
+  "sdk_display": "sdk_google_phone_x86_64-userdebug 7.0 NYC 6696031 dev-keys",
+  "is_emulator": true,
+  "display_size_px": [
+    1080,
+    2400
+  ],
+  "density_dpi": 420,
+  "expected_android_material": "AndroidVisualFallback"
+}

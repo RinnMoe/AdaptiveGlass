@@ -1,0 +1,13 @@
+--------- beginning of main
+--------- beginning of system
+I/AGConsumerNav( 5744): resource disposed id=1 route=home:home created=1 disposed=1 active=0
+I/AGConsumerNav( 5744): resource created id=2 route=discover:discover created=2 disposed=1 active=1
+I/AGConsumerNav( 5744): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=0,1,0,0 accepted=0,1,0,0 reselect=0 back=0 lifecycleCreated=2 lifecycleDisposed=1 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Discover route=discover depth=0 stack=discover
+I/AGConsumerNav( 5744): resource disposed id=2 route=discover:discover created=2 disposed=2 active=0
+I/AGConsumerNav( 5744): resource created id=3 route=library:library created=3 disposed=2 active=1
+I/AGConsumerNav( 5744): state selected=2 route=library depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=0,1,1,0 accepted=0,1,1,0 reselect=0 back=0 lifecycleCreated=3 lifecycleDisposed=2 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Library route=library depth=0 stack=library
+I/AGConsumerNav( 5744): state selected=2 route=library depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=0,1,2,0 accepted=0,1,2,0 reselect=1 back=0 lifecycleCreated=3 lifecycleDisposed=2 lifecycleActive=1

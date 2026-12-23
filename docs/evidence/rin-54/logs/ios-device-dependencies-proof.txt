@@ -1,0 +1,4 @@
++--- moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1
+|    \--- moe.rinn.adaptiveglass:adaptiveglass-material3-iosarm64:0.0.0-rin67.1
+|         +--- moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin67.1
+|         |    \--- moe.rinn.adaptiveglass:adaptiveglass-core-iosarm64:0.0.0-rin67.1

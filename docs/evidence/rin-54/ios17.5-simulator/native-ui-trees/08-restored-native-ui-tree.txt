@@ -1,0 +1,62 @@
+Attributes: Application, 0x101da35d0, pid: 60957, label: 'DistributionConsumer'
+Element subtree:
+ →Application, 0x101da35d0, pid: 60957, label: 'DistributionConsumer'
+    Window (Main), 0x101da4f60, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x101d32eb0, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x101d38140, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x101d294f0, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x101d35eb0, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x101d26ab0, {{0.0, 47.0}, {390.0, 763.0}}
+                Other, 0x101e2c260, {{0.0, 47.0}, {390.0, 763.0}}
+                  Other, 0x101e1ccf0, {{0.0, 47.0}, {390.0, 763.0}}
+                    Other, 0x101e41f30, {{0.0, 47.0}, {390.0, 763.0}}
+                      Other, 0x101e35000, {{0.0, 47.0}, {390.0, 763.0}}
+                        NavigationBar, 0x101e100d0, {{0.0, 47.0}, {390.0, 44.0}}, identifier: 'Detail'
+                          Button, 0x101e3e3b0, {{0.0, 47.0}, {83.7, 44.0}}, label: 'Gallery'
+                          StaticText, 0x101e14ed0, {{172.0, 58.7}, {46.0, 20.3}}, label: 'Detail'
+                        Other, 0x101e2dc00, {{0.0, 47.0}, {390.0, 763.0}}
+                          Other, 0x101e39d20, {{0.0, 47.0}, {390.0, 763.0}}
+                            Other, 0x101e1b350, {{0.0, 47.0}, {390.0, 763.0}}
+                              Other, 0x101e25420, {{0.0, 47.0}, {390.0, 763.0}}
+                                Other, 0x101e2bfc0, {{0.0, 47.0}, {390.0, 763.0}}
+                                Other, 0x101e2c0e0, {{0.0, 47.0}, {390.0, 763.0}}
+                                ScrollView, 0x101e2ff10, {{0.0, 47.0}, {390.0, 763.0}}
+                                  Other, 0x101e30030, {{0.0, 47.0}, {390.0, 763.0}}
+                                    Other, 0x101e52590, {{0.0, 47.0}, {390.0, 763.0}}
+                                      Other, 0x101e526b0, {{0.0, 47.0}, {390.0, 763.0}}
+                                      Other, 0x101e57c50, {{0.0, 94.0}, {390.0, 667.0}}
+                                        StaticText, 0x101e57d70, {{14.0, 102.0}, {287.7, 28.0}}, label: 'Consumer native navigation'
+                                        StaticText, 0x101e588b0, {{14.0, 136.0}, {362.0, 72.0}}, label: 'Host: tab=gallery selected=gallery route=detail depth=1 theme=dark generation=1'
+                                        StaticText, 0x101e589d0, {{14.0, 214.0}, {362.0, 48.0}}, label: 'Safe area: host top=44 bottom=49 Compose top=47 bottom=49'
+                                        StaticText, 0x101e6f640, {{14.0, 268.0}, {362.0, 48.0}}, label: 'Host intents: open=0 nested=0 pop=0 theme=0 rebuild=0 inspect=1'
+                                        StaticText, 0x101d45e70, {{14.0, 322.0}, {124.7, 24.0}}, label: 'Content taps: 0'
+                                        Button, 0x101d29170, {{14.0, 352.0}, {139.0, 48.0}}, label: 'Compose tap'
+                                          StaticText, 0x101d365a0, {{38.0, 366.0}, {91.0, 20.0}}, label: 'Compose tap'
+                                        Button, 0x101d33560, {{14.0, 406.0}, {127.0, 48.0}}, label: 'Open detail'
+                                          StaticText, 0x101d24150, {{38.0, 420.0}, {79.0, 20.0}}, label: 'Open detail'
+                                        Button, 0x101d3d480, {{14.0, 460.0}, {177.7, 48.0}}, label: 'Open nested detail'
+                                          StaticText, 0x101d3ca00, {{38.0, 474.0}, {129.7, 20.0}}, label: 'Open nested detail'
+                                        Button, 0x101d3f710, {{14.0, 514.0}, {132.0, 48.0}}, label: 'Pop via host'
+                                          StaticText, 0x101d24810, {{38.0, 528.0}, {84.0, 20.0}}, label: 'Pop via host'
+                                        Button, 0x101d37de0, {{14.0, 568.0}, {141.3, 48.0}}, label: 'Toggle theme'
+                                          StaticText, 0x101d30cb0, {{38.0, 582.0}, {93.3, 20.0}}, label: 'Toggle theme'
+                                        Button, 0x101d3aa60, {{14.0, 622.0}, {133.7, 48.0}}, label: 'Rebuild host'
+                                          StaticText, 0x101d28ab0, {{38.0, 636.0}, {85.7, 20.0}}, label: 'Rebuild host'
+                                        Button, 0x101d28070, {{14.0, 676.0}, {178.7, 48.0}}, label: 'Inspect native host'
+                                          StaticText, 0x101d28730, {{38.0, 690.0}, {130.7, 20.0}}, label: 'Inspect native host'
+                                        StaticText, 0x101d327d0, {{14.0, 730.0}, {362.0, 31.0}}, label: 'Native: gen=1 style=dark tab=gallery tabIndex=1 route=detail depth=1 stack=gallery/detail stackTokens=2/3 tabs=3 navStyle=dark tabStyle=dark navBar=UINavigationBar tabBar=UITabBar navHidden=false tabHidden=false popGesture=true busy=false created=4 released=0 alive=4 aliveTokens=1,2,3,4 liveControllers=4 liveContents=4 topChildren=1 inspectCount=1 willAppear=1 didAppear=1 willDisappear=0 didDisappear=0 selectAsked=0 tabSelected=0 navWillShow=1 navDidShow=1 pushReq=0 pushOk=0 pushRejected=0 popReq=0 popOk=0 popRejected=0 themeSet=0 rebuilds=0 remountsScheduled=0 remountsInstalled=0 remountsCancelled=0 remountsDeferred=0 events=create:#1:home/home|create:#2:gallery/gallery|create:#3:gallery/detail|create:#4:settings/settings|install:gen:1:tabs:3|lifecycle:willAppear:#3|did-show:#3:detail|lifecycle:didAppear:#3'
+                  TabBar, 0x101d32b20, {{0.0, 761.0}, {390.0, 49.0}}, label: 'Tab Bar'
+                    Button, 0x101d36cb0, {{2.0, 762.0}, {126.0, 48.0}}, label: 'Home'
+                    Button, 0x101d33c80, {{132.0, 762.0}, {126.0, 48.0}}, label: 'Gallery', Selected
+                      Image, 0x101d33210, {{177.3, 766.0}, {34.7, 27.3}}, identifier: 'photo.on.rectangle', label: 'photo.on.rectangle'
+                    Button, 0x101d26720, {{262.0, 762.0}, {126.0, 48.0}}, label: 'Settings'
+    Window, 0x101d37010, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x101d37a70, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x101d38490, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x101da35d0, pid: 60957, label: 'DistributionConsumer'
+Query chain:
+ →Find: Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+  Output: {
+    Application, 0x101e32ee0, pid: 60957, label: 'DistributionConsumer'
+  }

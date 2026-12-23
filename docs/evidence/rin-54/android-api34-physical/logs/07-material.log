@@ -1,0 +1,13 @@
+--------- beginning of main
+I/AGConsumerNav(18154): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1 dark=false layout=Material rtl=false host=None actual=Unavailable raw=2,2,3,1 accepted=2,2,3,1 reselect=1 back=5 lifecycleCreated=18 lifecycleDisposed=17 lifecycleActive=1
+I/AGConsumerNav(18154): Host: None path=AndroidAgsl actual=Unavailable layout=Material rtl=false theme=light
+I/AGConsumerNav(18154): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav(18154): Layout: statusTop=87 navigationBottom=0 safeBottom=0 paddingStart=0 paddingTop=87 paddingEnd=0 paddingBottom=220
+I/AGConsumerNav(18154): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1 dark=false layout=Material rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=2,2,3,1 accepted=2,2,3,1 reselect=1 back=5 lifecycleCreated=18 lifecycleDisposed=17 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Material rtl=false theme=light
+I/AGConsumerNav(18154): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav(18154): resource disposed id=18 route=home:home created=18 disposed=18 active=0
+I/AGConsumerNav(18154): resource created id=19 route=discover:discover created=19 disposed=18 active=1
+I/AGConsumerNav(18154): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1,0 dark=false layout=Material rtl=false host=AndroidBackdrop actual=AndroidAgsl raw=2,3,3,1 accepted=2,3,3,1 reselect=1 back=5 lifecycleCreated=19 lifecycleDisposed=18 lifecycleActive=1
+I/AGConsumerNav(18154): Host: AndroidBackdrop path=AndroidAgsl actual=AndroidAgsl layout=Material rtl=false theme=light
+I/AGConsumerNav(18154): Selected: Discover route=discover depth=0 stack=discover

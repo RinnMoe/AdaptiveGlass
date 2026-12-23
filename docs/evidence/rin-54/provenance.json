@@ -1,0 +1,256 @@
+{
+  "task": "RIN-54",
+  "title": "G3.3 双平台导航示例与消费者集成",
+  "branch": "codex/rin-54-dual-platform-navigation-consumer",
+  "draft_pr": "https://github.com/RinnMoe/AdaptiveGlass/pull/16",
+  "baseline": {
+    "actual_main": "bedaefe5ebd96ebaed1548dee5bca9e296a63da9",
+    "main_title": "RIN-53: Apple native navigation host adaptation (G3.2) (#15)",
+    "reused_acceptance": "RIN-52 and RIN-53 accepted evidence was reused; no historical full matrix was rerun."
+  },
+  "commits": {
+    "initial_implementation": "1711a2596221b84b81cdae5bbba73315502a3f6b",
+    "local_publication_and_clean_android_build": "05049961a194e65f1b07488dfd02091809839b93",
+    "android_consumer_runtime_source": "9ef04a6c922bb99af3341a3342e80204171b4004",
+    "final_code_tested_commit": "b6951e2d9f61c2d09aab44b4ffdb4afebb886ba2",
+    "post_android_run_changes": "Only the Apple UI test expectations, verifier log-path redaction and docs changed after the Android consumer source commit; the Android APK hash is unchanged."
+  },
+  "scope": {
+    "changed_areas": [
+      "experiments/distribution-consumer",
+      ".github/workflows/distribution.yml",
+      "docs consumer guide/links",
+      "RIN-54 evidence/self-review"
+    ],
+    "public_library_changes": false,
+    "abi_dump_updated": false,
+    "dependency_toolchain_versions_changed": false,
+    "mychu_or_release_changed": false
+  },
+  "candidate_artifacts": {
+    "local_android_publication": {
+      "coordinates": [
+        "moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1",
+        "moe.rinn.adaptiveglass:adaptiveglass-core:0.0.0-rin67.1"
+      ],
+      "manifest": "docs/evidence/rin-54/candidate-artifacts.json",
+      "publication_run_source_commit": "05049961a194e65f1b07488dfd02091809839b93",
+      "key_sha256": {
+        "adaptiveglass-core-0.0.0-rin67.1.jar": "167cefef942c0a0e07215838f62ede4f555283d72ef06ae0cc0dbfff21752ec2",
+        "adaptiveglass-core-android-0.0.0-rin67.1.aar": "203dc30ae2acca8b176355f79def2e24e8b329bfc1c45a72787d577cfae912fc",
+        "adaptiveglass-material3-0.0.0-rin67.1.jar": "827589ac05354edc759d08a90eea1571897dc5f1fd1ad732a60b458a266cc8b7",
+        "adaptiveglass-material3-android-0.0.0-rin67.1.aar": "8ca71c0ba4bb46f2bd7cc6e41fe0e1a74ab01e1b2f94d72473b7859f51811d1e"
+      }
+    },
+    "apple_ci_publication": {
+      "workflow_run": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51335960917",
+      "workflow_checkout_merge_sha": "5a5aa8578cf2a179ad10be6b2da12979fbdab819",
+      "pr_head_sha": "b6951e2d9f61c2d09aab44b4ffdb4afebb886ba2",
+      "publication_audit": "logs/ios-publication.txt",
+      "artifact": {
+        "name": "apple-distribution",
+        "size_in_bytes": 16442484,
+        "digest": "sha256:9b1e170e391018109168fe4a8ce6cbccca07201b2d930ec8832962cfdaf9ce8f"
+      },
+      "key_sha256": {
+        "adaptiveglass-core-0.0.0-rin67.1.module": "7dff875148ac5c25350abc1639001bc9431e4b4514e764e40cace76256579016",
+        "adaptiveglass-core-android-0.0.0-rin67.1.aar": "30ef821713adccb36a1f6af9e1d208c35c5c8bf9cde005de7f22043688eb94af",
+        "adaptiveglass-core-iosarm64-0.0.0-rin67.1.klib": "24a5f68e3b07dc926c131ba8e752e0194d6c5643fdad86441ef4b837bafff5ad",
+        "adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1.klib": "02d49298f5f262c82141696f3382af3c920f23374af7ee56ec85827b30ff215c",
+        "adaptiveglass-material3-0.0.0-rin67.1.module": "6a779d0ede5ccc6f0f7def9eb7d29c4c2e97dcd54e19296c6c06196dfa01b0ea",
+        "adaptiveglass-material3-android-0.0.0-rin67.1.aar": "8ca71c0ba4bb46f2bd7cc6e41fe0e1a74ab01e1b2f94d72473b7859f51811d1e",
+        "adaptiveglass-material3-iosarm64-0.0.0-rin67.1.klib": "e8dadf908d4ad5136ff494591e2fa04f0c310d90b9c62f0b8e5ced89c43bbe10",
+        "adaptiveglass-material3-iossimulatorarm64-0.0.0-rin67.1.klib": "c35c3abf8014167a8ede1884faf7de06abb1adbbfac69125568b35865f744611"
+      }
+    }
+  },
+  "android_consumer_verification": {
+    "apk": {
+      "name": "androidApp-debug.apk",
+      "bytes": 12373250,
+      "sha256": "208a27c0b82860b75011e1efe28e40e67d0ffed6de3bd4b442284be3ef51d2b1",
+      "installed_readback_match": true
+    },
+    "host_tests": {
+      "count": 9,
+      "failures": 0,
+      "errors": 0,
+      "artifact": "android-host-tests/TEST-moe.rinn.adaptiveglass.consumer.AndroidConsumerNavigationStateTest.xml"
+    },
+    "targets": [
+      {
+        "name": "android-api34-physical",
+        "api": 34,
+        "environment": "physical Redmi K30 Pro Zoom, Android 14, arm64, user build, 440 dpi, 1080x2400",
+        "material": "AndroidAgsl",
+        "passed": true,
+        "checks": 519,
+        "run": "android-api34-physical/run.json",
+        "environment_file": "android-api34-physical/environment.json"
+      },
+      {
+        "name": "android-api24-emulator",
+        "api": 24,
+        "environment": "dedicated x86_64 userdebug emulator, Android 7.0, 420 dpi, 1080x2400",
+        "material": "AndroidVisualFallback",
+        "passed": true,
+        "checks": 519,
+        "run": "android-api24-emulator/run.json",
+        "environment_file": "android-api24-emulator/environment.json"
+      }
+    ],
+    "coverage": [
+      "Floating AGSL/visual fallback and Material glass/fallback",
+      "selection/history/reselect raw+accepted",
+      "push/nested push/system Back/consumer Back",
+      "two content enter/exit cycles with DisposableEffect accounting",
+      "disabled item zero raw and re-enable",
+      "theme toggle",
+      "Floating RTL automatic non-glass fallback and no drag commit",
+      "unsupported host fallback",
+      "Activity recreation restored state",
+      "two force-stop/relaunch cycles"
+    ],
+    "not_a_leak_proof": "Entry counters observe Compose disposal only; no heap-retention or soak claim."
+  },
+  "apple_consumer_verification": {
+    "workflow": "External distribution experiment",
+    "run_url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51335960917",
+    "pr_head_sha": "b6951e2d9f61c2d09aab44b4ffdb4afebb886ba2",
+    "workflow_checkout_merge_sha": "5a5aa8578cf2a179ad10be6b2da12979fbdab819",
+    "jobs": [
+      {
+        "id": 158594809877,
+        "name": "Clean Maven publication and iOS consumer",
+        "conclusion": "success"
+      },
+      {
+        "id": 158594809510,
+        "name": "Clean Maven publication and Android consumer",
+        "conclusion": "success"
+      }
+    ],
+    "simulators": [
+      {
+        "name": "ios26.4.1-simulator",
+        "runtime": "iOS 26.4.1 iPhone 17 arm64",
+        "tests_executed": 2,
+        "failures": 0,
+        "duration_s": 229.443,
+        "safe_area": "host top=64 bottom=83; Compose top=64 bottom=83",
+        "evidence_dir": "ios26.4.1-simulator"
+      },
+      {
+        "name": "ios17.5-simulator",
+        "runtime": "iOS 17.5 iPhone 13 arm64",
+        "tests_executed": 2,
+        "failures": 0,
+        "duration_s": 173.129,
+        "safe_area": "host top=44 bottom=49; Compose top=47 bottom=49",
+        "evidence_dir": "ios17.5-simulator"
+      }
+    ],
+    "device_build": {
+      "status": "unsigned arm64 compile/link success; not installed or run on a physical iPhone",
+      "macho": "IOS arm64 minos 17.5 sdk 26.4",
+      "weak_glass_import": true,
+      "single_factory_symbol": true,
+      "evidence": "logs/ios-device-macho.txt"
+    },
+    "coverage": [
+      "native UITabBarController + per-tab UINavigationController",
+      "tab switch and per-tab stack retention",
+      "push/nested push/native system back/host pop",
+      "repeated current-tab tap rejected without popping stack",
+      "real Compose callback before and after remount",
+      "theme override Compose and native bar traits",
+      "safe area values and content below navigation bar",
+      "two route enter/exit cycles and weak reference release after diagnostic GC",
+      "host rebuild from snapshot with restored dark/tab/stack",
+      "process relaunch snapshot restore then Compose interaction and pop"
+    ],
+    "limitations_preserved": [
+      "CMP 1.12.2 0.9s sample-level remount workaround; composition-local remember not preserved",
+      "host is consumer-app example code, not stable public API",
+      "UserDefaults snapshot is sample-level restore, not UIStateRestoring",
+      "no physical iPhone, no VoiceOver/Reduce Motion/Transparency soak"
+    ]
+  },
+  "automatic_ci_at_tested_code_commit": [
+    {
+      "workflow": "Build samples",
+      "event": "push",
+      "run_id": 51335952497,
+      "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51335952497",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 158594779748,
+          "name": "iOS arm64 (Device)",
+          "conclusion": "success"
+        },
+        {
+          "id": 158594780315,
+          "name": "Android debug build and tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 158594780332,
+          "name": "iOS arm64 (Simulator)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "External distribution experiment",
+      "event": "pull_request",
+      "run_id": 51335960917,
+      "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51335960917",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 158594809510,
+          "name": "Clean Maven publication and Android consumer",
+          "conclusion": "success"
+        },
+        {
+          "id": 158594809877,
+          "name": "Clean Maven publication and iOS consumer",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "Build samples",
+      "event": "pull_request",
+      "run_id": 51335960711,
+      "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/51335960711",
+      "conclusion": "failure",
+      "note": "Failed job 158594809031 is the existing sample test AppleNavigationHostTests.testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover (missing existing host content fragment) in the unchanged sample app. Same commit push Build samples passed 3/3 and the RIN-54 consumer Apple CI passed. Not manually rerun; no RIN-54 code path was changed to accommodate it.",
+      "jobs": [
+        {
+          "id": 158594807733,
+          "name": "iOS arm64 (Device)",
+          "conclusion": "success"
+        },
+        {
+          "id": 158594808211,
+          "name": "Android debug build and tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 158594809031,
+          "name": "iOS arm64 (Simulator)",
+          "conclusion": "failure"
+        }
+      ]
+    }
+  ],
+  "local_validation": {
+    "android_build_and_host_tests": "BUILD SUCCESSFUL; 9 tests / 0 failures; isolated consumer copied from Maven publication",
+    "android_dependencies": "moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1 resolves via GMM to adaptiveglass-material3-android and LiquidGlass 1.0.0",
+    "python_checks": "py_compile and shell syntax checks passed; unchanged historical Android verifier helper tests 47/47 passed",
+    "swift_syntax": "tree-sitter Swift parse 0 errors; real Xcode compile/test coverage came from the successful Apple CI run"
+  },
+  "recorded_at_utc": "2026-12-23T13:42:19.244195+00:00"
+}

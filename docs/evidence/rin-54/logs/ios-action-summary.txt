@@ -1,0 +1,16 @@
+===== ios26.4.1-simulator =====
+integration-action-log.txt: safe area: Safe area: host top=64 bottom=83 Compose top=64 bottom=83
+integration-action-log.txt: system back: depth 2 -> 1; Compose callback after reappearance works
+integration-action-log.txt: Home detail stack and Compose state survived tab switch
+integration-action-log.txt: repeated current-tab tap kept home/detail depth 1
+integration-action-log.txt: two enter/exit cycles: created=8 released=5 alive=3
+restore-action-log.txt: terminate from gallery/detail dark
+restore-action-log.txt: relaunch with --consumer-navigation-restore
+===== ios17.5-simulator =====
+integration-action-log.txt: safe area: Safe area: host top=44 bottom=49 Compose top=47 bottom=49
+integration-action-log.txt: system back: depth 2 -> 1; Compose callback after reappearance works
+integration-action-log.txt: Home detail stack and Compose state survived tab switch
+integration-action-log.txt: repeated current-tab tap kept home/detail depth 1
+integration-action-log.txt: two enter/exit cycles: created=8 released=5 alive=3
+restore-action-log.txt: terminate from gallery/detail dark
+restore-action-log.txt: relaunch with --consumer-navigation-restore

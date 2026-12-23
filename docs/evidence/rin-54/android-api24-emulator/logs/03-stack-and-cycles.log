@@ -1,0 +1,57 @@
+--------- beginning of main
+--------- beginning of system
+I/AGConsumerNav( 5744): resource disposed id=3 route=library:library created=3 disposed=3 active=0
+I/AGConsumerNav( 5744): resource created id=4 route=home:home created=4 disposed=3 active=1
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=0 lifecycleCreated=4 lifecycleDisposed=3 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav( 5744): resource disposed id=4 route=home:home created=4 disposed=4 active=0
+I/AGConsumerNav( 5744): resource created id=5 route=home:home/detail created=5 disposed=4 active=1
+I/AGConsumerNav( 5744): state selected=0 route=detail depth=1 stacks=home=home/detail;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=0 lifecycleCreated=5 lifecycleDisposed=4 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=detail depth=1 stack=home/detail
+I/AGConsumerNav( 5744): resource disposed id=5 route=home:home/detail created=5 disposed=5 active=0
+I/AGConsumerNav( 5744): resource created id=6 route=home:home/detail/detail created=6 disposed=5 active=1
+I/AGConsumerNav( 5744): state selected=0 route=detail depth=2 stacks=home=home/detail/detail;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=0 lifecycleCreated=6 lifecycleDisposed=5 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=detail depth=2 stack=home/detail/detail
+I/AGConsumerNav( 5744): resource disposed id=6 route=home:home/detail/detail created=6 disposed=6 active=0
+I/AGConsumerNav( 5744): resource created id=7 route=home:home/detail created=7 disposed=6 active=1
+I/AGConsumerNav( 5744): state selected=0 route=detail depth=1 stacks=home=home/detail;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=1 lifecycleCreated=7 lifecycleDisposed=6 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=detail depth=1 stack=home/detail
+I/AGConsumerNav( 5744): resource disposed id=7 route=home:home/detail created=7 disposed=7 active=0
+I/AGConsumerNav( 5744): resource created id=8 route=home:home created=8 disposed=7 active=1
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=2 lifecycleCreated=8 lifecycleDisposed=7 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav( 5744): resource disposed id=8 route=home:home created=8 disposed=8 active=0
+I/AGConsumerNav( 5744): resource created id=9 route=home:home/detail created=9 disposed=8 active=1
+I/AGConsumerNav( 5744): state selected=0 route=detail depth=1 stacks=home=home/detail;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=2 lifecycleCreated=9 lifecycleDisposed=8 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=detail depth=1 stack=home/detail
+I/AGConsumerNav( 5744): resource disposed id=9 route=home:home/detail created=9 disposed=9 active=0
+I/AGConsumerNav( 5744): resource created id=10 route=home:home created=10 disposed=9 active=1
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=3 lifecycleCreated=10 lifecycleDisposed=9 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav( 5744): resource disposed id=10 route=home:home created=10 disposed=10 active=0
+I/AGConsumerNav( 5744): resource created id=11 route=home:home/detail created=11 disposed=10 active=1
+I/AGConsumerNav( 5744): state selected=0 route=detail depth=1 stacks=home=home/detail;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=3 lifecycleCreated=11 lifecycleDisposed=10 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=detail depth=1 stack=home/detail
+I/AGConsumerNav( 5744): resource disposed id=11 route=home:home/detail created=11 disposed=11 active=0
+I/AGConsumerNav( 5744): resource created id=12 route=home:home created=12 disposed=11 active=1
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=4 lifecycleCreated=12 lifecycleDisposed=11 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav( 5744): resource disposed id=12 route=home:home created=12 disposed=12 active=0
+I/AGConsumerNav( 5744): resource created id=13 route=home:home/detail created=13 disposed=12 active=1
+I/AGConsumerNav( 5744): state selected=0 route=detail depth=1 stacks=home=home/detail;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=4 lifecycleCreated=13 lifecycleDisposed=12 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=detail depth=1 stack=home/detail
+I/AGConsumerNav( 5744): resource disposed id=13 route=home:home/detail created=13 disposed=13 active=0
+I/AGConsumerNav( 5744): resource created id=14 route=home:home created=14 disposed=13 active=1
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2 dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=1,1,2,0 accepted=1,1,2,0 reselect=1 back=5 lifecycleCreated=14 lifecycleDisposed=13 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home

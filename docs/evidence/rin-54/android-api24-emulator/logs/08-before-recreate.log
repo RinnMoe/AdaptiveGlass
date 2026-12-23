@@ -1,0 +1,6 @@
+--------- beginning of main
+--------- beginning of system
+I/AGConsumerNav( 5744): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1,0 dark=true layout=Material rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=2,3,3,1 accepted=2,3,3,1 reselect=1 back=5 lifecycleCreated=19 lifecycleDisposed=18 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Material rtl=false theme=dark
+I/AGConsumerNav( 5744): Selected: Discover route=discover depth=0 stack=discover
+I/AGConsumerNav( 5744): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1,0 dark=true layout=Material rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=2,3,3,1 accepted=2,3,3,1 reselect=1 back=5 lifecycleCreated=19 lifecycleDisposed=18 lifecycleActive=1

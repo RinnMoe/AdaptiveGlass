@@ -1,0 +1,8 @@
+--------- beginning of main
+--------- beginning of system
+I/AGConsumerNav( 5744): activity created restored=false
+I/AGConsumerNav( 5744): resource created id=1 route=home:home created=1 disposed=0 active=1
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=none dark=false layout=Floating rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=0,0,0,0 accepted=0,0,0,0 reselect=0 back=0 lifecycleCreated=1 lifecycleDisposed=0 lifecycleActive=1
+I/AGConsumerNav( 5744): Layout: statusTop=63 navigationBottom=126 safeBottom=126 paddingStart=0 paddingTop=63 paddingEnd=0 paddingBottom=331
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Floating rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home

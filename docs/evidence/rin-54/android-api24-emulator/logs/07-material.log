@@ -1,0 +1,14 @@
+--------- beginning of main
+--------- beginning of system
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1 dark=false layout=Material rtl=false host=None actual=Unavailable raw=2,2,3,1 accepted=2,2,3,1 reselect=1 back=5 lifecycleCreated=18 lifecycleDisposed=17 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: None path=AndroidVisualFallback actual=Unavailable layout=Material rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav( 5744): Layout: statusTop=63 navigationBottom=126 safeBottom=126 paddingStart=0 paddingTop=63 paddingEnd=0 paddingBottom=336
+I/AGConsumerNav( 5744): state selected=0 route=home depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1 dark=false layout=Material rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=2,2,3,1 accepted=2,2,3,1 reselect=1 back=5 lifecycleCreated=18 lifecycleDisposed=17 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Material rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Home route=home depth=0 stack=home
+I/AGConsumerNav( 5744): resource disposed id=18 route=home:home created=18 disposed=18 active=0
+I/AGConsumerNav( 5744): resource created id=19 route=discover:discover created=19 disposed=18 active=1
+I/AGConsumerNav( 5744): state selected=1 route=discover depth=0 stacks=home=home;discover=discover;library=library;profile=profile history=0,1,2,0,3,2,1,0 dark=false layout=Material rtl=false host=AndroidBackdrop actual=AndroidVisualFallback raw=2,3,3,1 accepted=2,3,3,1 reselect=1 back=5 lifecycleCreated=19 lifecycleDisposed=18 lifecycleActive=1
+I/AGConsumerNav( 5744): Host: AndroidBackdrop path=AndroidVisualFallback actual=AndroidVisualFallback layout=Material rtl=false theme=light
+I/AGConsumerNav( 5744): Selected: Discover route=discover depth=0 stack=discover
