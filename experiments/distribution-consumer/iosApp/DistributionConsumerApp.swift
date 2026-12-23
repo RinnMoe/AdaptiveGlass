@@ -5,7 +5,17 @@ import UIKit
 @main
 struct DistributionConsumerApp: App {
     var body: some Scene {
-        WindowGroup { ComposePage() }
+        WindowGroup { ConsumerRootView() }
+    }
+}
+
+private struct ConsumerRootView: View {
+    var body: some View {
+        if ProcessInfo.processInfo.arguments.contains("--consumer-navigation") {
+            ConsumerNativeNavigationHostView()
+        } else {
+            ComposePage()
+        }
     }
 }
 

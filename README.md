@@ -16,12 +16,14 @@ iOS 26 and native system material back to iOS 17.5.
   for ordinary controls.
 - Android and iOS samples include the combined dual-platform Showcase alongside
   the earlier test probes, and the external Maven consumer exercises the
-  published `adaptiveglass-material3` coordinate.
+  published `adaptiveglass-material3` coordinate, including independent
+  Android Material/Floating navigation and Apple UIKit-hosted navigation demos.
 
 [API and architecture](docs/api-foundation.md) ·
 [Toolbar and FAB](docs/glass-toolbar-fab.md) ·
 [Android navigation](docs/glass-navigation-android.md) ·
 [Floating navigation](docs/glass-navigation-floating.md) ·
+[External consumer navigation integration](docs/consumer-navigation-integration.md) ·
 [Build and verify](docs/development.md) ·
 [0.1.0 Preview readiness](docs/preview-0.1.0-readiness.md) ·
 [Android G0](docs/spikes/android-liquidglass.md) ·

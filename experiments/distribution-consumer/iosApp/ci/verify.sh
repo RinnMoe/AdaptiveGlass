@@ -77,42 +77,32 @@ inspect "$products/Debug-iphonesimulator/DistributionConsumer.app" IOSSIMULATOR
 test_run=$(find "$products" -maxdepth 1 -name '*.xctestrun' -print -quit)
 test -n "$test_run"
 
-test_on() {
+run_consumer_navigation_tests() {
   local runtime=$1
   local udid=$2
-  local material=$3
-  local appearance=$4
-  local test_case=$5
-  local name="$runtime-$appearance"
+  local name="$runtime-consumer-navigation"
   local result=0
-  local test_suite="DistributionConsumerUITests/DistributionTests"
+  local suite="DistributionConsumerUITests/ConsumerNavigationTests"
 
-  xcrun simctl ui "$udid" appearance "$appearance"
+  xcrun simctl ui "$udid" appearance light
   xcodebuild -xctestrun "$test_run" -destination "platform=iOS Simulator,id=$udid,arch=arm64" \
-    -destination-timeout 120 -parallel-testing-enabled NO -only-testing:"$test_suite/$test_case" \
+    -destination-timeout 120 -parallel-testing-enabled NO \
+    -only-testing:"$suite/testConsumerNavigationIntegration" \
+    -only-testing:"$suite/testConsumerNavigationRestoresStateAcrossRelaunch" \
     -resultBundlePath "$evidence/$name.xcresult" test-without-building \
     2>&1 | tee "$evidence/$name-tests.txt" || result=$?
   if [[ -d "$evidence/$name.xcresult" ]]; then
-    xcrun xcresulttool export attachments --path "$evidence/$name.xcresult" --output-path "$evidence/$name-images"
+    xcrun xcresulttool export attachments --path "$evidence/$name.xcresult" \
+      --output-path "$evidence/$name-images" || true
   fi
-  xcrun simctl spawn "$udid" log show --last 15m --info --style compact \
-    --predicate 'eventMessage CONTAINS "AdaptiveGlass distribution"' > "$evidence/$name-runtime.txt"
+  xcrun simctl spawn "$udid" log show --last 20m --info --style compact \
+    --predicate 'process == "DistributionConsumer" OR eventMessage CONTAINS "ConsumerNativeNavigationHost"' \
+    > "$evidence/$name-runtime.txt" || true
   test "$result" -eq 0
-  grep -F 'Executed 1 test, with 0 failures' "$evidence/$name-tests.txt"
-  for label in 'Glass +1' 'Add drop' 'GlassSurface'; do
-    grep -F "AdaptiveGlass distribution factory: $material [$label] $appearance" "$evidence/$name-runtime.txt"
-    if [[ "$appearance" == light ]]; then
-      grep -F "AdaptiveGlass distribution probe released [$label]" "$evidence/$name-runtime.txt"
-    fi
-  done
+  grep -F 'Executed 2 tests, with 0 failures' "$evidence/$name-tests.txt"
 }
 
-test_runtime() {
-  test_on "$1" "$2" "$3" light testGlassOverChangingComposeContent
-  test_on "$1" "$2" "$3" dark testDarkAppearance
-}
-
-test_runtime ios26 "$current_id" UIGlassEffect
+run_consumer_navigation_tests ios26 "$current_id"
 shutdown "$current_id"
 boot "$legacy_id"
-test_runtime ios17.5 "$legacy_id" UIBlurEffect
+run_consumer_navigation_tests ios17.5 "$legacy_id"

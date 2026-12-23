@@ -285,6 +285,34 @@ Both builds accept an optional `-PcentralRepositoryUrl` or
 use the G0 Google Cloud Maven Central mirror. Direct Central remains the
 default elsewhere.
 
+### Independent navigation consumer
+
+The copied consumer also contains RIN-54's dual-platform navigation examples.
+Keep the same isolated publication above, then run its Android host tests and
+launch the navigation demo with the documented extras; the copied
+`androidApp/verify-navigation-emulator.py` is the targeted Android verifier:
+
+```sh
+(
+  cd "$scratch/experiments/distribution-consumer"
+  export GRADLE_USER_HOME="$scratch/consumer-gradle"
+  ./gradlew :shared:testAndroidHostTest :androidApp:checkDebugAarMetadata :androidApp:assembleDebug
+)
+python experiments/distribution-consumer/androidApp/verify-navigation-emulator.py \
+  --serial <device-or-emulator> \
+  --apk <isolated-consumer>/androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --evidence docs/evidence/rin-54/<android-target>
+```
+
+The existing distribution experiment's Apple verifier now runs the independent
+consumer's targeted `ConsumerNavigationTests` on the iOS 26.4.1 and 17.5
+Simulators and keeps the unsigned arm64 device compile/link checks. The copied
+consumer uses `--consumer-navigation` to mount the native UIKit host + Compose
+screens, and `--consumer-navigation-persist` / `--consumer-navigation-restore`
+only for its sample-level relaunch test. See
+[the consumer navigation guide](consumer-navigation-integration.md) for state
+ownership, fallback and known CMP 1.12.2 limitations.
+
 ## Public ABI
 
 On Apple silicon with the Android SDK installed, run:
