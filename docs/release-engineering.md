@@ -86,7 +86,18 @@ OpenPGP `.asc` files and `maven-metadata.xml` are excluded because signatures
 contain a signing time and repository metadata contains `lastUpdated`;
 checksum sidecars and metadata XML are likewise not payloads. Signatures are
 verified independently rather than compared. `clean`, no shared build cache
-and the same pinned toolchain are required for the comparison to be meaningful.
+and the same pinned toolchain are required for the comparison to be
+meaningful.
+
+**Reproducibility scope:** byte equality is verified between clean builds on
+the same operating system with the same pinned toolchain and line-ending
+environment (twice on Ubuntu and twice on macOS in CI; additionally two clean
+Windows checkouts at different paths matched for Android). Generated POM/GMM
+and sources/license archives can differ between Windows CRLF and Unix LF
+line-ending modes, so the comparison is **not** a cross-OS byte-identity
+claim. A production staging/upload must use the same approved OS/toolchain
+environment as the verified staging build and publish the exact verified
+bytes.
 
 ## Local dry-run (no real secrets)
 
@@ -134,6 +145,9 @@ python3 ci/release-dry-run.py --mode staging --targets all --version 0.1.0-rc.1 
   --repository "$PWD/build/release-staging/maven" \
   --evidence "$PWD/build/release-staging/evidence"
 ```
+
+`0.1.0-rc.1` above is only an illustrative explicit staging version; this
+repository remains on `0.0.0-rin67.1` and no such tag or release exists.
 
 Use a dedicated, empty staging path for each rehearsal. Verify the resulting
 repository and `release-manifest.json.asc` with the public key through your

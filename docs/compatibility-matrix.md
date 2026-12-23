@@ -132,8 +132,8 @@ The existing automatic workflows are the execution authority:
   filesystem Maven publication, copied consumers and Apple Simulator UI tests.
 - `Signed release dry run` (`release-dry-run.yml`): local-only signed
   publication with throwaway keys, signature/audit checks and byte comparison
-  of two clean builds on Ubuntu and macOS. It never uploads to a remote
-  repository.
+  of two clean builds on the same Ubuntu or macOS runner environment. It does
+  not claim cross-OS byte identity and never uploads to a remote repository.
 
 See [release engineering](release-engineering.md) for commands, artifact
 audits and credential prerequisites.
