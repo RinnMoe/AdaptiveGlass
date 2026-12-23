@@ -324,11 +324,41 @@ ownership, fallback and known CMP 1.12.2 limitations.
 On Apple silicon with the Android SDK installed, run:
 
 ```sh
+python3 ci/check-public-api.py check
+python3 ci/check-public-api.py self-test
 ./gradlew :adaptiveglass-core:checkKotlinAbi :adaptiveglass-material3:checkKotlinAbi
 ```
 
 The pinned Kotlin Gradle plugin compares the Android and both arm64 KLIB
 public ABI dumps. Use `updateKotlinAbi` on both modules for an intentional API
-change and review the resulting `api/` diffs. CI also adds a temporary public
-declaration, requires the ABI check to reject it and restores the source.
-These are development baselines.
+change, review the resulting `api/` diffs, then update the reviewed digest
+manifest and API inventory as described in
+[public API and ABI freeze](public-api-freeze.md). CI also adds a temporary
+public declaration, requires the ABI check to reject it and restores the
+source. These are frozen development baselines, not a `1.0.0` stability
+promise.
+
+## Signed release dry-run and compliance
+
+The checked-in version is the single `adaptiveglassVersion` property in
+`gradle.properties` (currently the development candidate `0.0.0-rin67.1`).
+Local and CI signed-publication rehearsals use only a filesystem Maven
+repository and throwaway test keys:
+
+```sh
+python3 ci/check-release-policy.py classify 0.0.0-rin67.1
+python3 -m unittest discover -s ci -p 'test_*.py' -v
+scratch="$(mktemp -d)"
+python3 ci/release-dry-run.py --mode dry-run --targets android \
+  --repository "$scratch/maven" --evidence "$scratch/evidence"
+python3 ci/audit-publication.py "$scratch/maven" "$PWD" android
+```
+
+Use `--targets all` on Apple silicon. For two-build payload reproducibility,
+publish to two empty directories and run
+`python3 ci/verify-reproducible-publication.py maven-a maven-b`. Staging with
+a maintainer-supplied real key, SemVer/ABI rules, evidence format and the
+strict no-upload boundary are documented in
+[release engineering](release-engineering.md). External credentials and
+maintainer decisions are listed in
+[release credentials](release-credentials.md).

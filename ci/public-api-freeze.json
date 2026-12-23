@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "frozenAtBaseline": "1803438b030e4b294f79964a13cfe716cf33ee18",
+  "policy": "Exact public ABI freeze. Any intentional change must update the reviewed API dump, this digest manifest, API documentation, release notes and SemVer assessment together.",
+  "kotlin": "2.4.21",
+  "files": [
+    {
+      "module": "adaptiveglass-core",
+      "target": "Android/JVM",
+      "path": "adaptiveglass-core/api/android/adaptiveglass-core.api",
+      "sha256": "f6cbfa81575906e6418535e6ac246a3e0e36e626850540aeba2f4d70a20c203d"
+    },
+    {
+      "module": "adaptiveglass-core",
+      "target": "iosArm64 + iosSimulatorArm64",
+      "path": "adaptiveglass-core/api/adaptiveglass-core.klib.api",
+      "sha256": "219bd18411cf7626070d528ec064ef0e8a74ec629595ee5965edb5cbc1fd6f54"
+    },
+    {
+      "module": "adaptiveglass-material3",
+      "target": "Android/JVM",
+      "path": "adaptiveglass-material3/api/android/adaptiveglass-material3.api",
+      "sha256": "2b779e6d444c745754b34cee0f6dd86a1f7e4513cf6cea7cdf3fadc50477de4d"
+    },
+    {
+      "module": "adaptiveglass-material3",
+      "target": "iosArm64 + iosSimulatorArm64",
+      "path": "adaptiveglass-material3/api/adaptiveglass-material3.klib.api",
+      "sha256": "1d179ff8fc45031b882b6c26352655815104743beded8d930fa102ebc9721098"
+    }
+  ]
+}
