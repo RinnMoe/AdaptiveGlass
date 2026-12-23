@@ -272,8 +272,10 @@ git archive HEAD experiments/distribution-consumer | tar -x -C "$scratch"
 On Apple silicon use `publishAllPublicationsToDistributionRepository` for both
 modules, pass `apple` to the audit script and run
 `bash iosApp/ci/verify.sh "$scratch/ios-evidence"` from the copied consumer.
-The copied consumer uses only the material3 AdaptiveGlass coordinate. Its tests cover both published controls, callback replacement, theme changes and view recreation.
-The runner executes the iOS 26 and 17.5 Simulator probes and links the unsigned
+The copied consumer uses only the material3 AdaptiveGlass coordinate. Its retained
+`DistributionTests` cover the original controls, callback replacement, theme changes
+and view recreation. The RIN-54 runner executes the targeted
+`ConsumerNavigationTests` on the iOS 26 and 17.5 Simulators and links the unsigned
 device build. It checks the archive platform, iOS 17.5 minimum, weak import and
 single linked factory symbol. On Windows, use the copied consumer's
 `androidApp/verify-emulator.ps1` with its APK and a dedicated booted AVD.
@@ -300,7 +302,7 @@ launch the navigation demo with the documented extras; the copied
 )
 python experiments/distribution-consumer/androidApp/verify-navigation-emulator.py \
   --serial <device-or-emulator> \
-  --apk <isolated-consumer>/androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+  --apk "$scratch/experiments/distribution-consumer/androidApp/build/outputs/apk/debug/androidApp-debug.apk" \
   --evidence docs/evidence/rin-54/<android-target>
 ```
 

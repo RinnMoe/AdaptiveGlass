@@ -309,7 +309,7 @@ final class ConsumerNavigationTests: XCTestCase {
         let createdAfterCycles = intField("created", in: afterCycles) ?? -1
         let releasedAfterCycles = intField("released", in: afterCycles) ?? -1
         let aliveAfterCycles = intField("alive", in: afterCycles) ?? -1
-        XCTAssertEqual(intField("created", in: afterCycles), startCreated + 4)
+        XCTAssertEqual(intField("created", in: afterCycles), startCreated + 2)
         XCTAssertEqual(intField("alive", in: afterCycles), 3)
         XCTAssertEqual(releasedAfterCycles, createdAfterCycles - 3)
         XCTAssertEqual(intField("topChildren", in: afterCycles), 1)

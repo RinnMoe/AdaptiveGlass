@@ -472,6 +472,10 @@ class Consumer:
         adb.shell("input", "swipe", "540", "1900", "540", "400", "250", check=False)
         time.sleep(0.6)
         install_output = adb.action("install external consumer APK", "install", "-r", str(local_apk))
+        adb.inputs[-1] = adb.inputs[-1].replace(
+            str(local_apk),
+            f"<isolated-consumer>/androidApp/build/outputs/apk/debug/{local_apk.name}",
+        )
         if "Success" not in install_output:
             raise AssertionError(f"APK install failed: {install_output}")
 
