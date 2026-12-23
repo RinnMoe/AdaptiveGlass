@@ -242,7 +242,7 @@ final class AppleNavigationHostTests: XCTestCase {
         ]
         var gestureAttempts = 0
         var gesturePopped = false
-        for (index, spec) in gestureSpecs.enumerated() {
+        gestureLoop: for (index, spec) in gestureSpecs.enumerated() {
             let attempt = index + 1
             gestureAttempts = attempt
             record("edge swipe attempt \(attempt): dx \(spec.dx) -> \(spec.endDX) at dy 0.5 hold \(spec.hold)")
@@ -254,13 +254,28 @@ final class AppleNavigationHostTests: XCTestCase {
             // ("Detail" at depth 2, "Home" at depth 1). Decide whether the
             // gesture popped from this native state, not from Compose, which
             // is intentionally detached while its scene remounts.
-            if waitForNativeDetailBackButtonLabel(app, expected: "Home", timeout: 4) {
+            switch waitForNativeSwipeOutcome(app, timeout: 4) {
+            case .popped:
                 gesturePopped = true
-                break
+                break gestureLoop
+            case .didNotPop:
+                settle(0.5)
+                let confirmedLabel = nativeDetailBackButtonLabel(app) ?? "missing"
+                if confirmedLabel == "Home" {
+                    gesturePopped = true
+                    break gestureLoop
+                }
+                if confirmedLabel != "Detail" {
+                    record("edge swipe attempt \(attempt) could not confirm a stable native state (back button label=\(confirmedLabel)); refusing another gesture")
+                    XCTFail("Native navigation state after edge swipe was indeterminate (back button label=\(confirmedLabel)); not retrying")
+                    break gestureLoop
+                }
+                record("edge swipe attempt \(attempt) confirmed not popped (native back button label=Detail stable); retrying")
+            case .indeterminate(let observed):
+                record("edge swipe attempt \(attempt) has indeterminate native back button label=\(observed); refusing another gesture")
+                XCTFail("Native navigation state after edge swipe was indeterminate (back button label=\(observed)); not retrying")
+                break gestureLoop
             }
-            let currentBackLabel = nativeDetailBackButtonLabel(app) ?? "missing"
-            record("edge swipe attempt \(attempt) did not pop the native stack (back button label=\(currentBackLabel)); retrying")
-            settle(0.5)
         }
         record("edge swipe attempts=\(gestureAttempts) nativePopConfirmed=\(gesturePopped)")
         XCTAssertTrue(gesturePopped, "System edge gesture did not pop the native navigation stack")
@@ -843,6 +858,46 @@ final class AppleNavigationHostTests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.15))
         } while Date() < deadline
         return nativeDetailBackButtonLabel(app) == expected
+    }
+
+    private enum NativeSwipeOutcome {
+        case popped
+        case didNotPop
+        case indeterminate(String)
+    }
+
+    /// Decide whether a swipe popped using only native state. A late Home
+    /// observation (including one after the initial timeout) is success. Only
+    /// an explicitly observed, stable Detail state permits another gesture.
+    /// Missing/unexpected labels get a short confirmation window and then fail
+    /// the test without sending another swipe.
+    private func waitForNativeSwipeOutcome(
+        _ app: XCUIApplication,
+        timeout: TimeInterval
+    ) -> NativeSwipeOutcome {
+        let deadline = Date().addingTimeInterval(timeout)
+        var detailStableSince: Date?
+        while true {
+            let now = Date()
+            let label = nativeDetailBackButtonLabel(app) ?? "missing"
+            if label == "Home" {
+                return .popped
+            }
+            if label == "Detail" {
+                if detailStableSince == nil {
+                    detailStableSince = now
+                }
+                if now >= deadline, let stableSince = detailStableSince, now.timeIntervalSince(stableSince) >= 0.5 {
+                    return .didNotPop
+                }
+            } else {
+                detailStableSince = nil
+                if now >= deadline.addingTimeInterval(2.0) {
+                    return .indeterminate(label)
+                }
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.15))
+        }
     }
 
     private func waitForDisappearance(_ element: XCUIElement, timeout: TimeInterval) -> Bool {

@@ -65,9 +65,14 @@ Inspection telemetry (`topChildren`, `remountsScheduled`, `remountsInstalled`,
 
 The retry loop no longer uses Compose's label. It reads UIKit's navigation-bar back-button
 title, which comes from the previous controller in the native stack: `Detail` at depth 2,
-`Home` at depth 1. If the native title is still `Detail` after the bounded wait, it records
-that and retries; once it is `Home`, it stops sending gestures and only then waits for
-Compose. Recorded on the revision run: iOS 26.4.1 attempt 1 passed
+`Home` at depth 1. `Home` observed at any point (including a read right after the timeout)
+stops the loop immediately. A retry is permitted only after an explicitly observed `Detail`
+title remains stable through the confirmation check. After a would-be retry the test settles
+briefly and reads the native title again: a late `Home` succeeds and a non-`Detail` result
+fails without another gesture. A missing or unexpected title waits briefly for confirmation
+and then fails the test without sending another gesture. Once the
+native title is `Home`, it stops sending gestures and only then waits for Compose.
+Recorded on the revision run: iOS 26.4.1 attempt 1 passed
 (`attempts=1 nativePopConfirmed=true`); iOS 17.5 attempt 1 was refused by the native stack
 (`back button label=Detail; retrying`) and attempt 2 succeeded
 (`attempts=2 nativePopConfirmed=true`). The legacy selection stays at the original two

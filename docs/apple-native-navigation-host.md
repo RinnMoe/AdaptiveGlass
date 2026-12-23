@@ -272,9 +272,16 @@ latest host inspection string.
    gesture. The gesture tries at most four recorded start-offset/hold-duration
    combinations; whether to retry is decided from UIKit's native navigation
    bar back-button title (the previous stack item: `Detail` at depth 2, `Home`
-   at depth 1), never from whether Compose's label has rendered. Once the
-   native stack shows depth 1 the test only waits for Compose and never sends
-   another swipe. In the original recorded runs iOS 26.4.1 succeeded on
+   at depth 1), never from whether Compose's label has rendered. `Home` at any
+   point (including just after the timeout) stops the gesture loop. A retry is
+   allowed only after observing an explicitly `Detail` back-button title that
+   stays stable; after a would-be retry the test settles briefly and reads the
+   native title again, treating a late `Home` as success and a non-`Detail`
+   result as a failure without another gesture. A missing or unexpected title
+   gets a short confirmation
+   window and then fails without sending another gesture. Once the native stack
+   shows depth 1 the test only waits for Compose and never sends another swipe.
+   In the original recorded runs iOS 26.4.1 succeeded on
    attempt 1 (dx 0.01, hold 0.05 s) and iOS 17.5 succeeded on attempt 2 after
    starting exactly at the edge with a 0.15 s hold. It also covers a Compose
    theme-button interaction after returning to an already-created route,
