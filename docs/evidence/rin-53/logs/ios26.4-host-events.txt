@@ -1,0 +1,272 @@
+2026-12-22 06:41:28.261 AppleNativeNavigationHost | create:#1:home/home
+2026-12-22 06:41:28.285 AppleNativeNavigationHost | create:#2:gallery/gallery
+2026-12-22 06:41:28.305 AppleNativeNavigationHost | create:#3:settings/settings
+2026-12-22 06:41:28.491 AppleNativeNavigationHost | install:gen:1:tabs:3
+2026-12-22 06:41:28.684 AppleNativeNavigationHost | lifecycle:willAppear:#1
+2026-12-22 06:41:28.857 AppleNativeNavigationHost | did-show:#1:home
+2026-12-22 06:41:31.352 AppleNativeNavigationHost | lifecycle:didAppear:#1
+2026-12-22 06:41:32.070 AppleNativeNavigationHost | visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:41:44.695 NativeNavigationProbe | inspect request received
+2026-12-22 06:41:44.699 AppleNativeNavigationHost | inspect-request:#1
+2026-12-22 06:41:51.417 NativeNavigationProbe | toggle request received
+2026-12-22 06:41:51.418 AppleNativeNavigationHost | theme:dark
+2026-12-22 06:41:55.734 NativeNavigationProbe | inspect request received
+2026-12-22 06:41:55.736 AppleNativeNavigationHost | inspect-request:#2
+2026-12-22 06:41:57.718 NativeNavigationProbe | toggle request received
+2026-12-22 06:41:57.718 AppleNativeNavigationHost | theme:light
+2026-12-22 06:42:04.651 NativeNavigationProbe | inspect request received
+2026-12-22 06:42:04.657 AppleNativeNavigationHost | inspect-request:#3
+2026-12-22 06:42:08.503 AppleNativeNavigationHost | create:#4:home/detail
+2026-12-22 06:42:08.512 AppleNativeNavigationHost | push:detail:depth:1
+2026-12-22 06:42:08.524 AppleNativeNavigationHost | lifecycle:willDisappear:#1
+2026-12-22 06:42:08.525 AppleNativeNavigationHost | lifecycle:willAppear:#4
+2026-12-22 06:42:09.238 AppleNativeNavigationHost | lifecycle:didDisappear:#1
+2026-12-22 06:42:09.239 AppleNativeNavigationHost | lifecycle:didAppear:#4
+2026-12-22 06:42:09.239 AppleNativeNavigationHost | did-show:#4:detail
+2026-12-22 06:42:10.115 AppleNativeNavigationHost | visibility:token:4:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#4:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:42:17.984 NativeNavigationProbe | inspect request received
+2026-12-22 06:42:17.993 AppleNativeNavigationHost | inspect-request:#4
+2026-12-22 06:42:20.736 AppleNativeNavigationHost | create:#5:home/detail
+2026-12-22 06:42:20.749 AppleNativeNavigationHost | push:detail:depth:2
+2026-12-22 06:42:20.756 AppleNativeNavigationHost | lifecycle:willDisappear:#4
+2026-12-22 06:42:20.756 AppleNativeNavigationHost | lifecycle:willAppear:#5
+2026-12-22 06:42:21.403 AppleNativeNavigationHost | lifecycle:didDisappear:#4
+2026-12-22 06:42:21.432 AppleNativeNavigationHost | lifecycle:didAppear:#5
+2026-12-22 06:42:21.432 AppleNativeNavigationHost | did-show:#5:detail
+2026-12-22 06:42:22.246 AppleNativeNavigationHost | visibility:token:5:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#5:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:42:26.969 NativeNavigationProbe | inspect request received
+2026-12-22 06:42:26.975 AppleNativeNavigationHost | inspect-request:#5
+2026-12-22 06:42:29.876 AppleNativeNavigationHost | lifecycle:willDisappear:#5
+2026-12-22 06:42:29.878 AppleNativeNavigationHost | lifecycle:willAppear:#4
+2026-12-22 06:42:30.430 AppleNativeNavigationHost | lifecycle:didDisappear:#5
+2026-12-22 06:42:30.430 AppleNativeNavigationHost | lifecycle:didAppear:#4
+2026-12-22 06:42:30.431 AppleNativeNavigationHost | did-show:#4:detail
+2026-12-22 06:42:31.251 AppleNativeNavigationHost | visibility:token:4:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#4:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:42:33.601 NativeNavigationProbe | toggle request received
+2026-12-22 06:42:33.602 AppleNativeNavigationHost | theme:dark
+2026-12-22 06:42:37.767 NativeNavigationProbe | toggle request received
+2026-12-22 06:42:37.767 AppleNativeNavigationHost | theme:light
+2026-12-22 06:42:45.417 NativeNavigationProbe | inspect request received
+2026-12-22 06:42:45.430 AppleNativeNavigationHost | release:#5:home/detail
+2026-12-22 06:42:45.430 AppleNativeNavigationHost | inspect-request:#6
+2026-12-22 06:42:47.937 AppleNativeNavigationHost | create:#6:home/detail
+2026-12-22 06:42:47.960 AppleNativeNavigationHost | push:detail:depth:2
+2026-12-22 06:42:47.974 AppleNativeNavigationHost | lifecycle:willDisappear:#4
+2026-12-22 06:42:47.974 AppleNativeNavigationHost | lifecycle:willAppear:#6
+2026-12-22 06:42:48.622 AppleNativeNavigationHost | lifecycle:didDisappear:#4
+2026-12-22 06:42:48.626 AppleNativeNavigationHost | lifecycle:didAppear:#6
+2026-12-22 06:42:48.626 AppleNativeNavigationHost | did-show:#6:detail
+2026-12-22 06:42:49.490 AppleNativeNavigationHost | visibility:token:6:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#6:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:42:54.519 NativeNavigationProbe | inspect request received
+2026-12-22 06:42:54.535 AppleNativeNavigationHost | inspect-request:#7
+2026-12-22 06:42:56.901 AppleNativeNavigationHost | lifecycle:willDisappear:#6
+2026-12-22 06:42:56.902 AppleNativeNavigationHost | lifecycle:willAppear:#4
+2026-12-22 06:42:58.083 AppleNativeNavigationHost | lifecycle:didDisappear:#6
+2026-12-22 06:42:58.084 AppleNativeNavigationHost | lifecycle:didAppear:#4
+2026-12-22 06:42:58.084 AppleNativeNavigationHost | did-show:#4:detail
+2026-12-22 06:42:59.037 AppleNativeNavigationHost | visibility:token:4:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#4:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:08.552 NativeNavigationProbe | inspect request received
+2026-12-22 06:43:08.558 AppleNativeNavigationHost | release:#6:home/detail
+2026-12-22 06:43:08.558 AppleNativeNavigationHost | inspect-request:#8
+2026-12-22 06:43:10.035 AppleNativeNavigationHost | pop:home
+2026-12-22 06:43:10.041 AppleNativeNavigationHost | lifecycle:willDisappear:#4
+2026-12-22 06:43:10.042 AppleNativeNavigationHost | lifecycle:willAppear:#1
+2026-12-22 06:43:10.587 AppleNativeNavigationHost | lifecycle:didDisappear:#4
+2026-12-22 06:43:10.588 AppleNativeNavigationHost | lifecycle:didAppear:#1
+2026-12-22 06:43:10.588 AppleNativeNavigationHost | did-show:#1:home
+2026-12-22 06:43:11.427 AppleNativeNavigationHost | visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:16.585 NativeNavigationProbe | inspect request received
+2026-12-22 06:43:16.679 AppleNativeNavigationHost | release:#4:home/detail
+2026-12-22 06:43:16.679 AppleNativeNavigationHost | inspect-request:#9
+2026-12-22 06:43:18.804 AppleNativeNavigationHost | create:#7:home/detail
+2026-12-22 06:43:18.811 AppleNativeNavigationHost | push:detail:depth:1
+2026-12-22 06:43:18.824 AppleNativeNavigationHost | lifecycle:willDisappear:#1
+2026-12-22 06:43:18.824 AppleNativeNavigationHost | lifecycle:willAppear:#7
+2026-12-22 06:43:19.509 AppleNativeNavigationHost | lifecycle:didDisappear:#1
+2026-12-22 06:43:19.511 AppleNativeNavigationHost | lifecycle:didAppear:#7
+2026-12-22 06:43:19.512 AppleNativeNavigationHost | did-show:#7:detail
+2026-12-22 06:43:20.374 AppleNativeNavigationHost | visibility:token:7:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#7:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:23.904 AppleNativeNavigationHost | pop:home
+2026-12-22 06:43:23.919 AppleNativeNavigationHost | lifecycle:willDisappear:#7
+2026-12-22 06:43:23.920 AppleNativeNavigationHost | lifecycle:willAppear:#1
+2026-12-22 06:43:24.449 AppleNativeNavigationHost | lifecycle:didDisappear:#7
+2026-12-22 06:43:24.449 AppleNativeNavigationHost | lifecycle:didAppear:#1
+2026-12-22 06:43:24.449 AppleNativeNavigationHost | did-show:#1:home
+2026-12-22 06:43:25.301 AppleNativeNavigationHost | visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:28.308 AppleNativeNavigationHost | create:#8:home/detail
+2026-12-22 06:43:28.321 AppleNativeNavigationHost | push:detail:depth:1
+2026-12-22 06:43:28.331 AppleNativeNavigationHost | lifecycle:willDisappear:#1
+2026-12-22 06:43:28.332 AppleNativeNavigationHost | lifecycle:willAppear:#8
+2026-12-22 06:43:28.967 AppleNativeNavigationHost | lifecycle:didDisappear:#1
+2026-12-22 06:43:28.968 AppleNativeNavigationHost | lifecycle:didAppear:#8
+2026-12-22 06:43:28.968 AppleNativeNavigationHost | did-show:#8:detail
+2026-12-22 06:43:29.799 AppleNativeNavigationHost | visibility:token:8:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#8:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:38.707 AppleNativeNavigationHost | pop:home
+2026-12-22 06:43:38.742 AppleNativeNavigationHost | lifecycle:willDisappear:#8
+2026-12-22 06:43:38.746 AppleNativeNavigationHost | lifecycle:willAppear:#1
+2026-12-22 06:43:39.301 AppleNativeNavigationHost | lifecycle:didDisappear:#8
+2026-12-22 06:43:39.302 AppleNativeNavigationHost | lifecycle:didAppear:#1
+2026-12-22 06:43:39.302 AppleNativeNavigationHost | did-show:#1:home
+2026-12-22 06:43:40.127 AppleNativeNavigationHost | visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:44.418 NativeNavigationProbe | inspect request received
+2026-12-22 06:43:44.427 AppleNativeNavigationHost | release:#7:home/detail
+2026-12-22 06:43:44.427 AppleNativeNavigationHost | release:#8:home/detail
+2026-12-22 06:43:44.427 AppleNativeNavigationHost | inspect-request:#10
+2026-12-22 06:43:46.737 AppleNativeNavigationHost | tab-select:gallery
+2026-12-22 06:43:46.741 AppleNativeNavigationHost | lifecycle:willDisappear:#1
+2026-12-22 06:43:46.772 AppleNativeNavigationHost | lifecycle:willAppear:#2
+2026-12-22 06:43:46.779 AppleNativeNavigationHost | did-show:#2:gallery
+2026-12-22 06:43:47.762 AppleNativeNavigationHost | lifecycle:didAppear:#2
+2026-12-22 06:43:47.763 AppleNativeNavigationHost | did-show:#2:gallery
+2026-12-22 06:43:47.763 AppleNativeNavigationHost | lifecycle:didDisappear:#1
+2026-12-22 06:43:47.938 AppleNativeNavigationHost | visibility:token:2:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#2:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:48.610 AppleNativeNavigationHost | visibility:token:2:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#2:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:43:54.553 NativeNavigationProbe | inspect request received
+2026-12-22 06:43:54.569 AppleNativeNavigationHost | inspect-request:#11
+2026-12-22 06:43:56.335 AppleNativeNavigationHost | tab-reselect-ignored:gallery
+2026-12-22 06:44:08.252 NativeNavigationProbe | inspect request received
+2026-12-22 06:44:08.255 AppleNativeNavigationHost | inspect-request:#12
+2026-12-22 06:44:09.576 AppleNativeNavigationHost | create:#9:gallery/detail
+2026-12-22 06:44:09.599 AppleNativeNavigationHost | push:detail:depth:1
+2026-12-22 06:44:09.618 AppleNativeNavigationHost | lifecycle:willDisappear:#2
+2026-12-22 06:44:09.619 AppleNativeNavigationHost | lifecycle:willAppear:#9
+2026-12-22 06:44:10.336 AppleNativeNavigationHost | lifecycle:didDisappear:#2
+2026-12-22 06:44:10.336 AppleNativeNavigationHost | lifecycle:didAppear:#9
+2026-12-22 06:44:10.337 AppleNativeNavigationHost | did-show:#9:detail
+2026-12-22 06:44:11.177 AppleNativeNavigationHost | visibility:token:9:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#9:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:44:17.568 NativeNavigationProbe | inspect request received
+2026-12-22 06:44:17.573 AppleNativeNavigationHost | inspect-request:#13
+2026-12-22 06:44:22.652 AppleNativeNavigationHost | tab-reselect-ignored:gallery
+2026-12-22 06:44:27.552 NativeNavigationProbe | inspect request received
+2026-12-22 06:44:27.559 AppleNativeNavigationHost | inspect-request:#14
+2026-12-22 06:44:28.623 AppleNativeNavigationHost | tab-select:home
+2026-12-22 06:44:28.635 AppleNativeNavigationHost | lifecycle:willAppear:#1
+2026-12-22 06:44:28.636 AppleNativeNavigationHost | lifecycle:willDisappear:#9
+2026-12-22 06:44:29.355 AppleNativeNavigationHost | lifecycle:didAppear:#1
+2026-12-22 06:44:29.355 AppleNativeNavigationHost | did-show:#1:home
+2026-12-22 06:44:29.355 AppleNativeNavigationHost | lifecycle:didDisappear:#9
+2026-12-22 06:44:30.174 AppleNativeNavigationHost | visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:44:35.767 NativeNavigationProbe | inspect request received
+2026-12-22 06:44:35.774 AppleNativeNavigationHost | inspect-request:#15
+2026-12-22 06:44:36.765 AppleNativeNavigationHost | tab-select:gallery
+2026-12-22 06:44:36.803 AppleNativeNavigationHost | lifecycle:willAppear:#9
+2026-12-22 06:44:36.805 AppleNativeNavigationHost | lifecycle:willDisappear:#1
+2026-12-22 06:44:37.543 AppleNativeNavigationHost | lifecycle:didAppear:#9
+2026-12-22 06:44:37.543 AppleNativeNavigationHost | did-show:#9:detail
+2026-12-22 06:44:37.545 AppleNativeNavigationHost | lifecycle:didDisappear:#1
+2026-12-22 06:44:38.376 AppleNativeNavigationHost | visibility:token:9:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#9:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:44:44.169 NativeNavigationProbe | inspect request received
+2026-12-22 06:44:44.185 AppleNativeNavigationHost | inspect-request:#16
+2026-12-22 06:44:47.036 AppleNativeNavigationHost | lifecycle:willDisappear:#9
+2026-12-22 06:44:47.037 AppleNativeNavigationHost | lifecycle:willAppear:#2
+2026-12-22 06:44:47.574 AppleNativeNavigationHost | lifecycle:didDisappear:#9
+2026-12-22 06:44:47.575 AppleNativeNavigationHost | lifecycle:didAppear:#2
+2026-12-22 06:44:47.575 AppleNativeNavigationHost | did-show:#2:gallery
+2026-12-22 06:44:48.423 AppleNativeNavigationHost | visibility:token:2:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#2:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:44:51.584 NativeNavigationProbe | inspect request received
+2026-12-22 06:44:51.597 AppleNativeNavigationHost | release:#9:gallery/detail
+2026-12-22 06:44:51.597 AppleNativeNavigationHost | inspect-request:#17
+2026-12-22 06:44:52.586 AppleNativeNavigationHost | tab-select:home
+2026-12-22 06:44:52.595 AppleNativeNavigationHost | lifecycle:willAppear:#1
+2026-12-22 06:44:52.603 AppleNativeNavigationHost | lifecycle:willDisappear:#2
+2026-12-22 06:44:53.312 AppleNativeNavigationHost | lifecycle:didAppear:#1
+2026-12-22 06:44:53.312 AppleNativeNavigationHost | did-show:#1:home
+2026-12-22 06:44:53.313 AppleNativeNavigationHost | lifecycle:didDisappear:#2
+2026-12-22 06:44:54.151 AppleNativeNavigationHost | visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:44:58.152 AppleNativeNavigationHost | create:#10:home/detail
+2026-12-22 06:44:58.156 AppleNativeNavigationHost | push:detail:depth:1
+2026-12-22 06:44:58.166 AppleNativeNavigationHost | lifecycle:willDisappear:#1
+2026-12-22 06:44:58.166 AppleNativeNavigationHost | lifecycle:willAppear:#10
+2026-12-22 06:44:58.842 AppleNativeNavigationHost | lifecycle:didDisappear:#1
+2026-12-22 06:44:58.843 AppleNativeNavigationHost | lifecycle:didAppear:#10
+2026-12-22 06:44:58.843 AppleNativeNavigationHost | did-show:#10:detail
+2026-12-22 06:44:59.719 AppleNativeNavigationHost | visibility:token:10:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#10:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRep
+2026-12-22 06:45:01.854 NativeNavigationProbe | toggle request received
+2026-12-22 06:45:01.854 AppleNativeNavigationHost | theme:dark
+2026-12-22 06:45:07.051 NativeNavigationProbe | inspect request received
+2026-12-22 06:45:07.057 AppleNativeNavigationHost | inspect-request:#18
+2026-12-22 06:45:08.667 NativeNavigationProbe | rebuild request received
+2026-12-22 06:45:08.668 AppleNativeNavigationHost | lifecycle:willDisappear:#10
+2026-12-22 06:45:08.763 AppleNativeNavigationHost | create:#11:home/home
+2026-12-22 06:45:08.764 AppleNativeNavigationHost | create:#12:home/detail
+2026-12-22 06:45:08.767 AppleNativeNavigationHost | create:#13:gallery/gallery
+2026-12-22 06:45:08.767 AppleNativeNavigationHost | create:#14:settings/settings
+2026-12-22 06:45:08.910 AppleNativeNavigationHost | install:gen:2:tabs:3
+2026-12-22 06:45:08.911 AppleNativeNavigationHost | rebuild:gen:2
+2026-12-22 06:45:08.938 AppleNativeNavigationHost | lifecycle:willAppear:#12
+2026-12-22 06:45:08.955 AppleNativeNavigationHost | did-show:#12:detail
+2026-12-22 06:45:09.079 AppleNativeNavigationHost | lifecycle:didDisappear:#10
+2026-12-22 06:45:09.107 AppleNativeNavigationHost | lifecycle:didAppear:#12
+2026-12-22 06:45:09.107 AppleNativeNavigationHost | did-show:#12:detail
+2026-12-22 06:45:09.984 AppleNativeNavigationHost | visibility:token:12:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#12:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRep
+2026-12-22 06:45:09.985 AppleNativeNavigationHost | visibility:token:12:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#12:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRep
+2026-12-22 06:45:14.485 NativeNavigationProbe | inspect request received
+2026-12-22 06:45:14.499 AppleNativeNavigationHost | release:#1:home/home
+2026-12-22 06:45:14.499 AppleNativeNavigationHost | release:#2:gallery/gallery
+2026-12-22 06:45:14.499 AppleNativeNavigationHost | release:#3:settings/settings
+2026-12-22 06:45:14.500 AppleNativeNavigationHost | release:#10:home/detail
+2026-12-22 06:45:14.500 AppleNativeNavigationHost | inspect-request:#19
+2026-12-22 06:45:16.468 AppleNativeNavigationHost | pop:home
+2026-12-22 06:45:16.479 AppleNativeNavigationHost | lifecycle:willDisappear:#12
+2026-12-22 06:45:16.480 AppleNativeNavigationHost | lifecycle:willAppear:#11
+2026-12-22 06:45:17.224 AppleNativeNavigationHost | lifecycle:didDisappear:#12
+2026-12-22 06:45:17.227 AppleNativeNavigationHost | lifecycle:didAppear:#11
+2026-12-22 06:45:17.227 AppleNativeNavigationHost | did-show:#11:home
+2026-12-22 06:45:18.112 AppleNativeNavigationHost | visibility:token:11:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#11:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRep
+2026-12-22 06:45:22.786 NativeNavigationProbe | inspect request received
+2026-12-22 06:45:22.801 AppleNativeNavigationHost | release:#12:home/detail
+2026-12-22 06:45:22.801 AppleNativeNavigationHost | inspect-request:#20
+2026-12-22 06:45:24.152 NativeNavigationProbe | toggle request received
+2026-12-22 06:45:24.152 AppleNativeNavigationHost | theme:light
+2026-12-22 06:45:32.017 NativeNavigationProbe | inspect request received
+2026-12-22 06:45:32.028 AppleNativeNavigationHost | inspect-request:#21
+2026-12-22 06:45:44.672 AppleNativeNavigationHost | create:#1:home/home
+2026-12-22 06:45:44.691 AppleNativeNavigationHost | create:#2:gallery/gallery
+2026-12-22 06:45:44.710 AppleNativeNavigationHost | create:#3:settings/settings
+2026-12-22 06:45:44.834 AppleNativeNavigationHost | install:gen:1:tabs:3
+2026-12-22 06:45:45.021 AppleNativeNavigationHost | lifecycle:willAppear:#1
+2026-12-22 06:45:45.244 AppleNativeNavigationHost | did-show:#1:home
+2026-12-22 06:45:46.276 AppleNativeNavigationHost | lifecycle:didAppear:#1
+2026-12-22 06:45:47.079 AppleNativeNavigationHost | visibility:token:1:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#1:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:45:51.929 AppleNativeNavigationHost | tab-select:gallery
+2026-12-22 06:45:51.943 AppleNativeNavigationHost | lifecycle:willDisappear:#1
+2026-12-22 06:45:52.026 AppleNativeNavigationHost | lifecycle:willAppear:#2
+2026-12-22 06:45:52.067 AppleNativeNavigationHost | did-show:#2:gallery
+2026-12-22 06:45:53.049 AppleNativeNavigationHost | lifecycle:didAppear:#2
+2026-12-22 06:45:53.050 AppleNativeNavigationHost | did-show:#2:gallery
+2026-12-22 06:45:53.053 AppleNativeNavigationHost | lifecycle:didDisappear:#1
+2026-12-22 06:45:53.201 AppleNativeNavigationHost | visibility:token:2:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#2:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:45:53.878 AppleNativeNavigationHost | visibility:token:2:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#2:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:45:56.470 AppleNativeNavigationHost | create:#4:gallery/detail
+2026-12-22 06:45:56.475 AppleNativeNavigationHost | push:detail:depth:1
+2026-12-22 06:45:56.485 AppleNativeNavigationHost | lifecycle:willDisappear:#2
+2026-12-22 06:45:56.485 AppleNativeNavigationHost | lifecycle:willAppear:#4
+2026-12-22 06:45:57.422 AppleNativeNavigationHost | lifecycle:didDisappear:#2
+2026-12-22 06:45:57.424 AppleNativeNavigationHost | lifecycle:didAppear:#4
+2026-12-22 06:45:57.425 AppleNativeNavigationHost | did-show:#4:detail
+2026-12-22 06:45:58.258 AppleNativeNavigationHost | visibility:token:4:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#4:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:46:00.534 NativeNavigationProbe | toggle request received
+2026-12-22 06:46:00.535 AppleNativeNavigationHost | theme:dark
+2026-12-22 06:46:05.701 NativeNavigationProbe | inspect request received
+2026-12-22 06:46:05.706 AppleNativeNavigationHost | inspect-request:#1
+2026-12-22 06:46:11.314 AppleNativeNavigationHost | create:#1:home/home
+2026-12-22 06:46:11.317 AppleNativeNavigationHost | create:#2:gallery/gallery
+2026-12-22 06:46:11.318 AppleNativeNavigationHost | create:#3:gallery/detail
+2026-12-22 06:46:11.320 AppleNativeNavigationHost | create:#4:settings/settings
+2026-12-22 06:46:11.369 AppleNativeNavigationHost | install:gen:1:tabs:3
+2026-12-22 06:46:11.498 AppleNativeNavigationHost | lifecycle:willAppear:#3
+2026-12-22 06:46:11.595 AppleNativeNavigationHost | did-show:#3:detail
+2026-12-22 06:46:12.143 AppleNativeNavigationHost | lifecycle:didAppear:#3
+2026-12-22 06:46:12.943 AppleNativeNavigationHost | visibility:token:3:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#3:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:46:22.136 NativeNavigationProbe | inspect request received
+2026-12-22 06:46:22.143 AppleNativeNavigationHost | inspect-request:#1
+2026-12-22 06:46:24.035 AppleNativeNavigationHost | pop:gallery
+2026-12-22 06:46:24.050 AppleNativeNavigationHost | lifecycle:willDisappear:#3
+2026-12-22 06:46:24.051 AppleNativeNavigationHost | lifecycle:willAppear:#2
+2026-12-22 06:46:24.720 AppleNativeNavigationHost | lifecycle:didDisappear:#3
+2026-12-22 06:46:24.722 AppleNativeNavigationHost | lifecycle:didAppear:#2
+2026-12-22 06:46:24.722 AppleNativeNavigationHost | did-show:#2:gallery
+2026-12-22 06:46:25.576 AppleNativeNavigationHost | visibility:token:2:routeWindow:true:contentWindow:true:navSubviews:3:hitRoute:#2:hit:AGSandroidx.compose.ui.window.OverlayInputView9<AGSandroidx.compose.ui.window.ComposeContainerView3<UIView<UIViewControllerWrapperView<UINavigationTransitionView<UILayoutContainerView<UIViewControllerWrapperView<UITransitionView<UILayoutContainerView<UIView<UIKitPlatformViewHost<PlatformViewControllerRepre
+2026-12-22 06:46:30.435 NativeNavigationProbe | inspect request received
+2026-12-22 06:46:30.444 AppleNativeNavigationHost | release:#3:gallery/detail
+2026-12-22 06:46:30.444 AppleNativeNavigationHost | inspect-request:#2

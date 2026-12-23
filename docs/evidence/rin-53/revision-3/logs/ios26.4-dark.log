@@ -1,0 +1,8 @@
+Test Case '-[AdaptiveGlassUITests.GlassProbeTests testNativeReference]' passed (17.221 seconds).
+Test Case '-[AdaptiveGlassUITests.GlassProbeTests testSampling]' passed (16.581 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 33.802 (33.807) seconds
+Test Case '-[AdaptiveGlassUITests.GlassSurfaceTests testSurfaceOverlay]' passed (18.151 seconds).
+Test Case '-[AdaptiveGlassUITests.ShowcaseTests testShowcaseDarkAppearance]' passed (25.731 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 77.683 (77.694) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 77.683 (77.695) seconds
+** TEST EXECUTE SUCCEEDED **

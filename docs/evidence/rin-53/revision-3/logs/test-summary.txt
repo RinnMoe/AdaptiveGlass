@@ -1,0 +1,26 @@
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationConsecutiveNativeBacksDuringPendingRemountRecover]' passed (118.067 seconds).
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationFastTabSwitchDuringPendingRemountRecovers]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationFastTabSwitchDuringPendingRemountRecovers]' passed (51.300 seconds).
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' passed (189.573 seconds).
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' started.
+light: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' passed (54.236 seconds).
+light: Executed 4 tests, with 0 failures (0 unexpected) in 413.177 (413.188) seconds
+light: Executed 16 tests, with 0 failures (0 unexpected) in 892.255 (892.292) seconds
+light: Executed 16 tests, with 0 failures (0 unexpected) in 892.255 (892.293) seconds
+light: ** TEST EXECUTE SUCCEEDED **
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' started.
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationHost]' passed (157.781 seconds).
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' started.
+legacy: Test Case '-[AdaptiveGlassUITests.AppleNavigationHostTests testAppleNavigationRestoresStateAcrossRelaunch]' passed (38.143 seconds).
+legacy: Executed 2 tests, with 0 failures (0 unexpected) in 195.924 (195.928) seconds
+legacy: Executed 7 tests, with 0 failures (0 unexpected) in 440.921 (440.935) seconds
+legacy: Executed 7 tests, with 0 failures (0 unexpected) in 440.921 (440.938) seconds
+legacy: ** TEST EXECUTE SUCCEEDED **
+dark: Executed 4 tests, with 0 failures (0 unexpected) in 77.683 (77.694) seconds
+dark: Executed 4 tests, with 0 failures (0 unexpected) in 77.683 (77.695) seconds
+dark: ** TEST EXECUTE SUCCEEDED **
+legacy dark: Executed 2 tests, with 0 failures (0 unexpected) in 34.788 (34.792) seconds
+legacy dark: Executed 2 tests, with 0 failures (0 unexpected) in 34.788 (34.793) seconds
+legacy dark: ** TEST EXECUTE SUCCEEDED **

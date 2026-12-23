@@ -1,0 +1,5 @@
+Test Case '-[AdaptiveGlassUITests.GlassSurfaceTests testSurfaceOverlay]' passed (16.939 seconds).
+Test Case '-[AdaptiveGlassUITests.ShowcaseTests testShowcaseDarkAppearance]' passed (17.848 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 34.788 (34.792) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 34.788 (34.793) seconds
+** TEST EXECUTE SUCCEEDED **

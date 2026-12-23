@@ -1,0 +1,412 @@
+{
+  "task": "RIN-53",
+  "baseline": "9efe4721c4f9b4bea2c10665019f96a92b262bd9",
+  "code_tested_commit": "fce44d2c72c8f9576dbab8f5460b1829cfad49cf",
+  "evidence_note": "Evidence was exported from the automatic Build samples run for fce44d2. The following docs/cleanup commit 40ce058 removes temporary diagnostics and a temporary quick workflow; a later test-stability follow-up only raises the edge-swipe wait timeout from 3 s to 8 s. No product behavior changes after fce44d2.",
+  "ci": {
+    "build_samples": {
+      "run_id": 50988797298,
+      "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50988797298",
+      "jobs": {
+        "ios_device": {
+          "id": 157414119734,
+          "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50988797298/job/157414119734",
+          "conclusion": "success"
+        },
+        "ios_simulator": {
+          "id": 157414120127,
+          "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50988797298/job/157414120127",
+          "conclusion": "success"
+        },
+        "android": {
+          "id": 157414120219,
+          "url": "https://github.com/RinnMoe/AdaptiveGlass/actions/runs/50988797298/job/157414120219",
+          "conclusion": "success"
+        }
+      }
+    },
+    "temporary_quick_ios26_run": {
+      "run_id": 50988797208,
+      "conclusion": "success",
+      "note": "temporary diagnostic workflow, removed before final delivery"
+    }
+  },
+  "environment": {
+    "runner_os": "macOS 26.7.3 (25G342), arm64",
+    "xcode": "Xcode 26.4.1 (17E202)",
+    "ios_sdk": "26.4",
+    "simulator_sdk": "26.4",
+    "simulators": [
+      "iPhone 17 / iOS 26.4.1 (23E254a)",
+      "iPhone 13 / iOS 17.5 (downloaded legacy runtime)"
+    ],
+    "java": "Temurin 21.0.13.1+2",
+    "gradle": "9.5.0",
+    "kotlin": "2.3.20"
+  },
+  "artifacts": {
+    "github_artifact_digests": {
+      "ios-evidence-Simulator": "sha256:2d7abeaa038386ffbf9c4072e690eefed000e3d83f038caa317c36ac58a89fa2",
+      "ios-evidence-Device": "sha256:be8314e33d32e2e72c760fa4bc12f0879fd08bb71e377350ac3fa029b7a03cbd",
+      "ios-device-arm64": "sha256:0159be49e918dc4ba1708d53dce135420dbd8fa4a167e2ee5ddb62446722294d",
+      "android-build-evidence": "sha256:ad8423e38227ff5833f9f1345f381abe006a5f00a55fade064836f1413ee2443"
+    },
+    "app_archive_sha256": {
+      "AdaptiveGlass-simulator-arm64.zip": "4cf6221d3e21ea41307c3884f3792b06288986f975cf91ceab9ac60069bfd571",
+      "AdaptiveGlass-device-arm64.zip": "2fe33fb0c1c0f79c947ea4f02233130cfabc1e6e41b0a895b7efaab1092840d2"
+    },
+    "device_binary_proof": {
+      "mino_s": "17.5",
+      "sdk": "26.4",
+      "arch": "arm64",
+      "factory_symbol": "0000000001d49688 (__DATA,__objc_data) external _OBJC_CLASS_$_AGGlassEffectFactory",
+      "glass_import": "(undefined) weak external _OBJC_CLASS_$_UIGlassEffect (from UIKit)"
+    },
+    "abi": {
+      "api_check": "pass (api-check.txt)",
+      "negative_drift_gate": "pass (api-negative.txt)",
+      "published_api_changes": "none",
+      "abi_dumps_refreshed": false
+    }
+  },
+  "attachments": {
+    "ios26.4-simulator": [
+      {
+        "file": "ios26.4-simulator/action-logs/full-main-test-action-log.txt",
+        "source_exported_file": "A8549616-B099-455C-A530-8F5D680480A1.txt",
+        "sha256": "dc2d095bf3155634d20db22e6686dddeba4fcdca056a4d310f89c8198ce75ab0"
+      },
+      {
+        "file": "ios26.4-simulator/action-logs/08-final-action-log.txt",
+        "source_exported_file": "3EC1B35B-71B8-44BB-AA5B-4E3D2346C879.txt",
+        "sha256": "dc2d095bf3155634d20db22e6686dddeba4fcdca056a4d310f89c8198ce75ab0"
+      },
+      {
+        "file": "ios26.4-simulator/native-ui-trees/08-final-light-native-ui-tree.txt",
+        "source_exported_file": "4ED4C6E6-D4D7-4E7C-975E-D8DB473897B0.txt",
+        "sha256": "9f7bf1a8ab774b4b385ecc6e088d25f7ac31f34c91b79205053780dfc12d5ff5"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/08-native-nav-final-light.png",
+        "source_exported_file": "30DEDA4B-D504-467B-86B9-6FB4A799F8BA.png",
+        "sha256": "f8bb04747e85a8fa93fae28a90502dc85749583e2a520703bbbae636c414e00c"
+      },
+      {
+        "file": "ios26.4-simulator/action-logs/07-rebuild-action-log.txt",
+        "source_exported_file": "D84C112A-0CBA-4F4A-8193-800C69760906.txt",
+        "sha256": "21e2199c0f033483c403c2b346ac44e9fd72aae2b287f99475d0d39cd1c7179a"
+      },
+      {
+        "file": "ios26.4-simulator/native-ui-trees/07-rebuilt-dark-native-ui-tree.txt",
+        "source_exported_file": "5FB97C67-A639-4FD2-B544-35DA37B26113.txt",
+        "sha256": "2a14be17ccb615549799acb59351630d948135783ae5053bf86f615db9a4ae55"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/07-native-nav-rebuilt-dark.png",
+        "source_exported_file": "00607FE8-7BF8-4EC3-8EA9-9ABE009B446D.png",
+        "sha256": "d1bd5321ed94f0fde27452b0ad2981decc69a96b7a60bc2e9b723bcd9176a30c"
+      },
+      {
+        "file": "ios26.4-simulator/native-ui-trees/06-gallery-detail-light-native-ui-tree.txt",
+        "source_exported_file": "59B8D782-814B-4854-8BF5-2E367F72A82C.txt",
+        "sha256": "486d3d394c118b72adc299316ef083af5bf171351500fe818bcf610657a51d62"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/06-native-nav-gallery-detail.png",
+        "source_exported_file": "C8B40337-AE7E-41AB-9F68-A3565B8E9215.png",
+        "sha256": "15740e74a4584e1b56c61c05c18ce1db6838a3c7cc34b95c7c73a12c2354f708"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/05-native-nav-after-edge-swipe.png",
+        "source_exported_file": "F65220D9-A39F-4EE1-B9E4-A83821EF503A.png",
+        "sha256": "40442521f6edb9ffc9d00d759e6a677b27e7be5aa0720e6e5f566375ef29aeb6"
+      },
+      {
+        "file": "ios26.4-simulator/native-ui-trees/04-home-detail-depth2-native-ui-tree.txt",
+        "source_exported_file": "FAD755FA-9917-4990-B0F7-841150B9FF57.txt",
+        "sha256": "04c143b883c8bf9916dd651e35252f7a1df0d9af86df541ad43ae2bb95229d3b"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/04-native-nav-home-detail-depth2.png",
+        "source_exported_file": "20B995F2-48DD-47D1-BD64-7AFD24EE01D9.png",
+        "sha256": "b7299071acfd177cd68b8c21ffed149e120e8a046902fc2b4f97b7c49c6dfec5"
+      },
+      {
+        "file": "ios26.4-simulator/native-ui-trees/03-home-detail-native-ui-tree.txt",
+        "source_exported_file": "2C38EC5D-768D-4D37-8C4A-F8BDF9364702.txt",
+        "sha256": "1879bb558ca14d7c7770dc1743114d7636ffaa0a484291bcc21eabec3f0682e1"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/03-native-nav-home-detail.png",
+        "source_exported_file": "EAE681E0-DC5B-46A1-88E6-7FDFBA951DC6.png",
+        "sha256": "916b2b0686436808663f658de9f5449d27f1b6fa6f022c6eae65e0a406c5951c"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/02-native-nav-home-dark.png",
+        "source_exported_file": "A623BD4B-81BC-4A71-85CD-625F39833B56.png",
+        "sha256": "b080adee37fe4ff2178b68dd580565f61b19decf6f5d8965d45dd3c86e0a10d5"
+      },
+      {
+        "file": "ios26.4-simulator/action-logs/01-initial-action-log.txt",
+        "source_exported_file": "96F10DC7-3D68-4F25-BDDF-5000AF4B52D6.txt",
+        "sha256": "e390dccb348cff2b513688d84b9891f8e8aaf9a2c40a1ba71ba7f3063e3017db"
+      },
+      {
+        "file": "ios26.4-simulator/native-ui-trees/01-home-light-native-ui-tree.txt",
+        "source_exported_file": "6DDF4CEB-EB4A-4A89-A074-D7555CFD5A34.txt",
+        "sha256": "17e4123d228f9ce777d80b03bd86ed3782250fea5ea687f75316ed72c53f7e18"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/01-native-nav-home-light.png",
+        "source_exported_file": "36EAF778-749D-4BB6-9099-28673E93DA00.png",
+        "sha256": "db8568be5e253f3e88c78f0b4f375a4a0cf5062d8ff7b583b9ff315db69b09e7"
+      },
+      {
+        "file": "ios26.4-simulator/action-logs/full-restore-test-action-log.txt",
+        "source_exported_file": "E1AED1D1-5F16-4E03-8072-3AD3D9BF10B2.txt",
+        "sha256": "75d7860c1a332b9aff53356c56a1e2b0419828833b7ee66937080406490e08ce"
+      },
+      {
+        "file": "ios26.4-simulator/action-logs/10-restored-pop-action-log.txt",
+        "source_exported_file": "6A8ABB5B-5E1A-4CA0-AE32-AC8D8A922942.txt",
+        "sha256": "75d7860c1a332b9aff53356c56a1e2b0419828833b7ee66937080406490e08ce"
+      },
+      {
+        "file": "ios26.4-simulator/action-logs/09-restored-action-log.txt",
+        "source_exported_file": "AF34EAA1-E987-4FD1-85AE-B9A56338D18D.txt",
+        "sha256": "f02262b65474a0e2788a0c6f4be53c0b25651fa4af7abe565b7ef75788d7d696"
+      },
+      {
+        "file": "ios26.4-simulator/native-ui-trees/09-restored-after-relaunch-native-ui-tree.txt",
+        "source_exported_file": "B508AD3B-3503-4305-9CA7-CB2EAC3930DA.txt",
+        "sha256": "2dc5417bfb4d39f0117f6c5e83af4ed257d568e4b2bdc334ff374f14fcf626b0"
+      },
+      {
+        "file": "ios26.4-simulator/screenshots/09-native-nav-restored-after-relaunch.png",
+        "source_exported_file": "B9513FE1-AA19-45ED-ADC5-7BFBA52D9DFC.png",
+        "sha256": "dad0eba19131e44c90ade79af80a35dc6c833dfde8589ee89bab959ea1d5353f"
+      }
+    ],
+    "ios17.5-simulator": [
+      {
+        "file": "ios17.5-simulator/action-logs/full-main-test-action-log.txt",
+        "source_exported_file": "9AF8497C-080E-4CB8-B0E6-828CD75A7B46.txt",
+        "sha256": "c30fb7afb2db708604f733ad2d9c9af07368466a2a4de7beb123e1e3171c1c41"
+      },
+      {
+        "file": "ios17.5-simulator/action-logs/08-final-action-log.txt",
+        "source_exported_file": "A5A8CAA5-FB00-4B1B-A542-2A18A41D82DE.txt",
+        "sha256": "c30fb7afb2db708604f733ad2d9c9af07368466a2a4de7beb123e1e3171c1c41"
+      },
+      {
+        "file": "ios17.5-simulator/native-ui-trees/08-final-light-native-ui-tree.txt",
+        "source_exported_file": "E8BC2597-4C2C-47AC-8FEE-215C9A9EF9B6.txt",
+        "sha256": "27f09e9dab6f29fed845dfbf8048b7426471525031866382bd4bd222adf8278d"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/08-native-nav-final-light.png",
+        "source_exported_file": "F942F87B-39AC-4D64-9CC4-6355F1E9D981.png",
+        "sha256": "682216b41ed3f114faace09eb12ce17a571394c7aa599ff598f15457a240e214"
+      },
+      {
+        "file": "ios17.5-simulator/action-logs/07-rebuild-action-log.txt",
+        "source_exported_file": "72BDECA8-56A1-4235-8396-1F52AD277163.txt",
+        "sha256": "86737889b70e98b369913a3d92021bb159ff9928144c01922673827a10e2b455"
+      },
+      {
+        "file": "ios17.5-simulator/native-ui-trees/07-rebuilt-dark-native-ui-tree.txt",
+        "source_exported_file": "685DA03D-A1BD-4C39-BEF3-450C0811F060.txt",
+        "sha256": "256b741103e9c77746c2a7b33900389c2ce3a316375fc036d4e9b481c5fb314c"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/07-native-nav-rebuilt-dark.png",
+        "source_exported_file": "5D20C620-F1FC-41BE-B04B-6885C783E940.png",
+        "sha256": "103e2f424563cc96cb99cab4efda5f9576905e3b3c5030ac4158eb9d8ac23356"
+      },
+      {
+        "file": "ios17.5-simulator/native-ui-trees/06-gallery-detail-light-native-ui-tree.txt",
+        "source_exported_file": "8A89FC9A-9A9C-4A58-957F-F5BB22E10E5D.txt",
+        "sha256": "307f535413c623c7a91cc57c353d4af82dfa44f1ac6d4ccf8d3029728253184d"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/06-native-nav-gallery-detail.png",
+        "source_exported_file": "46E16477-BFF0-426A-8276-080C6E9138AE.png",
+        "sha256": "a6c193e2fa959f56c7921ea03b8ecca8fe3fc371dde586d32a80c988baa01470"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/05-native-nav-after-edge-swipe.png",
+        "source_exported_file": "34E940CF-363B-4F05-9AF5-BF1701EFE8D1.png",
+        "sha256": "4ec82b331ad05fab2ea1e05805539655836037ddc901b8766a9ce900f0477a11"
+      },
+      {
+        "file": "ios17.5-simulator/native-ui-trees/04-home-detail-depth2-native-ui-tree.txt",
+        "source_exported_file": "39F83E75-BB35-4B01-8ABB-68FB6CE814F9.txt",
+        "sha256": "0008ba03dad208d30babcd5410cc835ee306b2c69ed2ac80a386128d6ac9a8aa"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/04-native-nav-home-detail-depth2.png",
+        "source_exported_file": "DD556794-10AA-438B-BAC0-CDB85F91EC96.png",
+        "sha256": "d2ee67c9f7d035287f908058bc01656ad0a23d6c9434b95e59cb42762184f2e9"
+      },
+      {
+        "file": "ios17.5-simulator/native-ui-trees/03-home-detail-native-ui-tree.txt",
+        "source_exported_file": "8C66D440-B948-4250-869E-C15F9F53E970.txt",
+        "sha256": "73c5137d25ff54e8c16e6ab426cc38a39369af7c375f5ca4f97bb820a5d13eb2"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/03-native-nav-home-detail.png",
+        "source_exported_file": "C9CF199E-4753-4209-8CC1-A101D476A3F8.png",
+        "sha256": "7be253c95b70bc16d67a804c9f3d35673c407072b4251a9603608942af4d3d37"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/02-native-nav-home-dark.png",
+        "source_exported_file": "755A631C-91C3-4A7C-9AB3-A8A58EE39D6F.png",
+        "sha256": "3f28ae99b583bf93caec4b94dee7fc9e9aff280d2e7b5e488ff2b82f6fae56b3"
+      },
+      {
+        "file": "ios17.5-simulator/action-logs/01-initial-action-log.txt",
+        "source_exported_file": "B69D077C-1D95-4709-9CBC-2A97A9314AD1.txt",
+        "sha256": "f2ed4e8ea1b56f8f91236c6395ea63966767bfcd1980b96093a08ddec3d78d75"
+      },
+      {
+        "file": "ios17.5-simulator/native-ui-trees/01-home-light-native-ui-tree.txt",
+        "source_exported_file": "1147C500-DCF6-4830-B0C1-475D3FB01453.txt",
+        "sha256": "0bc9ade20306be35015da76bc8c16abee3d3f1b85a1700b4c0c31732fb6cc484"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/01-native-nav-home-light.png",
+        "source_exported_file": "448D7084-8142-4B67-B4FE-F3EEC27F8FC0.png",
+        "sha256": "d7a2d97d166169aa2c10c763b629e6f6db9920848c1d1d41d30fe2261c2c64ca"
+      },
+      {
+        "file": "ios17.5-simulator/action-logs/full-restore-test-action-log.txt",
+        "source_exported_file": "BE389594-6E5F-45BE-82CE-A78C0A4AA000.txt",
+        "sha256": "2741284e37f42f322ca4567227c8c5425ff8c3d5fff9dfecc01e6d0caa9259ab"
+      },
+      {
+        "file": "ios17.5-simulator/action-logs/10-restored-pop-action-log.txt",
+        "source_exported_file": "0D681705-E685-4842-BF1B-C086D8112132.txt",
+        "sha256": "2741284e37f42f322ca4567227c8c5425ff8c3d5fff9dfecc01e6d0caa9259ab"
+      },
+      {
+        "file": "ios17.5-simulator/action-logs/09-restored-action-log.txt",
+        "source_exported_file": "87A712BC-490E-4A7C-AC99-B5CFDDD88559.txt",
+        "sha256": "a23c82e01ef75ce585269df7e2191adb8d0bcf1dcf66a6b89c25d168259c833c"
+      },
+      {
+        "file": "ios17.5-simulator/native-ui-trees/09-restored-after-relaunch-native-ui-tree.txt",
+        "source_exported_file": "EC3A50F6-CC2A-4B31-AED0-A4758FD2285E.txt",
+        "sha256": "0f38d625791997ca2e902509d9a27450b5b04a1f03bb1f31d378e11aa9978e9e"
+      },
+      {
+        "file": "ios17.5-simulator/screenshots/09-native-nav-restored-after-relaunch.png",
+        "source_exported_file": "82938472-8A7F-4A4C-B2E8-7481DDCC3EE1.png",
+        "sha256": "a04048d9cb34e73e1bb2ffd4d3255b611733c4390cc3be6d4dda808e212c8f46"
+      }
+    ]
+  },
+  "evidence_sha256": {
+    "ios17.5-simulator/action-logs/01-initial-action-log.txt": "f1768329e11512ebfcc0d421ade1397fc48f4244a5ead2dba087f24758547b53",
+    "ios17.5-simulator/action-logs/07-rebuild-action-log.txt": "5225c7a380e2f9c9c822ff62a3c75462ddccd663222d4daeba384856dcb092d4",
+    "ios17.5-simulator/action-logs/08-final-action-log.txt": "6ce277d5df16db7c376c371ab6a715ab1695f5ab8b34cb16f81d87f4306d8dd2",
+    "ios17.5-simulator/action-logs/09-restored-action-log.txt": "d2a1b0350b17bc03adf6e7cbf18baa01899c8368d043070a3271b329e430fc31",
+    "ios17.5-simulator/action-logs/10-restored-pop-action-log.txt": "c12d8a5681a2382570e496c3062167a222c3088659654b409bfb49441cd1974c",
+    "ios17.5-simulator/action-logs/full-main-test-action-log.txt": "6ce277d5df16db7c376c371ab6a715ab1695f5ab8b34cb16f81d87f4306d8dd2",
+    "ios17.5-simulator/action-logs/full-restore-test-action-log.txt": "c12d8a5681a2382570e496c3062167a222c3088659654b409bfb49441cd1974c",
+    "ios17.5-simulator/native-ui-trees/01-home-light-native-ui-tree.txt": "b30bb5524bfea923667947b9e6635ae446a8e1da725ee9d745512d5c1b7156be",
+    "ios17.5-simulator/native-ui-trees/03-home-detail-native-ui-tree.txt": "8845b4f592e62fbe61a2e290a04b7634d1561a375910e5680f757650be2b98dd",
+    "ios17.5-simulator/native-ui-trees/04-home-detail-depth2-native-ui-tree.txt": "f04822a069416562c06ad5eda84cfd4a5f93c405cddd398ea521c07fceaf3ca6",
+    "ios17.5-simulator/native-ui-trees/06-gallery-detail-light-native-ui-tree.txt": "85ac369cc01c971741c036509bb49ae294ff6f15f23a60b12faa3ddbea1cb52a",
+    "ios17.5-simulator/native-ui-trees/07-rebuilt-dark-native-ui-tree.txt": "3d330f45af5803ed69717a7b7fb064de4dd374381dba5cd775066c8631769e13",
+    "ios17.5-simulator/native-ui-trees/08-final-light-native-ui-tree.txt": "eafad570aee50de21dc6fbdf106ce0b59addd3b1dc75e3ee0c101b8359b603c1",
+    "ios17.5-simulator/native-ui-trees/09-restored-after-relaunch-native-ui-tree.txt": "c2794c7cdc13b02eba531779240471cae6c36cdff27ec2f5228e4ef125e2a6d8",
+    "ios17.5-simulator/screenshots/01-native-nav-home-light.png": "d7a2d97d166169aa2c10c763b629e6f6db9920848c1d1d41d30fe2261c2c64ca",
+    "ios17.5-simulator/screenshots/02-native-nav-home-dark.png": "3f28ae99b583bf93caec4b94dee7fc9e9aff280d2e7b5e488ff2b82f6fae56b3",
+    "ios17.5-simulator/screenshots/03-native-nav-home-detail.png": "7be253c95b70bc16d67a804c9f3d35673c407072b4251a9603608942af4d3d37",
+    "ios17.5-simulator/screenshots/04-native-nav-home-detail-depth2.png": "d2ee67c9f7d035287f908058bc01656ad0a23d6c9434b95e59cb42762184f2e9",
+    "ios17.5-simulator/screenshots/05-native-nav-after-edge-swipe.png": "4ec82b331ad05fab2ea1e05805539655836037ddc901b8766a9ce900f0477a11",
+    "ios17.5-simulator/screenshots/06-native-nav-gallery-detail.png": "a6c193e2fa959f56c7921ea03b8ecca8fe3fc371dde586d32a80c988baa01470",
+    "ios17.5-simulator/screenshots/07-native-nav-rebuilt-dark.png": "103e2f424563cc96cb99cab4efda5f9576905e3b3c5030ac4158eb9d8ac23356",
+    "ios17.5-simulator/screenshots/08-native-nav-final-light.png": "682216b41ed3f114faace09eb12ce17a571394c7aa599ff598f15457a240e214",
+    "ios17.5-simulator/screenshots/09-native-nav-restored-after-relaunch.png": "a04048d9cb34e73e1bb2ffd4d3255b611733c4390cc3be6d4dda808e212c8f46",
+    "ios26.4-simulator/action-logs/01-initial-action-log.txt": "0ca3606d8b9310d7c1851ea69415f81156ccd8c66c6c4c21834d1463db9e2250",
+    "ios26.4-simulator/action-logs/07-rebuild-action-log.txt": "3abffd41d06ffed5fb3a6b6261f9de4d35409637b45446cbb4dd87cc586d0de7",
+    "ios26.4-simulator/action-logs/08-final-action-log.txt": "26fee22ffaa1de8c04826da6c2ba69ef00e17fa33603fbf3c61f72c2bb4c70d8",
+    "ios26.4-simulator/action-logs/09-restored-action-log.txt": "e5a9bb1213120d8c8ef6152f936b7abaa0bc15c6043a456821fc19812458ba7d",
+    "ios26.4-simulator/action-logs/10-restored-pop-action-log.txt": "3eee98357024d5251ef861f58aff64eb3f1fe7e31dcbc4f5e2ed00e0643e7ad4",
+    "ios26.4-simulator/action-logs/full-main-test-action-log.txt": "26fee22ffaa1de8c04826da6c2ba69ef00e17fa33603fbf3c61f72c2bb4c70d8",
+    "ios26.4-simulator/action-logs/full-restore-test-action-log.txt": "3eee98357024d5251ef861f58aff64eb3f1fe7e31dcbc4f5e2ed00e0643e7ad4",
+    "ios26.4-simulator/native-ui-trees/01-home-light-native-ui-tree.txt": "15ff47fd0a77ca350658c7b3768301090547faebba92a8a2900a2362dfb2957b",
+    "ios26.4-simulator/native-ui-trees/03-home-detail-native-ui-tree.txt": "df284a003ab6d6db4fbd2965d605043b3c872b373c8c3b17c405e3244d6f8f76",
+    "ios26.4-simulator/native-ui-trees/04-home-detail-depth2-native-ui-tree.txt": "e4f97da26dd6db023f51ba92f4c9d43524cbd98f781014aea23e8ba45fee0522",
+    "ios26.4-simulator/native-ui-trees/06-gallery-detail-light-native-ui-tree.txt": "57f06f815135fa92d890155438a34976df084ce7466d159ced27c1d1e23811b9",
+    "ios26.4-simulator/native-ui-trees/07-rebuilt-dark-native-ui-tree.txt": "4a844654d013ad4ce8056b93bd0bcdb66ba416dd7628ddae7a76b1601ea445ab",
+    "ios26.4-simulator/native-ui-trees/08-final-light-native-ui-tree.txt": "29ae9cb74f866ac107f308970b322044568bd65db69ce224e9c03338aa05c423",
+    "ios26.4-simulator/native-ui-trees/09-restored-after-relaunch-native-ui-tree.txt": "c35ebc585f2461c797efb8cce7fad7afc583374228e8eae9ebb97b227232a6d6",
+    "ios26.4-simulator/screenshots/01-native-nav-home-light.png": "db8568be5e253f3e88c78f0b4f375a4a0cf5062d8ff7b583b9ff315db69b09e7",
+    "ios26.4-simulator/screenshots/02-native-nav-home-dark.png": "b080adee37fe4ff2178b68dd580565f61b19decf6f5d8965d45dd3c86e0a10d5",
+    "ios26.4-simulator/screenshots/03-native-nav-home-detail.png": "916b2b0686436808663f658de9f5449d27f1b6fa6f022c6eae65e0a406c5951c",
+    "ios26.4-simulator/screenshots/04-native-nav-home-detail-depth2.png": "b7299071acfd177cd68b8c21ffed149e120e8a046902fc2b4f97b7c49c6dfec5",
+    "ios26.4-simulator/screenshots/05-native-nav-after-edge-swipe.png": "40442521f6edb9ffc9d00d759e6a677b27e7be5aa0720e6e5f566375ef29aeb6",
+    "ios26.4-simulator/screenshots/06-native-nav-gallery-detail.png": "15740e74a4584e1b56c61c05c18ce1db6838a3c7cc34b95c7c73a12c2354f708",
+    "ios26.4-simulator/screenshots/07-native-nav-rebuilt-dark.png": "d1bd5321ed94f0fde27452b0ad2981decc69a96b7a60bc2e9b723bcd9176a30c",
+    "ios26.4-simulator/screenshots/08-native-nav-final-light.png": "f8bb04747e85a8fa93fae28a90502dc85749583e2a520703bbbae636c414e00c",
+    "ios26.4-simulator/screenshots/09-native-nav-restored-after-relaunch.png": "dad0eba19131e44c90ade79af80a35dc6c833dfde8589ee89bab959ea1d5353f",
+    "logs/api-check.txt": "b19f15d87fa73cca4809feece53215ce596f1030bfcfb36d0b3df7334b247d62",
+    "logs/api-negative.txt": "007be95f28ffb085bdc7cb0e950dacf39f28aa5cbecd0ab701587bad18a7f21d",
+    "logs/device-build.log": "c6b9983bf8487773970a94268f7221fe6cd794450e21fde821ecb2757436393b",
+    "logs/device-factory.txt": "cacc737ae67c909e968812090affb7c8b2f046094731762b2217ef3a083cc1b3",
+    "logs/device-glass-import.txt": "6e5a984496bfb76f69439ff9350463267c53070d0af423af8dfcb7798c99c661",
+    "logs/device-macho.txt": "bd1b01ae6d29a93441526c57b76b580b3d4a5b8b09b4fba398c654c55ff0f421",
+    "logs/ios17.5-host-events.txt": "77fa3240dfbdbb72d6880c03e17ca1c85de260cf081e72aefc82c4074e05ec3b",
+    "logs/ios17.5-simulator-test.log": "08335db4047563ce1dde2d6ee71ae860a3954565616467f3bcaf1d365e4618f5",
+    "logs/ios26.4-host-events.txt": "a6e1c1235545ad0707d8567658bff71c030995591df0b90e67f33e663c19ed2d",
+    "logs/ios26.4-simulator-test.log": "1e539799f452eff8e23f38fcd4689c529b66f353554f746b6e2a0998b26b77c0",
+    "logs/kotlin-device.log": "6426d39f10943fd81ff7320abbaacd63b9375a4e94b04f15a1b9ab159e61682c",
+    "logs/simulator-factory.txt": "78c2c60e8d6fef38c006b19a740bfcc59be0e4148c1191245bce01c761522bd8",
+    "logs/toolchain.txt": "75371449ce7a6153c7ad527494b1329c47b3eb6d778da5361d1b98a0daa97816",
+    "README.md": "93f5d1386ccad533e9aa222c7eda4356c0bd31d8f7b3a5e374b3cc647653f1e8",
+    "revision-2/ios17.5-simulator/action-logs/full-main-test-action-log.txt": "2c418ec85f6a6982ad2741bd5db8978cd3e53313d9ac96684e8e8d3bf3e0300d",
+    "revision-2/ios26.4-simulator/action-logs/11-fast-tab-remount-action-log.txt": "559a1bfef31022b14b72f3f880b4969d57d2eed0bc7e2b33d5996d660494e379",
+    "revision-2/ios26.4-simulator/action-logs/12-consecutive-back-remount-action-log.txt": "3dcc8c13726e9b702329c1fdbbc344697b37549eff74711a146a3a8a05098136",
+    "revision-2/ios26.4-simulator/action-logs/full-consecutive-back-remount-action-log.txt": "3dcc8c13726e9b702329c1fdbbc344697b37549eff74711a146a3a8a05098136",
+    "revision-2/ios26.4-simulator/action-logs/full-fast-tab-remount-action-log.txt": "559a1bfef31022b14b72f3f880b4969d57d2eed0bc7e2b33d5996d660494e379",
+    "revision-2/ios26.4-simulator/action-logs/full-main-test-action-log.txt": "baa829cdd09e9e6066188ab9bb1e9dee29c3b407cc9d80c84e368cf70a895a92",
+    "revision-2/logs/ios17.5-simulator-legacy.log": "f6381526fda592c23678e1736b29cf78bac2f43a2c288b43cc6ffc86b8bd212a",
+    "revision-2/logs/ios26.4-host-events.txt": "e97f25693e809c0c32285eb4492254bd7ad59012717308cde442aab5674abfbc",
+    "revision-2/logs/ios26.4-remount-host-events.txt": "849fa94a73354ccc8fa5824eeee316c69e8ec6715af9c881dffe13c9b49f39de",
+    "revision-2/logs/ios26.4-simulator-light.log": "eaaa207322f677bd0de3b878c0be7d42a198d92e56312a295d81af2c8d4175f0",
+    "revision-2/logs/new-test-summary.txt": "3abd0e2f763f3f74395661faf1d31663b45a99681867b15d5c1c29a623528072",
+    "revision-2/logs/toolchain.txt": "33e2d568dc5a5b73516ed65d256524177e7119f548f1610cc58325f7900838b7",
+    "revision-2/README.md": "5c6e6385bd60daceb26a68f69ecc0e2ac2fabd4306fad8acd82494cac432626c",
+    "revision-3/ios17.5-simulator/action-logs/full-main-test-action-log.txt": "2b44a30c827abb092a9a8cb3c023f1cb213e19ff1a6705bbf0bb3e71b66c5753",
+    "revision-3/ios26.4-simulator/action-logs/11-fast-tab-remount-action-log.txt": "9db6765e25a87631f19faf42dbf79171a49f359a577c65c3c2093ba45fb72711",
+    "revision-3/ios26.4-simulator/action-logs/12-consecutive-back-remount-action-log.txt": "adc9aa2c373518cbf80cd318be1f772fae00e15d965fe20ffa705766996d357d",
+    "revision-3/ios26.4-simulator/action-logs/full-main-test-action-log.txt": "1241feaad14e498da5b4db35d5815bc05c3a156cf0821e9053f9cbd3407c194b",
+    "revision-3/logs/ios17.5-legacy-dark.log": "1924bc5fa1f5c858da97be0e9a6c3a4c5e628aecf23fec142596dbec6cec309f",
+    "revision-3/logs/ios17.5-simulator-legacy.log": "570f18a22820ea921000497114af524447c9fa33fb29c4dc194908f39e4fe803",
+    "revision-3/logs/ios26.4-dark.log": "8dbbb1c860eb617a4c0efa2df3e3c974ad955f10e6795fb522fc84a9af66cb38",
+    "revision-3/logs/ios26.4-simulator-light.log": "73a7b6b93862f765fe8e1f1bf56b2ea9c74cdc22ecf47206cca89a38db079bf3",
+    "revision-3/logs/test-summary.txt": "9d88262ba9ecf1d27526548dcb1e7e99c9a63c0a74033b273b927e7a2ece28da",
+    "revision-3/logs/toolchain.txt": "0c98ed59e476d4cae5afe2ab0419ad4994432f47e55c20ad7d9162169f07beef",
+    "revision-3/README.md": "7a5f12221fae08a2d147479ac6616c2124da12e21a1d67988932b080c7e8da94",
+    "provenance.json": "see SHA256SUMS.txt"
+  },
+  "test_stability_follow_up": "Raised AppleNavigationHostTests edge-swipe waitForExistence timeout from 3 s to 8 s after a PR-triggered duplicate run showed the gesture popped (willAppear #4 -> did-show #4) but the 3 s wait raced the ~0.9 s Compose scene reinit and the next attempt popped again. Product code unchanged.",
+  "revision_2": {
+    "review_comment": "b580f260-3588-4cea-9ba2-972615882793",
+    "base": "13d8966414c1ef45fdf6e84b3d3cbd8afb63bcf3",
+    "code_tested_commit": "698eebc68baaab687aa324207caa75fb50ccc6c5",
+    "passing_pull_request_run": 51080673737,
+    "evidence": "revision-2/README.md"
+  },
+  "revision_3": {
+    "main_base": "4017759af71b1af10999e543ec4210b451e0f139",
+    "previous_head": "494b95203f57500ec828703def6ac468e11886cc",
+    "code_tested_commit": "5d473b1eaf723417e6950edfee064c48f4255974",
+    "push_run": 51250153594,
+    "pull_request_run": 51250159625,
+    "external_distribution_run": 51250159640,
+    "evidence": "revision-3/README.md"
+  }
+}
