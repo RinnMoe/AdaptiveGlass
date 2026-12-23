@@ -14,10 +14,12 @@ Raw gfxinfo, meminfo and probe logs are stored next to performance.json.
 from __future__ import annotations
 
 import argparse
+import atexit
 import datetime
 import hashlib
 import importlib.util
 import json
+import re
 import statistics
 import subprocess
 import sys
@@ -67,6 +69,19 @@ def summarize_state_transitions(states: list[dict]) -> dict:
             1 for before, after in zip(states, states[1:]) if before["shift"] != after["shift"]
         ),
     }
+
+
+def parse_last_rects(log_text: str) -> dict[str, list[int]]:
+    """Return the last probe-logged window-space rect for every g2 rect name."""
+    rects: dict[str, list[int]] = {}
+    for match in re.finditer(r"g2 rect (\w+) (-?\d+) (-?\d+) (-?\d+) (-?\d+)", log_text):
+        rects[match.group(1)] = [int(match.group(index)) for index in range(2, 6)]
+    return rects
+
+
+def parse_display_orientation(display_dump: str) -> int | None:
+    match = re.search(r"mCurrentOrientation=(\d+)", display_dump)
+    return int(match.group(1)) if match else None
 
 
 def aggregate_perf(runs: list[dict]) -> dict:
@@ -152,6 +167,13 @@ def validate_runs(runs: list[dict], expected_seconds: float) -> list[str]:
             failures.append(f"{label}: stress stopped during measurement")
         if run.get("workload", {}).get("layoutChanges", 0) < 1:
             failures.append(f"{label}: no time-driven layout transition observed")
+        if run.get("displayOrientation") != "portrait":
+            failures.append(f"{label}: measured window was not portrait: {run.get('displayOrientation')}")
+        rects = run.get("workload", {}).get("glassRects", {})
+        for name in ("toolbar", "container", "surface", "button", "icon", "fab"):
+            rect = rects.get(name)
+            if not rect or rect[2] - rect[0] <= 0 or rect[3] - rect[1] <= 0:
+                failures.append(f"{label}: missing/empty portrait glass rect: {name}")
     return failures
 
 
@@ -201,6 +223,9 @@ def main() -> int:
     def wake() -> None:
         shell("input", "keyevent", "KEYCODE_WAKEUP", check=False)
         shell("wm", "dismiss-keyguard", check=False)
+
+    def display_orientation() -> int | None:
+        return parse_display_orientation(shell("dumpsys", "display", check=False))
 
     def probe_log() -> str:
         return shell("logcat", "-d", "-v", "brief", "-s", "AGProbe:I")
@@ -271,8 +296,43 @@ def main() -> int:
         print((error.stderr or b"").decode("utf-8", "replace"), file=sys.stderr)
         raise
 
+    rotation_backup = None
+
+    def restore_rotation() -> None:
+        nonlocal rotation_backup
+        if rotation_backup is None:
+            return
+        backup = rotation_backup
+        rotation_backup = None
+        try:
+            for key, value in backup.items():
+                if value.isdigit():
+                    shell("settings", "put", "system", key, value, check=False)
+        except Exception:
+            pass
+
+    atexit.register(restore_rotation)
     wake()
     time.sleep(0.5)
+    rotation_before = {
+        "accelerometer_rotation": shell(
+            "settings", "get", "system", "accelerometer_rotation", check=False
+        ),
+        "user_rotation": shell("settings", "get", "system", "user_rotation", check=False),
+    }
+    display_orientation_before = display_orientation()
+    rotation_backup = dict(rotation_before)
+    shell("settings", "put", "system", "accelerometer_rotation", "0")
+    shell("settings", "put", "system", "user_rotation", "0")
+    deadline = time.monotonic() + 8.0
+    while time.monotonic() < deadline and display_orientation() != 0:
+        time.sleep(0.25)
+    display_orientation_after_lock = display_orientation()
+    if display_orientation_after_lock != 0:
+        raise RuntimeError(
+            "Could not lock the dedicated device to portrait ROTATION_0; "
+            f"mCurrentOrientation={display_orientation_after_lock}"
+        )
     temperature_before = vg2.parse_battery_temperature(shell("dumpsys", "battery"))
     git = vg2.git_provenance(args.repo_root)
     clk_tck_text = shell("getconf", "CLK_TCK", check=False)
@@ -307,6 +367,9 @@ def main() -> int:
         "refreshrateHint": "60Hz-class physical panel; timestamps come from SurfaceFlinger vsync",
         "clockTicksPerSecond": clk_tck,
         "settingsAtStart": settings,
+        "rotationSettingsBefore": rotation_before,
+        "displayOrientationBefore": display_orientation_before,
+        "screenOrientation": "portrait (ROTATION_0); auto-rotate locked during run and restored afterwards",
         "batteryTemperatureAtStartC": temperature_before,
     }
     if args.precondition_seconds > 0:
@@ -380,6 +443,10 @@ def main() -> int:
                 window_log = probe_log()
                 states_in_window = vg2.parse_probe_states(window_log)
                 state_after = states_in_window[-1] if states_in_window else state_before
+                workload = summarize_state_transitions(states_in_window)
+                workload["glassRects"] = parse_last_rects(window_log)
+                orientation_now = display_orientation()
+                orientation_label = "portrait" if orientation_now == 0 else f"rotation-{orientation_now}"
                 metrics = vg2.parse_gfxinfo(gfx_text)
                 cpu_percent = (
                     round((ticks_after - ticks_before) / clk_tck / elapsed * 100.0, 2)
@@ -419,7 +486,8 @@ def main() -> int:
                     "clk_tck": clk_tck,
                     "process_cpu_percent_one_core": cpu_percent,
                     "time_driven_marker": time_driven_marker,
-                    "workload": summarize_state_transitions(states_in_window),
+                    "displayOrientation": orientation_label,
+                    "workload": workload,
                     "state": state_after,
                     "files": {
                         "gfxinfo": f"{label}-gfxinfo.txt",
@@ -438,7 +506,8 @@ def main() -> int:
                     f"janky={run['janky_percent']}% pss={run['pss_kb']}kB "
                     f"cpu={cpu_percent}% temp={run['battery_temperature_c']}C "
                     f"layoutChanges={run['workload']['layoutChanges']} "
-                    f"shiftChanges={run['workload']['shiftChanges']}",
+                    f"shiftChanges={run['workload']['shiftChanges']} "
+                    f"glassRects={len(workload['glassRects'])} orientation={orientation_label}",
                     flush=True,
                 )
     finally:
@@ -446,6 +515,7 @@ def main() -> int:
             shell("am", "force-stop", PACKAGE, check=False)
         except Exception:
             pass
+        restore_rotation()
 
     failures = validate_runs(runs, args.seconds)
     aggregate = aggregate_perf(runs)
@@ -464,6 +534,7 @@ def main() -> int:
             "warmupSeconds": args.warmup_seconds,
             "measurementSeconds": args.seconds,
             "preconditionSeconds": args.precondition_seconds,
+            "orientation": "portrait ROTATION_0 (auto-rotate locked for the run and restored)",
             "modeOrder": "alternating baseline/glass by round; fresh process per run",
             "frameMetric": "(FrameCompleted - IntendedVsync) / 1e6 from gfxinfo framestats; raw window keeps the last <=120 frames",
             "jankyMetric": "dumpsys gfxinfo Janky frames percentage",
