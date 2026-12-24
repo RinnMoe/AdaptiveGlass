@@ -1,0 +1,226 @@
+Command line invocation:
+    /Applications/Xcode-26.6.app/Contents/Developer/usr/bin/xcodebuild -xctestrun iosApp/build/Build/Products/AdaptiveGlass_iphonesimulator26.5-arm64.xctestrun -destination "platform=iOS Simulator,id=8E387CE0-8ECE-4C27-9318-A6E5746AD559,arch=arm64" -destination-timeout 120 -parallel-testing-enabled NO -resultBundlePath /agent/repos/AdaptiveGlass/ios-evidence/simulator-legacy-dark.xcresult "-only-testing:AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance" "-only-testing:AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay" test-without-building
+
+2026-12-23 23:25:36.555 xcodebuild[14781:114278] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Writing result bundle at path:
+	/agent/repos/AdaptiveGlass/ios-evidence/simulator-legacy-dark.xcresult
+
+2026-12-23 23:25:36.561 xcodebuild[14781:114278] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:25:37.378 xcodebuild[14781:114278] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:25:38.842585-0800 AdaptiveGlassUITests-Runner[14796:114547] [Default] Running tests...
+Test Suite 'Selected tests' started at 2026-12-23 23:25:39.327.
+Test Suite 'AdaptiveGlassUITests.xctest' started at 2026-12-23 23:25:39.327.
+Test Suite 'GlassSurfaceTests' started at 2026-12-23 23:25:39.328.
+Test Case '-[AdaptiveGlassUITests.GlassSurfaceTests testSurfaceOverlay]' started.
+    t =     0.00s Start Test at 2026-12-23 23:25:39.329
+    t =     0.02s Set Up
+    t =     0.02s Open moe.rinn.adaptiveglass.sample.ios
+    t =     0.03s     Launch moe.rinn.adaptiveglass.sample.ios
+2026-12-23 23:25:39.532 xcodebuild[14781:114278] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 23:25:39.532 xcodebuild[14781:114278] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.63s         Setting up automation session
+    t =     1.03s         Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     2.25s Waiting 20.0s for Button (First Match) to exist
+    t =     3.31s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     3.31s         Checking existence of `Button (First Match)`
+    t =     3.36s Find the Target Application 'moe.rinn.adaptiveglass.sample.ios'
+    t =     3.37s Find the Button (First Match)
+RIN-47 screen=(0.0, 0.0, 390.0, 844.0) backdrop=(16.0, 290.0, 358.0, 180.0)
+    t =     3.44s Added attachment named 'surface-phase-a'
+    t =     3.45s Tap "Shift backdrop" Button
+    t =     3.45s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     3.45s     Find the "Shift backdrop" Button
+    t =     3.46s     Check for interrupting elements affecting "Shift backdrop" Button
+    t =     3.48s     Synthesize event
+    t =     3.78s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     3.83s Added attachment named 'surface-phase-b'
+    t =     3.83s Tap "surface.backdrop" Button
+    t =     3.83s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     3.84s     Find the "surface.backdrop" Button
+    t =     3.86s     Check for interrupting elements affecting "surface.backdrop" Button
+    t =     3.87s     Synthesize event
+    t =     4.16s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     4.16s Checking existence of `"Backdrop taps: 1" StaticText`
+    t =     4.18s Tap "Adjacent Compose action" Button
+    t =     4.18s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     4.18s     Find the "Adjacent Compose action" Button
+    t =     4.19s     Check for interrupting elements affecting "Adjacent Compose action" Button
+    t =     4.20s     Synthesize event
+    t =     4.50s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     4.50s Checking existence of `"Backdrop taps: 2" StaticText`
+    t =     4.51s Checking existence of `"AppleSystemMaterial / dark" StaticText`
+    t =     4.52s Checking existence of `"AppleSystemMaterial / dark" StaticText`
+    t =     4.53s Tap "Inspect native surface" Button
+    t =     4.53s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     4.53s     Find the "Inspect native surface" Button
+    t =     4.54s     Check for interrupting elements affecting "Inspect native surface" Button
+    t =     4.56s     Synthesize event
+    t =     4.85s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     4.85s Waiting 5.0s for "UIBlurEffect 160x76 r20 dark new" StaticText to exist
+    t =     5.89s     Checking `Expect predicate `existsNoRetry == 1` for object "UIBlurEffect 160x76 r20 dark new" StaticText`
+    t =     5.89s         Checking existence of `"UIBlurEffect 160x76 r20 dark new" StaticText`
+RIN-47 native hierarchy: UIBlurEffect 160x76 r20 dark new
+    t =     5.91s Tap "Enlarge" Button
+    t =     5.91s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     5.92s     Find the "Enlarge" Button
+    t =     5.93s     Check for interrupting elements affecting "Enlarge" Button
+    t =     5.94s     Synthesize event
+    t =     6.23s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     6.23s Tap "Inspect native surface" Button
+    t =     6.23s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     6.23s     Find the "Inspect native surface" Button
+    t =     6.25s     Check for interrupting elements affecting "Inspect native surface" Button
+    t =     6.26s     Synthesize event
+    t =     6.55s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     6.55s Waiting 5.0s for "UIBlurEffect 216x108 r20 dark same" StaticText to exist
+    t =     7.61s     Checking `Expect predicate `existsNoRetry == 1` for object "UIBlurEffect 216x108 r20 dark same" StaticText`
+    t =     7.61s         Checking existence of `"UIBlurEffect 216x108 r20 dark same" StaticText`
+RIN-47 native hierarchy: UIBlurEffect 216x108 r20 dark same
+    t =     7.68s Added attachment named 'surface-enlarged'
+    t =     7.68s Tap "Remove panel" Button
+    t =     7.68s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     7.68s     Find the "Remove panel" Button
+    t =     7.70s     Check for interrupting elements affecting "Remove panel" Button
+    t =     7.71s     Synthesize event
+    t =     8.00s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     8.00s Tap "Inspect native surface" Button
+    t =     8.00s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     8.00s     Find the "Inspect native surface" Button
+    t =     8.02s     Check for interrupting elements affecting "Inspect native surface" Button
+    t =     8.03s     Synthesize event
+    t =     8.33s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     8.33s Waiting 5.0s for "No native surface" StaticText to exist
+    t =     9.38s     Checking `Expect predicate `existsNoRetry == 1` for object "No native surface" StaticText`
+    t =     9.38s         Checking existence of `"No native surface" StaticText`
+RIN-47 native hierarchy: No native surface
+    t =     9.43s Added attachment named 'surface-removed'
+    t =     9.43s Tap "Restore panel" Button
+    t =     9.43s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     9.43s     Find the "Restore panel" Button
+    t =     9.44s     Check for interrupting elements affecting "Restore panel" Button
+    t =     9.46s     Synthesize event
+    t =     9.76s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     9.77s Tap "Inspect native surface" Button
+    t =     9.77s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     9.77s     Find the "Inspect native surface" Button
+    t =     9.80s     Check for interrupting elements affecting "Inspect native surface" Button
+    t =     9.82s     Synthesize event
+    t =    10.11s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    10.11s Waiting 5.0s for "UIBlurEffect 216x108 r20 dark new" StaticText to exist
+    t =    11.14s     Checking `Expect predicate `existsNoRetry == 1` for object "UIBlurEffect 216x108 r20 dark new" StaticText`
+    t =    11.14s         Checking existence of `"UIBlurEffect 216x108 r20 dark new" StaticText`
+RIN-47 native hierarchy: UIBlurEffect 216x108 r20 dark new
+    t =    11.17s Tap "surface.backdrop" Button
+    t =    11.17s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    11.17s     Find the "surface.backdrop" Button
+    t =    11.20s     Check for interrupting elements affecting "surface.backdrop" Button
+    t =    11.21s     Synthesize event
+    t =    11.51s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    11.52s Checking existence of `"Backdrop taps: 3" StaticText`
+    t =    11.58s Added attachment named 'surface-recreated'
+    t =    11.58s Tear Down
+Test Case '-[AdaptiveGlassUITests.GlassSurfaceTests testSurfaceOverlay]' passed (11.811 seconds).
+Test Suite 'GlassSurfaceTests' passed at 2026-12-23 23:25:51.139.
+	 Executed 1 test, with 0 failures (0 unexpected) in 11.811 (11.812) seconds
+Test Suite 'ShowcaseTests' started at 2026-12-23 23:25:51.140.
+Test Case '-[AdaptiveGlassUITests.ShowcaseTests testShowcaseDarkAppearance]' started.
+    t =     0.00s Start Test at 2026-12-23 23:25:51.140
+    t =     0.02s Set Up
+    t =     0.02s Open moe.rinn.adaptiveglass.sample.ios
+    t =     0.02s     Launch moe.rinn.adaptiveglass.sample.ios
+    t =     0.02s         Terminate moe.rinn.adaptiveglass.sample.ios:14802
+2026-12-23 23:25:52.204 xcodebuild[14781:114278] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 23:25:52.204 xcodebuild[14781:114278] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.27s         Setting up automation session
+    t =     1.49s         Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     2.63s Waiting 20.0s for "AppleSystemMaterial · dark" StaticText to exist
+    t =     3.69s     Checking `Expect predicate `existsNoRetry == 1` for object "AppleSystemMaterial · dark" StaticText`
+    t =     3.70s         Checking existence of `"AppleSystemMaterial · dark" StaticText`
+    t =     3.74s Waiting 10.0s for Button (First Match) to exist
+    t =     4.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     4.80s         Checking existence of `Button (First Match)`
+    t =     4.85s Find the Button (First Match)
+    t =     4.90s Tap Button (First Match)
+    t =     4.90s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     4.90s     Find the Button (First Match)
+    t =     4.93s     Check for interrupting elements affecting "Inspect native" Button
+    t =     4.94s     Synthesize event
+    t =     5.23s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =     5.23s Waiting 5.0s for StaticText (First Match) to exist
+    t =     6.30s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     6.30s         Checking existence of `StaticText (First Match)`
+    t =     6.36s Waiting 5.0s for StaticText (First Match) to exist
+    t =     7.40s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     7.40s         Checking existence of `StaticText (First Match)`
+    t =     7.44s Waiting 5.0s for StaticText (First Match) to exist
+    t =     8.50s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     8.50s         Checking existence of `StaticText (First Match)`
+    t =     8.53s Waiting 5.0s for StaticText (First Match) to exist
+    t =     9.53s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     9.53s         Checking existence of `StaticText (First Match)`
+    t =     9.56s Waiting 5.0s for StaticText (First Match) to exist
+    t =    10.60s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    10.60s         Checking existence of `StaticText (First Match)`
+    t =    11.22s Added attachment named 'showcase-dark-scene0'
+    t =    11.22s Tap Button (First Match)
+    t =    11.22s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    11.22s     Find the Button (First Match)
+    t =    11.25s     Check for interrupting elements affecting "Next scene" Button
+    t =    11.27s     Synthesize event
+    t =    11.56s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    11.57s Waiting 5.0s for "Scene: Sunset · Event: Scene -> Sunset" StaticText to exist
+    t =    12.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Scene: Sunset · Event: Scene -> Sunset" StaticText`
+    t =    12.60s         Checking existence of `"Scene: Sunset · Event: Scene -> Sunset" StaticText`
+    t =    13.18s Added attachment named 'showcase-dark-scene1'
+    t =    13.18s Tap Button (First Match)
+    t =    13.18s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    13.19s     Find the Button (First Match)
+    t =    13.21s     Check for interrupting elements affecting "Material action" Button
+    t =    13.22s     Synthesize event
+    t =    13.52s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    13.52s Tap Button (First Match)
+    t =    13.52s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    13.52s     Find the Button (First Match)
+    t =    13.57s     Check for interrupting elements affecting "Collect" Button
+    t =    13.59s     Synthesize event
+    t =    13.88s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    13.89s Tap "Quick add" Button
+    t =    13.89s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    13.89s     Find the "Quick add" Button
+    t =    13.94s     Check for interrupting elements affecting "Quick add" Button
+    t =    13.95s     Synthesize event
+    t =    14.25s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    14.25s Find the Button (First Match)
+    t =    14.28s Find the Target Application 'moe.rinn.adaptiveglass.sample.ios'
+    t =    14.29s Find the "showcase.backdrop" Button
+    t =    14.31s Find the Target Application 'moe.rinn.adaptiveglass.sample.ios'
+    t =    14.32s Tap Target Application 'moe.rinn.adaptiveglass.sample.ios'[0.00, 0.00] -> (195.0, 264.0)
+    t =    14.32s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    14.32s     Find the Target Application 'moe.rinn.adaptiveglass.sample.ios'
+    t =    14.33s     Check for interrupting elements affecting "AdaptiveGlass" Application
+    t =    14.34s     Synthesize event
+    t =    14.34s         Find the Target Application 'moe.rinn.adaptiveglass.sample.ios'
+    t =    14.35s         Find the Target Application 'moe.rinn.adaptiveglass.sample.ios'
+    t =    14.36s         Find the Target Application 'moe.rinn.adaptiveglass.sample.ios'
+    t =    14.65s     Wait for moe.rinn.adaptiveglass.sample.ios to idle
+    t =    14.65s Waiting 5.0s for "Material: 1 | Glass: 1 | Icon: 1 | Backdrop: 1" StaticText to exist
+    t =    15.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Material: 1 | Glass: 1 | Icon: 1 | Backdrop: 1" StaticText`
+    t =    15.66s         Checking existence of `"Material: 1 | Glass: 1 | Icon: 1 | Backdrop: 1" StaticText`
+    t =    15.69s Tear Down
+Test Case '-[AdaptiveGlassUITests.ShowcaseTests testShowcaseDarkAppearance]' passed (15.915 seconds).
+Test Suite 'ShowcaseTests' passed at 2026-12-23 23:26:07.055.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.915 (15.916) seconds
+Test Suite 'AdaptiveGlassUITests.xctest' passed at 2026-12-23 23:26:07.056.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 27.726 (27.728) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 23:26:07.056.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 27.726 (27.729) seconds
+2026-12-23 23:26:07.330 xcodebuild[14781:114278] [MT] IDETestOperationsObserverDebug: 29.950 elapsed -- Testing started completed.
+2026-12-23 23:26:07.330 xcodebuild[14781:114278] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:26:07.330 xcodebuild[14781:114278] [MT] IDETestOperationsObserverDebug: 29.950 sec, +29.950 sec -- end
+
+Test session results, code coverage, and logs:
+	/agent/repos/AdaptiveGlass/ios-evidence/simulator-legacy-dark.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

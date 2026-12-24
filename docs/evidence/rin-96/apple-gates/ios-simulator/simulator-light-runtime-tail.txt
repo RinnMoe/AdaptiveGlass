@@ -1,0 +1,80 @@
+    "<XBApplicationSnapshot: 0x11ee1e680; name: SBSuspendSnapshot; identifier: 795C822D-C2CD-42FD-9BA4-C1E76E2D2AFA; contentType: SceneContent; referenceSize: {402, 874}; interfaceOrientation: Portrait; userInterfaceStyle: Light>"
+) matching predicate: <XBApplicationSnapshotPredicate: 0x1271cc080> {
+    name = SBSuspendSnapshot;
+    contentTypeMask = SceneContent;
+}
+2026-12-23 23:15:43.745 Df SpringBoard[11940:11d2f] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x11ef12780> [moe.rinn.adaptiveglass.sample.ios] Deleting snapshot <XBApplicationSnapshot: 0x11ee1e680; …C1E76E2D2AFA> [moe.rinn.adaptiveglass.sample.ios] for reason: _contentType: SceneContent(0)
+2026-12-23 23:15:43.745 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:Snapshot] <XBApplicationSnapshot: 0x11ee1e680; …C1E76E2D2AFA> [moe.rinn.adaptiveglass.sample.ios] Invalidating snapshot
+2026-12-23 23:15:43.745 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:Snapshot] <XBApplicationSnapshot: 0x11ee1e680; …C1E76E2D2AFA> [moe.rinn.adaptiveglass.sample.ios] Purging the cached image; force: 1; _imageAccessCount: 0; _keepImageAccessUntilExpiration: 0; _hasProtectedContent: 0; _keepImageAccessForPreheat: 0
+2026-12-23 23:15:43.745 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:Snapshot] <XBApplicationSnapshot: 0x11ee57480; …A38AEC982820> [moe.rinn.adaptiveglass.sample.ios] Set expiration date to Wed Dec 23 23:15:48 2026
+2026-12-23 23:15:43.745 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:Snapshot] <XBApplicationSnapshot: 0x11ee57480; …A38AEC982820> [moe.rinn.adaptiveglass.sample.ios] Keeping image access on until expiration
+2026-12-23 23:15:43.745 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:Capture] [moe.rinn.adaptiveglass.sample.ios] scheduling asynchronous request to generate image because: no cached image
+2026-12-23 23:15:43.746 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:SceneSnapshots] <SBSceneSnapshotRequestor: 0x10aa4e340; debugName: LCD> [sceneID:moe.rinn.adaptiveglass.sample.ios-default] Requesting 2 snapshot(s) because the scene actually moved to the background
+2026-12-23 23:15:43.746 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Common] Created: <FBSceneSnapshotAction: 0x11eeed080; sceneID:moe.rinn.adaptiveglass.sample.ios-default>
+2026-12-23 23:15:43.746 I  SpringBoard[11940:11d2f] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "FBSceneSnapshotAction:sceneID:moe.rinn.adaptiveglass.sample.ios-default" ID:(null) target:13465>
+2026-12-23 23:15:43.746 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default] Sending action(s) in update: <FBSceneSnapshotAction: 0x2ea40042>
+2026-12-23 23:15:43.747 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default] scene content state changed: notReady
+2026-12-23 23:15:43.747 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:AppProtection] <BSCompoundAssertion:0x11ed76c40> (SBApplicationAppProtectionAssistant: 0x11ed76dc0 - moe.rinn.adaptiveglass.sample.ios) invalidate acq:0x1158988c0 count:1
+2026-12-23 23:15:43.747 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:AppProtection] Informing <APSystemAppOutlet: 0x10a166a60> that <APApplication: moe.rinn.adaptiveglass.sample.ios> will become background as far as we know
+2026-12-23 23:15:43.747 Df SpringBoard[11940:11d2f] [com.apple.appprotection:framework] All scenes dismissed for <APApplication: moe.rinn.adaptiveglass.sample.ios>
+2026-12-23 23:15:43.748 Df SpringBoard[11940:17f06] [com.apple.appprotection:framework] told auth provider moe.rinn.adaptiveglass.sample.ios was dimissed. result:true err:(null)
+2026-12-23 23:15:43.755 Df SpringBoard[11940:178e7] [com.apple.UserNotifications:RemoteNotifications] [moe.rinn.adaptiveglass.sample.ios] Ignore becoming background for application without push registration
+2026-12-23 23:15:43.761 I  SpringBoard[11940:17f00] [com.apple.SplashBoard:Capture] [moe.rinn.adaptiveglass.sample.ios] was not asked for imageData. skipping imageData generation
+2026-12-23 23:15:43.761 I  SpringBoard[11940:17f03] [com.apple.SplashBoard:Snapshot] <XBApplicationSnapshot: 0x11ee57480; …A38AEC982820> [moe.rinn.adaptiveglass.sample.ios] not purging the cached image; force: 0; _imageAccessCount: 0; _keepImageAccessUntilExpiration: 1; _hasProtectedContent: 0; _keepImageAccessForPreheat: 0
+2026-12-23 23:15:43.761 I  SpringBoard[11940:17f00] [com.apple.SplashBoard:SnapshotReaper] <XBApplicationSnapshotManifestImpl: 0x11ef12780> [moe.rinn.adaptiveglass.sample.ios] Scheduling next reaping for ~23 December 2026 at 11:15:48 PM GMT-8 9.983902.
+2026-12-23 23:15:43.763 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:AppSwitcher] <SBFullScreenSwitcherLiveContentOverlayCoordinator: 0x11a86b880> Removing SwitcherScene overlay for: <SBAppLayout: 0x11ef13b00; primary: moe.rinn.adaptiveglass.sample.ios:default; environment: main>, animated: NO
+2026-12-23 23:15:43.764 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:Common] SBWorkspaceDestroyApplicationEntity: <SBDeviceApplicationSceneEntity: 0x127186850; ID: sceneID:moe.rinn.adaptiveglass.sample.ios-default; layoutRole: undefined> {
+    supportedRoles = primary;
+    layoutAttributes = none;
+}
+2026-12-23 23:15:43.764 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] Invalidating scene: (FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default
+2026-12-23 23:15:43.764 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Common] Invalidating: <FBSceneSnapshotAction: 0x11eeed080; sceneID:moe.rinn.adaptiveglass.sample.ios-default>
+2026-12-23 23:15:43.764 Df SpringBoard[11940:178e6] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default][1] Scene invalidated with error: <NSError: 0x10a756460; domain: FBWorkspace; code: 1; "Scene client is invalid.">.
+2026-12-23 23:15:43.764 Df SpringBoard[11940:17f03] [com.apple.FrontBoard:Common] Got response for <FBSceneSnapshotAction: 0x11eeed080; sceneID:moe.rinn.adaptiveglass.sample.ios-default>: <NSError: 0x1270fa7c0; domain: BSActionErrorDomain; code: 6 ("anulled")>
+2026-12-23 23:15:43.764 E  SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] Ignoring update for invalidated scene: (FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default
+2026-12-23 23:15:43.764 Df SpringBoard[11940:11d2f] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x1271d47c0> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationScene: 0x1270acb10> Tracking scene: <FBScene: 0x11bf9aa00; (null):sceneID:moe.rinn.adaptiveglass.sample.ios-default>
+2026-12-23 23:15:43.764 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x11ef12780> [moe.rinn.adaptiveglass.sample.ios] Deleting snapshots: (
+    "<XBApplicationSnapshot: 0x11ee57480; name: SBSuspendSnapshot; identifier: DF91DABC-C764-43FA-9F65-A38AEC982820; contentType: SceneContent; referenceSize: {402, 874}; interfaceOrientation: Portrait; userInterfaceStyle: Light>"
+) matching predicate: <XBApplicationSnapshotPredicate: 0x1271cd290> {
+    contentTypeMask = SceneContent;
+}
+2026-12-23 23:15:43.764 Df SpringBoard[11940:11d2f] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x11ef12780> [moe.rinn.adaptiveglass.sample.ios] Deleting snapshot <XBApplicationSnapshot: 0x11ee57480; …A38AEC982820> [moe.rinn.adaptiveglass.sample.ios] for reason: _contentType: SceneContent(0)
+2026-12-23 23:15:43.764 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:Snapshot] <XBApplicationSnapshot: 0x11ee57480; …A38AEC982820> [moe.rinn.adaptiveglass.sample.ios] Invalidating snapshot
+2026-12-23 23:15:43.764 I  SpringBoard[11940:11d2f] [com.apple.SplashBoard:Snapshot] <XBApplicationSnapshot: 0x11ee57480; …A38AEC982820> [moe.rinn.adaptiveglass.sample.ios] Purging the cached image; force: 1; _imageAccessCount: 0; _keepImageAccessUntilExpiration: 0; _hasProtectedContent: 0; _keepImageAccessForPreheat: 0
+2026-12-23 23:15:43.765 I  SpringBoard[11940:11d2f] [com.apple.FrontBoard:AppDataStore] setting object for key=_SBScenes appID=moe.rinn.adaptiveglass.sample.ios object=<NSDictionary; count = 0>
+2026-12-23 23:15:43.765 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:Common] SBWorkspaceNoteApplicationEntityWasRemovedFromAppSwitcher: <SBDeviceApplicationSceneEntity: 0x127186850; ID: sceneID:moe.rinn.adaptiveglass.sample.ios-default; layoutRole: undefined> {
+    supportedRoles = primary;
+    layoutAttributes = none;
+}
+2026-12-23 23:15:43.771 I  SpringBoard[11940:17ef5] [com.apple.runningboard:monitor] Update skipped for [app<moe.rinn.adaptiveglass.sample.ios((null))>:13465]
+2026-12-23 23:15:43.771 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default] Ignoring client invalidation due to token mismatch (probably due to prior deactivation). expected=0x0 received=0x11bf77cc0
+2026-12-23 23:15:43.771 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:KeyboardFocus] rules: (scene setting) REMOVED keyboardFocus environment from scene: sceneID:moe.rinn.adaptiveglass.sample.ios-default
+2026-12-23 23:15:43.771 E  SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] Ignoring update for invalidated scene: (FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default
+2026-12-23 23:15:43.771 Df SpringBoard[11940:17ef5] [com.apple.runningboard:process] Calling process death completion block for handle [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>:12637]
+2026-12-23 23:15:43.771 Df SpringBoard[11940:17ef5] [com.apple.FrontBoard:Process] [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner>:12637] Process exited: <RBSProcessExitContext| voluntary>.
+2026-12-23 23:15:43.772 Df SpringBoard[11940:17ef5] [com.apple.FrontBoard:Process] [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner>:12637] Setting process task state to: Not Running
+2026-12-23 23:15:43.772 Df SpringBoard[11940:17ef5] [com.apple.FrontBoard:Process] [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner>:12637] Setting process visibility to: Unknown
+2026-12-23 23:15:43.772 Df SpringBoard[11940:17ef5] [com.apple.FrontBoard:ProcessWorkspace] [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner>:12637] Invalidating workspace.
+2026-12-23 23:15:43.772 Df SpringBoard[11940:17ef5] [com.apple.FrontBoard:ProcessWorkspace] Removing source registration for processHandle: [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>:12637]
+2026-12-23 23:15:43.772 Df SpringBoard[11940:17ef5] [com.apple.FrontBoard:ProcessScene] [0x11a8483c0:(FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner-default] Invalidated for connection: 0x11ed150b0.
+2026-12-23 23:15:43.772 Df SpringBoard[11940:17ef5] [com.apple.FrontBoard:Process] Removing: <FBApplicationProcess: 0x11ed6bd80; app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner>:12637(v71CA)>
+2026-12-23 23:15:43.773 Df SpringBoard[11940:178e7] [com.apple.runningboard:monitor] Received state update for 12637 (app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>, none-NotVisible
+2026-12-23 23:15:43.773 E  SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios-default] Update failed: <NSError: 0x1270fb390; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x1159e50e0; domain: FBWorkspace; code: 1; "Scene client is invalid.">;
+}
+2026-12-23 23:15:43.773 I  SpringBoard[11940:11d2f] [com.apple.FrontBoard:Process] <FBApplicationProcess:0x1271feb80 app<moe.rinn.adaptiveglass.sample.ios((null))>:13465> Dealloc
+2026-12-23 23:15:43.774 I  SpringBoard[11940:17ef5] [com.apple.runningboard:monitor] Update delivered for [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>:12637] with taskState 1
+2026-12-23 23:15:43.774 I  SpringBoard[11940:17ef5] [com.apple.runningboard:monitor] Update delivered for [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>:12637] with taskState 1
+2026-12-23 23:15:43.784 I  SpringBoard[11940:17ef5] [com.apple.runningboard:monitor] Update delivered for [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>:12637] with taskState 1
+2026-12-23 23:15:43.787 Df SpringBoard[11940:178e7] [com.apple.UserNotifications:RemoteNotifications] [moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner] moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner application state changed to <RBSProcessState| task:none debug:none>
+2026-12-23 23:15:43.791 I  SpringBoard[11940:17ef5] [com.apple.runningboard:monitor] Update delivered for [app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>:12637] with taskState 1
+2026-12-23 23:15:43.800 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:Workspace] Process exited: <FBApplicationProcess: 0x11ed6bd80; app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner>:12637(v71CA)> -> <RBSProcessExitContext| voluntary>
+2026-12-23 23:15:43.800 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:Common] Application process state changed for moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner: (null)
+2026-12-23 23:15:43.800 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] Invalidating scene: (FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner-default
+2026-12-23 23:15:43.800 Df SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner-default][1] Scene invalidated.
+2026-12-23 23:15:43.800 E  SpringBoard[11940:11d2f] [com.apple.FrontBoard:Scene] Ignoring update for invalidated scene: (FBSceneManager):sceneID:moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner-default
+2026-12-23 23:15:43.846 Df SpringBoard[11940:11d2f] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x11ed74e80> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationScene: 0x11ec1bcc0> Tracking scene: <FBScene: 0x10a3c7a00; (null):sceneID:moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner-default>
+2026-12-23 23:15:43.847 I  SpringBoard[11940:11d2f] [com.apple.FrontBoard:Process] <FBApplicationProcess:0x11ed6bd80 app<moe.rinn.adaptiveglass.sample.ios.uitests.xctrunner((null))>:12637> Dealloc
+2026-12-23 23:15:44.486 I  SpringBoard[11940:178e7] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x11ef12780> [moe.rinn.adaptiveglass.sample.ios] Archiving manifest (0x11ef12780).
+2026-12-23 23:15:44.487 I  SpringBoard[11940:178e7] [com.apple.FrontBoard:AppDataStore] setting object for key=XBApplicationSnapshotManifest appID=moe.rinn.adaptiveglass.sample.ios object=<NSData; length = 2890>
+2026-12-23 23:15:45.273 Df SpringBoard[11940:11d2f] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for moe.rinn.adaptiveglass.sample.ios, Recording: 0

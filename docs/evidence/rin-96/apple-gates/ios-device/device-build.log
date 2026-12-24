@@ -1,0 +1,1070 @@
+Command line invocation:
+    /Applications/Xcode-26.6.app/Contents/Developer/usr/bin/xcodebuild -project iosApp/AdaptiveGlass.xcodeproj -scheme AdaptiveGlass -configuration Debug -destination generic/platform=iOS -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'AdaptiveGlass' in project 'AdaptiveGlass' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 4a034f60085a4e93752df50ab8825f1f
+Build description path: /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/XCBuildData/4a034f60085a4e93752df50ab8825f1f.xcbuilddata
+CreateBuildDirectory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    builtin-create-build-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products
+
+ClangStatCache /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448f9b79862d1ee423bbce42b1c7888a0e7e.sdkstatcache
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448f9b79862d1ee423bbce42b1c7888a0e7e.sdkstatcache
+
+CreateBuildDirectory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    builtin-create-build-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    builtin-create-build-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
+
+CreateBuildDirectory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    builtin-create-build-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    builtin-create-build-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    builtin-create-build-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass-37de947ec20de538cb4de9875d9bfc39-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass-37de947ec20de538cb4de9875d9bfc39-VFS-iphoneos/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Script-AB0000000000000000000008.sh (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Script-AB0000000000000000000008.sh
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_const_extract_protocols.json (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftConstValuesFileList (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.LinkFileList (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.LinkFileList
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-OutputFileMap.json (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.hmap
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyStaticMetadataFileList (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-project-headers.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-project-headers.hmap
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-own-target-headers.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-generated-files.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-generated-files.hmap
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-target-headers.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-non-framework-target-headers.hmap (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-DebugDylibPath-normal-arm64.txt (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-DebugDylibInstallName-normal-arm64.txt (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    write-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /bin/mkdir -p /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app
+
+PhaseScriptExecution Build\ Kotlin\ framework /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Script-AB0000000000000000000008.sh (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    export ACTION\=build
+    export AD_HOC_CODE_SIGNING_ALLOWED\=NO
+    export AGGREGATE_TRACKED_DOMAINS\=YES
+    export ALLOW_BUILD_REQUEST_OVERRIDES\=NO
+    export ALLOW_TARGET_PLATFORM_SPECIALIZATION\=NO
+    export ALTERNATE_GROUP\=staff
+    export ALTERNATE_MODE\=u+w,go-w,a+rX
+    export ALTERNATE_OWNER\=lume
+    export ALTERNATIVE_DISTRIBUTION_WEB\=NO
+    export ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES\=NO
+    export ALWAYS_SEARCH_USER_PATHS\=NO
+    export ALWAYS_USE_SEPARATE_HEADERMAPS\=NO
+    export APPLICATION_EXTENSION_API_ONLY\=NO
+    export APPLY_RULES_IN_COPY_FILES\=NO
+    export APPLY_RULES_IN_COPY_HEADERS\=NO
+    export APP_SHORTCUTS_ENABLE_FLEXIBLE_MATCHING\=YES
+    export ARCHS\=arm64
+    export ARCHS_BASE\=arm64
+    export ARCHS_STANDARD\=arm64
+    export ARCHS_STANDARD_32_64_BIT\=armv7\ arm64
+    export ARCHS_STANDARD_32_BIT\=armv7
+    export ARCHS_STANDARD_64_BIT\=arm64
+    export ARCHS_STANDARD_INCLUDING_64_BIT\=arm64
+    export ARCHS_UNIVERSAL_IPHONE_OS\=armv7\ arm64
+    export AUTOMATICALLY_MERGE_DEPENDENCIES\=NO
+    export AUTOMATION_APPLE_EVENTS\=NO
+    export AVAILABLE_PLATFORMS\=android\ appletvos\ appletvsimulator\ driverkit\ freebsd\ iphoneos\ iphonesimulator\ linux\ macosx\ none\ openbsd\ qnx\ watchos\ watchsimulator\ webassembly\ xros\ xrsimulator
+    export BUILD_ACTIVE_RESOURCES_ONLY\=NO
+    export BUILD_COMPONENTS\=headers\ build
+    export BUILD_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products
+    export BUILD_LIBRARY_FOR_DISTRIBUTION\=NO
+    export BUILD_ONLY_KNOWN_LOCALIZATIONS\=NO
+    export BUILD_ROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products
+    export BUILD_STYLE\=
+    export BUILD_VARIANTS\=normal
+    export BUILT_PRODUCTS_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
+    export BUNDLE_CONTENTS_FOLDER_PATH_deep\=Contents/
+    export BUNDLE_EXECUTABLE_FOLDER_NAME_deep\=MacOS
+    export BUNDLE_EXTENSIONS_FOLDER_PATH\=Extensions
+    export BUNDLE_FORMAT\=shallow
+    export BUNDLE_FRAMEWORKS_FOLDER_PATH\=Frameworks
+    export BUNDLE_PLUGINS_FOLDER_PATH\=PlugIns
+    export BUNDLE_PRIVATE_HEADERS_FOLDER_PATH\=PrivateHeaders
+    export BUNDLE_PUBLIC_HEADERS_FOLDER_PATH\=Headers
+    export CACHE_ROOT\=/var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode
+    export CCHROOT\=/var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode
+    export CHMOD\=/bin/chmod
+    export CHOWN\=chown
+    export CLANG_CACHE_FINE_GRAINED_OUTPUTS\=YES
+    export CLANG_ENABLE_EXPLICIT_MODULES\=YES
+    export CLANG_MODULES_BUILD_SESSION_FILE\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Session.modulevalidation
+    export CLASS_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/JavaClasses
+    export CLEAN_PRECOMPS\=YES
+    export CLONE_HEADERS\=NO
+    export CODESIGNING_FOLDER_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app
+    export CODE_SIGNING_ALLOWED\=NO
+    export CODE_SIGNING_REQUIRED\=YES
+    export CODE_SIGN_CONTEXT_CLASS\=XCiPhoneOSCodeSignContext
+    export CODE_SIGN_IDENTITY\=Apple\ Development
+    export CODE_SIGN_INJECT_BASE_ENTITLEMENTS\=YES
+    export COLOR_DIAGNOSTICS\=NO
+    export COMBINE_HIDPI_IMAGES\=NO
+    export COMPILATION_CACHE_CAS_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/CompilationCache.noindex
+    export COMPILATION_CACHE_KEEP_CAS_DIRECTORY\=YES
+    export COMPILER_INDEX_STORE_ENABLE\=Default
+    export COMPOSITE_SDK_DIRS\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/CompositeSDKs
+    export COMPRESS_PNG_FILES\=YES
+    export CONFIGURATION\=Debug
+    export CONFIGURATION_BUILD_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
+    export CONFIGURATION_TEMP_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos
+    export CONTENTS_FOLDER_PATH\=AdaptiveGlass.app
+    export CONTENTS_FOLDER_PATH_SHALLOW_BUNDLE_NO\=AdaptiveGlass.app/Contents
+    export CONTENTS_FOLDER_PATH_SHALLOW_BUNDLE_YES\=AdaptiveGlass.app
+    export COPYING_PRESERVES_HFS_DATA\=NO
+    export COPY_HEADERS_RUN_UNIFDEF\=NO
+    export COPY_PHASE_STRIP\=YES
+    export CORRESPONDING_SIMULATOR_PLATFORM_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform
+    export CORRESPONDING_SIMULATOR_PLATFORM_NAME\=iphonesimulator
+    export CORRESPONDING_SIMULATOR_SDK_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk
+    export CORRESPONDING_SIMULATOR_SDK_NAME\=iphonesimulator26.5
+    export CP\=/bin/cp
+    export CREATE_INFOPLIST_SECTION_IN_BINARY\=NO
+    export CURRENT_ARCH\=undefined_arch
+    export CURRENT_PROJECT_VERSION\=1
+    export CURRENT_VARIANT\=normal
+    export DEAD_CODE_STRIPPING\=YES
+    export DEBUGGING_SYMBOLS\=YES
+    export DEBUG_INFORMATION_FORMAT\=dwarf-with-dsym
+    export DEBUG_INFORMATION_VERSION\=compiler-default
+    export DEFAULT_COMPILER\=com.apple.compilers.llvm.clang.1_0
+    export DEFAULT_DEXT_INSTALL_PATH\=/System/Library/DriverExtensions
+    export DEFAULT_KEXT_INSTALL_PATH\=/System/Library/Extensions
+    export DEFINES_MODULE\=NO
+    export DEPLOYMENT_LOCATION\=NO
+    export DEPLOYMENT_POSTPROCESSING\=NO
+    export DEPLOYMENT_TARGET_SETTING_NAME\=IPHONEOS_DEPLOYMENT_TARGET
+    export DEPLOYMENT_TARGET_SUGGESTED_VALUES\=12.0\ 12.1\ 12.2\ 12.3\ 12.4\ 13.0\ 13.1\ 13.2\ 13.3\ 13.4\ 13.5\ 13.6\ 14.0\ 14.1\ 14.2\ 14.3\ 14.4\ 14.5\ 14.6\ 14.7\ 15.0\ 15.1\ 15.2\ 15.3\ 15.4\ 15.5\ 15.6\ 16.0\ 16.1\ 16.2\ 16.3\ 16.4\ 16.5\ 16.6\ 17.0\ 17.1\ 17.2\ 17.3\ 17.4\ 17.5\ 17.6\ 18.0\ 18.1\ 18.2\ 18.3\ 18.4\ 18.5\ 18.6\ 26.0\ 26.2\ 26.3\ 26.4\ 26.5
+    export DERIVED_FILES_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources
+    export DERIVED_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources
+    export DERIVED_SOURCES_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources
+    export DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER\=NO
+    export DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Applications
+    export DEVELOPER_BIN_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/usr/bin
+    export DEVELOPER_DIR\=/Applications/Xcode-26.6.app/Contents/Developer
+    export DEVELOPER_FRAMEWORKS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Library/Frameworks
+    export DEVELOPER_FRAMEWORKS_DIR_QUOTED\=/Applications/Xcode-26.6.app/Contents/Developer/Library/Frameworks
+    export DEVELOPER_LIBRARY_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Library
+    export DEVELOPER_SDK_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs
+    export DEVELOPER_TOOLS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Tools
+    export DEVELOPER_USR_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/usr
+    export DEVELOPMENT_LANGUAGE\=en
+    export DIAGNOSE_MISSING_TARGET_DEPENDENCIES\=YES
+    export DIFF\=/usr/bin/diff
+    export DOCUMENTATION_FOLDER_PATH\=AdaptiveGlass.app/en.lproj/Documentation
+    export DONT_GENERATE_INFOPLIST_FILE\=NO
+    export DSTROOT\=/tmp/AdaptiveGlass.dst
+    export DT_TOOLCHAIN_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
+    export DUMP_DEPENDENCIES\=NO
+    export DUMP_DEPENDENCIES_OUTPUT_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-BuildDependencyInfo.json
+    export DWARF_DSYM_FILE_NAME\=AdaptiveGlass.app.dSYM
+    export DWARF_DSYM_FILE_SHOULD_ACCOMPANY_PRODUCT\=NO
+    export DWARF_DSYM_FOLDER_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
+    export DYNAMIC_LIBRARY_EXTENSION\=dylib
+    export EAGER_COMPILATION_ALLOW_SCRIPTS\=NO
+    export EAGER_LINKING\=NO
+    export EFFECTIVE_PLATFORM_NAME\=-iphoneos
+    export EFFECTIVE_SWIFT_VERSION\=5
+    export EMBEDDED_CONTENT_CONTAINS_SWIFT\=NO
+    export EMBEDDED_PROFILE_NAME\=embedded.mobileprovision
+    export EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE\=NO
+    export ENABLE_APP_SANDBOX\=NO
+    export ENABLE_CODE_COVERAGE\=YES
+    export ENABLE_COHORT_ARCHS\=NO
+    export ENABLE_CPLUSPLUS_BOUNDS_SAFE_BUFFERS\=NO
+    export ENABLE_C_BOUNDS_SAFETY\=NO
+    export ENABLE_DEBUG_DYLIB\=YES
+    export ENABLE_DEFAULT_HEADER_SEARCH_PATHS\=YES
+    export ENABLE_DEFAULT_SEARCH_PATHS\=YES
+    export ENABLE_ENHANCED_SECURITY\=NO
+    export ENABLE_HARDENED_RUNTIME\=NO
+    export ENABLE_HEADER_DEPENDENCIES\=YES
+    export ENABLE_INCOMING_NETWORK_CONNECTIONS\=NO
+    export ENABLE_ON_DEMAND_RESOURCES\=YES
+    export ENABLE_OUTGOING_NETWORK_CONNECTIONS\=NO
+    export ENABLE_POINTER_AUTHENTICATION\=NO
+    export ENABLE_PREVIEWS\=NO
+    export ENABLE_RESOURCE_ACCESS_AUDIO_INPUT\=NO
+    export ENABLE_RESOURCE_ACCESS_BLUETOOTH\=NO
+    export ENABLE_RESOURCE_ACCESS_CALENDARS\=NO
+    export ENABLE_RESOURCE_ACCESS_CAMERA\=NO
+    export ENABLE_RESOURCE_ACCESS_CONTACTS\=NO
+    export ENABLE_RESOURCE_ACCESS_LOCATION\=NO
+    export ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY\=NO
+    export ENABLE_RESOURCE_ACCESS_PRINTING\=NO
+    export ENABLE_RESOURCE_ACCESS_USB\=NO
+    export ENABLE_SDK_IMPORTS\=NO
+    export ENABLE_SECURITY_COMPILER_WARNINGS\=NO
+    export ENABLE_TESTABILITY\=NO
+    export ENABLE_TESTING_SEARCH_PATHS\=NO
+    export ENABLE_USER_SCRIPT_SANDBOXING\=NO
+    export ENABLE_XOJIT_PREVIEWS\=YES
+    export ENFORCE_VALID_ARCHS\=YES
+    export ENTITLEMENTS_ALLOWED\=YES
+    export ENTITLEMENTS_DESTINATION\=Signature
+    export ENTITLEMENTS_REQUIRED\=NO
+    export EXCLUDED_INSTALLSRC_SUBDIRECTORY_PATTERNS\=.DS_Store\ .svn\ .git\ .hg\ CVS
+    export EXCLUDED_RECURSIVE_SEARCH_PATH_SUBDIRECTORIES\=\*.nib\ \*.lproj\ \*.framework\ \*.gch\ \*.xcode\*\ \*.xcassets\ \*.icon\ \(\*\)\ .DS_Store\ CVS\ .svn\ .git\ .hg\ \*.pbproj\ \*.pbxproj
+    export EXECUTABLES_FOLDER_PATH\=AdaptiveGlass.app/Executables
+    export EXECUTABLE_BLANK_INJECTION_DYLIB_PATH\=AdaptiveGlass.app/__preview.dylib
+    export EXECUTABLE_DEBUG_DYLIB_INSTALL_NAME\=@rpath/AdaptiveGlass.debug.dylib
+    export EXECUTABLE_DEBUG_DYLIB_PATH\=AdaptiveGlass.app/AdaptiveGlass.debug.dylib
+    export EXECUTABLE_FOLDER_PATH\=AdaptiveGlass.app
+    export EXECUTABLE_FOLDER_PATH_SHALLOW_BUNDLE_NO\=AdaptiveGlass.app/MacOS
+    export EXECUTABLE_FOLDER_PATH_SHALLOW_BUNDLE_YES\=AdaptiveGlass.app
+    export EXECUTABLE_NAME\=AdaptiveGlass
+    export EXECUTABLE_PATH\=AdaptiveGlass.app/AdaptiveGlass
+    export EXTENSIONS_FOLDER_PATH\=AdaptiveGlass.app/Extensions
+    export FILE_LIST\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects/LinkFileList
+    export FIXED_FILES_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/FixedFiles
+    export FRAMEWORKS_FOLDER_PATH\=AdaptiveGlass.app/Frameworks
+    export FRAMEWORK_FLAG_PREFIX\=-framework
+    export FRAMEWORK_SEARCH_PATHS\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos\ \ \"/Users/lume/agent/repos/AdaptiveGlass/iosApp/../sample/build/xcode-frameworks/Debug/iphoneos26.5\"
+    export FRAMEWORK_VERSION\=A
+    export FULL_PRODUCT_NAME\=AdaptiveGlass.app
+    export FUSE_BUILD_PHASES\=YES
+    export FUSE_BUILD_SCRIPT_PHASES\=NO
+    export GCC3_VERSION\=3.3
+    export GCC_DYNAMIC_NO_PIC\=NO
+    export GCC_INLINES_ARE_PRIVATE_EXTERN\=YES
+    export GCC_PFE_FILE_C_DIALECTS\=c\ objective-c\ c++\ objective-c++
+    export GCC_SYMBOLS_PRIVATE_EXTERN\=YES
+    export GCC_THUMB_SUPPORT\=YES
+    export GCC_TREAT_WARNINGS_AS_ERRORS\=NO
+    export GCC_VERSION\=com.apple.compilers.llvm.clang.1_0
+    export GCC_VERSION_IDENTIFIER\=com_apple_compilers_llvm_clang_1_0
+    export GCC_WARN_64_TO_32_BIT_CONVERSION\=NO
+    export GENERATED_MODULEMAP_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos
+    export GENERATE_INFOPLIST_FILE\=YES
+    export GENERATE_INTERMEDIATE_TEXT_BASED_STUBS\=YES
+    export GENERATE_PKGINFO_FILE\=YES
+    export GENERATE_PRELINK_OBJECT_FILE\=NO
+    export GENERATE_PROFILING_CODE\=NO
+    export GENERATE_TEXT_BASED_STUBS\=NO
+    export GID\=20
+    export GROUP\=staff
+    export HEADERMAP_INCLUDES_FLAT_ENTRIES_FOR_TARGET_BEING_BUILT\=YES
+    export HEADERMAP_INCLUDES_FRAMEWORK_ENTRIES_FOR_ALL_PRODUCT_TYPES\=YES
+    export HEADERMAP_INCLUDES_FRAMEWORK_ENTRIES_FOR_TARGETS_NOT_BEING_BUILT\=YES
+    export HEADERMAP_INCLUDES_NONPUBLIC_NONPRIVATE_HEADERS\=YES
+    export HEADERMAP_INCLUDES_PROJECT_HEADERS\=YES
+    export HEADERMAP_USES_FRAMEWORK_PREFIX_ENTRIES\=YES
+    export HEADERMAP_USES_VFS\=NO
+    export HEADER_SEARCH_PATHS\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/include\ 
+    export HOME\=/Users/lume
+    export HOST_ARCH\=arm64
+    export HOST_PLATFORM\=macosx
+    export ICONV\=/usr/bin/iconv
+    export IMPLICIT_DEPENDENCY_DOMAIN\=default
+    export INDEX_STORE_COMPRESS\=NO
+    export INDEX_STORE_ONLY_PROJECT_FILES\=NO
+    export INFOPLIST_ENABLE_CFBUNDLEICONS_MERGE\=YES
+    export INFOPLIST_EXPAND_BUILD_SETTINGS\=YES
+    export INFOPLIST_FILE\=Info.plist
+    export INFOPLIST_KEY_UILaunchScreen_Generation\=YES
+    export INFOPLIST_KEY_UISupportedInterfaceOrientations\=UIInterfaceOrientationPortrait\ UIInterfaceOrientationLandscapeLeft\ UIInterfaceOrientationLandscapeRight
+    export INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad\=UIInterfaceOrientationPortrait\ UIInterfaceOrientationPortraitUpsideDown\ UIInterfaceOrientationLandscapeLeft\ UIInterfaceOrientationLandscapeRight
+    export INFOPLIST_OUTPUT_FORMAT\=binary
+    export INFOPLIST_PATH\=AdaptiveGlass.app/Info.plist
+    export INFOPLIST_PREPROCESS\=NO
+    export INFOSTRINGS_PATH\=AdaptiveGlass.app/en.lproj/InfoPlist.strings
+    export INLINE_PRIVATE_FRAMEWORKS\=NO
+    export INSTALLAPI_IGNORE_SKIP_INSTALL\=YES
+    export INSTALLHDRS_COPY_PHASE\=NO
+    export INSTALLHDRS_SCRIPT_PHASE\=NO
+    export INSTALL_DIR\=/tmp/AdaptiveGlass.dst/Applications
+    export INSTALL_GROUP\=staff
+    export INSTALL_MODE_FLAG\=u+w,go-w,a+rX
+    export INSTALL_OWNER\=lume
+    export INSTALL_PATH\=/Applications
+    export INSTALL_ROOT\=/tmp/AdaptiveGlass.dst
+    export IPHONEOS_DEPLOYMENT_TARGET\=17.5
+    export IS_UNOPTIMIZED_BUILD\=YES
+    export JAVAC_DEFAULT_FLAGS\=-J-Xms64m\ -J-XX:NewSize\=4M\ -J-Dfile.encoding\=UTF8
+    export JAVA_APP_STUB\=/System/Library/Frameworks/JavaVM.framework/Resources/MacOS/JavaApplicationStub
+    export JAVA_ARCHIVE_CLASSES\=YES
+    export JAVA_ARCHIVE_TYPE\=JAR
+    export JAVA_COMPILER\=/usr/bin/javac
+    export JAVA_FOLDER_PATH\=AdaptiveGlass.app/Java
+    export JAVA_FRAMEWORK_RESOURCES_DIRS\=Resources
+    export JAVA_JAR_FLAGS\=cv
+    export JAVA_SOURCE_SUBDIR\=.
+    export JAVA_USE_DEPENDENCIES\=YES
+    export JAVA_ZIP_FLAGS\=-urg
+    export JIKES_DEFAULT_FLAGS\=+E\ +OLDCSO
+    export KASAN_CFLAGS_CLASSIC\=-DKASAN\=1\ -DKASAN_CLASSIC\=1\ -fsanitize\=address\ -mllvm\ -asan-globals-live-support\ -mllvm\ -asan-force-dynamic-shadow
+    export KASAN_CFLAGS_TBI\=-DKASAN\=1\ -DKASAN_TBI\=1\ -fsanitize\=kernel-hwaddress\ -mllvm\ -hwasan-recover\=0\ -mllvm\ -hwasan-instrument-atomics\=0\ -mllvm\ -hwasan-instrument-stack\=1\ -mllvm\ -hwasan-generate-tags-with-calls\=1\ -mllvm\ -hwasan-instrument-with-calls\=1\ -mllvm\ -hwasan-use-short-granules\=0\ -mllvm\ -hwasan-memory-access-callback-prefix\=__asan_
+    export KASAN_DEFAULT_CFLAGS\=-DKASAN\=1\ -DKASAN_CLASSIC\=1\ -fsanitize\=address\ -mllvm\ -asan-globals-live-support\ -mllvm\ -asan-force-dynamic-shadow
+    export KEEP_PRIVATE_EXTERNS\=NO
+    export LD_DEPENDENCY_INFO_FILE\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/undefined_arch/AdaptiveGlass_dependency_info.dat
+    export LD_EXPORT_SYMBOLS\=YES
+    export LD_GENERATE_MAP_FILE\=NO
+    export LD_MAP_FILE_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-LinkMap-normal-undefined_arch.txt
+    export LD_NO_PIE\=NO
+    export LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER\=YES
+    export LD_RUNPATH_SEARCH_PATHS_YES\=@loader_path/../Frameworks
+    export LD_SHARED_CACHE_ELIGIBLE\=Automatic
+    export LD_WARN_DUPLICATE_LIBRARIES\=NO
+    export LD_WARN_UNUSED_DYLIBS\=NO
+    export LEGACY_DEVELOPER_DIR\=/Applications/Xcode-26.6.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer
+    export LEX\=lex
+    export LIBRARY_DEXT_INSTALL_PATH\=/Library/DriverExtensions
+    export LIBRARY_FLAG_NOSPACE\=YES
+    export LIBRARY_FLAG_PREFIX\=-l
+    export LIBRARY_KEXT_INSTALL_PATH\=/Library/Extensions
+    export LIBRARY_SEARCH_PATHS\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos\ 
+    export LINKER_DISPLAYS_MANGLED_NAMES\=NO
+    export LINK_FILE_LIST_normal_arm64\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.LinkFileList
+    export LINK_OBJC_RUNTIME\=YES
+    export LINK_WITH_STANDARD_LIBRARIES\=YES
+    export LLVM_TARGET_TRIPLE_OS_VERSION\=ios17.5
+    export LLVM_TARGET_TRIPLE_VENDOR\=apple
+    export LM_AUX_CONST_METADATA_LIST_PATH_normal_arm64\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftConstValuesFileList
+    export LOCALIZATION_EXPORT_SUPPORTED\=YES
+    export LOCALIZATION_PREFERS_STRING_CATALOGS\=NO
+    export LOCALIZED_RESOURCES_FOLDER_PATH\=AdaptiveGlass.app/en.lproj
+    export LOCALIZED_STRING_CODE_COMMENTS\=NO
+    export LOCALIZED_STRING_MACRO_NAMES\=NSLocalizedString\ CFCopyLocalizedString
+    export LOCALIZED_STRING_SWIFTUI_SUPPORT\=YES
+    export LOCAL_ADMIN_APPS_DIR\=/Applications/Utilities
+    export LOCAL_APPS_DIR\=/Applications
+    export LOCAL_DEVELOPER_DIR\=/Library/Developer
+    export LOCAL_LIBRARY_DIR\=/Library
+    export LOCROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp
+    export LOCSYMROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp
+    export MACH_O_TYPE\=mh_execute
+    export MAC_OS_X_PRODUCT_BUILD_VERSION\=25G83
+    export MAC_OS_X_VERSION_ACTUAL\=260602
+    export MAC_OS_X_VERSION_MAJOR\=260000
+    export MAC_OS_X_VERSION_MINOR\=260600
+    export MAKE_MERGEABLE\=NO
+    export MARKETING_VERSION\=1.0
+    export MERGEABLE_LIBRARY\=NO
+    export MERGED_BINARY_TYPE\=none
+    export MERGE_LINKED_LIBRARIES\=NO
+    export METAL_LIBRARY_FILE_BASE\=default
+    export METAL_LIBRARY_OUTPUT_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app
+    export MODULES_FOLDER_PATH\=AdaptiveGlass.app/Modules
+    export MODULE_CACHE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex
+    export NATIVE_ARCH\=arm64
+    export NATIVE_ARCH_32_BIT\=arm
+    export NATIVE_ARCH_64_BIT\=arm64
+    export NATIVE_ARCH_ACTUAL\=arm64
+    export NO_COMMON\=YES
+    export OBJECT_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects
+    export OBJECT_FILE_DIR_normal\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal
+    export OBJROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex
+    export ONLY_ACTIVE_ARCH\=NO
+    export OS\=MACOS
+    export OSAC\=/usr/bin/osacompile
+    export OTHER_LDFLAGS\=\ -framework\ AdaptiveGlassSample
+    export PACKAGE_TYPE\=com.apple.package-type.wrapper.application
+    export PASCAL_STRINGS\=YES
+    export PATH\=/Applications/Xcode-26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.CXAiGp/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.CXAiGp/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.CXAiGp/Metal.xctoolchain/usr/libexec:/Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode-26.6.app/Contents/Developer/usr/bin:/Applications/Xcode-26.6.app/Contents/Developer/usr/local/bin:/opt/rlp/python-bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/lume/.cargo/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/exec-daemon:/Users/lume/exec-daemon/bin:/Users/lume/exec-daemon/tools:/Users/lume/exec-daemon
+    export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode-26.6.app/Contents/Developer/Headers\ /Applications/Xcode-26.6.app/Contents/Developer/SDKs\ /Applications/Xcode-26.6.app/Contents/Developer/Platforms
+    export PBDEVELOPMENTPLIST_PATH\=AdaptiveGlass.app/pbdevelopment.plist
+    export PER_ARCH_MODULE_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/undefined_arch
+    export PER_ARCH_OBJECT_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/undefined_arch
+    export PER_VARIANT_OBJECT_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal
+    export PKGINFO_FILE_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/PkgInfo
+    export PKGINFO_PATH\=AdaptiveGlass.app/PkgInfo
+    export PLATFORM_DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Applications
+    export PLATFORM_DEVELOPER_BIN_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin
+    export PLATFORM_DEVELOPER_LIBRARY_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library
+    export PLATFORM_DEVELOPER_SDK_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs
+    export PLATFORM_DEVELOPER_TOOLS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Tools
+    export PLATFORM_DEVELOPER_USR_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr
+    export PLATFORM_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform
+    export PLATFORM_DISPLAY_NAME\=iOS
+    export PLATFORM_FAMILY_NAME\=iOS
+    export PLATFORM_NAME\=iphoneos
+    export PLATFORM_PREFERRED_ARCH\=arm64
+    export PLATFORM_PRODUCT_BUILD_VERSION\=23F81a
+    export PLATFORM_REQUIRES_SWIFT_AUTOLINK_EXTRACT\=NO
+    export PLATFORM_REQUIRES_SWIFT_MODULEWRAP\=NO
+    export PLATFORM_USES_DSYMS\=YES
+    export PLIST_FILE_OUTPUT_FORMAT\=binary
+    export PLUGINS_FOLDER_PATH\=AdaptiveGlass.app/PlugIns
+    export PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR\=YES
+    export PRECOMP_DESTINATION_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/PrefixHeaders
+    export PRIVATE_HEADERS_FOLDER_PATH\=AdaptiveGlass.app/PrivateHeaders
+    export PROCESSED_INFOPLIST_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/undefined_arch/Processed-Info.plist
+    export PRODUCT_BUNDLE_IDENTIFIER\=moe.rinn.adaptiveglass.sample.ios
+    export PRODUCT_BUNDLE_PACKAGE_TYPE\=APPL
+    export PRODUCT_MODULE_NAME\=AdaptiveGlass
+    export PRODUCT_NAME\=AdaptiveGlass
+    export PRODUCT_SETTINGS_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/Info.plist
+    export PRODUCT_TYPE\=com.apple.product-type.application
+    export PROFILING_CODE\=NO
+    export PROJECT\=AdaptiveGlass
+    export PROJECT_DERIVED_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/DerivedSources
+    export PROJECT_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp
+    export PROJECT_FILE_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    export PROJECT_GUID\=37de947ec20de538cb4de9875d9bfc39
+    export PROJECT_NAME\=AdaptiveGlass
+    export PROJECT_TEMP_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build
+    export PROJECT_TEMP_ROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex
+    export PROVISIONING_PROFILE_REQUIRED\=YES
+    export PROVISIONING_PROFILE_REQUIRED_YES_YES\=YES
+    export PROVISIONING_PROFILE_SUPPORTED\=YES
+    export PUBLIC_HEADERS_FOLDER_PATH\=AdaptiveGlass.app/Headers
+    export RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET\=15.0
+    export RECURSIVE_SEARCH_PATHS_FOLLOW_SYMLINKS\=YES
+    export REMOVE_CVS_FROM_RESOURCES\=YES
+    export REMOVE_GIT_FROM_RESOURCES\=YES
+    export REMOVE_HEADERS_FROM_EMBEDDED_BUNDLES\=YES
+    export REMOVE_HG_FROM_RESOURCES\=YES
+    export REMOVE_STATIC_EXECUTABLES_FROM_EMBEDDED_BUNDLES\=YES
+    export REMOVE_SVN_FROM_RESOURCES\=YES
+    export RESCHEDULE_INDEPENDENT_HEADERS_PHASES\=YES
+    export REZ_COLLECTOR_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/ResourceManagerResources
+    export REZ_OBJECTS_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/ResourceManagerResources/Objects
+    export REZ_SEARCH_PATHS\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos\ 
+    export RPATH_ORIGIN\=@loader_path
+    export RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES\=NO
+    export RUNTIME_EXCEPTION_ALLOW_JIT\=NO
+    export RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY\=NO
+    export RUNTIME_EXCEPTION_DEBUGGING_TOOL\=NO
+    export RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION\=NO
+    export RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION\=NO
+    export SCANNING_PCM_KEEP_CACHE_DIRECTORY\=YES
+    export SCAN_ALL_SOURCE_FILES_FOR_INCLUDES\=NO
+    export SCRIPTS_FOLDER_PATH\=AdaptiveGlass.app/Scripts
+    export SCRIPT_INPUT_FILE_COUNT\=0
+    export SCRIPT_INPUT_FILE_LIST_COUNT\=0
+    export SCRIPT_OUTPUT_FILE_COUNT\=0
+    export SCRIPT_OUTPUT_FILE_LIST_COUNT\=0
+    export SDKROOT\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR_iphoneos\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR_iphoneos26_5\=/Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_NAME\=iphoneos26.5
+    export SDK_NAMES\=iphoneos26.5
+    export SDK_PRODUCT_BUILD_VERSION\=23F81a
+    export SDK_STAT_CACHE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build
+    export SDK_STAT_CACHE_ENABLE\=YES
+    export SDK_STAT_CACHE_PATH\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448f9b79862d1ee423bbce42b1c7888a0e7e.sdkstatcache
+    export SDK_VERSION\=26.5
+    export SDK_VERSION_ACTUAL\=260500
+    export SDK_VERSION_MAJOR\=260000
+    export SDK_VERSION_MINOR\=260500
+    export SED\=/usr/bin/sed
+    export SEPARATE_STRIP\=NO
+    export SEPARATE_SYMBOL_EDIT\=NO
+    export SET_DIR_MODE_OWNER_GROUP\=YES
+    export SET_FILE_MODE_OWNER_GROUP\=NO
+    export SHALLOW_BUNDLE\=YES
+    export SHALLOW_BUNDLE_TRIPLE\=ios
+    export SHALLOW_BUNDLE_ios_macabi\=NO
+    export SHALLOW_BUNDLE_macos\=NO
+    export SHARED_DERIVED_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/DerivedSources
+    export SHARED_FRAMEWORKS_FOLDER_PATH\=AdaptiveGlass.app/SharedFrameworks
+    export SHARED_PRECOMPS_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/PrecompiledHeaders
+    export SHARED_SUPPORT_FOLDER_PATH\=AdaptiveGlass.app/SharedSupport
+    export SKIP_INSTALL\=NO
+    export SKIP_MERGEABLE_LIBRARY_BUNDLE_HOOK\=NO
+    export SOURCE_ROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp
+    export SRCROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp
+    export STRINGSDATA_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/undefined_arch
+    export STRINGSDATA_ROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build
+    export STRINGS_FILE_INFOPLIST_RENAME\=YES
+    export STRINGS_FILE_OUTPUT_ENCODING\=binary
+    export STRING_CATALOG_GENERATE_SYMBOLS\=NO
+    export STRIP_BITCODE_FROM_COPIED_FILES\=YES
+    export STRIP_INSTALLED_PRODUCT\=YES
+    export STRIP_STYLE\=all
+    export STRIP_SWIFT_SYMBOLS\=YES
+    export SUPPORTED_DEVICE_FAMILIES\=1,2
+    export SUPPORTED_PLATFORMS\=iphoneos\ iphonesimulator
+    export SUPPORTS_MACCATALYST\=NO
+    export SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD\=YES
+    export SUPPORTS_ON_DEMAND_RESOURCES\=YES
+    export SUPPORTS_TEXT_BASED_API\=NO
+    export SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD\=YES
+    export SUPPRESS_WARNINGS\=NO
+    export SWIFT_EMIT_CONST_VALUE_PROTOCOLS\=AnyResolverProviding\ AppEntity\ AppEnum\ AppExtension\ AppIntent\ AppIntentsPackage\ AppShortcutProviding\ AppShortcutsProvider\ DynamicOptionsProvider\ EntityQuery\ ExtensionPointDefining\ IntentValueQuery\ Resolver\ TransientEntity\ _AssistantIntentsProvider\ _GenerativeFunctionExtractable\ _IntentValueRepresentable
+    export SWIFT_EMIT_LOC_STRINGS\=NO
+    export SWIFT_ENABLE_EXPLICIT_MODULES\=YES
+    export SWIFT_OPTIMIZATION_LEVEL\=-Onone
+    export SWIFT_PLATFORM_TARGET_PREFIX\=ios
+    export SWIFT_RESPONSE_FILE_PATH_normal_arm64\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList
+    export SWIFT_VERSION\=5.0
+    export SYMROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products
+    export SYSTEM_ADMIN_APPS_DIR\=/Applications/Utilities
+    export SYSTEM_APPS_DIR\=/Applications
+    export SYSTEM_CORE_SERVICES_DIR\=/System/Library/CoreServices
+    export SYSTEM_DEMOS_DIR\=/Applications/Extras
+    export SYSTEM_DEVELOPER_APPS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Applications
+    export SYSTEM_DEVELOPER_BIN_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/usr/bin
+    export SYSTEM_DEVELOPER_DEMOS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Applications/Utilities/Built\ Examples
+    export SYSTEM_DEVELOPER_DIR\=/Applications/Xcode-26.6.app/Contents/Developer
+    export SYSTEM_DEVELOPER_DOC_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/ADC\ Reference\ Library
+    export SYSTEM_DEVELOPER_GRAPHICS_TOOLS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Applications/Graphics\ Tools
+    export SYSTEM_DEVELOPER_JAVA_TOOLS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Applications/Java\ Tools
+    export SYSTEM_DEVELOPER_PERFORMANCE_TOOLS_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Applications/Performance\ Tools
+    export SYSTEM_DEVELOPER_RELEASENOTES_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/ADC\ Reference\ Library/releasenotes
+    export SYSTEM_DEVELOPER_TOOLS\=/Applications/Xcode-26.6.app/Contents/Developer/Tools
+    export SYSTEM_DEVELOPER_TOOLS_DOC_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/ADC\ Reference\ Library/documentation/DeveloperTools
+    export SYSTEM_DEVELOPER_TOOLS_RELEASENOTES_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/ADC\ Reference\ Library/releasenotes/DeveloperTools
+    export SYSTEM_DEVELOPER_USR_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/usr
+    export SYSTEM_DEVELOPER_UTILITIES_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Applications/Utilities
+    export SYSTEM_DEXT_INSTALL_PATH\=/System/Library/DriverExtensions
+    export SYSTEM_DOCUMENTATION_DIR\=/Library/Documentation
+    export SYSTEM_EXTENSIONS_FOLDER_PATH\=AdaptiveGlass.app/SystemExtensions
+    export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_NO\=AdaptiveGlass.app/Library/SystemExtensions
+    export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_YES\=AdaptiveGlass.app/SystemExtensions
+    export SYSTEM_KEXT_INSTALL_PATH\=/System/Library/Extensions
+    export SYSTEM_LIBRARY_DIR\=/System/Library
+    export TAPI_DEMANGLE\=YES
+    export TAPI_ENABLE_PROJECT_HEADERS\=NO
+    export TAPI_LANGUAGE\=objective-c
+    export TAPI_LANGUAGE_STANDARD\=compiler-default
+    export TAPI_USE_SRCROOT\=YES
+    export TAPI_VERIFY_MODE\=Pedantic
+    export TARGETED_DEVICE_FAMILY\=1,2
+    export TARGETNAME\=AdaptiveGlass
+    export TARGET_BUILD_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos
+    export TARGET_NAME\=AdaptiveGlass
+    export TARGET_TEMP_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build
+    export TEMP_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build
+    export TEMP_FILES_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build
+    export TEMP_FILE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build
+    export TEMP_ROOT\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex
+    export TEMP_SANDBOX_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/TemporaryTaskSandboxes
+    export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks
+    export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
+    export TOOLCHAINS\=com.apple.dt.toolchain.Metal.32023.883\ com.apple.dt.toolchain.XcodeDefault
+    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.CXAiGp/Metal.xctoolchain
+    export TOOLCHAIN_VERSION\=32023.883
+    export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+    export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
+    export UID\=501
+    export UNINSTALLED_PRODUCTS_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/UninstalledProducts
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH\=AdaptiveGlass.app
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_NO\=AdaptiveGlass.app/Resources
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_YES\=AdaptiveGlass.app
+    export UNSTRIPPED_PRODUCT\=NO
+    export USER\=lume
+    export USER_APPS_DIR\=/Users/lume/Applications
+    export USER_LIBRARY_DIR\=/Users/lume/Library
+    export USE_DYNAMIC_NO_PIC\=YES
+    export USE_HEADERMAP\=YES
+    export USE_HEADER_SYMLINKS\=NO
+    export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
+    export VALIDATE_PRODUCT\=NO
+    export VALID_ARCHS\=arm64\ arm64e\ armv7\ armv7s
+    export VERBOSE_PBXCP\=NO
+    export VERSIONPLIST_PATH\=AdaptiveGlass.app/version.plist
+    export VERSION_INFO_BUILDER\=lume
+    export VERSION_INFO_FILE\=AdaptiveGlass_vers.c
+    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:AdaptiveGlass\ \ PROJECT:AdaptiveGlass-1\"
+    export WORKSPACE_DIR\=/Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlass.xcodeproj
+    export WRAPPER_EXTENSION\=app
+    export WRAPPER_NAME\=AdaptiveGlass.app
+    export WRAPPER_SUFFIX\=.app
+    export WRAP_ASSET_PACKS_IN_SEPARATE_DIRECTORIES\=NO
+    export XCODE_APP_SUPPORT_DIR\=/Applications/Xcode-26.6.app/Contents/Developer/Library/Xcode
+    export XCODE_PRODUCT_BUILD_VERSION\=17F113
+    export XCODE_VERSION_ACTUAL\=2660
+    export XCODE_VERSION_MAJOR\=2600
+    export XCODE_VERSION_MINOR\=2660
+    export XPCSERVICES_FOLDER_PATH\=AdaptiveGlass.app/XPCServices
+    export YACC\=yacc
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS\=YES
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS_INCLUDE_WL\=YES
+    export _LD_MULTIARCH\=YES
+    export _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO\=/Contents
+    export _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO\=/..
+    export _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO\=/Resources
+    export __DIAGNOSE_DEPRECATED_ARCHS\=YES
+    export __IS_NOT_MACOS\=YES
+    export __IS_NOT_MACOS_macosx\=NO
+    export __IS_NOT_SIMULATOR\=YES
+    export __IS_NOT_SIMULATOR_simulator\=NO
+    export __ORIGINAL_SDK_DEFINED_LLVM_TARGET_TRIPLE_SYS\=ios
+    export arch\=undefined_arch
+    export variant\=normal
+    /bin/sh -c /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Script-AB0000000000000000000008.sh
+> Task :sample:checkSandboxAndWriteProtection
+> Task :sample:checkSyntheticImportProjectIsCorrectlyIntegratedForEmbedAndSign SKIPPED
+> Task :sample:checkSyntheticImportProjectIsCorrectlyIntegratedForEmbedSwiftExport SKIPPED
+> Task :sample:generateSyntheticLinkageSwiftPMImportProjectForEmbedAndSignLinkage SKIPPED
+> Task :adaptiveglass-core:compileGlassFactoryIosArm64 UP-TO-DATE
+> Task :adaptiveglass-core:cinteropGlassEffectIosArm64 UP-TO-DATE
+> Task :adaptiveglass-core:checkIosArm64MainComposeLibrariesCompatibility
+> Task :adaptiveglass-core:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-core:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :adaptiveglass-core:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForAppleMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForIosMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForNativeMain SKIPPED
+> Task :adaptiveglass-core:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :adaptiveglass-core:generateComposeResClass SKIPPED
+> Task :adaptiveglass-core:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:compileKotlinIosArm64
+> Task :adaptiveglass-core:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :adaptiveglass-material3:checkIosArm64MainComposeLibrariesCompatibility
+> Task :adaptiveglass-material3:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-material3:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-material3:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :adaptiveglass-material3:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForAppleMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForIosMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForNativeMain SKIPPED
+> Task :adaptiveglass-material3:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :adaptiveglass-material3:generateComposeResClass SKIPPED
+> Task :adaptiveglass-material3:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-material3:compileKotlinIosArm64 UP-TO-DATE
+> Task :sample:kmpPartiallyResolvedDependenciesChecker
+> Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-material3:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :sample:checkIosArm64MainComposeLibrariesCompatibility
+> Task :sample:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :sample:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForAppleMain SKIPPED
+> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
+> Task :sample:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :sample:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :sample:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForIosMain SKIPPED
+> Task :sample:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForNativeMain SKIPPED
+> Task :sample:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :sample:generateComposeResClass SKIPPED
+> Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :sample:compileKotlinIosArm64 UP-TO-DATE
+> Task :sample:linkDebugFrameworkIosArm64 UP-TO-DATE
+> Task :sample:assembleDebugAppleFrameworkForXcodeIosArm64
+> Task :sample:createBuildSystemDirectory
+> Task :sample:symbolicLinkToAssembleDebugAppleFrameworkForXcodeIosArm64
+> Task :sample:copyDsymForEmbedAndSignAppleFrameworkForXcode SKIPPED
+> Task :sample:checkCanSyncComposeResourcesForIos
+> Task :adaptiveglass-core:assembleIosArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64CopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64ZipMultiplatformResourcesForPublication UP-TO-DATE
+> Task :adaptiveglass-material3:assembleIosArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosArm64CopyHierarchicalMultiplatformResources
+> Task :adaptiveglass-material3:iosArm64ZipMultiplatformResourcesForPublication
+> Task :sample:iosArm64ResolveResourcesFromDependencies
+> Task :sample:assembleIosArm64MainResources
+> Task :sample:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :sample:iosArm64AggregateResources
+> Task :adaptiveglass-core:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-core:assembleIosSimulatorArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-core:iosSimulatorArm64CopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-core:iosSimulatorArm64ZipMultiplatformResourcesForPublication UP-TO-DATE
+> Task :adaptiveglass-material3:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:assembleIosSimulatorArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosSimulatorArm64CopyHierarchicalMultiplatformResources
+> Task :adaptiveglass-material3:iosSimulatorArm64ZipMultiplatformResourcesForPublication
+> Task :sample:iosSimulatorArm64ResolveResourcesFromDependencies
+> Task :sample:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :sample:assembleIosSimulatorArm64MainResources
+> Task :sample:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :sample:iosSimulatorArm64AggregateResources
+> Task :sample:syncComposeResourcesForIos
+> Task :sample:validateArchitecturesForEmbedAndSignAppleFrameworkForXcode
+> Task :sample:embedAndSignAppleFrameworkForXcode SKIPPED
+
+BUILD SUCCESSFUL in 4s
+44 actionable tasks: 26 executed, 18 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
+
+ProcessInfoPlistFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Info.plist /Users/lume/agent/repos/AdaptiveGlass/iosApp/Info.plist (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-infoPlistUtility /Users/lume/agent/repos/AdaptiveGlass/iosApp/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -requiredArchitecture arm64 -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Info.plist
+
+Ld /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/__preview.dylib normal (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.5 -dynamiclib -isysroot /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/lume/agent/repos/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.5 -install_name @rpath/AdaptiveGlass.debug.dylib -Xlinker -dead_strip -Xlinker -dependency_info -Xlinker /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_dependency_info.dat -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/__preview.dylib
+
+SwiftDriver AdaptiveGlass normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-SwiftDriver -- /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AdaptiveGlass -Onone @/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.5 -g -module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Index.noindex/DataStore -swift-version 5 -I /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/lume/agent/repos/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.5 -c -j6 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448f9b79862d1ee423bbce42b1c7888a0e7e.sdkstatcache -output-file-map /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -sdk-module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_const_extract_protocols.json -Xcc -iquote -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-generated-files.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-own-target-headers.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-target-headers.hmap -Xcc -iquote -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-project-headers.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources-normal/arm64 -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources/arm64 -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-Swift.h -working-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdarg-6BLRCJLE9HM42I8D5DXJENQ6S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ptrcheck-RBGNBV8BK2NXASUV3J374K5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_AvailabilityInternal-2XRRTR6RZJTGHJSD6W6WP6WUM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stddef-9I39KGSFNBKEXQFSBS8XK7KNX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/SwiftShims-5ADVS33L3FIQG4TP45OWGUROY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ptrauth-E21WD83A9T4ZJIE555K0HHE8K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_SwiftConcurrencyShims-3EXE3JXMN1RU9DTTGFF79JNYO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_float-863JISQUT7OAPXG32WXMID7YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdbool-5Y733WY5WP1XUFTUQLPOV1ZTA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/DeveloperToolsSupport-2Q2A2G7L4IM08U9BB60VSSB0C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_DarwinFoundation1-A90HPE7FI7WKS2IK4ZAMOJ3DC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_DarwinFoundation2-48TR8MDZUR2LTWGQ5Z0WDAQ44.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_limits-5PZL6J6MCTSEOUH22MTIVD61L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_tgmath-BHLSTW0IZGYJ0W7IUK7XDIHPG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/sys_types-7JFFZQN8QO1DBENTOWND9KK8D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdint-ANF9J1PPETS55BMB9AHIHPHHI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_stdatomic-9XXE6USVHX87Y5ANK9LDRN3VW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_intrinsics-88ADNPB0WEHY6VV17ZTHNPWHC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_DarwinFoundation3-3W7CVJHBKDDZVUHO9Q6XB271W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/_Builtin_inttypes-DUDMOLO0KO2N66BQLVSR81VPK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Darwin-BN2QH60MD0XC0BQ9EW0NRJPS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/simd-5485JUNATZV3W031BMGEEOP5I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/MachO-E4UQL10A6UWS13DAUVNBB6W7E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ObjectiveC-BN82IQCXALJNOKHA0EAVFP9YQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/os_object-ALW8GPLQM4E250N2LMO4IYQQC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/os_workgroup-CTCJTV4LRR99T71E5FIYHZ5HL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Spatial-9ZCCAG45MN63FK733EU2D0VKM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Dispatch-2ZL3PIOGSHYMZWKSZII2Y74TD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/XPC-EEAS0Z8PU1K8316SBZ5UY04BG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreFoundation-EFQF0V8GYKAPMHI72Z8R300MI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/os-BW6R6DSOVS64J24KNOCW8KP8O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Security-6J3P9X85BBYRCDI2VJ5KLKBFP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CFNetwork-4JJJH7RVN5LSS7C4JQ2GE7H02.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreGraphics-9WSTQF3O2625DE92H4KFWMG95.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Foundation-76AHA2CUJO2WVQIQO3RFUNGF5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreText-8FXSCVZP0Z2Y0ICRBD9P6QT28.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/ImageIO-8VL396863M5IBN1MEL6RA0BN1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UserNotifications-3O54YDCN7KD9U31LL3WPRSEP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/IOSurface-1JF7Y4JQ8N7H6EH1WSZZVCBBX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/FileProvider-A38RSM8O5PIMZC37561XB9S51.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/AdaptiveGlassSample-5E6LTCUXZTZCWTLGCHW5PBDX1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Accessibility-2A6CG3HT4O8C9Z0P2CU6GA00I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreData-A141QC4WIHYE570K93367RNYJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/DataDetection-4HXPH0F2R7Z6JNLD95XJEBRI8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UniformTypeIdentifiers-BOX1A4FKX39QHJ54LWVGJ4UAE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/OpenGLES-1UKMLNK52N0Q6RWE3WULTX8FE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UIUtilities-33ANOQDFS6GF3PKJA8PFR03LY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Symbols-AGG5FYTPKDMBAIEMP0K5TDHMO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreTransferable-DYWR8ZC4ROOV35ROO6PIH0AB5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Metal-1CZSJ2Z8JM8HJS27LLK47RN99.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/OSLog-49D95L7O2TKBXGJKR74I2WRVT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreVideo-E33MGBIT8GUOZOK02TQ3E3JK0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/QuartzCore-CJES6U0EQKDQ0C3QH17BRCIUP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/CoreImage-7KWIRI85QCXP2A5YLBXZ18KJC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/SwiftUICore-3VJN32XWDAM79ZL6QDCQ3QZP5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/UIKit-923SCYKCW4V0084U7USYVZSPT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/SwiftUI-5F2YQTIAWASRH2DG1AG5LU4UK.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ AdaptiveGlass (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+
+EmitSwiftModule normal arm64 (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    
+/Users/lume/agent/repos/AdaptiveGlass/iosApp/AppleNativeNavigationHost.swift:561:10: warning: parameter of 'tabBarController(_:shouldSelect:)' has different optionality than expected by protocol 'UITabBarControllerDelegate'
+    func tabBarController(
+         ^
+UIKit.UITabBarControllerDelegate.tabBarController:3:28: note: requirement 'tabBarController(_:shouldSelect:)' declared here
+  @MainActor optional func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool}
+                           ^
+
+SwiftCompile normal arm64 Compiling\ NativeNavigationProbe.swift /Users/lume/agent/repos/AdaptiveGlass/iosApp/NativeNavigationProbe.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+SwiftCompile normal arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/NativeNavigationProbe.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    
+
+SwiftCompile normal arm64 Compiling\ AdaptiveGlassApp.swift /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlassApp.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+SwiftCompile normal arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/AdaptiveGlassApp.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    
+
+SwiftCompile normal arm64 Compiling\ AppleNativeNavigationHost.swift /Users/lume/agent/repos/AdaptiveGlass/iosApp/AppleNativeNavigationHost.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+
+SwiftCompile normal arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/AppleNativeNavigationHost.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    
+/Users/lume/agent/repos/AdaptiveGlass/iosApp/AppleNativeNavigationHost.swift:561:10: warning: parameter of 'tabBarController(_:shouldSelect:)' has different optionality than expected by protocol 'UITabBarControllerDelegate'
+    func tabBarController(
+         ^
+UIKit.UITabBarControllerDelegate.tabBarController:3:28: note: requirement 'tabBarController(_:shouldSelect:)' declared here
+  @MainActor optional func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool}
+                           ^
+/Users/lume/agent/repos/AdaptiveGlass/iosApp/AppleNativeNavigationHost.swift:458:15: warning: 'traitCollectionDidChange' was deprecated in iOS 17.0: Use the trait change registration APIs declared in the UITraitChangeObservable protocol
+        super.traitCollectionDidChange(previousTraitCollection)
+              ^
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for AdaptiveGlass (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+
+SwiftDriver\ Compilation\ Requirements AdaptiveGlass normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AdaptiveGlass -Onone @/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.5 -g -module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Index.noindex/DataStore -swift-version 5 -I /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/lume/agent/repos/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.5 -c -j6 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448f9b79862d1ee423bbce42b1c7888a0e7e.sdkstatcache -output-file-map /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -sdk-module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_const_extract_protocols.json -Xcc -iquote -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-generated-files.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-own-target-headers.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-target-headers.hmap -Xcc -iquote -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-project-headers.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources-normal/arm64 -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources/arm64 -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-Swift.h -working-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources/AdaptiveGlass-Swift.h /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-Swift.h (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-swiftHeaderTool -arch arm64 /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-Swift.h -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources/AdaptiveGlass-Swift.h
+
+Copy /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/arm64-apple-ios.swiftmodule /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftmodule (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftmodule /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/arm64-apple-ios.swiftdoc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftdoc (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftdoc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/arm64-apple-ios.abi.json /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.abi.json (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.abi.json /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftsourceinfo (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftsourceinfo /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling NativeNavigationProbe.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppleNativeNavigationHost.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AdaptiveGlassApp.swift (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+
+SwiftDriver\ Compilation AdaptiveGlass normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-Swift-Compilation -- /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AdaptiveGlass -Onone @/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.5 -g -module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Index.noindex/DataStore -swift-version 5 -I /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F /Users/lume/agent/repos/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.5 -c -j6 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448f9b79862d1ee423bbce42b1c7888a0e7e.sdkstatcache -output-file-map /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -sdk-module-cache-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_const_extract_protocols.json -Xcc -iquote -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-generated-files.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-own-target-headers.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-all-target-headers.hmap -Xcc -iquote -Xcc /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-project-headers.hmap -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources-normal/arm64 -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources/arm64 -Xcc -I/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-Swift.h -working-directory /Users/lume/agent/repos/AdaptiveGlass/iosApp -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib normal (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.5 -dynamiclib -isysroot /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -L/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -F/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/lume/agent/repos/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.5 -filelist /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.LinkFileList -install_name @rpath/AdaptiveGlass.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_lto.o -rdynamic -Xlinker -dependency_info -Xlinker /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.swiftmodule @/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass-linker-args.resp -framework AdaptiveGlassSample -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-ExecutorLinkFileList-normal-arm64.txt (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    construct-stub-executor-link-file-list /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+
+GenerateDSYMFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app.dSYM /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app.dSYM
+
+Ld /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass normal (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.5 -isysroot /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos -F/Users/lume/agent/repos/AdaptiveGlass/sample/build/xcode-frameworks/Debug/iphoneos26.5 -Xlinker -rpath -Xlinker @executable_path -rdynamic -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass-ExecutorLinkFileList-normal-arm64.txt /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass
+
+GenerateDSYMFile /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app.dSYM /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil -q /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass -o /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app.dSYM
+
+CopySwiftLibs /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass.debug.dylib --scan-folder /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Frameworks --scan-folder /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/PlugIns --scan-folder /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/SystemExtensions --scan-folder /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.CXAiGp/Metal.xctoolchain --toolchain /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.CXAiGp/Metal.xctoolchain --module-name AdaptiveGlass --sdk-root /Applications/Xcode-26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.5 --bundle-identifier moe.rinn.adaptiveglass.sample.ios --output /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app --target-triple arm64-apple-ios17.5 --binary-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/AdaptiveGlass --dependency-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass_dependency_info.dat --stringsdata-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftFileList --metadata-file-list /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList --static-metadata-file-list /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyStaticMetadataFileList --swift-const-vals-list /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/Objects-normal/arm64/AdaptiveGlass.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-23 22:43:31.612 appintentsmetadataprocessor[9549:57725] Starting appintentsmetadataprocessor export
+2026-12-23 22:43:31.614 appintentsmetadataprocessor[9549:57725] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Info.plist --temp-dir-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/ssu --bundle-id moe.rinn.adaptiveglass.sample.ios --product-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app --extracted-metadata-path /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Metadata.appintents --metadata-file-list /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Intermediates.noindex/AdaptiveGlass.build/Debug-iphoneos/AdaptiveGlass.build/AdaptiveGlass.DependencyMetadataFileList --source-file /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app/Info.plist --archive-ssu-assets
+2026-12-23 22:43:31.693 appintentsnltrainingprocessor[9550:57734] Parsing options for appintentsnltrainingprocessor
+2026-12-23 22:43:31.693 appintentsnltrainingprocessor[9550:57734] Starting AppIntents SSU YAML Generation
+2026-12-23 22:43:31.695 appintentsnltrainingprocessor[9550:57734] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-RegisterExecutionPolicyException /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app
+
+Validate /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    builtin-validationUtility /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+    cd /Users/lume/agent/repos/AdaptiveGlass/iosApp
+    /usr/bin/touch -c /Users/lume/agent/repos/AdaptiveGlass/iosApp/build/Build/Products/Debug-iphoneos/AdaptiveGlass.app
+
+note: Run script build phase 'Build Kotlin framework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'AdaptiveGlass' from project 'AdaptiveGlass')
+** BUILD SUCCEEDED **
+

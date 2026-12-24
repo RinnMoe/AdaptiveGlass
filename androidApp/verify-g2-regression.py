@@ -274,6 +274,18 @@ def parse_scroll_values(log_text: str) -> list[int]:
     return [int(match.group(1)) for match in re.finditer(r"g2 scroll value=(-?\d+)", log_text)]
 
 
+def stage_scroll_swipe(stage: tuple[int, int, int, int]) -> tuple[int, int, int]:
+    """Return (x, start_y, end_y) for an upward scroll inside the probe stage."""
+    stage_left, stage_top, stage_right, stage_bottom = stage
+    height = stage_bottom - stage_top
+    if height <= 0 or stage_right <= stage_left:
+        raise AssertionError(f"Invalid stage bounds for scroll swipe: {stage}")
+    x = (stage_left + stage_right) // 2
+    start_y = stage_top + height * 3 // 4
+    end_y = stage_top + height // 3
+    return x, start_y, end_y
+
+
 def git_provenance(repo_root: Path) -> dict:
     try:
         commit = subprocess.run(
@@ -352,6 +364,7 @@ def verify(
     skip_perf: bool = False,
     remediation_only: bool = False,
     helper_run=subprocess.run,
+    apk_source_commit: str | None = None,
 ):
     def run(*args: str, timeout: int = 60, check: bool = True):
         return helper_run([adb, "-s", serial, *args], check=check, capture_output=True, timeout=timeout)
@@ -461,6 +474,7 @@ def verify(
         "apk": apk.name,
         "apk_sha256": _SHOWCASE.sha256_file(apk),
         "source": git_provenance(Path(__file__).resolve().parent.parent),
+        "apk_source_commit": apk_source_commit,
     }
     original_settings: dict[str, tuple[str, str]] = {}
 
@@ -629,11 +643,11 @@ def verify(
                 )
                 values = parse_scroll_values(logcat_probe())
                 scroll_before = values[-1] if values else 0
-                stage_left, stage_top, stage_right, stage_bottom = rects["stage"]
+                swipe_x, swipe_start_y, swipe_end_y = stage_scroll_swipe(rects["stage"])
                 shell(
                     "input", "swipe",
-                    str((stage_left + stage_right) // 2), str(stage_top + (stage_bottom - stage_top) * 3 // 4),
-                    str((stage_left + stage_right) // 2), str(stage_top + (stage_bottom - stage_top) // 3),
+                    str(swipe_x), str(swipe_start_y),
+                    str(swipe_x), str(swipe_end_y),
                     "350",
                 )
                 scroll_after = scroll_before
@@ -979,11 +993,11 @@ def verify(
             )
             scroll_values_before = parse_scroll_values(logcat_probe())
             scroll_before = scroll_values_before[-1] if scroll_values_before else 0
-            stage_left, stage_top, stage_right, stage_bottom = rects["stage"]
+            swipe_x, swipe_start_y, swipe_end_y = stage_scroll_swipe(rects["stage"])
             shell(
                 "input", "swipe",
-                str((stage_left + stage_right) // 2), str(stage_top + (stage_bottom - stage_top) * 3 // 4),
-                str((stage_left + stage_right) // 2), str(stage_top + (stage_bottom - stage_top) // 3),
+                str(swipe_x), str(swipe_start_y),
+                str(swipe_x), str(swipe_end_y),
                 "350",
             )
             scroll_after = scroll_before
@@ -1025,7 +1039,18 @@ def verify(
         capture("16-font150")
         # At 150% font the RIN-51 Raw callbacks line pushes the action row below the
         # fold. Scroll the probe's own scroll container, then check the actions.
-        shell("input", "swipe", "540", "1800", "540", "900", "350")
+        font_rects = record_rects(logcat_probe())
+        if "stage" not in font_rects:
+            font_rects = rects
+        if "stage" not in font_rects:
+            raise AssertionError("No stage rect logged for 150% font scroll")
+        swipe_x, swipe_start_y, swipe_end_y = stage_scroll_swipe(font_rects["stage"])
+        shell(
+            "input", "swipe",
+            str(swipe_x), str(swipe_start_y),
+            str(swipe_x), str(swipe_end_y),
+            "350",
+        )
         time.sleep(0.6)
         font_nodes, font_parents = ui_nodes("16-font150-actions", require_counts=False)
         for label in ("Collect", "Quick add", "Create item"):
@@ -1212,7 +1237,21 @@ def main():
     parser.add_argument("--skip-perf", action="store_true")
     parser.add_argument("--remediation-only", action="store_true")
     parser.add_argument("--adb", default="adb")
+    parser.add_argument(
+        "--apk-source-commit",
+        default=None,
+        help="commit that built the installed APK; defaults to the current clean HEAD",
+    )
     args = parser.parse_args()
+    provenance = git_provenance(Path(__file__).resolve().parent.parent)
+    if provenance.get("working_tree_dirty"):
+        raise SystemExit(
+            "G2 regression evidence must be collected on a clean working tree; "
+            f"dirty paths: {provenance.get('changed_paths')}"
+        )
+    apk_source_commit = args.apk_source_commit or provenance.get("commit")
+    if not apk_source_commit:
+        raise SystemExit("Unable to record apk_source_commit from git HEAD")
     result = verify(
         args.adb,
         args.serial,
@@ -1223,6 +1262,7 @@ def main():
         warmup_seconds=args.warmup_seconds,
         skip_perf=args.skip_perf,
         remediation_only=args.remediation_only,
+        apk_source_commit=apk_source_commit,
     )
     print(
         f"G2 regression PASS: "

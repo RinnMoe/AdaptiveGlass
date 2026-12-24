@@ -178,7 +178,7 @@ p50 ratio `3.06×`, janky delta `+4.08 pp`, throughput `0.966×`.
 | Rendered throughput | ≥55 fps and ≥0.90× baseline | 58.88 fps; 0.966× | met |
 | Glass p50 latency | ≤50 ms | 46.76 ms | met |
 | Glass p90 latency | ≤70 ms | 69.05 ms | met |
-| Public API/ABI | unchanged | no public signature changed; library diff is one private constant + KDoc (CI ABI check pending) | intended met |
+| Public API/ABI | unchanged | no public signature changed; library diff is one private constant + KDoc. RIN-96 re-ran `ci/check-public-api.py check`/`self-test` and `:adaptiveglass-core:checkKotlinAbi` / `:adaptiveglass-material3:checkKotlinAbi` on `main` `b51cf43`; injected public declarations were rejected and sources restored | met |
 | Visual | reviewed | self-review + pixel diff recorded; **independent visual acceptance pending** | open |
 | Existing Android validation | pass | helper tests + full G2 verifier on physical API 34 passed | met |
 
