@@ -41,15 +41,12 @@ LiquidGlass LICENSE and NOTICE.
 
 ## Consume `0.1.0`
 
-`0.1.0` is the checked-in preview candidate. The signed tag and GitHub
-prerelease exist. It is **not** on Maven Central yet. Until a maintainer
-uploads it, resolve it from a local filesystem Maven repository, a
-composite/source dependency, or a private Maven repository. Adding only
-`mavenCentral()` will not find AdaptiveGlass.
+`0.1.0` is the checked-in preview candidate. The signed tag, GitHub
+prerelease, and Maven Central publication exist. Resolve it from
+`mavenCentral()`.
 
 ```kotlin
 repositories {
-    maven { url = uri("/path/to/adaptiveglass-maven") }
     google()
     mavenCentral()
 }
@@ -62,12 +59,12 @@ dependencies {
 Most UI entry points remain `@ExperimentalAdaptiveGlassApi`. Opt in at the
 call site or with the Kotlin compiler opt-in setting. Pin the exact version
 and the toolchain in the [compatibility matrix](docs/compatibility-matrix.md).
-Produce the local Maven repository with the commands in
-[Build and verify](docs/development.md). Known preview limitations are listed
-in the [Release Notes](docs/release-notes-0.1.0.md).
+For isolated local verification, produce a filesystem Maven repository with
+the commands in [Build and verify](docs/development.md). Known preview
+limitations are listed in the [Release Notes](docs/release-notes-0.1.0.md).
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) and the
 [release credential checklist](docs/release-credentials.md). `0.1.0` is
-tagged and released on GitHub, and is not uploaded to Maven Central. See the
-[0.1.0 publication prep](docs/0.1.0-publication-prep.md) checklist for the
+tagged, released on GitHub, and published to Maven Central. See the
+[0.1.0 publication prep](docs/0.1.0-publication-prep.md) notes for the
 fixed candidate evidence and known limitations.
