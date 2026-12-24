@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "B0B38F0E-2FCC-49EF-8230-94B13C911092.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark_0_4E77B870-8C0C-412B-81D4-78D83EA68A00.png",
+        "timestamp" : 1798097937.263
+      }
+    ],
+    "testIdentifier" : "DistributionTests/testDarkAppearance()",
+    "testIdentifierURL" : "test://com.apple.xcode/DistributionConsumer/DistributionConsumerUITests/DistributionTests/testDarkAppearance"
+  }
+]

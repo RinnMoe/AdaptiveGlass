@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A4B49636-8C55-4FC9-8F31-697626ED7607",
+        "deviceName" : "Distribution iOS 17.5",
+        "exportedFileName" : "2F702254-C1AF-4A18-B68B-7AD33600A59C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark_0_17F694AA-38FA-46D0-855D-803D1BC24787.png",
+        "timestamp" : 1798098372.543
+      }
+    ],
+    "testIdentifier" : "DistributionTests/testDarkAppearance()",
+    "testIdentifierURL" : "test://com.apple.xcode/DistributionConsumer/DistributionConsumerUITests/DistributionTests/testDarkAppearance"
+  }
+]

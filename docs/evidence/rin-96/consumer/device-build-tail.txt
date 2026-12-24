@@ -1,0 +1,20 @@
+    /Applications/Xcode-26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app/Info.plist --temp-dir-path /tmp/rin96-distribution-consumer/iosApp/build/Build/Intermediates.noindex/DistributionConsumer.build/Debug-iphoneos/DistributionConsumer.build/ssu --bundle-id moe.rinn.adaptiveglass.consumer.ios --product-path /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app --extracted-metadata-path /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app/Metadata.appintents --metadata-file-list /tmp/rin96-distribution-consumer/iosApp/build/Build/Intermediates.noindex/DistributionConsumer.build/Debug-iphoneos/DistributionConsumer.build/DistributionConsumer.DependencyMetadataFileList --source-file /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app/Info.plist --archive-ssu-assets
+2026-12-23 23:32:08.475 appintentsnltrainingprocessor[17130:125952] Parsing options for appintentsnltrainingprocessor
+2026-12-23 23:32:08.476 appintentsnltrainingprocessor[17130:125952] Starting AppIntents SSU YAML Generation
+2026-12-23 23:32:08.477 appintentsnltrainingprocessor[17130:125952] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app (in target 'DistributionConsumer' from project 'DistributionConsumer')
+    cd /tmp/rin96-distribution-consumer/iosApp
+    builtin-RegisterExecutionPolicyException /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app
+
+Validate /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app (in target 'DistributionConsumer' from project 'DistributionConsumer')
+    cd /tmp/rin96-distribution-consumer/iosApp
+    builtin-validationUtility /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app (in target 'DistributionConsumer' from project 'DistributionConsumer')
+    cd /tmp/rin96-distribution-consumer/iosApp
+    /usr/bin/touch -c /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphoneos/DistributionConsumer.app
+
+note: Run script build phase 'Build Kotlin framework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'DistributionConsumer' from project 'DistributionConsumer')
+** BUILD SUCCEEDED **
+

@@ -1,0 +1,44 @@
+## ios17.5-consumer-navigation-tests.txt
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationIntegration]' passed (116.032 seconds).
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]' passed (37.728 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 153.760 (153.761) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 153.760 (153.761) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 153.760 (153.762) seconds
+** TEST EXECUTE SUCCEEDED **
+
+## ios17.5-dark-tests.txt
+Test Case '-[DistributionConsumerUITests.DistributionTests testDarkAppearance]' passed (7.334 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.334 (7.335) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.334 (7.336) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.334 (7.337) seconds
+** TEST EXECUTE SUCCEEDED **
+
+## ios17.5-light-tests.txt
+Test Case '-[DistributionConsumerUITests.DistributionTests testGlassOverChangingComposeContent]' passed (32.454 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.454 (32.455) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.454 (32.456) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.454 (32.457) seconds
+** TEST EXECUTE SUCCEEDED **
+
+## ios26-consumer-navigation-tests.txt
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationIntegration]' passed (146.682 seconds).
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]' passed (47.426 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 194.107 (194.109) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 194.107 (194.110) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 194.107 (194.111) seconds
+** TEST EXECUTE SUCCEEDED **
+
+## ios26-dark-tests.txt
+Test Case '-[DistributionConsumerUITests.DistributionTests testDarkAppearance]' passed (14.268 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.268 (14.270) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.268 (14.270) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.268 (14.272) seconds
+** TEST EXECUTE SUCCEEDED **
+
+## ios26-light-tests.txt
+Test Case '-[DistributionConsumerUITests.DistributionTests testGlassOverChangingComposeContent]' passed (78.227 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.227 (78.230) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.227 (78.230) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.227 (78.232) seconds
+** TEST EXECUTE SUCCEEDED **
+

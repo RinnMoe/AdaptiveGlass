@@ -1,0 +1,149 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "305926BC-13A6-4343-9A02-E3FB8D729EE2.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "-[ConsumerNavigationTests testConsumerNavigationIntegration]-action-log-teardown_0_9F014A12-F16D-4320-88A0-C1B58AA624C5.txt",
+        "timestamp" : 1798098138.278
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "A54C5A4D-DB54-4EC6-91F2-56087B011EFA.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-final-action-log_0_17834373-DE57-4194-B84B-2034E1F1B8D4.txt",
+        "timestamp" : 1798098138.274
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "4692128D-2AA2-4D2D-AE66-46BE1AB58173.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-rebuilt-native-ui-tree_0_89357F88-C9B0-4CFA-AD3F-5C4AD1D45799.txt",
+        "timestamp" : 1798098132.384
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "EB9A4612-655F-4188-A4DF-D2A86A368E37.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-consumer-rebuilt-gallery-detail-dark_0_C038207B-F9B4-46B4-BB12-7BA9B8085685.png",
+        "timestamp" : 1798098132.203
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "A6D367EE-7A28-4629-B670-A9D7615FAFE0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-consumer-tab-stacks_0_29AE6A7E-D324-4A4D-A872-4042C6BB110D.png",
+        "timestamp" : 1798098070.406
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "0AFA720E-565A-47BC-91B8-E7DC52722080.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-home-detail-native-ui-tree_0_3F05CE22-F4C4-4A89-9544-889A3E602914.txt",
+        "timestamp" : 1798098035.43
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "BAFC33DC-72A6-40D9-9425-2D7EF8C5EAD9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-consumer-home-detail_0_A710F45F-8550-4FDB-BCFE-9EE3894E1AC6.png",
+        "timestamp" : 1798098035.249
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "B16F3625-1E65-45B1-8BBE-C1B9FBC5A6C0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-consumer-home-dark_0_F1C0B995-D0B1-43B3-97E9-DDFF0AEF7EF5.png",
+        "timestamp" : 1798098021.132
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "D9E56C4A-41DD-40BE-9147-70EEB1247287.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-home-light-native-ui-tree_0_4738E978-316C-4E01-929D-5B5C341F1604.txt",
+        "timestamp" : 1798098013.414
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "399463D8-7F9F-4E8E-B724-E873BFB2BB60.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-consumer-home-light_0_5E92C935-1D43-4B9E-A496-AE0DD4FC6736.png",
+        "timestamp" : 1798098013.256
+      }
+    ],
+    "testIdentifier" : "ConsumerNavigationTests/testConsumerNavigationIntegration()",
+    "testIdentifierURL" : "test://com.apple.xcode/DistributionConsumer/DistributionConsumerUITests/ConsumerNavigationTests/testConsumerNavigationIntegration"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "CD9E4C82-91C1-4547-BCF7-CFC4BF5A6378.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "-[ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]-action-log-teardown_0_F883E79C-7EA3-4D52-B1E3-65F5633B6C6A.txt",
+        "timestamp" : 1798098186.575
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "88712F37-A656-477E-A1C0-90DC1D4E612C.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-restored-pop-action-log_0_77BA91F2-363F-42A6-82E8-389B49C26A87.txt",
+        "timestamp" : 1798098186.575
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "D84097E3-9592-4880-AD0D-0A5E6A7A66F8.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-restored-native-ui-tree_0_451A54DC-92DB-4F48-962A-2DDACA133704.txt",
+        "timestamp" : 1798098173.247
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "076992E8-F245-4916-A558-164A7E00FFC9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-consumer-restored-after-relaunch_0_A1863DD5-5682-4856-B92B-0CE3ADD19280.png",
+        "timestamp" : 1798098173.078
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "29E0FCA1-D397-496F-9E91-C6E5A7C06D4D",
+        "deviceName" : "Distribution iOS 26",
+        "exportedFileName" : "F63345EB-C5DF-46C5-9A88-F60F65EC2BB7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-consumer-before-relaunch_0_892C7A84-C14F-4D5D-B2BE-AC5AB5D7CFEE.png",
+        "timestamp" : 1798098161.687
+      }
+    ],
+    "testIdentifier" : "ConsumerNavigationTests/testConsumerNavigationRestoresStateAcrossRelaunch()",
+    "testIdentifierURL" : "test://com.apple.xcode/DistributionConsumer/DistributionConsumerUITests/ConsumerNavigationTests/testConsumerNavigationRestoresStateAcrossRelaunch"
+  }
+]
