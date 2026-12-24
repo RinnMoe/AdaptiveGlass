@@ -8,8 +8,10 @@ in the repository.
 
 ## Version source of truth and SemVer policy
 
-- The checked-in version is `adaptiveglassVersion=0.0.0-rin67.1` in
-  `gradle.properties`. Both publishable modules read that property.
+- The checked-in version is `adaptiveglassVersion=0.1.0` in
+  `gradle.properties`. Both publishable modules read that property. This is
+  the maintainer-authorized preview candidate. It is not a tag, GitHub
+  Release, or Maven Central upload.
 - A dry-run/staging invocation may override it with
   `-PadaptiveglassVersion=<strict SemVer>` (the release script does this).
   This does **not** change the checked-in version or create a release.
@@ -17,9 +19,10 @@ in the repository.
   classify <version>` reports `development` (`0.0.x`), `preview` (`0.x.y`),
   `prerelease` (`>=1.0.0-...`) or `stable`. Build metadata is not part of
   precedence.
-- The repository currently stays on the `0.0.x` development line. A version
-  decision—including any `0.1.0` preview or `1.0.0` stable proposal—is a
-  maintainer decision, not something CI or release scripts may make.
+- A version decision—including the current `0.1.0` preview or any later
+  `1.0.0` stable proposal—is a maintainer decision, not something CI or
+  release scripts may make. Public upload still requires the credentials
+  checklist and an explicit publication approval.
 - Public ABI is checked as an exact baseline. Before `1.0.0`, preview minor
   bumps may break ABI only with explicit updated dumps, manifest, API docs,
   release notes and migration notes. Patch/prerelease/graduation changes in
@@ -30,7 +33,7 @@ in the repository.
 Run the executable policy for a proposed change:
 
 ```sh
-python3 ci/check-release-policy.py classify 0.0.0-rin67.1
+python3 ci/check-release-policy.py classify 0.1.0
 python3 ci/check-release-policy.py bump 0.1.0 0.1.1 --abi compatible
 python3 ci/check-release-policy.py bump 0.1.0 0.2.0 --abi breaking
 python3 ci/check-release-policy.py bump 1.2.3 2.0.0 --abi breaking
@@ -149,8 +152,9 @@ python3 ci/release-dry-run.py --mode staging --targets all --version 0.1.0-rc.1 
   --evidence "$PWD/build/release-staging/evidence"
 ```
 
-`0.1.0-rc.1` above is only an illustrative explicit staging version; this
-repository remains on `0.0.0-rin67.1` and no such tag or release exists.
+`0.1.0-rc.1` above is only an illustrative explicit staging version. The
+checked-in preview candidate is `0.1.0`; no `0.1.0` tag or public release
+exists until a maintainer authorizes those separate steps.
 
 Use a dedicated, empty staging path for each rehearsal. Verify the resulting
 repository and `release-manifest.json.asc` with the public key through your

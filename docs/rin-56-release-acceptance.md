@@ -1,6 +1,6 @@
 # RIN-56 G4.2 · `0.1.0` 预览版独立消费者验收与发布门禁
 
-Status: **验收准备完成，等待独立复核与维护者最终发版授权**（2026-12-24）。
+Status: **验收报告已合入 `main`（`4bc1314`）。检入版本切换与公开发布准备见 [0.1.0-publication-prep.md](0.1.0-publication-prep.md)。`0.1.0` 仍未 tag、仍未上传。**（2026-12-24）。
 
 本票按维护者已确认的 **`0.1.0` 预览版**口径执行，目标不是 `1.0.0` 稳定版。本分支不打正式 git tag、不创建 GitHub Release、不上传 Maven Central、不使用真实签名密钥、不修改 MyCHU、不开启 MyCHU 生产 AdaptiveGlass 开关。
 

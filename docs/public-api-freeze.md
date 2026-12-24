@@ -8,7 +8,7 @@ four Kotlin ABI dumps under `adaptiveglass-core/api/` and
 change procedure.
 
 The freeze means that an accidental public binary change fails CI. It does
-**not** turn the current `0.0.0-rin67.1` development candidate into a stable
+**not** turn the current `0.1.0` preview candidate into a stable
 `1.0.0` API. Most UI entry points remain annotated
 `@ExperimentalAdaptiveGlassApi`, and no public release has been made.
 

@@ -30,6 +30,7 @@ iOS 26 and native system material back to iOS 17.5.
 [Build and verify](docs/development.md) ·
 [0.1.0 Preview readiness](docs/preview-0.1.0-readiness.md) ·
 [0.1.0 preview acceptance](docs/rin-56-release-acceptance.md) ·
+[0.1.0 publication prep](docs/0.1.0-publication-prep.md) ·
 [0.1.0 Release Notes draft](docs/release-notes-0.1.0.md) ·
 [Android G0](docs/spikes/android-liquidglass.md) ·
 [iOS G0](docs/spikes/ios-liquidglass.md) ·
@@ -40,7 +41,8 @@ LiquidGlass LICENSE and NOTICE.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) and the
 [release credential checklist](docs/release-credentials.md). The checked-in
-`0.0.0-rin67.1` coordinate remains a development candidate. No `0.1.0`
-preview, `1.0.0` release, or public Maven Central publication has been made.
-See the [0.1.0 preview acceptance report](docs/rin-56-release-acceptance.md)
-for the fixed candidate dry-run and known limitations.
+coordinate is the `0.1.0` preview candidate. `0.1.0` has not been tagged,
+released, or uploaded to Maven Central. See the
+[0.1.0 publication prep](docs/0.1.0-publication-prep.md) checklist and the
+[0.1.0 preview acceptance report](docs/rin-56-release-acceptance.md) for the
+fixed candidate evidence and known limitations.

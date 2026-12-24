@@ -58,12 +58,13 @@ release owner) and must be confirmed before any public release.
   obligations, third-party attribution completeness and how the upstream
   LiquidGlass LICENSE/NOTICE must accompany downstream app distributions.
   This task records and audits files; it is not a legal opinion.
-- [ ] **Version/channel and ABI policy sign-off.** Confirm whether the next
-  public version is a `0.1.0` preview, a prerelease, or later; confirm the
-  SemVer/binary compatibility policy in
+- [ ] **Version/channel and ABI policy sign-off.** The maintainer confirmed
+  the next public candidate is the `0.1.0` preview, not `1.0.0`. The
+  checked-in version may be prepared as `0.1.0` in a reviewed change.
+  Tagging and upload still need a separate explicit publication approval.
+  Confirm the SemVer/binary compatibility policy in
   [release engineering](release-engineering.md). `1.0.0` requires a separate
-  stable-readiness review and explicit maintainer decision; this task must
-  not bump to it.
+  stable-readiness review and explicit maintainer decision.
 - [ ] **External consumer confirmation.** Decide which additional consumer
   toolchain/OS combinations (for example Kotlin patch releases, AGP 9.3.2+,
   Gradle 9.8.x, physical iOS devices, additional Android OEM GPUs) need

@@ -34,9 +34,9 @@ implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.1.0")
 also resolves `dev.shayxo.liquidglass:liquidglass-android:1.0.0` and
 `liquidglass-material3-android:1.0.0`.
 
-The checked-in repository version remains `0.0.0-rin67.1` until a maintainer
-authorizes the publication change. This draft describes the fixed `0.1.0`
-candidate produced by the local signed dry-run.
+The checked-in repository version is now the `0.1.0` preview candidate.
+This draft still describes an unpublished release: no tag, GitHub Release,
+or Maven Central upload has been made.
 
 ## Tested baseline
 
@@ -61,7 +61,8 @@ See [rin-56-release-acceptance.md](rin-56-release-acceptance.md) and
 2. Keep the pinned toolchain above. This preview does not change public API/ABI.
 3. Continue opting in to `@ExperimentalAdaptiveGlassApi` where required.
 4. Rebuild against the repository that actually contains `0.1.0`. Neither
-   `0.0.0-rin67.1` nor `0.1.0` is on Maven Central at the time of this draft.
+   `0.0.0-rin67.1` nor `0.1.0` is on Maven Central until a maintainer
+   authorizes the upload.
 
 ## Rollback
 

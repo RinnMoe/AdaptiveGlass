@@ -13,7 +13,7 @@ and their original evidence remain in the linked component documents and
 | GitHub repository | `RinnMoe/AdaptiveGlass` |
 | Maven group / Kotlin root package | `moe.rinn.adaptiveglass` |
 | Modules | `adaptiveglass-core`, `adaptiveglass-material3` |
-| Current checked-in candidate | `0.0.0-rin67.1` (development only, not published) |
+| Current checked-in candidate | `0.1.0` (preview candidate, not published) |
 | License | Apache-2.0; upstream notices are preserved verbatim |
 | Public release status | Not tagged, not released, not uploaded to Maven Central |
 

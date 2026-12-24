@@ -26,7 +26,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1")
+            implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.1.0")
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)

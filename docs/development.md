@@ -274,7 +274,7 @@ includes both upstream files from the core AAR under `assets/licenses/liquidglas
 
 ## Local Maven and external consumer
 
-The experimental version is `0.0.0-rin67.1` for both formal modules.
+The checked-in preview version is `0.1.0` for both formal modules.
 The commands below use a filesystem Maven repository and a copied consumer
 with a separate Gradle user home. Start with an empty scratch directory.
 
@@ -368,12 +368,12 @@ promise.
 ## Signed release dry-run and compliance
 
 The checked-in version is the single `adaptiveglassVersion` property in
-`gradle.properties` (currently the development candidate `0.0.0-rin67.1`).
+`gradle.properties` (currently the unpublished `0.1.0` preview candidate).
 Local and CI signed-publication rehearsals use only a filesystem Maven
 repository and throwaway test keys:
 
 ```sh
-python3 ci/check-release-policy.py classify 0.0.0-rin67.1
+python3 ci/check-release-policy.py classify 0.1.0
 python3 -m unittest discover -s ci -p 'test_*.py' -v
 scratch="$(mktemp -d)"
 python3 ci/release-dry-run.py --mode dry-run --targets android \
