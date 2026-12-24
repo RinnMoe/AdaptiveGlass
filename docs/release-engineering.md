@@ -1,10 +1,10 @@
 # Release engineering, signing and SemVer policy
 
-AdaptiveGlass has a local/staging release dry-run only. **No workflow in this
+AdaptiveGlass has a local/staging release path only. **No workflow in this
 repository uploads to Maven Central or another remote Maven repository, creates
-a public release or tag, or uses a maintainer's real signing key.** Those are
-separate maintainer-approved actions and external credentials are not present
-in the repository.
+a public release or tag, or stores a maintainer signing key.** A maintainer
+staging rehearsal may use the real key from the process environment. Tagging
+and upload remain separate maintainer-approved actions.
 
 ## Version source of truth and SemVer policy
 

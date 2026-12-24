@@ -19,8 +19,8 @@ and their original evidence remain in the linked component documents and
 | How to resolve today | Local filesystem Maven, composite/source dependency, or a private Maven repository |
 
 The Maven group is syntactically valid under the `rinn.moe` reverse-domain
-namespace. DNS delegation and the Central Portal account are external facts.
-Ownership and publishing permission remain a maintainer prerequisite; see
+namespace. The maintainer confirmed Portal namespace verification. Public
+upload still needs a separate publication approval; see
 [release credentials and decisions](release-credentials.md).
 
 ## Tested producer/consumer baseline

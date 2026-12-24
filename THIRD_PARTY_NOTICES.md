@@ -53,6 +53,6 @@ and byte-consistent. Consumers redistributing an application that includes
 LiquidGlass must retain the applicable upstream license and notice material;
 the library's `-licenses.zip` is provided for that purpose. No Apple code,
 assets or system images are licensed or bundled by this repository. The
-copyright line "AdaptiveGlass contributors" and the developer metadata in
-the POM should be confirmed by the maintainer before a public release; see
+maintainer confirmed the copyright line "AdaptiveGlass contributors" and the
+POM developer metadata; see
 [release credentials and decisions](docs/release-credentials.md).

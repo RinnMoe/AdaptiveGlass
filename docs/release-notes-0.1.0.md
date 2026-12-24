@@ -1,9 +1,9 @@
 # AdaptiveGlass `0.1.0` Preview Release Notes (draft)
 
 > **Draft only.** `0.1.0` has not been tagged, released, or uploaded to Maven
-> Central. Publication still requires maintainer authorization and the open
-> items in [release-credentials.md](release-credentials.md). Do not publish
-> these notes as a GitHub Release until that approval exists.
+> Central. The maintainer confirmed this text as the intended public notes.
+> Publication still requires explicit approval to tag and upload. Do not
+> publish these notes as a GitHub Release until that approval exists.
 
 AdaptiveGlass `0.1.0` is an **experimental preview** for Compose Multiplatform
 on Android API 24+ and iOS 17.5+. It is not a `1.0.0` stable release. Most UI
@@ -108,7 +108,7 @@ and SwiftPM-only consumers.
 
 ## Publication gate
 
-Do not treat this draft as authorization to tag or upload. Before any public
-release the maintainer must still confirm `moe.rinn` namespace control, a
-production signing key, POM/NOTICE compliance, and the remaining
-[release credentials](release-credentials.md) checklist.
+Do not treat this draft as authorization to tag or upload. Namespace,
+production signing, staging, NOTICE and these notes are confirmed. The
+remaining gate is explicit approval to tag, create a GitHub Release, and
+upload; see [release credentials](release-credentials.md).
