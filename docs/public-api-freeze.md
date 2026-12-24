@@ -1,7 +1,7 @@
 # Public API and ABI freeze (G4.1)
 
 This document records the public surface frozen for the current AdaptiveGlass
-development line. The **machine-readable authority** is the reviewed set of
+preview line. The **machine-readable authority** is the reviewed set of
 four Kotlin ABI dumps under `adaptiveglass-core/api/` and
 `adaptiveglass-material3/api/`; their frozen SHA-256 digests live in
 `ci/public-api-freeze.json`. This page is the human-readable inventory and
@@ -147,4 +147,4 @@ An intentional change is never made by editing a digest or deleting a gate:
    on a stable line require at least a minor bump.
 
 There is no in-place binary compatibility guarantee before `1.0.0`. Consumers
-of the development candidate should pin the exact version.
+of the `0.1.0` preview should pin the exact version.

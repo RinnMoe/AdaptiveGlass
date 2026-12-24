@@ -60,7 +60,7 @@ release owner) and must be confirmed before any public release.
   This task records and audits files; it is not a legal opinion.
 - [ ] **Version/channel and ABI policy sign-off.** The maintainer confirmed
   the next public candidate is the `0.1.0` preview, not `1.0.0`. The
-  checked-in version may be prepared as `0.1.0` in a reviewed change.
+  checked-in version on this preparation change is `0.1.0`.
   Tagging and upload still need a separate explicit publication approval.
   Confirm the SemVer/binary compatibility policy in
   [release engineering](release-engineering.md). `1.0.0` requires a separate

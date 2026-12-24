@@ -1,0 +1,37 @@
+revision=773214bd4507bcf5742193c9f6b4bbc1d94397ee
+coordinate=moe.rinn.adaptiveglass:adaptiveglass-material3:0.1.0
+repository=/tmp/rin010-release/maven-a
+xcode=27.2 sdk=27.2
+--- ios26-light ---
+	 Executed 1 test, with 0 failures (0 unexpected) in 51.062 (51.062) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 51.062 (51.063) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 51.062 (51.063) seconds
+** TEST EXECUTE SUCCEEDED **
+--- ios26-dark ---
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.220 (15.221) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.220 (15.222) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.220 (15.222) seconds
+** TEST EXECUTE SUCCEEDED **
+--- ios26-consumer-navigation ---
+	 Executed 2 tests, with 0 failures (0 unexpected) in 170.264 (170.265) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 170.264 (170.266) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 170.264 (170.266) seconds
+** TEST EXECUTE SUCCEEDED **
+--- ios17.5-light ---
+	 Executed 1 test, with 0 failures (0 unexpected) in 35.337 (35.338) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 35.337 (35.339) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 35.337 (35.339) seconds
+** TEST EXECUTE SUCCEEDED **
+--- ios17.5-dark ---
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.138 (7.139) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.138 (7.139) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.138 (7.140) seconds
+** TEST EXECUTE SUCCEEDED **
+--- ios17.5-consumer-navigation ---
+	 Executed 2 tests, with 0 failures (0 unexpected) in 147.111 (147.112) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 147.111 (147.113) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 147.111 (147.113) seconds
+** TEST EXECUTE SUCCEEDED **
+--- device ---
+unsigned iosArm64 compile/link: BUILD SUCCEEDED
+minos 17.5; weak UIGlassEffect; single AGGlassEffectFactory

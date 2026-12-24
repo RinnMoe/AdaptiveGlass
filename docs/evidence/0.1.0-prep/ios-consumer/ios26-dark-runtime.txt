@@ -1,0 +1,15 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-24 02:07:45.037 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [GlassSurface] light
+2026-12-24 02:07:45.037 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [Glass +1] light
+2026-12-24 02:07:45.037 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [Add drop] light
+2026-12-24 02:08:13.385 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution probe released [GlassSurface]
+2026-12-24 02:08:13.385 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution probe released [Add drop]
+2026-12-24 02:08:13.385 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution probe released [Glass +1]
+2026-12-24 02:08:14.386 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [GlassSurface] light
+2026-12-24 02:08:14.386 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [Glass +1] light
+2026-12-24 02:08:14.386 Df DistributionConsumer[24823:24d86] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [Add drop] light
+2026-12-24 02:08:25.654 Df log[24892:0] [com.apple.log:] log run noninteractively, parent: 24214 (launchd_sim), args: 'log' 'show' '--last' '15m' '--info' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "AdaptiveGlass distribution"'
+2026-12-24 02:08:49.815 Df DistributionConsumer[24933:257ed] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [GlassSurface] dark
+2026-12-24 02:08:49.815 Df DistributionConsumer[24933:257ed] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [Glass +1] dark
+2026-12-24 02:08:49.821 Df DistributionConsumer[24933:257ed] (Foundation) AdaptiveGlass distribution factory: UIGlassEffect [Add drop] dark
+2026-12-24 02:09:00.628 Df log[24962:0] [com.apple.log:] log run noninteractively, parent: 24214 (launchd_sim), args: 'log' 'show' '--last' '15m' '--info' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "AdaptiveGlass distribution"'

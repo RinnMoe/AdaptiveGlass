@@ -1,6 +1,6 @@
 # RIN-56 G4.2 · `0.1.0` 预览版独立消费者验收与发布门禁
 
-Status: **验收报告已合入 `main`（`4bc1314`）。检入版本切换与公开发布准备见 [0.1.0-publication-prep.md](0.1.0-publication-prep.md)。`0.1.0` 仍未 tag、仍未上传。**（2026-12-24）。
+Status: **这是 RIN-56 验收当时的记录。** 报告已合入 `main`（`4bc1314`）。下文的检入版本、Draft 状态和 46 项产物描述的是验收当时的仓库，不是当前发布准备分支。当前检入版本与公开发布准备见 [0.1.0-publication-prep.md](0.1.0-publication-prep.md)。`0.1.0` 仍未 tag、仍未上传。
 
 本票按维护者已确认的 **`0.1.0` 预览版**口径执行，目标不是 `1.0.0` 稳定版。本分支不打正式 git tag、不创建 GitHub Release、不上传 Maven Central、不使用真实签名密钥、不修改 MyCHU、不开启 MyCHU 生产 AdaptiveGlass 开关。
 
@@ -185,3 +185,5 @@ RIN-55 已能在无上述输入时验证的项目，本轮对 `0.1.0` 再次做�
 本轮完成了固定源 SHA `75bbf5d` 上的 `0.1.0` 全变体签名 dry-run、46/46 字节一致、发布审计、公共 API/ABI 复核、Android 独立消费者解析/构建/host 测试，以及 Apple 独立消费者在 iOS 26.4（`UIGlassEffect`）与 iOS 17.5（`UIBlurEffect`）上的运行和 unsigned `iosArm64` 编译链接。
 
 `0.1.0` 仍未 tag、仍未公开发布、仍未获得维护者最终发版授权。5 项豁免仍是已知限制。检入版本保持 `0.0.0-rin67.1`。签名 dry-run 与独立消费者验收固定在源 SHA `75bbf5d`；本分支随后只增加验收文档与证据，不改库实现、公共 API/ABI、工具链或检入版本。本分支保持 Draft，等待独立验收。
+
+以上结论只描述 RIN-56 验收当时的仓库状态。当前检入版本与发布准备见 [0.1.0-publication-prep.md](0.1.0-publication-prep.md)。

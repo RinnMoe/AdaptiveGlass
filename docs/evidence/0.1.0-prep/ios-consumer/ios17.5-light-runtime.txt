@@ -1,0 +1,11 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-24 02:13:02.664 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution factory: UIBlurEffect [GlassSurface] light
+2026-12-24 02:13:02.664 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution factory: UIBlurEffect [Glass +1] light
+2026-12-24 02:13:02.664 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution factory: UIBlurEffect [Add drop] light
+2026-12-24 02:13:22.176 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution probe released [Add drop]
+2026-12-24 02:13:22.176 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution probe released [Glass +1]
+2026-12-24 02:13:22.176 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution probe released [GlassSurface]
+2026-12-24 02:13:23.077 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution factory: UIBlurEffect [GlassSurface] light
+2026-12-24 02:13:23.077 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution factory: UIBlurEffect [Glass +1] light
+2026-12-24 02:13:23.077 Df DistributionConsumer[25742:27c59] (Foundation) AdaptiveGlass distribution factory: UIBlurEffect [Add drop] light
+2026-12-24 02:13:33.832 Df log[25768:0] [com.apple.log:] log run noninteractively, parent: 25454 (launchd_sim), args: 'log' 'show' '--last' '15m' '--info' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "AdaptiveGlass distribution"'

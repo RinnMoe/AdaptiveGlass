@@ -69,7 +69,7 @@ verification gate covering screenshot pixel contrast proxies (`glyph-vs-interior
 host-polled cold-start/recreate/re-entry panel visibility intervals (not VSYNC or
 GPU presentation timing), `gfxinfo framestats`, and ART `RuntimeShader` tracing;
 host unit tests for both scripts live in `androidApp/test_verify_*.py`.
-Select **Try glass controls** in the Android or iOS probe to exercise the two published controls.
+Select **Try glass controls** in the Android or iOS probe to exercise the two library controls.
 Launch `MainActivity` with `--ez toolbar-fab-probe true` to open the independent
 `GlassToolbar` / `GlassFloatingActionButton` probe. On a dedicated booted AVD
 run:
@@ -274,9 +274,10 @@ includes both upstream files from the core AAR under `assets/licenses/liquidglas
 
 ## Local Maven and external consumer
 
-The checked-in preview version is `0.1.0` for both formal modules.
-The commands below use a filesystem Maven repository and a copied consumer
-with a separate Gradle user home. Start with an empty scratch directory.
+The checked-in preview version is `0.1.0` for both formal modules. That
+version is not on Maven Central. The commands below use a filesystem Maven
+repository and a copied consumer with a separate Gradle user home. Start
+with an empty scratch directory.
 
 ```sh
 scratch=$(mktemp -d)
@@ -362,7 +363,7 @@ change, review the resulting `api/` diffs, then update the reviewed digest
 manifest and API inventory as described in
 [public API and ABI freeze](public-api-freeze.md). CI also adds a temporary
 public declaration, requires the ABI check to reject it and restores the
-source. These are frozen development baselines, not a `1.0.0` stability
+source. These are frozen preview baselines, not a `1.0.0` stability
 promise.
 
 ## Signed release dry-run and compliance

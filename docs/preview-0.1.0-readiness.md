@@ -1,11 +1,13 @@
 # AdaptiveGlass `0.1.0` Preview Readiness
 
-> **RIN-55 status note (2026-12-24):** This file is retained as the historical
-> G1 preview-readiness record. Its API inventory predates G2/G3 and is not the
-> current public ABI inventory; use [public API and ABI freeze](public-api-freeze.md),
-> [compatibility matrix](compatibility-matrix.md) and
-> [release engineering](release-engineering.md) for G4.1 authority. No
-> `0.1.0` or `1.0.0` artifact has been released, tagged or published.
+> **Historical G1 record.** This file is retained as the earlier preview-readiness
+> note. Its API inventory and `0.0.0-rin67.1` consumer coordinates are not the
+> current publication docs. Use [public API and ABI freeze](public-api-freeze.md),
+> [compatibility matrix](compatibility-matrix.md),
+> [0.1.0 Release Notes draft](release-notes-0.1.0.md) and
+> [0.1.0 publication prep](0.1.0-publication-prep.md) for the current preview
+> candidate. No `0.1.0` or `1.0.0` artifact has been released, tagged or
+> published.
 
 This document prepares the `0.1.0` preview acceptance package for AdaptiveGlass (RIN-48 / G1.4, updated in RIN-67 / G1.5 hardening).
 **Status:** Development candidate `0.0.0-rin67.1` only. `0.1.0` has **not** been released, tagged, or published to Maven Central; publishing requires explicit maintainer authorization and `moe.rinn` namespace verification.
