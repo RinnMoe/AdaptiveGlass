@@ -38,7 +38,7 @@ internals and make the raw UIKit delegate callbacks, weak-reference release
 observation and transition state harder to account for. The UIKit host uses
 only APIs available at the existing iOS 17.5 deployment target and leaves
 appearance entirely to the system. It is confined to the sample's Swift files
-and the new `:sample` Kotlin entry; the published `adaptiveglass-core` and
+and the new `:sample` Kotlin entry; the `adaptiveglass-core` and
 `adaptiveglass-material3` sources and ABI dumps are unchanged.
 
 ## Ownership and state contract

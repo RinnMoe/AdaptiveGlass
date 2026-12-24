@@ -2,8 +2,8 @@
 
 This directory contains the selected, committed runtime evidence for
 `GlassToolbar` and `GlassFloatingActionButton` on the fixed G2 baseline
-`865b3a2d30014b2aee6dde01e417cf736e1bee5f`. Raw trace files, full logs and
-reproducible commands are listed in the [self-review report](../../rin-49-self-review.md).
+`865b3a2d30014b2aee6dde01e417cf736e1bee5f`. The component contract is in
+[glass-toolbar-fab.md](../../glass-toolbar-fab.md).
 
 ## Android
 

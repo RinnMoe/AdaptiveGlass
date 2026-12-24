@@ -1,0 +1,21 @@
+{
+  "commit": "773214bd4507bcf5742193c9f6b4bbc1d94397ee",
+  "counts": {
+    "payloads": 54,
+    "verifiedDetachedSignatures": 54
+  },
+  "generatedAt": "2026-12-24T09:51:08.885716+00:00",
+  "mode": "dry-run",
+  "releaseCandidateForProduction": false,
+  "schema": "adaptiveglass-signed-local-publication-v1",
+  "signing": {
+    "dryRunEphemeralKey": true,
+    "origin": "ephemeral-dry-run-not-for-release",
+    "primaryFingerprint": "6AECF68375734BE352ADA03A341EE32A6DCE9A02",
+    "privateKeyStoredInEvidence": false,
+    "publicKeySha256": "455938ed7207aefdbea31130f655f2a8602e29b3a838cc24a0262219ca01013f"
+  },
+  "targets": "all",
+  "version": "0.1.0",
+  "worktreeClean": true
+}

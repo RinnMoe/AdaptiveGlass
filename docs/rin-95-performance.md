@@ -1,9 +1,9 @@
 # RIN-95 Android AGSL combined-scene performance
 
-Status: **implemented for independent review** (2026-12-24). Maintainer approved the internal
+Status: **merged performance record** (2026-12-24). Maintainer approved the internal
 Android AGSL `renderScale` trade-off: first 0.90, then, after a required portrait correction,
-**0.85**. No public API/ABI, dependency, version, CI, release configuration or MyCHU setting is
-changed. The branch is not merged and no release is published.
+**0.85**. No public API/ABI, dependency, CI, release configuration or MyCHU setting
+changed with this work. `0.1.0` remains unpublished.
 
 - Starting `main`: `1803438b030e4b294f79964a13cfe716cf33ee18` (RIN-54 merged).
 - Branch / independent worktree: `codex/rin-95-agsl-perf`.
@@ -178,15 +178,15 @@ p50 ratio `3.06×`, janky delta `+4.08 pp`, throughput `0.966×`.
 | Rendered throughput | ≥55 fps and ≥0.90× baseline | 58.88 fps; 0.966× | met |
 | Glass p50 latency | ≤50 ms | 46.76 ms | met |
 | Glass p90 latency | ≤70 ms | 69.05 ms | met |
-| Public API/ABI | unchanged | no public signature changed; library diff is one private constant + KDoc. RIN-96 re-ran `ci/check-public-api.py check`/`self-test` and `:adaptiveglass-core:checkKotlinAbi` / `:adaptiveglass-material3:checkKotlinAbi` on `main` `b51cf43`; injected public declarations were rejected and sources restored | met |
-| Visual | reviewed | self-review + pixel diff recorded; **independent visual acceptance pending** | open |
+| Public API/ABI | unchanged | no public signature changed; library diff is one private constant + KDoc. Later public-API checks on `main` kept the reviewed dumps; injected public declarations were rejected and sources restored | met |
+| Visual | reviewed | pixel diff recorded against the same locked portrait device | recorded |
 | Existing Android validation | pass | helper tests + full G2 verifier on physical API 34 passed | met |
 
 Caveats on the margin: set A alone had p90 median `70.09 ms` (0.09 ms above the suggested 70 ms
 limit) and its first round had p50 `62.34 ms` (above 50 ms); set B passed every numeric limit,
 and the pooled six-round medians meet all of them. The candidate gate did not pre-define how
-rounds are aggregated; the independent reviewer should confirm the pooled-median reading. The
-targets are RIN-95 optimization targets, not a released SLA; RIN-96 remains the release gate.
+rounds are aggregated; the recorded conclusion uses the pooled six-round medians. The
+targets are RIN-95 optimization targets, not a released SLA.
 
 ## Bottleneck analysis
 
@@ -217,7 +217,7 @@ which cuts the pre-animation stall, sync wait and swap completion; `Issue → Sw
 nearly unchanged. GPU time is inferred from framestats plus the controlled lever, not a hardware
 counter.
 
-## Visual comparison (self-review, independent review pending)
+## Visual comparison
 
 [`evidence/rin-95/visual/`](evidence/rin-95/visual/) contains full-resolution before/after
 screenshots for light Adjacent, Overlap, Separated and dark Adjacent states, a

@@ -8,8 +8,10 @@ in the repository.
 
 ## Version source of truth and SemVer policy
 
-- The checked-in version is `adaptiveglassVersion=0.0.0-rin67.1` in
-  `gradle.properties`. Both publishable modules read that property.
+- The checked-in version is `adaptiveglassVersion=0.1.0` in
+  `gradle.properties`. Both publishable modules read that property. This is
+  the maintainer-authorized preview candidate. It is not a tag, GitHub
+  Release, or Maven Central upload.
 - A dry-run/staging invocation may override it with
   `-PadaptiveglassVersion=<strict SemVer>` (the release script does this).
   This does **not** change the checked-in version or create a release.
@@ -17,9 +19,10 @@ in the repository.
   classify <version>` reports `development` (`0.0.x`), `preview` (`0.x.y`),
   `prerelease` (`>=1.0.0-...`) or `stable`. Build metadata is not part of
   precedence.
-- The repository currently stays on the `0.0.x` development line. A version
-  decision—including any `0.1.0` preview or `1.0.0` stable proposal—is a
-  maintainer decision, not something CI or release scripts may make.
+- A version decision—including the current `0.1.0` preview or any later
+  `1.0.0` stable proposal—is a maintainer decision, not something CI or
+  release scripts may make. Public upload still requires the credentials
+  checklist and an explicit publication approval.
 - Public ABI is checked as an exact baseline. Before `1.0.0`, preview minor
   bumps may break ABI only with explicit updated dumps, manifest, API docs,
   release notes and migration notes. Patch/prerelease/graduation changes in
@@ -30,7 +33,7 @@ in the repository.
 Run the executable policy for a proposed change:
 
 ```sh
-python3 ci/check-release-policy.py classify 0.0.0-rin67.1
+python3 ci/check-release-policy.py classify 0.1.0
 python3 ci/check-release-policy.py bump 0.1.0 0.1.1 --abi compatible
 python3 ci/check-release-policy.py bump 0.1.0 0.2.0 --abi breaking
 python3 ci/check-release-policy.py bump 1.2.3 2.0.0 --abi breaking
@@ -43,13 +46,16 @@ The detailed baseline and intentional ABI update procedure are in
 
 ## Artifact identity, reproducibility and content audit
 
-Published coordinates are `moe.rinn.adaptiveglass:adaptiveglass-core:<version>`
+Maven coordinates are `moe.rinn.adaptiveglass:adaptiveglass-core:<version>`
 and `moe.rinn.adaptiveglass:adaptiveglass-material3:<version>`. The root
-publications carry Kotlin metadata JARs, sources, license archives, POMs and
-Gradle Module Metadata; platform publications carry Android AARs and arm64
-iOS KLIBs (including the core cinterop KLIB with the embedded Swift static
-archive). Android-only LiquidGlass dependencies never appear in root or Apple
-metadata.
+publications carry Kotlin metadata JARs, sources, javadoc placeholder JARs,
+license archives, POMs and Gradle Module Metadata; platform publications carry
+Android AARs, arm64 iOS KLIBs (including the core cinterop KLIB with the
+embedded Swift static archive) and matching javadoc placeholder JARs.
+Android-only LiquidGlass dependencies never appear in root or Apple metadata.
+The javadoc JARs exist so a later Maven Central upload can satisfy the
+placeholder documentation requirement; they point at the repository docs and
+are not a generated API manual.
 
 The release dry-run performs all of the following:
 
@@ -57,13 +63,13 @@ The release dry-run performs all of the following:
    a **filesystem** Maven repository only.
 2. Requires Gradle signing (`-PreleaseSigningRequired=true`) and produces
    detached OpenPGP `.asc` signatures for POMs, module metadata, JAR/AAR/KLIB,
-   sources, license ZIPs and Kotlin tooling metadata.
+   sources, javadoc placeholders, license ZIPs and Kotlin tooling metadata.
 3. Runs `ci/audit-publication.py`: POM metadata/license/SCM identity,
    dependency isolation, Android manifest `minSdk 24` and AAR
    `minCompileSdk 37`, JAR and `-licenses.zip` legal files, exact upstream
-   LICENSE/NOTICE bytes, Apple KLIB cinterop archive (`arm64`, `minos 17.5`,
-   single `AGGlassEffectFactory`, weak `UIGlassEffect`), and workspace-path
-   leakage checks.
+   LICENSE/NOTICE bytes, javadoc placeholder JARs, Apple KLIB cinterop
+   archive (`arm64`, `minos 17.5`, single `AGGlassEffectFactory`, weak
+   `UIGlassEffect`), and workspace-path leakage checks.
 4. Imports only the signing public key into a separate temporary keyring and
    requires a valid OpenPGP signature for every payload and no missing or
    orphan `.asc` files.
@@ -80,7 +86,7 @@ process environment, but still only writes to the caller's local directory.
 
 `ci/verify-reproducible-publication.py` compares two independent clean local
 publications. It compares every published payload—POM, Gradle module
-metadata, main/sources JAR, AAR, KLIB, license ZIP and Kotlin tooling
+metadata, main/sources/javadoc JAR, AAR, KLIB, license ZIP and Kotlin tooling
 metadata—byte-for-byte, and fails on any missing, extra or changed file.
 OpenPGP `.asc` files and `maven-metadata.xml` are excluded because signatures
 contain a signing time and repository metadata contains `lastUpdated`;
@@ -144,13 +150,14 @@ export ADAPTIVEGLASS_SIGNING_KEY="$(cat /secure/path/adaptiveglass-release-secre
 read -r -s ADAPTIVEGLASS_SIGNING_PASSWORD && export ADAPTIVEGLASS_SIGNING_PASSWORD
 # press Enter after the passphrase was entered silently
 
-python3 ci/release-dry-run.py --mode staging --targets all --version 0.1.0-rc.1 \
+python3 ci/release-dry-run.py --mode staging --targets all --version 0.1.0 \
   --repository "$PWD/build/release-staging/maven" \
   --evidence "$PWD/build/release-staging/evidence"
 ```
 
-`0.1.0-rc.1` above is only an illustrative explicit staging version; this
-repository remains on `0.0.0-rin67.1` and no such tag or release exists.
+The checked-in preview candidate is `0.1.0`. Staging still requires the real
+signing key and a clean worktree. No `0.1.0` tag or public release exists
+until a maintainer authorizes those separate steps.
 
 Use a dedicated, empty staging path for each rehearsal. Verify the resulting
 repository and `release-manifest.json.asc` with the public key through your

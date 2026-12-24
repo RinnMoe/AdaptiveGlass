@@ -13,9 +13,10 @@ and their original evidence remain in the linked component documents and
 | GitHub repository | `RinnMoe/AdaptiveGlass` |
 | Maven group / Kotlin root package | `moe.rinn.adaptiveglass` |
 | Modules | `adaptiveglass-core`, `adaptiveglass-material3` |
-| Current checked-in candidate | `0.0.0-rin67.1` (development only, not published) |
+| Current checked-in candidate | `0.1.0` (preview candidate, not published) |
 | License | Apache-2.0; upstream notices are preserved verbatim |
 | Public release status | Not tagged, not released, not uploaded to Maven Central |
+| How to resolve today | Local filesystem Maven, composite/source dependency, or a private Maven repository |
 
 The Maven group is syntactically valid under the `rinn.moe` reverse-domain
 namespace. DNS delegation and the Central Portal account are external facts.
@@ -42,8 +43,8 @@ project dependencies.
 | Android AAR metadata | `minCompileSdk=37`, `minCompileMinorSdk=0`, `minCompileSdkExtension=0`, `coreLibraryDesugaringEnabled=false` |
 | Android upstream | `dev.shayxo.liquidglass:liquidglass-android:1.0.0` and `liquidglass-material3-android:1.0.0` |
 | Apple CI | `macos-26` arm64, Xcode `26.4.1`, iOS/Simulator SDK `26.4` |
-| iOS deployment target and published KLIB architecture | `17.5`, `arm64` only (`iosArm64` device and `iosSimulatorArm64`) |
-| Published Apple ABI | Static Kotlin/Native frameworks; Swift factory archive is embedded in cinterop KLIB |
+| iOS deployment target and Maven KLIB architecture | `17.5`, `arm64` only (`iosArm64` device and `iosSimulatorArm64`) |
+| Apple ABI in the Maven publication | Static Kotlin/Native frameworks; Swift factory archive is embedded in cinterop KLIB |
 
 Android consumers should compile with SDK 37 and AGP 9.x; older AGP is not
 validated even though the AAR metadata's legacy AGP floor is 1.0.0. A
@@ -79,7 +80,7 @@ support. See [Android navigation](glass-navigation-android.md) and
 | iOS < 17.5 | `Unavailable` | Unsupported deployment target; `minos 17.5` and app deployment target 17.5 | Out of scope |
 | `GlassHost.None` or mismatched host | `Unavailable`/component fallback | No native glass guarantee | Unit tests and per-component host-mismatch checks |
 
-The published core cinterop embeds a static Swift availability factory
+The core cinterop in the Maven publication embeds a static Swift availability factory
 (`libAdaptiveGlassEffect.a`) per arm64 target. The shared modules publish
 `iosArm64` and `iosSimulatorArm64`; x86_64 Simulator, arm64e-specific slices
 and dynamic Kotlin/Native frameworks are not distributed. UIKit owns native
@@ -96,7 +97,10 @@ watchOS, x86_64 Simulator, dynamic frameworks, SwiftPM-only/pure-Swift
 consumers, JVM desktop/JS/Wasm targets, arbitrary/unbounded content slots,
 full TalkBack/VoiceOver traversal, Reduce Motion/Transparency, long-duration
 performance/soak and guaranteed dynamic-background contrast. Android
-physical testing is limited to the recorded RIN-54 device, not every OEM/GPU.
+physical testing is limited to the recorded RIN-54 consumer device and the
+RIN-95 API 34 performance device, not every OEM/GPU. The five `0.1.0`
+preview waivers remain known limitations; see
+[release-notes-0.1.0.md](release-notes-0.1.0.md).
 The Simulator ICU `18.5` minimum-version linker warning on the iOS 17.5 build
 remains documented in [development](development.md) and the iOS spike.
 
@@ -119,7 +123,7 @@ Transitive Android resolution in the tested consumer selects AndroidX Compose
 coordinates; this is resolved dependency evidence, not an invitation to mix
 arbitrary Material 3 or Compose versions. Other Kotlin/AGP/Gradle/CMP versions
 (for example Kotlin `2.4.x` patches, AGP `9.3.2+`, Gradle `9.8.x`, which
-upstream itself uses) are not verified for these published columns and must
+upstream itself uses) are not verified for the tested matrix columns and must
 be qualified separately before being added to the matrix.
 
 ## Reproducing compatibility checks

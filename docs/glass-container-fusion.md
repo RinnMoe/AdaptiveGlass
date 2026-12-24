@@ -1,12 +1,9 @@
 # GlassContainer and platform fusion
 
-RIN-50 · G2.2, branch `codex/rin-50-glass-container-fusion`, fixed baseline
-`865b3a2d30014b2aee6dde01e417cf736e1bee5f`.
-
 This is an experimental, additive component. It does not change the passive
 `GlassSurface` contract, does not promote glass to stable API, and does not
-enable glass in MyCHU. Long-duration performance and combined-component stress
-remain with RIN-51.
+enable glass in MyCHU. Combined-component regression evidence is in
+[g2-regression.md](g2-regression.md).
 
 ## Decision
 

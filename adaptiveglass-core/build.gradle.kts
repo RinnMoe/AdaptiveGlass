@@ -104,6 +104,11 @@ val licenses by tasks.registering(Zip::class) {
     }
 }
 
+// Maven Central requires a javadoc JAR beside published artifacts. AdaptiveGlass
+// is Kotlin Multiplatform, so this placeholder points at the repository docs.
+// Each publication needs its own archive; a shared output collides during signing.
+val javadocReadme = rootProject.file("docs/maven-central-javadoc/README.md")
+
 publishing {
     repositories {
         maven {
@@ -123,6 +128,14 @@ publishing {
     }
     publications.withType<MavenPublication>().configureEach {
         if (name == "kotlinMultiplatform") artifact(licenses)
+        val publicationName = name
+        artifact(
+            tasks.register<Jar>("${publicationName}JavadocJar") {
+                archiveClassifier = "javadoc"
+                archiveAppendix = publicationName
+                from(javadocReadme)
+            },
+        )
         pom {
             name = "AdaptiveGlass Core"
             description = "Platform capability, backdrop and native interop for AdaptiveGlass"

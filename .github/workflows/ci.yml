@@ -55,7 +55,7 @@ jobs:
           set -euo pipefail
           python3 ci/check-public-api.py check
           python3 ci/check-public-api.py self-test
-          python3 ci/check-release-policy.py classify 0.0.0-rin67.1
+          python3 ci/check-release-policy.py classify 0.1.0
           python3 -m unittest discover -s ci -p 'test_*.py' -v
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:

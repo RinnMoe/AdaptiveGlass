@@ -1,12 +1,13 @@
 # 双平台导航独立消费者接入指南
 
-本指南对应 RIN-54。目标是用**仓库外的独立消费者**证明：消费者可以通过已发布的候选制品接入
-Android 玻璃导航和 Apple 原生导航；不是引入跨平台路由框架或扩大公共 API。
+本指南对应 RIN-54。目标是用**仓库外的独立消费者**证明：消费者可以通过本地 Maven
+候选制品接入 Android 玻璃导航和 Apple 原生导航；不是引入跨平台路由框架或扩大公共 API。
 
 实现位于 [`experiments/distribution-consumer`](../experiments/distribution-consumer)，仍由
 原有 External Distribution Experiment 复制到仓库外并用隔离 Maven 仓库构建。消费者依赖的是
-`moe.rinn.adaptiveglass:adaptiveglass-material3:0.0.0-rin67.1` 及其传递依赖，没有
-`project(":adaptiveglass-*")` 依赖，也没有从源码目录引用实现。
+`moe.rinn.adaptiveglass:adaptiveglass-material3:0.1.0` 及其传递依赖，没有
+`project(":adaptiveglass-*")` 依赖，也没有从源码目录引用实现。`0.1.0` 尚未上传
+Maven Central；独立消费者从隔离的文件系统 Maven 仓库解析该坐标。
 
 ## 1. 制品、依赖与隔离消费
 
@@ -16,7 +17,7 @@ Android 玻璃导航和 Apple 原生导航；不是引入跨平台路由框架�
 - AGP 9.3.1 / Gradle 9.5.0 / JDK 21；
 - Android compile/target SDK 37，minSdk 24，Build Tools 36.0.0；
 - iOS 最低版本 17.5，Xcode 26.4.1 / iOS SDK 26.4；
-- LiquidGlass 1.0.0，候选版本 `0.0.0-rin67.1`。
+- LiquidGlass 1.0.0，候选版本 `0.1.0`。
 
 消费者只发布到临时文件系统 Maven 仓库，不上传正式仓库：
 
@@ -243,6 +244,5 @@ Simulator 通过：
 - iOS Simulator 覆盖 iOS 26.4.1 与 17.5 两代代表运行时；iOS 18–25、iPad、横屏/RTL、Dynamic
   Type、真实 VoiceOver/Reduce Motion/Reduce Transparency、系统动态切换外观、取消的交互式
   drag 等不在本消费者增量验收范围；保留 RIN-53 对应限制。
-- 物理 iPhone、真实 TalkBack/VoiceOver、长时 soak、性能/GPU 时间等仍属于
-  RIN-95/RIN-96 或后续验证，不是本任务通过条件。未发布正式制品，未启用 MyCHU 生产
-  AdaptiveGlass，未实现 RIN-55 的公共 API 冻结。
+- 物理 iPhone、真实 TalkBack/VoiceOver、长时 soak、性能/GPU 时间等仍未验证，
+  见 [0.1.0 Release Notes](release-notes-0.1.0.md) 的已知限制。`0.1.0` 尚未公开发布。

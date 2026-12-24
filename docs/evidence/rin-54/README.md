@@ -1,6 +1,8 @@
 # RIN-54 双平台导航独立消费者证据
 
-本目录保存 RIN-54 的新增消费者集成证据。固定基线为实际 main
+本目录保存 RIN-54 当时的消费者集成证据。该次运行使用的坐标是
+`0.0.0-rin67.1`；当前检入版本是 `0.1.0`，当前独立消费者证据见
+[0.1.0-prep](../0.1.0-prep/README.md)。固定基线为实际 main
 `bedaefe5ebd96ebaed1548dee5bca9e296a63da9`，最终代码与测试提交为
 `b6951e2d9f61c2d09aab44b4ffdb4afebb886ba2`。证据只覆盖新增消费者路径；RIN-52/RIN-53
 已验收的组件级矩阵、ABI 正负门禁及历史截图/日志未修改、未重复执行。
@@ -139,5 +141,5 @@ Apple job 在两代 Simulator 上各运行 2 条 `ConsumerNavigationTests`，均
 - 被新提交取代的旧推送/PR 运行已发起取消以释放 runner；没有被用于最终结论。
 
 最终 docs/evidence 提交之后的自动 CI 结果记录在 Draft PR #16 与 Linear RIN-54 的交付评论中；
-evidence 目录以测试过的代码提交 `b6951e2` 对应的事实为准。已知限制与自审见
-[RIN-54 self-review](../../rin-54-self-review.md)。
+evidence 目录以测试过的代码提交 `b6951e2` 对应的事实为准。接入说明与已知限制见
+[consumer-navigation-integration.md](../../consumer-navigation-integration.md)。

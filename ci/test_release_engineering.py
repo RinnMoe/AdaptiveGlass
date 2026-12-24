@@ -179,8 +179,10 @@ class ComplianceBaselineTests(unittest.TestCase):
         self.assertEqual({key: versions[key] for key in expected}, expected)
         self.assertIn("distributionUrl=https\\://services.gradle.org/distributions/gradle-9.5.0-bin.zip",
                       (ROOT / "gradle/wrapper/gradle-wrapper.properties").read_text())
-        self.assertIn("adaptiveglassVersion=0.0.0-rin67.1",
+        self.assertIn("adaptiveglassVersion=0.1.0",
                       (ROOT / "gradle.properties").read_text())
+        version = release_policy.parse_semver("0.1.0")
+        self.assertEqual(version.channel, "preview")
 
 
 if __name__ == "__main__":

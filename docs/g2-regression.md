@@ -10,7 +10,7 @@ historical single-component matrix.
 
 ## Combined probe
 
-`G2RegressionProbe` in `:sample` mounts all published G2 pieces in one
+`G2RegressionProbe` in `:sample` mounts all G2 pieces in one
 Composition:
 
 - `GlassToolbar` with navigation plus two actions;

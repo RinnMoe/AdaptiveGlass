@@ -1,0 +1,65 @@
+Command line invocation:
+    /Applications/Xcode-27.2.app/Contents/Developer/usr/bin/xcodebuild -xctestrun iosApp/build/Build/Products/DistributionConsumer_iphonesimulator27.2-arm64.xctestrun -destination "platform=iOS Simulator,id=4AF1A7F1-3F8B-4FDF-B276-3CE8A866706D,arch=arm64" -destination-timeout 120 -parallel-testing-enabled NO "-only-testing:DistributionConsumerUITests/DistributionTests/testDarkAppearance" -resultBundlePath /tmp/rin010-ios-consumer/evidence/ios26-dark.xcresult test-without-building
+
+Writing result bundle at path:
+	/tmp/rin010-ios-consumer/evidence/ios26-dark.xcresult
+
+2026-12-24 02:08:40.161981-0800 DistributionConsumerUITests-Runner[24919:153224] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+2026-12-24 02:08:41.323092-0800 DistributionConsumerUITests-Runner[24919:153373] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+Test Suite 'Selected tests' started at 2026-12-24 02:08:42.089.
+Test Suite 'DistributionConsumerUITests.xctest' started at 2026-12-24 02:08:42.090.
+Test Suite 'DistributionTests' started at 2026-12-24 02:08:42.090.
+Test Case '-[DistributionConsumerUITests.DistributionTests testDarkAppearance]' started.
+    t =     0.00s Start Test at 2026-12-24 02:08:42.091
+    t =     0.03s Set Up
+    t =     0.04s Open moe.rinn.adaptiveglass.consumer.ios
+    t =     0.04s     Launch moe.rinn.adaptiveglass.consumer.ios
+2026-12-24 02:08:42.902 xcodebuild[24909:152879] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 02:08:42.903 xcodebuild[24909:152879] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 02:08:42.140844-0800 DistributionConsumerUITests-Runner[24919:153369] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     3.92s         Setting up automation session
+    t =     4.85s         Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+objc[24919]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105df4310) and /private/var/run/com.apple.security.cryptexd/mnt/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106464398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     8.86s Waiting 30.0s for "Glass +1" Button to exist
+    t =     9.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Glass +1" Button`
+    t =     9.93s         Checking existence of `"Glass +1" Button`
+    t =     9.96s Find the "Add drop" Button
+    t =    10.00s Tap "Glass +1" Button
+    t =    10.00s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    10.01s     Find the "Glass +1" Button
+    t =    10.02s     Check for interrupting elements affecting "Glass +1" Button
+    t =    10.04s     Synthesize event
+    t =    10.33s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    11.05s Tap "Add drop" Button
+    t =    11.05s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    11.05s     Find the "Add drop" Button
+    t =    11.07s     Check for interrupting elements affecting "Add drop" Button
+    t =    11.08s     Synthesize event
+    t =    11.38s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    12.18s Waiting 5.0s for "Taps: 1" StaticText to exist
+    t =    13.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 1" StaticText`
+    t =    13.22s         Checking existence of `"Taps: 1" StaticText`
+    t =    13.24s Waiting 5.0s for "Icon taps: 1" StaticText to exist
+    t =    14.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 1" StaticText`
+    t =    14.27s         Checking existence of `"Icon taps: 1" StaticText`
+    t =    14.81s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =    14.88s Added attachment named 'dark'
+    t =    14.89s Tear Down
+Test Case '-[DistributionConsumerUITests.DistributionTests testDarkAppearance]' passed (15.220 seconds).
+Test Suite 'DistributionTests' passed at 2026-12-24 02:08:57.311.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.220 (15.221) seconds
+Test Suite 'DistributionConsumerUITests.xctest' passed at 2026-12-24 02:08:57.312.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.220 (15.222) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 02:08:57.312.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.220 (15.222) seconds
+2026-12-24 02:08:57.676 xcodebuild[24909:152879] [MT] IDETestOperationsObserverDebug: 27.189 elapsed -- Testing started completed.
+2026-12-24 02:08:57.676 xcodebuild[24909:152879] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 02:08:57.676 xcodebuild[24909:152879] [MT] IDETestOperationsObserverDebug: 27.189 sec, +27.189 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/rin010-ios-consumer/evidence/ios26-dark.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

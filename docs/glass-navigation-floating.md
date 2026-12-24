@@ -459,7 +459,7 @@ current RTL-policy verifier.
   Android dump from source but writes an empty KLIB because Apple targets are locally
   suppressed; the KLIB baseline was restored unchanged, and the macOS automatic CI baseline
   and drift-rejection steps remain the full gate.
-- No core API/ABI, common API, version (`0.0.0-rin67.1`), dependency, Gradle/toolchain or
+- No core API/ABI, common API, dependency, Gradle/toolchain or
   workflow change. `sample/build.gradle.kts` is not modified in this increment (the
   activity-compose dependency already existed); `MainActivity.kt` adds parsing of the
   optional `navigation-layout` extra and passes it to the probe; the probe gains
@@ -467,6 +467,4 @@ current RTL-policy verifier.
   Material entry point for Material. New production/verifier/tests/docs files are additive.
 - Shared-file increments to preserve during later rebases: `GlassNavigationBar.android.kt`,
   `AndroidNavigationProbe.kt`, `MainActivity.kt`, README/docs pointers, and the new verifier
-  files. RIN-53's iOS/Xcode files and iOS tests are untouched; RIN-54, MyCHU/RIN-30, CI,
-  RIN-95 and RIN-96 are not started. The Draft PR #14 stays Draft; no merge, release or
-  production AdaptiveGlass enablement is performed here.
+  files.

@@ -248,5 +248,4 @@ The independent sample probe is `ToolbarFabProbe` in `:sample`.
 
 Android helper unit tests live in
 `androidApp/test_verify_toolbar_fab_emulator.py` and run in the CI Android job.
-See [RIN-49 self-review](rin-49-self-review.md) for the actual commit SHA,
-evidence digests, API/ABI diff, platform limits and self-review.
+Runtime evidence is under [docs/verification/rin-49](verification/rin-49/README.md).

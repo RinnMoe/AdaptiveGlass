@@ -192,6 +192,20 @@ class PublicationAudit:
                     fail(f"{licenses} third-party {entry} differs from the pinned upstream")
         return licenses
 
+    def inspect_javadoc(self, artifact):
+        javadoc = self.classified_publication(artifact, "javadoc", "jar")
+        expected = (self.checkout / "docs/maven-central-javadoc/README.md").read_bytes()
+        with zipfile.ZipFile(javadoc) as archive:
+            if archive.testzip() is not None:
+                fail(f"corrupt javadoc jar: {javadoc}")
+            if "README.md" not in archive.namelist():
+                fail(f"{javadoc} has no README.md placeholder")
+            if archive.read("README.md") != expected:
+                fail(f"{javadoc} README.md differs from checkout")
+            for entry in archive.namelist():
+                self.inspect_entry_path(javadoc, entry, archive.read(entry))
+        return javadoc
+
     def inspect_entry_path(self, artifact, entry, content):
         if entry.startswith("/") or ".." in Path(entry).parts:
             fail(f"unsafe archive path in {artifact}: {entry}")
@@ -277,6 +291,7 @@ class PublicationAudit:
                     self.inspect_swift_archive(klib.read(archives[0]), platform)
             elif interops:
                 fail(f"{artifact} unexpectedly publishes cinterops: {interops}")
+            self.inspect_javadoc(artifact)
 
     def run(self):
         try:
@@ -304,7 +319,9 @@ class PublicationAudit:
             self.pom(name)
             jar = self.publication(name, "jar")
             licenses = self.inspect_legal_files(name, jar)
+            self.inspect_javadoc(name)
             self.inspect_android(name, delegate)
+            self.inspect_javadoc(f"{name}-android")
             if self.apple:
                 self.inspect_apple(name, links)
             print(
