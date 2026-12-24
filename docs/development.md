@@ -106,6 +106,28 @@ iOS with `--g2-regression-probe`; its `G2RegressionTests` are part of the
 Simulator CI selection. See
 [G2.3 regression](g2-regression.md) for the evidence and limitations.
 
+For the RIN-95 equal-work Release diagnostics, add `--ez g2-time-driven true`
+to the G2 probe launch (and `--ez g2-stress true`); this uses the same scene
+with wall-clock-driven phase, layout and backdrop-shift transitions instead
+of the RIN-51 frame-count loop. Build `:androidApp:assembleRelease`, sign the
+unsigned APK locally for installation only, then run the measurement script
+against a dedicated physical device:
+
+```sh
+python androidApp/benchmark-g2-release.py --serial <device> \
+  --apk <locally-signed-release.apk> --evidence <output-dir> \
+  --rounds 3 --seconds 8 --precondition-seconds 30 --build-type release \
+  --apk-source-commit <commit-that-built-the-apk>
+```
+
+The script locks the dedicated device to portrait for the run, restores its
+rotation settings afterwards and verifies that all required glass rects were
+placed. See [RIN-95 performance](rin-95-performance.md) for the method, the
+recorded physical API 34 Release before/after data, the approved 0.85 internal
+AGSL render scale, visual comparison and limitations. Do not compare the
+frame-driven Debug RIN-51 numbers directly with these time-driven Release
+numbers.
+
 For the Android-only glass navigation bar, launch `MainActivity` with
 `--ez navigation-probe true` (optional `--es navigation-layout material|floating`,
 `--es navigation-host android|none|uikit` and `--ez navigation-no-backdrop true`) and run:

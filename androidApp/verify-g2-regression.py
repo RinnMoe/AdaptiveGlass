@@ -377,7 +377,7 @@ def verify(
             time.sleep(0.25)
         raise AssertionError(f"Timed out waiting for {description}: {logcat_probe()[-1200:]}")
 
-    def ui_nodes(label: str, timeout_s: float = 60.0):
+    def ui_nodes(label: str, timeout_s: float = 60.0, require_counts: bool = True):
         remote = f"/sdcard/rin51-{label}.xml"
         deadline = time.monotonic() + timeout_s
         last_error = ""
@@ -401,7 +401,7 @@ def verify(
                 # counts summary is below the action row, so waiting for it
                 # proves the dump reached the bottom of the probe.
                 has_counts = any((node.get("text") or "").startswith("Counts:") for node in nodes)
-                if len(nodes) > 3 and meaningful and has_counts:
+                if len(nodes) > 3 and meaningful and (has_counts or not require_counts):
                     (evidence / f"{label}.xml").write_bytes(xml)
                     return nodes, parents
             last_error = dumped
@@ -1019,10 +1019,18 @@ def verify(
         launch()
         wait_state(lambda s: s["fontScale"] == 150, "font scale 150%", timeout_s=25.0)
         time.sleep(1.0)
-        font_nodes, font_parents = ui_nodes("16-font150")
-        for label in ("G2 regression probe", "G2 workspace", "Collect", "Quick add", "Create item", USAGE_LABEL):
+        font_nodes, font_parents = ui_nodes("16-font150", require_counts=False)
+        for label in ("G2 regression probe", "G2 workspace", "Create item", USAGE_LABEL):
             find_node(font_nodes, font_parents, label)
         capture("16-font150")
+        # At 150% font the RIN-51 Raw callbacks line pushes the action row below the
+        # fold. Scroll the probe's own scroll container, then check the actions.
+        shell("input", "swipe", "540", "1800", "540", "900", "350")
+        time.sleep(0.6)
+        font_nodes, font_parents = ui_nodes("16-font150-actions", require_counts=False)
+        for label in ("Collect", "Quick add", "Create item"):
+            find_node(font_nodes, font_parents, label)
+        capture("16-font150-actions")
         nodes, parents = font_nodes, font_parents
         tap_node(find_node(nodes, parents, "Collect"), parents)
         wait_counts_raw(

@@ -1,0 +1,131 @@
+{
+  "round": 3,
+  "mode": "glass",
+  "label": "g2-release-glass-r3",
+  "seconds": 8.0,
+  "pid": 29747,
+  "total_frames": 343,
+  "janky_frames": 146,
+  "janky_percent": 42.57,
+  "frames_per_second": 42.88,
+  "system_percentiles_ms": {
+    "p50": 61,
+    "p90": 81,
+    "p95": 85,
+    "p99": 101
+  },
+  "framestats": {
+    "count": 119,
+    "min": 66.75,
+    "p50": 82.75,
+    "p90": 102.44,
+    "p95": 105.66,
+    "p99": 119.78,
+    "max": 120.28,
+    "mean": 83.48,
+    "rows": 120,
+    "valid_rows": 119
+  },
+  "missed_vsync": 70,
+  "slow_ui_thread": 41,
+  "slow_draw_commands": 146,
+  "pss_kb": 99413,
+  "rss_kb": 207344,
+  "battery_temperature_c": 33.0,
+  "cpu_ticks_delta": 556,
+  "clk_tck": 100,
+  "process_cpu_percent_one_core": 69.5,
+  "time_driven_marker": true,
+  "displayOrientation": "portrait",
+  "workload": {
+    "stateLogs": 17,
+    "layoutSequence": [
+      "Separated",
+      "Adjacent",
+      "Overlap",
+      "Separated",
+      "Adjacent",
+      "Overlap"
+    ],
+    "layoutChanges": 5,
+    "shiftChanges": 11,
+    "glassRects": {
+      "toolbar": [
+        0,
+        0,
+        1080,
+        263
+      ],
+      "stage": [
+        33,
+        1253,
+        1047,
+        1792
+      ],
+      "surface": [
+        375,
+        1632,
+        705,
+        1764
+      ],
+      "button": [
+        33,
+        1803,
+        473,
+        1935
+      ],
+      "icon": [
+        506,
+        1803,
+        638,
+        1935
+      ],
+      "fab": [
+        871,
+        2191,
+        1025,
+        2345
+      ],
+      "container": [
+        100,
+        1270,
+        980,
+        1534
+      ]
+    }
+  },
+  "state": {
+    "material": "AndroidAgsl",
+    "host": "AndroidBackdrop",
+    "platform": "AndroidAgsl",
+    "dark": false,
+    "enabled": true,
+    "baseline": false,
+    "visible": true,
+    "layout": "Overlap",
+    "shift": false,
+    "stress": true,
+    "fontScale": 100,
+    "counts": {
+      "backdrop": 0,
+      "action": 0,
+      "icon": 0,
+      "nav": 0,
+      "toolbar": 0,
+      "fab": 0
+    },
+    "raw": {
+      "action": 0,
+      "icon": 0,
+      "nav": 0,
+      "toolbar": 0,
+      "fab": 0
+    }
+  },
+  "files": {
+    "gfxinfo": "g2-release-glass-r3-gfxinfo.txt",
+    "meminfo": "g2-release-glass-r3-meminfo.txt",
+    "stateLog": "g2-release-glass-r3-state.log",
+    "warmupStateLog": "g2-release-glass-r3-warmup-state.log"
+  }
+}

@@ -129,8 +129,38 @@ public fun G2RegressionProbe(
 
     LaunchedEffect(state.dark) { onDarkChanged?.invoke(state.dark) }
 
-    LaunchedEffect(state.stress) {
+    val timeDrivenStress = LocalG2TimeDrivenStress.current
+    LaunchedEffect(state.stress, timeDrivenStress) {
         if (!state.stress) return@LaunchedEffect
+        if (timeDrivenStress) {
+            // RIN-95: the same combined scene driven from the frame timestamp instead of
+            // counting frames. Both build types and modes see the same phase trajectory and
+            // state-change schedule per wall-clock second (nominal 60 Hz frame cadence).
+            onLog?.invoke(
+                "g2 stress clock=time phaseRate=1.08 layoutPeriodSeconds=1.5 shiftPeriodSeconds=0.8",
+            )
+            var startNanos = -1L
+            var layoutStep = 0
+            var shiftStep = 0
+            while (true) {
+                val now = withFrameNanos { it }
+                if (startNanos < 0L) startNanos = now
+                val elapsedSeconds = (now - startNanos) / 1_000_000_000.0
+                stressPhase = ((elapsedSeconds * 1.08) % 1.0).toFloat()
+                val nextLayoutStep = (elapsedSeconds / 1.5).toInt()
+                if (nextLayoutStep != layoutStep) {
+                    layoutStep = nextLayoutStep
+                    state = state.copy(
+                        layout = G2ContainerLayout.entries[nextLayoutStep % G2ContainerLayout.entries.size],
+                    )
+                }
+                val nextShiftStep = (elapsedSeconds / 0.8).toInt()
+                if (nextShiftStep != shiftStep) {
+                    shiftStep = nextShiftStep
+                    state = state.copy(backdropShift = nextShiftStep % 2 == 1)
+                }
+            }
+        }
         var frameCount = 0
         while (true) {
             withFrameNanos { }

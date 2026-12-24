@@ -11,6 +11,7 @@ import moe.rinn.adaptiveglass.GlassHost
 import moe.rinn.adaptiveglass.sample.AdaptiveGlassShowcase
 import moe.rinn.adaptiveglass.sample.AndroidNavigationProbe
 import moe.rinn.adaptiveglass.sample.G2RegressionProbe
+import moe.rinn.adaptiveglass.sample.G2TimeDrivenBenchmarkProbe
 import moe.rinn.adaptiveglass.sample.GlassContainerProbe
 import moe.rinn.adaptiveglass.sample.HardeningProbe
 import moe.rinn.adaptiveglass.sample.SurfaceProbe
@@ -29,6 +30,7 @@ class MainActivity : ComponentActivity() {
         val g2RegressionProbe = intent.getBooleanExtra("g2-regression-probe", false)
         val g2Baseline = intent.getBooleanExtra("g2-baseline", false)
         val g2Stress = intent.getBooleanExtra("g2-stress", false)
+        val g2TimeDriven = intent.getBooleanExtra("g2-time-driven", false)
         val navigationProbe = intent.getBooleanExtra("navigation-probe", false)
         if (hardeningProbe) {
             Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} host created restored=${savedInstanceState != null}")
@@ -56,17 +58,31 @@ class MainActivity : ComponentActivity() {
                     onLog = { msg -> Log.i("AGNavProbe", "t=${SystemClock.elapsedRealtimeNanos()} $msg") },
                 )
             } else if (g2RegressionProbe) {
-                G2RegressionProbe(
-                    host = GlassHost.AndroidBackdrop,
-                    initialBaseline = g2Baseline,
-                    initialStress = g2Stress,
-                    onDarkChanged = { dark ->
-                        bars.isAppearanceLightStatusBars = !dark
-                        bars.isAppearanceLightNavigationBars = !dark
-                    },
-                    onRequestRecreate = { recreate() },
-                    onLog = { msg -> Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} $msg") },
-                )
+                val onDarkChanged: (Boolean) -> Unit = { dark ->
+                    bars.isAppearanceLightStatusBars = !dark
+                    bars.isAppearanceLightNavigationBars = !dark
+                }
+                val onLog: (String) -> Unit = { msg ->
+                    Log.i("AGProbe", "t=${SystemClock.elapsedRealtimeNanos()} $msg")
+                }
+                if (g2TimeDriven) {
+                    G2TimeDrivenBenchmarkProbe(
+                        host = GlassHost.AndroidBackdrop,
+                        initialBaseline = g2Baseline,
+                        onDarkChanged = onDarkChanged,
+                        onRequestRecreate = { recreate() },
+                        onLog = onLog,
+                    )
+                } else {
+                    G2RegressionProbe(
+                        host = GlassHost.AndroidBackdrop,
+                        initialBaseline = g2Baseline,
+                        initialStress = g2Stress,
+                        onDarkChanged = onDarkChanged,
+                        onRequestRecreate = { recreate() },
+                        onLog = onLog,
+                    )
+                }
             } else if (toolbarFabProbe) {
                 ToolbarFabProbe(
                     host = GlassHost.AndroidBackdrop,

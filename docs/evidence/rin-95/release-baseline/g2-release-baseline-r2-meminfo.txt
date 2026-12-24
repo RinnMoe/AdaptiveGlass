@@ -1,0 +1,53 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 443788094 Realtime: 482999600
+
+** MEMINFO in pid 29411 [moe.rinn.adaptiveglass.sample.android] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    10419    10400        0       38    11192    26864    20419     6444
+  Dalvik Heap     3489     3444        0       48     4588    28840     4264    24576
+ Dalvik Other     2992     2764        0        3     3864                           
+        Stack      604      604        0        0      612                           
+       Ashmem       52        0        0        0      828                           
+      Gfx dev     2484     2484        0        0     2484                           
+    Other dev       32        0       32        0      408                           
+     .so mmap     5636      320      132        1    43508                           
+    .jar mmap      849        0       24        0    35124                           
+    .apk mmap      345        0        0        0     1896                           
+    .ttf mmap      486        0       88        0     4352                           
+    .dex mmap    25689       40    24984        0    28044                           
+    .oat mmap      239        0       64        0    12272                           
+    .art mmap     3504     3252       24       58    14176                           
+   Other mmap       92       40       16        0      744                           
+   EGL mtrack    30828    30828        0        0    30828                           
+    GL mtrack      384      384        0        0      384                           
+      Unknown      976      844      120        0     1404                           
+        TOTAL    89248    55404    25484      148   196708    55704    24683    31020
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     6720                          18764
+         Native Heap:    10400                          11192
+                Code:    25664                         125664
+               Stack:      604                            612
+            Graphics:    33696                          33696
+       Private Other:     3804
+              System:     8360
+             Unknown:                                    6780
+ 
+           TOTAL PSS:    89248            TOTAL RSS:   196708       TOTAL SWAP PSS:      148
+ 
+ Objects
+               Views:        7         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       32        AssetManagers:        0
+       Local Binders:       21        Proxy Binders:       45
+       Parcel memory:        7         Parcel count:       28
+    Death Recipients:        3             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
