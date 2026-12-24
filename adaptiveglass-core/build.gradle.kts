@@ -7,9 +7,10 @@ plugins {
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
     `maven-publish`
+    `signing`
 }
 
-version = "0.0.0-rin67.1"
+version = providers.gradleProperty("adaptiveglassVersion").get()
 
 kotlin {
     explicitApi()
@@ -86,12 +87,18 @@ kotlin {
 }
 
 tasks.withType<Jar>().configureEach {
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
     from(rootProject.file("LICENSE")) { into("META-INF") }
+    from(rootProject.file("NOTICE")) { into("META-INF") }
 }
 
 val licenses by tasks.registering(Zip::class) {
     archiveClassifier = "licenses"
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
     from(rootProject.file("LICENSE"))
+    from(rootProject.file("NOTICE"))
     from(rootProject.file("adaptiveglass-core/src/androidMain/assets/licenses/liquidglass")) {
         into("third-party/liquidglass")
     }
@@ -101,9 +108,17 @@ publishing {
     repositories {
         maven {
             name = "Distribution"
-            url = uri(providers.gradleProperty("distributionRepository").orElse(
+            val repositoryUrl = providers.gradleProperty("distributionRepository").orElse(
                 rootProject.layout.buildDirectory.dir("distribution-repository").map { it.asFile.absolutePath },
-            ).get())
+            ).get()
+            val repositoryUri = uri(repositoryUrl)
+            val allowRemote = providers.gradleProperty("allowRemoteDistributionRepository")
+                .orNull?.toBooleanStrict() ?: false
+            check(allowRemote || repositoryUri.scheme == "file") {
+                "Refusing a non-file distributionRepository ($repositoryUri) without " +
+                    "-PallowRemoteDistributionRepository=true; public publication is never implicit."
+            }
+            url = repositoryUri
         }
     }
     publications.withType<MavenPublication>().configureEach {
@@ -111,6 +126,7 @@ publishing {
         pom {
             name = "AdaptiveGlass Core"
             description = "Platform capability, backdrop and native interop for AdaptiveGlass"
+            url = "https://github.com/RinnMoe/AdaptiveGlass"
             licenses {
                 license {
                     name = "Apache License, Version 2.0"
@@ -118,6 +134,35 @@ publishing {
                     distribution = "repo"
                 }
             }
+            developers {
+                developer {
+                    id = "RinnMoe"
+                    name = "Rinn"
+                    url = "https://github.com/RinnMoe"
+                }
+            }
+            scm {
+                url = "https://github.com/RinnMoe/AdaptiveGlass"
+                connection = "scm:git:https://github.com/RinnMoe/AdaptiveGlass.git"
+                developerConnection = "scm:git:ssh://git@github.com/RinnMoe/AdaptiveGlass.git"
+            }
         }
+    }
+}
+
+// Signing material is supplied only through the process environment. It is
+// never read from gradle.properties or command-line arguments, which could be
+// exposed in build scans, process listings or shell history.
+val signingKey = providers.environmentVariable("ADAPTIVEGLASS_SIGNING_KEY").orNull
+val signingPassword = providers.environmentVariable("ADAPTIVEGLASS_SIGNING_PASSWORD").orElse("").get()
+val signingRequired = providers.gradleProperty("releaseSigningRequired")
+    .orNull?.toBooleanStrict() ?: false
+if (signingRequired && signingKey.isNullOrBlank()) {
+    error("Release signing is required but ADAPTIVEGLASS_SIGNING_KEY is not set")
+}
+if (!signingKey.isNullOrBlank()) {
+    signing {
+        useInMemoryPgpKeys(signingKey, signingPassword)
+        sign(publishing.publications)
     }
 }

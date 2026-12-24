@@ -24,6 +24,9 @@ iOS 26 and native system material back to iOS 17.5.
 [Android navigation](docs/glass-navigation-android.md) ·
 [Floating navigation](docs/glass-navigation-floating.md) ·
 [External consumer navigation integration](docs/consumer-navigation-integration.md) ·
+[Public API/ABI freeze](docs/public-api-freeze.md) ·
+[Compatibility matrix](docs/compatibility-matrix.md) ·
+[Release engineering](docs/release-engineering.md) ·
 [Build and verify](docs/development.md) ·
 [0.1.0 Preview readiness](docs/preview-0.1.0-readiness.md) ·
 [Android G0](docs/spikes/android-liquidglass.md) ·
@@ -32,3 +35,8 @@ iOS 26 and native system material back to iOS 17.5.
 
 Licensed under Apache-2.0. The Android distribution carries upstream
 LiquidGlass LICENSE and NOTICE.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) and the
+[release credential checklist](docs/release-credentials.md). The checked-in
+`0.0.0-rin67.1` coordinate is a development candidate; no `1.0.0` release or
+public Maven Central publication has been made.
