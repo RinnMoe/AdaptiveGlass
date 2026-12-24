@@ -46,12 +46,10 @@ release owner) and must be confirmed before any public release.
 
 ## Metadata, legal and policy decisions
 
-- [ ] **POM identity and contact data.** Current POM metadata declares project
-  URL `https://github.com/RinnMoe/AdaptiveGlass`, developer id `RinnMoe`,
-  name `Rinn`, GitHub profile URL, and SCM URLs from that repository. Confirm
-  that these are the desired public identity; decide whether Central requires
-  a public developer email/role/organization and supply it through the release
-  change. No email address has been invented here.
+- [x] **POM identity and contact data.** The maintainer confirmed the public
+  developer identity: id `Rinn`, name `Rinn`, email `dev@rinn.moe`, GitHub
+  profile `https://github.com/RinnMoe`. Project and SCM URLs remain
+  `https://github.com/RinnMoe/AdaptiveGlass`.
 - [ ] **Copyright attribution/legal review.** Confirm "AdaptiveGlass
   contributors" in the root NOTICE and any organization-specific copyright
   wording. An independent compliance/legal reviewer should confirm Apache-2.0
