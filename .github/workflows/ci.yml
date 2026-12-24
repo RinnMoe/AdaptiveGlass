@@ -69,6 +69,7 @@ jobs:
 
   ios:
     name: iOS arm64 (${{ matrix.target }})
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     timeout-minutes: 65
     strategy:

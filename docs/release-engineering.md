@@ -124,10 +124,13 @@ Windows the script can locate the gpg shipped in Git for Windows or use
 `GPG_BIN` is an environment variable, for example
 `$env:GPG_BIN = 'C:\Program Files\Git\usr\bin\gpg.exe'`.
 
-The automatic workflow `.github/workflows/release-dry-run.yml` runs the same
-two clean dry-runs on Ubuntu and macOS, compares payloads, verifies signatures
-and uploads `release-dry-run-android` / `release-dry-run-apple` evidence.
-Its signatures are temporary dry-run signatures.
+The workflow `.github/workflows/release-dry-run.yml` runs the Ubuntu Android
+two-build dry-run automatically on `pull_request` and `main` pushes; the
+`macos-26` all-variants job is manual `workflow_dispatch`-only (routine macOS
+dry-runs execute on the maintainer's Grok Build cloud virtual Mac). Both jobs
+compare payloads, verify signatures and upload `release-dry-run-android` /
+`release-dry-run-apple` evidence. Its signatures are temporary dry-run
+signatures.
 
 ## Maintainer staging rehearsal (real signing key, still no upload)
 

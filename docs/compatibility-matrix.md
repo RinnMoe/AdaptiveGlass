@@ -124,16 +124,23 @@ be qualified separately before being added to the matrix.
 
 ## Reproducing compatibility checks
 
-The existing automatic workflows are the execution authority:
+Automatic GitHub Actions workflows run the Ubuntu Android jobs on `push` and
+`pull_request`; Apple/macOS jobs are run on the maintainer's cloud virtual Mac
+(Grok Build) and remain available on GitHub Actions via manual
+`workflow_dispatch` only:
 
-- `Build samples` (`ci.yml`): Android build/unit tests on Ubuntu and arm64
-  Simulator/Device builds and public-ABI checks on macOS.
-- `External distribution experiment` (`distribution.yml`): clean isolated
-  filesystem Maven publication, copied consumers and Apple Simulator UI tests.
-- `Signed release dry run` (`release-dry-run.yml`): local-only signed
-  publication with throwaway keys, signature/audit checks and byte comparison
-  of two clean builds on the same Ubuntu or macOS runner environment. It does
-  not claim cross-OS byte identity and never uploads to a remote repository.
+- `Build samples` (`ci.yml`): automatic Android build/unit tests on Ubuntu;
+  arm64 Simulator/Device builds and compiled public-ABI checks via Grok Build
+  Mac (or manual `workflow_dispatch` on `macos-26`).
+- `External distribution experiment` (`distribution.yml`): automatic clean
+  isolated filesystem Maven publication and Android consumer on Ubuntu; Apple
+  consumer and Simulator UI tests via Grok Build Mac (or manual
+  `workflow_dispatch`).
+- `Signed release dry run` (`release-dry-run.yml`): automatic local-only
+  signed publication with throwaway keys, signature/audit checks and byte
+  comparison of two clean builds on Ubuntu; macOS all-variants dry-run via
+  Grok Build Mac (or manual `workflow_dispatch`). It does not claim cross-OS
+  byte identity and never uploads to a remote repository.
 
 See [release engineering](release-engineering.md) for commands, artifact
 audits and credential prerequisites.

@@ -194,7 +194,12 @@ tests (including `--showcase` via `ShowcaseTests`,
 `--g2-regression-probe` via `G2RegressionTests` on iOS 26.4; the legacy 17.5
 runtime runs `ToolbarFabTests.testToolbarFab` and
 `G2RegressionTests.testG2Regression`),
-and collect screenshots, logs, and the unsigned device build. The Simulator
+and collect screenshots, logs, and the unsigned device build. Routine Apple
+builds, complete ABI checks, and Simulator tests now run on the maintainer's
+cloud virtual Mac (Grok Build); the GitHub Actions `macos-26` jobs in
+`ci.yml`, `distribution.yml`, and `release-dry-run.yml` are gated behind
+manual `workflow_dispatch` only, while `push`/`pull_request` automatically
+run Ubuntu Android jobs. The Simulator
 script defaults to `17.5` in CI when `LEGACY_RUNTIME` is unset, or can be run
 with `LEGACY_RUNTIME=17.5`, `18.5`, or `none`. An explicitly requested runtime
 must be available and its tests must pass; routine runs may lack a legacy runtime.
