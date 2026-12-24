@@ -66,8 +66,7 @@ Kotlin 2.3.20 (the project version catalog remains Kotlin 2.4.21).
 - `logs/` — sanitized simulator logs (runner repo path replaced with `<repo>`),
   host lifecycle event extracts from the unified runtime logs, Device build logs,
   ABI check logs, toolchain, and device linker/factory checks.
-- Source explanation and known limits: [apple-native-navigation-host.md](../../apple-native-navigation-host.md),
-  [RIN-53 self-review](../../rin-53-self-review.md).
+- Source explanation and known limits: [apple-native-navigation-host.md](../../apple-native-navigation-host.md).
 
 ## Recorded assertions (from action logs)
 

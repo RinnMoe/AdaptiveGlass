@@ -1,6 +1,0 @@
-source_commit=946813b94646658a56d0dd34c1adfabc53b1707d
-apk=androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk
-apk_sha256=1cc4754b4cbfc185c730370055a1db18ba48300cea504efa11380a9e43e7fb7e
-mapping_txt_present=false
-minifyEnabled_configured=false
-note=Checked-in androidApp Release assembled successfully. No R8 mapping was produced. This APK was not installed on a device.

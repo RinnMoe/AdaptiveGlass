@@ -387,8 +387,8 @@ repeat their combined matrix or start RIN-95/96.
   regenerates an empty KLIB dump because Apple targets are suppressed locally;
   the unchanged baseline was restored rather than hand-edited. The complete
   macOS `checkKotlinAbi` run remains the CI gate.)
-- No core API/ABI, common API, toolchain, Gradle wrapper, module version
-  (`0.0.0-rin67.1`), dependency version or iOS deployment minimum changed. The
+- No core API/ABI, common API, toolchain, Gradle wrapper, dependency version
+  or iOS deployment minimum changed. The
   only dependency-list increment is `androidx.activity:activity-compose`
   (already in the version catalog for `androidApp`) in `:sample`'s
   `androidMain` for the probe's host `BackHandler`. `adaptiveglass-material3`
@@ -399,11 +399,6 @@ repeat their combined matrix or start RIN-95/96.
   `AGNavProbe` lifecycle logs), and short links/commands in `README.md`,
   `docs/api-foundation.md` and `docs/development.md`. New implementation,
   probe, state, tests, verifier and this document are independent files.
-  RIN-53's iOS files, Xcode project and iOS tests were not touched; RIN-54
-  consumer integration was not implemented; MyCHU/RIN-30, CI, RIN-95 and
-  RIN-96 were not touched. A rebase after this branch merges should preserve
-  RIN-53's independent files and re-check these shared doc/Android sample
-  increments.
 
 See `docs/evidence/rin-52/README.md` for the raw evidence index, hashes and
 per-target details.

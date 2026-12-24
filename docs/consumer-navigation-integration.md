@@ -244,6 +244,5 @@ Simulator 通过：
 - iOS Simulator 覆盖 iOS 26.4.1 与 17.5 两代代表运行时；iOS 18–25、iPad、横屏/RTL、Dynamic
   Type、真实 VoiceOver/Reduce Motion/Reduce Transparency、系统动态切换外观、取消的交互式
   drag 等不在本消费者增量验收范围；保留 RIN-53 对应限制。
-- 物理 iPhone、真实 TalkBack/VoiceOver、长时 soak、性能/GPU 时间等仍属于
-  RIN-95/RIN-96 或后续验证，不是本任务通过条件。未发布正式制品，未启用 MyCHU 生产
-  AdaptiveGlass，未实现 RIN-55 的公共 API 冻结。
+- 物理 iPhone、真实 TalkBack/VoiceOver、长时 soak、性能/GPU 时间等仍未验证，
+  见 [0.1.0 Release Notes](release-notes-0.1.0.md) 的已知限制。`0.1.0` 尚未公开发布。

@@ -1,5 +1,0 @@
-launch args: --native-navigation-probe
-native tab bar Home/Gallery/Settings present; Home selected; navigationBars[Home] present
-inspect[initial-home-light]: gen=1 style=light tab=home tabIndex=0 route=home depth=0 stack=home stackTokens=1 tabs=3 navStyle=light tabStyle=light navBar=UINavigationBar tabBar=UITabBar navHidden=false tabHidden=false popGesture=true busy=false created=3 released=0 alive=3 aliveTokens=1,2,3 liveControllers=3 liveContents=3 topChildren=1 inspectCount=1 willAppear=1 didAppear=1 willDisappear=0 didDisappear=0 selectAsked=0 tabSelected=0 navWillShow=1 navDidShow=1 pushReq=0 pushOk=0 pushRejected=0 popReq=0 popOk=0 popRejected=0 themeSet=0 rebuilds=0 remountsScheduled=0 remountsInstalled=0 remountsCancelled=0 remountsDeferred=0 events=create:#1:home/home|create:#2:gallery/gallery|create:#3:settings/settings|install:gen:1:tabs:3|lifecycle:willAppear:#1|did-show:#1:home|lifecycle:didAppear:#1
-safe area: Safe area: host top=64 bottom=83 Compose top=64 bottom=83
-layout: heading.minY=134.0 navigationBar.maxY=126.0 tabBar.minY=757.0

@@ -1,3 +1,0 @@
---- notifyutil ---
-com.apple.Accessibility.ReduceMotionEnabled 0
-com.apple.Accessibility.ReduceTransparencyEnabled 0

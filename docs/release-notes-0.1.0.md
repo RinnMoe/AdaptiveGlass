@@ -53,9 +53,8 @@ Compose Material 3 1.9.0, AGP 9.3.1, Gradle 9.5.0, JDK 21, Android
 `compileSdk 37` / `minSdk 24`, iOS deployment target 17.5, static
 Kotlin/Native frameworks, arm64 only.
 
-RIN-56 independently consumed the local `0.1.0` Maven publication. After the
-checked-in version and consumer pins moved to `0.1.0`, the same independent
-consumer was rerun against the preparation artifacts:
+The independent consumer was run against the checked-in `0.1.0` preparation
+artifacts:
 
 - Android: isolated consumer resolved `0.1.0`, host tests 9/9, debug APK built.
   No Android device/emulator was available in that environment.
@@ -66,8 +65,7 @@ Those Apple runs used the installed Xcode 27.2 / SDK 27.2 on the acceptance
 Mac. The documented producer pin remains Xcode 26.4.1. Simulator and unsigned
 Device results are not physical-device evidence.
 
-See [rin-56-release-acceptance.md](rin-56-release-acceptance.md),
-[0.1.0-publication-prep.md](0.1.0-publication-prep.md) and
+See [0.1.0-publication-prep.md](0.1.0-publication-prep.md) and
 [compatibility-matrix.md](compatibility-matrix.md).
 
 ## Upgrade from `0.0.0-rin67.1`

@@ -57,7 +57,7 @@ All four Android runs used one debug APK built from the committed RIN-52 source.
 - `environment.json` per target records model/manufacturer, Android release/API, fingerprint, build type, ABI/hardware, WM size/density, initial font/navigation/rotation settings, and `is_emulator`. `run.json` records checks, failures, screenshot hashes and the source commit/tracked-dirty observation. `provenance.json` is the machine-readable summary.
 - Only the four run.json/README/provenance files are claims; raw screenshots, XML dumps, inputs.log and per-phase probe logs are next to them. `probe-main.log` is the main phase; `probe-font.log`, `probe-landscape.log`, `probe-three-button.log`, `probe-host-mismatch.log`, `probe-missing-backdrop.log`, `probe-final.log` cover the later phases.
 - ABI: `adaptiveglass-material3/api/android/adaptiveglass-material3.api` gains 16 lines (new `GlassNavigationBar` and `GlassNavigationItem` public Android symbols), no removals; the Apple KLIB dump is unchanged because no common/iOS declaration changed. No version, dependency or toolchain bump.
-- Parallel work: RIN-53 iOS files/Xcode/iOS tests were not touched; RIN-54, MyCHU, RIN-30, RIN-95 and RIN-96 were not started. Shared increments are documented in [glass-navigation-android.md](../../glass-navigation-android.md).
+- Shared increments are documented in [glass-navigation-android.md](../../glass-navigation-android.md).
 
 ## Reproduction
 

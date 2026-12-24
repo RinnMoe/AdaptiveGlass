@@ -32,8 +32,6 @@ iOS 17.5. This is not a `1.0.0` stable release.
 [Build and verify](docs/development.md) ·
 [0.1.0 Release Notes draft](docs/release-notes-0.1.0.md) ·
 [0.1.0 publication prep](docs/0.1.0-publication-prep.md) ·
-[0.1.0 preview acceptance](docs/rin-56-release-acceptance.md) ·
-[Historical G1 preview readiness](docs/preview-0.1.0-readiness.md) ·
 [Android G0](docs/spikes/android-liquidglass.md) ·
 [iOS G0](docs/spikes/ios-liquidglass.md) ·
 [Distribution G0](docs/spikes/distribution.md)
@@ -70,6 +68,5 @@ in the [Release Notes draft](docs/release-notes-0.1.0.md).
 See [third-party notices](THIRD_PARTY_NOTICES.md) and the
 [release credential checklist](docs/release-credentials.md). `0.1.0` has not
 been tagged, released, or uploaded to Maven Central. See the
-[0.1.0 publication prep](docs/0.1.0-publication-prep.md) checklist and the
-[0.1.0 preview acceptance report](docs/rin-56-release-acceptance.md) for the
+[0.1.0 publication prep](docs/0.1.0-publication-prep.md) checklist for the
 fixed candidate evidence and known limitations.

@@ -1,2 +1,0 @@
-TEST-moe.rinn.adaptiveglass.consumer.AndroidConsumerNavigationStateTest.xml: tests=9 failures=0 errors=0 skipped=0
-TOTAL tests=9 failures=0 errors=0 skipped=0
