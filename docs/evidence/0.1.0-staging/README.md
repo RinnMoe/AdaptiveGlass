@@ -8,7 +8,9 @@ are stored here.
 - Candidate version: `0.1.0` (`preview`)
 - Signing origin: maintainer environment
 - Signer fingerprint: `866280B3A0ECBDD07A00C752FD87FFBB0484B0A2`
-- `upload=none`; nothing was published to Maven Central
+- Staging used `upload=none`. The signed tag and GitHub prerelease were
+  created later from the same commit. Maven Central upload is still pending
+  and must use these verified bytes.
 - Apple staging used Xcode 27.2 / SDK 27.2; Simulator and unsigned Device
   results are not physical-device evidence
 - Upload must use these verified bytes; do not rebuild after verification

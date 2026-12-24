@@ -10,8 +10,8 @@ and upload remain separate maintainer-approved actions.
 
 - The checked-in version is `adaptiveglassVersion=0.1.0` in
   `gradle.properties`. Both publishable modules read that property. This is
-  the maintainer-authorized preview candidate. It is not a tag, GitHub
-  Release, or Maven Central upload.
+  the maintainer-authorized preview candidate. The signed tag and GitHub
+  prerelease exist. Maven Central upload is still pending.
 - A dry-run/staging invocation may override it with
   `-PadaptiveglassVersion=<strict SemVer>` (the release script does this).
   This does **not** change the checked-in version or create a release.
@@ -156,8 +156,9 @@ python3 ci/release-dry-run.py --mode staging --targets all --version 0.1.0 \
 ```
 
 The checked-in preview candidate is `0.1.0`. Staging still requires the real
-signing key and a clean worktree. No `0.1.0` tag or public release exists
-until a maintainer authorizes those separate steps.
+signing key and a clean worktree. The signed `0.1.0` tag and GitHub
+prerelease now exist. Maven Central upload remains a separate publishing
+step and must use the verified staging bytes.
 
 Use a dedicated, empty staging path for each rehearsal. Verify the resulting
 repository and `release-manifest.json.asc` with the public key through your

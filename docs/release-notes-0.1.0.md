@@ -1,9 +1,8 @@
-# AdaptiveGlass `0.1.0` Preview Release Notes (draft)
+# AdaptiveGlass `0.1.0` Preview Release Notes
 
-> **Draft only.** `0.1.0` has not been tagged, released, or uploaded to Maven
-> Central. The maintainer confirmed this text as the intended public notes.
-> Publication still requires explicit approval to tag and upload. Do not
-> publish these notes as a GitHub Release until that approval exists.
+> The signed tag `0.1.0` and GitHub prerelease exist. Maven Central upload
+> has not completed, so these coordinates are still unavailable from
+> `mavenCentral()`.
 
 AdaptiveGlass `0.1.0` is an **experimental preview** for Compose Multiplatform
 on Android API 24+ and iOS 17.5+. It is not a `1.0.0` stable release. Most UI
@@ -42,9 +41,9 @@ until a maintainer uploads the release. Most UI entry points require
 `@OptIn(ExperimentalAdaptiveGlassApi::class)` or the equivalent compiler
 setting.
 
-The checked-in repository version is the `0.1.0` preview candidate. This
-draft still describes an unpublished release: no tag, GitHub Release, or
-Maven Central upload has been made.
+The checked-in repository version is the `0.1.0` preview candidate. The
+signed tag `0.1.0` points at commit `9c84753e4243e7c9fdce303fc821e7c3e57af03b`.
+Maven Central upload is a separate publication step.
 
 ## Tested baseline
 
@@ -108,7 +107,6 @@ and SwiftPM-only consumers.
 
 ## Publication gate
 
-Do not treat this draft as authorization to tag or upload. Namespace,
-production signing, staging, NOTICE and these notes are confirmed. The
-remaining gate is explicit approval to tag, create a GitHub Release, and
-upload; see [release credentials](release-credentials.md).
+The signed tag and GitHub prerelease are published. Maven Central upload of
+the verified staging bytes is still pending; see
+[release credentials](release-credentials.md).

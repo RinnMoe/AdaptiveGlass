@@ -1,7 +1,7 @@
 # Release credentials, external configuration and maintainer decisions
 
-Status: **maintainer confirmations recorded; public tag, GitHub Release and
-Maven Central upload are still not authorized** (2026-12-25).
+Status: **signed tag `0.1.0` and GitHub prerelease created; Maven Central
+upload is still pending** (2026-12-25).
 No secret material has been requested via chat, fabricated, committed or
 embedded in CI. Staging used the production key from the process environment
 and wrote only a local filesystem repository.
@@ -12,8 +12,8 @@ and wrote only a local filesystem repository.
   Cloudflare DNS control and completed Central Portal TXT verification for
   the `rinn.moe` / `moe.rinn` namespace.
 - [x] **Maven Central Portal account and `moe.rinn` namespace.** The
-  maintainer confirmed Portal verification of `moe.rinn`. Publishing still
-  requires a later explicit upload approval.
+  maintainer confirmed Portal verification of `moe.rinn`. The maintainer
+  approved upload of the verified `0.1.0` staging bytes.
 - [x] **Maven Central publishing credential format.** The maintainer saved a
   Portal user token outside Git. The token is not in this repository, CI, or
   agent chat. The current repo still has no upload task.
@@ -30,11 +30,13 @@ and wrote only a local filesystem repository.
 - [ ] **GitHub protected environment/branch/tag policy.** Required only if
   upload is automated later. Manual Portal upload does not need a publishing
   workflow in this repository.
-- [ ] **Release approval record.** Explicit maintainer approval of the exact
-  commit, version, channel, release notes and public publication. Confirming
-  NOTICE, license wording, compatibility scope and the `0.1.0` notes draft
-  is not approval to tag, merge or publish. `1.0.0` and production MyCHU
-  enablement remain expressly out of scope.
+- [x] **Release approval record.** The maintainer approved commit
+  `9c84753e4243e7c9fdce303fc821e7c3e57af03b`, version `0.1.0`, preview
+  channel, confirmed release notes, and public publication. A signed
+  annotated tag `0.1.0` and GitHub prerelease were created from that
+  commit. Maven Central upload still needs the Portal user token in the
+  publishing environment. `1.0.0` and production MyCHU enablement remain
+  expressly out of scope.
 
 ## Metadata, legal and policy decisions
 
@@ -50,15 +52,16 @@ and wrote only a local filesystem repository.
 - [x] **Version/channel and ABI policy sign-off.** The next public candidate
   is the `0.1.0` preview, not `1.0.0`. The checked-in version is `0.1.0`.
   The maintainer confirmed the current SemVer/binary compatibility policy
-  and the draft notes in [release-notes-0.1.0.md](release-notes-0.1.0.md).
-  Tagging and upload still need a separate explicit publication approval.
+  and the notes in [release-notes-0.1.0.md](release-notes-0.1.0.md).
+  The signed tag and GitHub prerelease now exist. Maven Central upload
+  remains a separate publishing step.
 - [x] **External consumer confirmation.** The maintainer confirmed that this
   `0.1.0` preview keeps the current compatibility matrix and does not add
   extra Kotlin/AGP/Gradle, OEM, or physical-device qualification claims.
-- [ ] **Publishing integration choice.** Default prepared path is a
+- [x] **Publishing integration choice.** Default prepared path is a
   maintainer-run Central Portal manual bundle upload of the verified staging
   bytes. A separately reviewed Gradle publishing plugin/workflow is not
-  selected. Upload itself still needs explicit approval.
+  selected. The maintainer approved that upload path.
 
 ## What this repository can verify
 
@@ -70,5 +73,5 @@ and wrote only a local filesystem repository.
 - Production-key staging evidence for `0.1.0` is in
   [evidence/0.1.0-staging](evidence/0.1.0-staging/README.md).
 
-The remaining release gate is explicit approval to tag, create a GitHub
-Release, and upload. See [0.1.0 publication prep](0.1.0-publication-prep.md).
+The remaining release gate is uploading the verified staging bytes through
+Central Portal. See [0.1.0 publication prep](0.1.0-publication-prep.md).
