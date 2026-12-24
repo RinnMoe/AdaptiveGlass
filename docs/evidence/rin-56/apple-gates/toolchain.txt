@@ -1,0 +1,47 @@
+75bbf5def6999defe2c310c235a8839a2a953b32
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+arm64
+Xcode 27.2
+Build version 27B52
+DriverKit SDKs:
+	DriverKit 27.2                	-sdk driverkit27.2
+
+iOS SDKs:
+	iOS 27.2                      	-sdk iphoneos27.2
+
+iOS Simulator SDKs:
+	Simulator - iOS 27.2          	-sdk iphonesimulator27.2
+
+macOS SDKs:
+	macOS 27.2                    	-sdk macosx27.2
+	macOS 27.2                    	-sdk macosx27.2
+
+tvOS SDKs:
+	tvOS 27.2                     	-sdk appletvos27.2
+
+tvOS Simulator SDKs:
+	Simulator - tvOS 27.2         	-sdk appletvsimulator27.2
+
+visionOS SDKs:
+	visionOS 27.2                 	-sdk xros27.2
+
+visionOS Simulator SDKs:
+	Simulator - visionOS 27.2     	-sdk xrsimulator27.2
+
+watchOS SDKs:
+	watchOS 27.2                  	-sdk watchos27.2
+
+watchOS Simulator SDKs:
+	Simulator - watchOS 27.2      	-sdk watchsimulator27.2
+
+27.2
+27.2
+== Runtimes ==
+iOS 17.5 (17.5 - 21F79) - com.apple.CoreSimulator.SimRuntime.iOS-17-5
+iOS 26.4 (26.4 - 23E244) - com.apple.CoreSimulator.SimRuntime.iOS-26-4
+iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2
+openjdk version "21.0.13.0.2" 2026-10-22
+OpenJDK Runtime Environment Homebrew (build 21.0.13.0.2)
+OpenJDK 64-Bit Server VM Homebrew (build 21.0.13.0.2, mixed mode, sharing)

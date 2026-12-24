@@ -1,0 +1,19 @@
+test_append_mutation_uses_format_specific_declaration (test_release_engineering.ApiFreezeTests.test_append_mutation_uses_format_specific_declaration) ... ok
+test_clean_fixture_verifies_and_extra_dumps_are_rejected (test_release_engineering.ApiFreezeTests.test_clean_fixture_verifies_and_extra_dumps_are_rejected) ... ok
+test_negative_drift_mutations_are_rejected_in_every_format (test_release_engineering.ApiFreezeTests.test_negative_drift_mutations_are_rejected_in_every_format) ... ok
+test_reviewed_baseline_matches_manifest (test_release_engineering.ApiFreezeTests.test_reviewed_baseline_matches_manifest) ... ok
+test_locked_versions_are_unchanged (test_release_engineering.ComplianceBaselineTests.test_locked_versions_are_unchanged) ... ok
+test_root_notice_preserves_upstream_bytes_verbatim (test_release_engineering.ComplianceBaselineTests.test_root_notice_preserves_upstream_bytes_verbatim) ... ok
+test_changed_or_missing_payload_is_rejected (test_release_engineering.ReproducibilityTests.test_changed_or_missing_payload_is_rejected) ... ok
+test_includes_packages_and_excludes_signatures_and_metadata (test_release_engineering.ReproducibilityTests.test_includes_packages_and_excludes_signatures_and_metadata) ... ok
+test_bad_or_ambiguous_versions_are_rejected (test_release_engineering.SemVerPolicyTests.test_bad_or_ambiguous_versions_are_rejected) ... ok
+test_build_metadata_does_not_make_a_new_version (test_release_engineering.SemVerPolicyTests.test_build_metadata_does_not_make_a_new_version) ... ok
+test_dev_candidate_is_strict_and_classified (test_release_engineering.SemVerPolicyTests.test_dev_candidate_is_strict_and_classified) ... ok
+test_prerelease_ordering_and_graduation (test_release_engineering.SemVerPolicyTests.test_prerelease_ordering_and_graduation) ... ok
+test_preview_patch_cannot_break_frozen_abi (test_release_engineering.SemVerPolicyTests.test_preview_patch_cannot_break_frozen_abi) ... ok
+test_stable_line_requires_matching_semver_bump (test_release_engineering.SemVerPolicyTests.test_stable_line_requires_matching_semver_bump) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.019s
+
+OK

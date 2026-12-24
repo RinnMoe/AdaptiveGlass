@@ -1,0 +1,2 @@
+PASS public API freeze: 4 reviewed baseline files (2 Android/JVM, 2 Apple KLIB)
+PASS public API freeze self-test: 12 negative drift cases rejected

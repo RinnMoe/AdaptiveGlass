@@ -1,0 +1,529 @@
+{
+  "artifacts": [
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0-kotlin-tooling-metadata.json",
+      "sha256": "d1f3d437dd8cf55478ce9d4623c4a86d824edbc4b175dfe333e45d0d4826b49e",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0-kotlin-tooling-metadata.json.asc",
+        "sha256": "5363ad50b3242c19ce017380eeb1e50096f3096f988daeb111daf305d505ea33",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 1472
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0-licenses.zip",
+      "sha256": "fca75974524c147538759ffd871dfad8cf3c7b2509fc66da710b6f8e3a0c3d58",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0-licenses.zip.asc",
+        "sha256": "f245b4539eb39b8d7e89b2e48c4161badd367c741919c22161cd3bfdeda7f754",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 13067
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0-sources.jar",
+      "sha256": "7eb5216ad92aafa5c6586d423c41eb3fb3276e20a9d3b5e4583255c00d85a144",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0-sources.jar.asc",
+        "sha256": "04850e61d55d95970833630c997b3d728bbee6b1be11c87c301733740cb12b1e",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 11710
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0.jar",
+      "sha256": "9ffc936b414479e61db4504f37e74eeb99c8d7abcab7ecd203934f0dda4897a3",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0.jar.asc",
+        "sha256": "02bc7f748697ce48d6262db2fd32d0ef3016b4e8b2a17baf0f84691542036cbe",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 10019
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0.module",
+      "sha256": "473ee1733798accb76118f10aa2ba3568c81e9215f0a35814926647dd65c5d3c",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0.module.asc",
+        "sha256": "9f529e677e4c8fe530514c7a307f066734789cb00a338823a842b280d3128ecf",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 9830
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0.pom",
+      "sha256": "33183d2c7b644b985625527a67f20ad64962ffacf1feb085e8be081a42265efa",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core/0.1.0/adaptiveglass-core-0.1.0.pom.asc",
+        "sha256": "0b2c3522aef4e4390381accf37804e7c34ace5fd63dcab3b4b50b372aab14355",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2167
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0-sources.jar",
+      "sha256": "2a624f1c63a450ba43c50587e864c2af6baa09633dfed0512caa07fbc111b68d",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0-sources.jar.asc",
+        "sha256": "aef5120d23a3ba3996288947cb8bbab8b39b2f883a34c2b15e84e5bb0486b019",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 10313
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0.aar",
+      "sha256": "ce6023a2e4f87f5cb302afdd82631ea4207175f8468d6bcfe574b9c476d88372",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0.aar.asc",
+        "sha256": "c9f0447191d421d131df571c12a91769779e443a5c2d573f2f3404d915d8e034",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 15311
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0.module",
+      "sha256": "502f446a100a0dceb4487abe5a8c1a4f4fbea0878456ef67f7a23280012f7586",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0.module.asc",
+        "sha256": "d81c1d293e140e59fd1ec9ead64839c1f9db9aa46314894aa774ffbdbeb5b58e",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 4315
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0.pom",
+      "sha256": "b4a43a13bf931a3844877e143de05b07b41ffdcca4cad65ade291520741864db",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-android/0.1.0/adaptiveglass-core-android-0.1.0.pom.asc",
+        "sha256": "89c7d87257127e570ff7f587686ae1fccac5ff810d2e3436de163ca1c2c5999b",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2410
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-cinterop-glassEffect.klib",
+      "sha256": "c4c1bca0ac9f4076a3b9c807985d631d2ab6f499e9b24dd5522edc9f993cef91",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-cinterop-glassEffect.klib.asc",
+        "sha256": "d7a2bb7e6f97027a670912ec122f7c607e0a8dfcc8b8ee084d476ce32f86e41c",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 10290
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-kotlin_resources.kotlin_resources.zip",
+      "sha256": "6db1c0b5cc71fb98ab6de6aaf645dd4059acb814c613d324a2563cbca92eb868",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-kotlin_resources.kotlin_resources.zip.asc",
+        "sha256": "a147ef7cc35eca8d2dd814f8bc3d690f42dc4614a3e07b970e692d9607d81537",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 370
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-metadata.jar",
+      "sha256": "b7513d0d9f546fd1b298d605387e4a5dfdb8736465072ef92ff66882417ea070",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-metadata.jar.asc",
+        "sha256": "c3e0d29d25a6f07b2be16b8cbbba38db578c189ae02ee7dccfab2b7601039a34",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 30616
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-sources.jar",
+      "sha256": "de4bc1649ae4c08b337bdc02a75686c3088bbb8a2dda9b50ec044e4d57ebcb68",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0-sources.jar.asc",
+        "sha256": "efd2b37b93462822ebb9be112c5543e5a1c2304f70220b71ee9cd30677921aba",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 11710
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0.klib",
+      "sha256": "9e275ed37068198db23bbe5e27436ff9a0db43fec70cdf43fc33f2bb6e08bf11",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0.klib.asc",
+        "sha256": "f03ad463acdb3f45c6719f97fcc75aa1e0de4e681919095631a9c63c1e65ad27",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 16179
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0.module",
+      "sha256": "36562c1591881f779269ce03d43119277b396f4d3716f17c9692437ccd7fda14",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0.module.asc",
+        "sha256": "926dfd90ae40bdee321f971e1b5e9528687a9399612230cb435a595504fa6c57",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 6414
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0.pom",
+      "sha256": "bfa7de44888194eac66b8a5546868585d4e26593146b559ea814d6718af9ae43",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.1.0/adaptiveglass-core-iosarm64-0.1.0.pom.asc",
+        "sha256": "effd0c95de1f86181b354489c8427738c55c763c73f950f4f3c4dcafeae965b9",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2220
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-cinterop-glassEffect.klib",
+      "sha256": "cdd5caf4ad5ac6b981a61b0bcc04586a71c7d70742ed18692e58438ab31e5e7f",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-cinterop-glassEffect.klib.asc",
+        "sha256": "c8a5c5b0181a7da753d252b50715e398cc8b665b8de24c875187ef47ab96e368",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 10444
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-kotlin_resources.kotlin_resources.zip",
+      "sha256": "6db1c0b5cc71fb98ab6de6aaf645dd4059acb814c613d324a2563cbca92eb868",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-kotlin_resources.kotlin_resources.zip.asc",
+        "sha256": "a147ef7cc35eca8d2dd814f8bc3d690f42dc4614a3e07b970e692d9607d81537",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 370
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-metadata.jar",
+      "sha256": "b7513d0d9f546fd1b298d605387e4a5dfdb8736465072ef92ff66882417ea070",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-metadata.jar.asc",
+        "sha256": "c3e0d29d25a6f07b2be16b8cbbba38db578c189ae02ee7dccfab2b7601039a34",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 30616
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-sources.jar",
+      "sha256": "de4bc1649ae4c08b337bdc02a75686c3088bbb8a2dda9b50ec044e4d57ebcb68",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0-sources.jar.asc",
+        "sha256": "efd2b37b93462822ebb9be112c5543e5a1c2304f70220b71ee9cd30677921aba",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 11710
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0.klib",
+      "sha256": "db16a8e1697e55481614fe48dc8776463c9073f28d9fc1b54adac6c834e25b12",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0.klib.asc",
+        "sha256": "441c4e8898e2d49c5f394fdf82a32fb3dae8d6a6d9b8799b24d9331f9445c843",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 16245
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0.module",
+      "sha256": "0d3d97c236cd1e6f094f82d78ef26fd02e7113b22272857374f62e60a7107d9f",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0.module.asc",
+        "sha256": "a5e49f9017600476c2ce03f162981532616fcb31f09014defa6068887dfbbd8f",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 6571
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0.pom",
+      "sha256": "8c2a899688835608ef588444c88b53f048d3b67b8836a88d10b25721006df31a",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.1.0/adaptiveglass-core-iossimulatorarm64-0.1.0.pom.asc",
+        "sha256": "be32c360b3ee972c9b63cbcc1f92d4a3775c076e942d9f905f1f05b3c9bda005",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2247
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0-kotlin-tooling-metadata.json",
+      "sha256": "d1f3d437dd8cf55478ce9d4623c4a86d824edbc4b175dfe333e45d0d4826b49e",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0-kotlin-tooling-metadata.json.asc",
+        "sha256": "87ac585bfaca924d537ea42cd0e99b4dc2071cf8113478c5efa1c86bf519cb3a",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 1472
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0-licenses.zip",
+      "sha256": "fca75974524c147538759ffd871dfad8cf3c7b2509fc66da710b6f8e3a0c3d58",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0-licenses.zip.asc",
+        "sha256": "afa901fe2a4d6841f369c65f4e043df8e54c50475740de209b3db4487afa9de7",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 13067
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0-sources.jar",
+      "sha256": "62904de1eaa07e24eba3c001026197e6c5fc5c828aafc1ca1f1669bbe92579cb",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0-sources.jar.asc",
+        "sha256": "a36e8d48fe09d8900fc3954c4369a1d35d59e8e2fb11cdf31e82da9e4b4153e9",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 22836
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0.jar",
+      "sha256": "5a6a8b4fc6567d82bafabf0d33ce3cff060891f9915a6fb94a0c01cc8f4fb24b",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0.jar.asc",
+        "sha256": "e64748dd510b759b9c9c13a4c20d32564008402acd2d5b9e7d464c0dd7cc277a",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 12672
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0.module",
+      "sha256": "1f83acc2a76f5af7141188e1db296b5c06d7fdda04ffa0cbc33fefbf40a50589",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0.module.asc",
+        "sha256": "41987457c6757eb1e5b1bd35904e810d50514ce5b3c3e4eaebcb85d7fd93e7ec",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 10039
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0.pom",
+      "sha256": "7f29bbe72dd65913e48f7fb87a0b6f7e1b4cd99345b7104d726a47257c5415f9",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3/0.1.0/adaptiveglass-material3-0.1.0.pom.asc",
+        "sha256": "6d588bb4bfd999335d30794ccec5ee3e77c43da3892b72cc70ae3075ebbfb6d6",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2192
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0-sources.jar",
+      "sha256": "a2d922798b9794929f4b288e4a8883354388e058701f7781196b274f1410a9b7",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0-sources.jar.asc",
+        "sha256": "ae0b700a8ab72bb707468ebe8be100a3f19bf7ba4b34e32f55a9a656d4f25b47",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 25635
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0.aar",
+      "sha256": "8ca71c0ba4bb46f2bd7cc6e41fe0e1a74ab01e1b2f94d72473b7859f51811d1e",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0.aar.asc",
+        "sha256": "2ceb28aefcad1096d8e2d8a28ef0b7e6b01c4a8c39c6b6c7a973fcf67ea0de6c",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 88868
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0.module",
+      "sha256": "6de6b157d4be24b9183f295178a344f02ee39d26491ff2c8934edaa6a3bd1c4e",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0.module.asc",
+        "sha256": "6db1b0bb8ab1470448da720274327fe12377514ec08dd24df545a420949ebec1",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 4405
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0.pom",
+      "sha256": "0580267bc98a4d20b1c9ea7d4d6a678124331f56430c8c86ee20543bcca55cab",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.1.0/adaptiveglass-material3-android-0.1.0.pom.asc",
+        "sha256": "32a74a1a83730a4494dd4c5d620a764d01a692e56a0d86aac39eba6e2454656f",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2638
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0-kotlin_resources.kotlin_resources.zip",
+      "sha256": "b8816e6f50e730b19f4c8e897bbf36ae3c613d8562e33509877f6c641e085610",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0-kotlin_resources.kotlin_resources.zip.asc",
+        "sha256": "1fdd37489c40cf58d2cfde58d41741936e2531bce137f4d9909f7b00f235e36e",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 380
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0-metadata.jar",
+      "sha256": "37377900d1a552e45ac9104b9875882f8e70b46070371344bd8ff05dbab21405",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0-metadata.jar.asc",
+        "sha256": "8b1f87edff081308efd5f6c11ef4b43fdba6bd2234a36aa38d01862b691507fa",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 13342
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0-sources.jar",
+      "sha256": "67964865aad447dbd9153717c4daf56c0496150927ff5a41e80adb3a5a6b96c3",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0-sources.jar.asc",
+        "sha256": "e17d5a6db84b64a7a239b1068b8282fbd28c841680e9de6009c93e62650be15c",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 22836
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0.klib",
+      "sha256": "e8dadf908d4ad5136ff494591e2fa04f0c310d90b9c62f0b8e5ced89c43bbe10",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0.klib.asc",
+        "sha256": "5e81cfceb8004c96abe80fb377112efdaa53ed76ecd9a043d6fb40db5c123ced",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 79311
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0.module",
+      "sha256": "4bf1dd57ff7d028daf3414130f01345f379acd9e62d175c4afeb90fb608ded3e",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0.module.asc",
+        "sha256": "98c3a9b31152e80a7a414c98bacd2b0b09995337351384d628831888a9c618ef",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 5962
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0.pom",
+      "sha256": "d696817fbf7a5dee5175d68c4d05113db0ce385038346a9e05adc2eedc37558a",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.1.0/adaptiveglass-material3-iosarm64-0.1.0.pom.asc",
+        "sha256": "56d5423fc7b979e248d3077aadd09520c892423ddff1b1981877c9f94498c5da",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2245
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-kotlin_resources.kotlin_resources.zip",
+      "sha256": "b8816e6f50e730b19f4c8e897bbf36ae3c613d8562e33509877f6c641e085610",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-kotlin_resources.kotlin_resources.zip.asc",
+        "sha256": "be0253f6f1733d4a7ea2da5a0c130afc30288aa1a35954511e71b53b4965fe3f",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 380
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-metadata.jar",
+      "sha256": "37377900d1a552e45ac9104b9875882f8e70b46070371344bd8ff05dbab21405",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-metadata.jar.asc",
+        "sha256": "38651592fc38e325354481bb42eb8873c087728ab8a04152c41fbed9ee1b39fd",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 13342
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-sources.jar",
+      "sha256": "67964865aad447dbd9153717c4daf56c0496150927ff5a41e80adb3a5a6b96c3",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-sources.jar.asc",
+        "sha256": "ee7b898037ca81b581ecdf4930a6292ca5d8c1b3864cac904f5afafe8c1651a2",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 22836
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.klib",
+      "sha256": "c35c3abf8014167a8ede1884faf7de06abb1adbbfac69125568b35865f744611",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.klib.asc",
+        "sha256": "05f2e29201590d9da03a582603a9566bd0441253ecd30fd5d2c52d0afb408961",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 79377
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.module",
+      "sha256": "f0174b6511366c93b370d2ff0882194f07eb6ef08392493c24fd6305b0ea7c63",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.module.asc",
+        "sha256": "238c4d94972bcf227ec9b676754296718aeaf9d2f7135a20220ea84c99eae2c1",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 6101
+    },
+    {
+      "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.pom",
+      "sha256": "c32440ee2688041aee4fdbe41e0fd59d95c93e96c9ca93f4c4235220c7f9855b",
+      "signature": {
+        "path": "moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.pom.asc",
+        "sha256": "36e729590fdf32206ac625525c195ab672567a899677948e2d8198b466f931f9",
+        "size": 195
+      },
+      "signerFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+      "size": 2272
+    }
+  ],
+  "commit": "75bbf5def6999defe2c310c235a8839a2a953b32",
+  "counts": {
+    "payloads": 46,
+    "verifiedDetachedSignatures": 46
+  },
+  "generatedAt": "2026-12-24T08:48:58.298966+00:00",
+  "mode": "dry-run",
+  "releaseCandidateForProduction": false,
+  "schema": "adaptiveglass-signed-local-publication-v1",
+  "signing": {
+    "dryRunEphemeralKey": true,
+    "origin": "ephemeral-dry-run-not-for-release",
+    "primaryFingerprint": "B7F8F9250F987F6C2A8C46B287CEE3EB8F071D12",
+    "privateKeyStoredInEvidence": false,
+    "publicKeySha256": "1e994d0f06940dbbd3553fec7d07282b6a123dcbc81445d2760598f421ad3bac"
+  },
+  "targets": "all",
+  "version": "0.1.0",
+  "worktreeClean": true
+}
