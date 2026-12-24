@@ -1,0 +1,211 @@
+Command line invocation:
+    /Applications/Xcode-26.6.app/Contents/Developer/usr/bin/xcodebuild -xctestrun iosApp/build/Build/Products/DistributionConsumer_iphonesimulator26.5-arm64.xctestrun -destination "platform=iOS Simulator,id=29E0FCA1-D397-496F-9E91-C6E5A7C06D4D,arch=arm64" -destination-timeout 120 -parallel-testing-enabled NO "-only-testing:DistributionConsumerUITests/DistributionTests/testGlassOverChangingComposeContent" -resultBundlePath /tmp/rin96-distribution-evidence/ios26-light.xcresult test-without-building
+
+2026-12-23 23:36:13.241 xcodebuild[17739:134890] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Writing result bundle at path:
+	/tmp/rin96-distribution-evidence/ios26-light.xcresult
+
+2026-12-23 23:36:13.247 xcodebuild[17739:134890] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:36:14.612 xcodebuild[17739:134890] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:36:24.499138-0800 DistributionConsumerUITests-Runner[17779:135588] [Default] Running tests...
+objc[17779]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105fdc310) and /private/var/run/com.apple.security.cryptexd/mnt/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x111814398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 23:36:36.329.
+Test Suite 'DistributionConsumerUITests.xctest' started at 2026-12-23 23:36:36.331.
+Test Suite 'DistributionTests' started at 2026-12-23 23:36:36.331.
+Test Case '-[DistributionConsumerUITests.DistributionTests testGlassOverChangingComposeContent]' started.
+    t =     0.00s Start Test at 2026-12-23 23:36:36.334
+    t =     1.03s Set Up
+    t =     1.03s Open moe.rinn.adaptiveglass.consumer.ios
+    t =     1.03s     Launch moe.rinn.adaptiveglass.consumer.ios
+2026-12-23 23:36:41.749 xcodebuild[17739:134890] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 23:36:41.749 xcodebuild[17739:134890] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    35.30s         Setting up automation session
+    t =    40.64s         Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    43.27s Waiting 30.0s for "Glass +1" Button to exist
+    t =    44.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Glass +1" Button`
+    t =    44.33s         Checking existence of `"Glass +1" Button`
+    t =    44.56s Find the "Add drop" Button
+    t =    44.59s Find the "Glass +1" Button
+    t =    44.61s Find the "Glass +1" Button
+    t =    44.63s Find the "Add drop" Button
+    t =    44.64s Find the "Add drop" Button
+    t =    45.17s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =    45.28s Added attachment named 'phase-a'
+    t =    45.28s Tap "Shift stripes" Button
+    t =    45.28s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    45.29s     Find the "Shift stripes" Button
+    t =    45.30s     Check for interrupting elements affecting "Shift stripes" Button
+    t =    45.33s     Synthesize event
+    t =    45.74s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    46.80s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =    46.88s Added attachment named 'phase-b'
+    t =    46.89s Tap "Glass +1" Button
+    t =    46.89s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    46.89s     Find the "Glass +1" Button
+    t =    46.90s     Check for interrupting elements affecting "Glass +1" Button
+    t =    46.92s     Synthesize event
+    t =    47.21s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    47.93s Waiting 5.0s for "Taps: 1" StaticText to exist
+    t =    48.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 1" StaticText`
+    t =    48.96s         Checking existence of `"Taps: 1" StaticText`
+    t =    48.97s Waiting 5.0s for "Icon taps: 0" StaticText to exist
+    t =    50.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 0" StaticText`
+    t =    50.02s         Checking existence of `"Icon taps: 0" StaticText`
+    t =    50.04s Tap "Add drop" Button
+    t =    50.04s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    50.05s     Find the "Add drop" Button
+    t =    50.06s     Check for interrupting elements affecting "Add drop" Button
+    t =    50.08s     Synthesize event
+    t =    50.37s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    51.18s Waiting 5.0s for "Taps: 1" StaticText to exist
+    t =    52.24s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 1" StaticText`
+    t =    52.24s         Checking existence of `"Taps: 1" StaticText`
+    t =    52.26s Waiting 5.0s for "Icon taps: 1" StaticText to exist
+    t =    53.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 1" StaticText`
+    t =    53.29s         Checking existence of `"Icon taps: 1" StaticText`
+    t =    53.30s Tap "Change callback" Button
+    t =    53.30s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    53.31s     Find the "Change callback" Button
+    t =    53.32s     Check for interrupting elements affecting "Change callback" Button
+    t =    53.34s     Synthesize event
+    t =    53.62s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    53.63s Tap "Glass +1" Button
+    t =    53.63s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    53.63s     Find the "Glass +1" Button
+    t =    53.65s     Check for interrupting elements affecting "Glass +1" Button
+    t =    53.67s     Synthesize event
+    t =    53.97s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    54.68s Tap "Add drop" Button
+    t =    54.68s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    54.68s     Find the "Add drop" Button
+    t =    54.70s     Check for interrupting elements affecting "Add drop" Button
+    t =    54.72s     Synthesize event
+    t =    55.01s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    55.83s Waiting 5.0s for "Taps: 11" StaticText to exist
+    t =    56.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 11" StaticText`
+    t =    56.89s         Checking existence of `"Taps: 11" StaticText`
+    t =    56.91s Waiting 5.0s for "Icon taps: 11" StaticText to exist
+    t =    57.96s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 11" StaticText`
+    t =    57.96s         Checking existence of `"Icon taps: 11" StaticText`
+    t =    57.98s Tap "Disable" Button
+    t =    57.98s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    57.99s     Find the "Disable" Button
+    t =    58.01s     Check for interrupting elements affecting "Disable" Button
+    t =    58.02s     Synthesize event
+    t =    58.31s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    58.39s Find the "Glass +1" Button
+    t =    58.40s Find the "Add drop" Button
+    t =    58.42s Tap "Glass +1" Button[0.50, 0.50]
+    t =    58.42s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    58.42s     Find the "Glass +1" Button
+    t =    58.44s     Check for interrupting elements affecting "Glass +1" Button
+    t =    58.46s     Synthesize event
+    t =    58.46s         Find the "Glass +1" Button
+    t =    58.48s         Find the "Glass +1" Button
+    t =    58.50s         Find the "Glass +1" Button
+    t =    58.79s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    59.51s Tap "Add drop" Button[0.50, 0.50]
+    t =    59.51s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    59.52s     Find the "Add drop" Button
+    t =    59.53s     Check for interrupting elements affecting "Add drop" Button
+    t =    59.55s     Synthesize event
+    t =    59.55s         Find the "Add drop" Button
+    t =    59.57s         Find the "Add drop" Button
+    t =    59.58s         Find the "Add drop" Button
+    t =    59.89s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    60.69s Waiting 5.0s for "Taps: 11" StaticText to exist
+    t =    61.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 11" StaticText`
+    t =    61.74s         Checking existence of `"Taps: 11" StaticText`
+    t =    61.76s Waiting 5.0s for "Icon taps: 11" StaticText to exist
+    t =    62.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 11" StaticText`
+    t =    62.79s         Checking existence of `"Icon taps: 11" StaticText`
+    t =    63.32s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =    63.40s Added attachment named 'disabled'
+    t =    63.40s Tap "Enable" Button
+    t =    63.40s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    63.41s     Find the "Enable" Button
+    t =    63.42s     Check for interrupting elements affecting "Enable" Button
+    t =    63.44s     Synthesize event
+    t =    63.74s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    63.81s Find the "Glass +1" Button
+    t =    63.82s Find the "Add drop" Button
+    t =    63.84s Tap "Glass +1" Button
+    t =    63.84s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    63.84s     Find the "Glass +1" Button
+    t =    63.86s     Check for interrupting elements affecting "Glass +1" Button
+    t =    63.88s     Synthesize event
+    t =    64.18s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    64.90s Tap "Add drop" Button
+    t =    64.90s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    64.90s     Find the "Add drop" Button
+    t =    64.92s     Check for interrupting elements affecting "Add drop" Button
+    t =    64.94s     Synthesize event
+    t =    65.24s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    66.04s Waiting 5.0s for "Taps: 21" StaticText to exist
+    t =    67.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 21" StaticText`
+    t =    67.11s         Checking existence of `"Taps: 21" StaticText`
+    t =    67.13s Waiting 5.0s for "Icon taps: 21" StaticText to exist
+    t =    68.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 21" StaticText`
+    t =    68.15s         Checking existence of `"Icon taps: 21" StaticText`
+    t =    68.17s Find the "Glass +1" Button
+    t =    68.18s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =    68.19s Added attachment named 'geometry'
+    t =    68.19s Tap "Hide probe" Button
+    t =    68.19s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    68.20s     Find the "Hide probe" Button
+    t =    68.21s     Check for interrupting elements affecting "Hide probe" Button
+    t =    68.23s     Synthesize event
+    t =    68.52s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    68.53s Checking existence of `"Glass +1" Button`
+    t =    68.54s Checking existence of `"Add drop" Button`
+    t =    69.06s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =    69.13s Added attachment named 'removed'
+    t =    69.13s Tap "Show probe" Button
+    t =    69.13s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    69.13s     Find the "Show probe" Button
+    t =    69.15s     Check for interrupting elements affecting "Show probe" Button
+    t =    69.16s     Synthesize event
+    t =    69.46s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    70.23s Waiting 5.0s for "Glass +1" Button to exist
+    t =    71.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Glass +1" Button`
+    t =    71.26s         Checking existence of `"Glass +1" Button`
+    t =    71.28s Find the "Add drop" Button
+    t =    71.31s Tap "Glass +1" Button
+    t =    71.31s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    71.31s     Find the "Glass +1" Button
+    t =    71.33s     Check for interrupting elements affecting "Glass +1" Button
+    t =    71.35s     Synthesize event
+    t =    71.64s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    72.35s Tap "Add drop" Button
+    t =    72.35s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    72.35s     Find the "Add drop" Button
+    t =    72.37s     Check for interrupting elements affecting "Add drop" Button
+    t =    72.38s     Synthesize event
+    t =    72.68s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    73.50s Waiting 5.0s for "Taps: 31" StaticText to exist
+    t =    74.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 31" StaticText`
+    t =    74.53s         Checking existence of `"Taps: 31" StaticText`
+    t =    74.55s Waiting 5.0s for "Icon taps: 31" StaticText to exist
+    t =    75.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 31" StaticText`
+    t =    75.59s         Checking existence of `"Icon taps: 31" StaticText`
+    t =    76.11s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =    76.19s Added attachment named 'rebuilt'
+    t =    76.20s Tear Down
+Test Case '-[DistributionConsumerUITests.DistributionTests testGlassOverChangingComposeContent]' passed (78.227 seconds).
+Test Suite 'DistributionTests' passed at 2026-12-23 23:37:54.561.
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.227 (78.230) seconds
+Test Suite 'DistributionConsumerUITests.xctest' passed at 2026-12-23 23:37:54.561.
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.227 (78.230) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 23:37:54.562.
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.227 (78.232) seconds
+2026-12-23 23:37:55.152 xcodebuild[17739:134890] [MT] IDETestOperationsObserverDebug: 100.537 elapsed -- Testing started completed.
+2026-12-23 23:37:55.154 xcodebuild[17739:134890] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:37:55.154 xcodebuild[17739:134890] [MT] IDETestOperationsObserverDebug: 100.537 sec, +100.537 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/rin96-distribution-evidence/ios26-light.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

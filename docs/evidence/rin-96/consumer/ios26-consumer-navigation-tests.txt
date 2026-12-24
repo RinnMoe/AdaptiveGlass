@@ -1,0 +1,726 @@
+Command line invocation:
+    /Applications/Xcode-26.6.app/Contents/Developer/usr/bin/xcodebuild -xctestrun iosApp/build/Build/Products/DistributionConsumer_iphonesimulator26.5-arm64.xctestrun -destination "platform=iOS Simulator,id=29E0FCA1-D397-496F-9E91-C6E5A7C06D4D,arch=arm64" -destination-timeout 120 -parallel-testing-enabled NO "-only-testing:DistributionConsumerUITests/ConsumerNavigationTests/testConsumerNavigationIntegration" "-only-testing:DistributionConsumerUITests/ConsumerNavigationTests/testConsumerNavigationRestoresStateAcrossRelaunch" -resultBundlePath /tmp/rin96-distribution-evidence/ios26-consumer-navigation.xcresult test-without-building
+
+2026-12-23 23:39:16.725 xcodebuild[17906:139636] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Writing result bundle at path:
+	/tmp/rin96-distribution-evidence/ios26-consumer-navigation.xcresult
+
+2026-12-23 23:39:16.732 xcodebuild[17906:139636] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:39:19.977 xcodebuild[17906:139636] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:39:49.980566-0800 DistributionConsumerUITests-Runner[17921:140285] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 23:39:52.709.
+Test Suite 'DistributionConsumerUITests.xctest' started at 2026-12-23 23:39:52.710.
+Test Suite 'ConsumerNavigationTests' started at 2026-12-23 23:39:52.710.
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationIntegration]' started.
+    t =     0.00s Start Test at 2026-12-23 23:39:52.711
+    t =     0.20s Set Up
+    t =     0.20s Open moe.rinn.adaptiveglass.consumer.ios
+    t =     0.20s     Launch moe.rinn.adaptiveglass.consumer.ios
+2026-12-23 23:39:53.360 xcodebuild[17906:139636] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 23:39:53.360 xcodebuild[17906:139636] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[17921]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105f80310) and /private/var/run/com.apple.security.cryptexd/mnt/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10f9dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.18s         Setting up automation session
+    t =     3.17s         Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    11.06s Waiting 30.0s for "Consumer native navigation" StaticText to exist
+    t =    12.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Consumer native navigation" StaticText`
+    t =    12.08s         Checking existence of `"Consumer native navigation" StaticText`
+    t =    13.73s Waiting 8.0s for StaticText (First Match) to exist
+    t =    14.79s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.79s         Checking existence of `StaticText (First Match)`
+    t =    14.84s Waiting 10.0s for TabBar (First Match) to exist
+    t =    15.90s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =    15.90s         Checking existence of `TabBar (First Match)`
+    t =    15.92s Checking existence of `"Home" Button`
+    t =    15.95s Checking existence of `"Gallery" Button`
+    t =    15.97s Checking existence of `"Settings" Button`
+    t =    15.99s Find the "Home" Button
+    t =    16.01s Find the "Gallery" Button
+    t =    16.03s Find the "Settings" Button
+    t =    16.05s Waiting 10.0s for "Home" NavigationBar to exist
+    t =    17.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Home" NavigationBar`
+    t =    17.09s         Checking existence of `"Home" NavigationBar`
+    t =    17.13s Find the Button (First Match)
+    t =    17.20s Checking existence of `StaticText (First Match)`
+    t =    17.26s Waiting 5.0s for Button (First Match) to exist
+    t =    18.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    18.33s         Checking existence of `Button (First Match)`
+    t =    18.44s Tap Button (First Match)
+    t =    18.44s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    18.44s     Find the Button (First Match)
+    t =    18.50s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    18.53s     Synthesize event
+    t =    18.83s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    19.04s Checking existence of `StaticText (First Match)`
+    t =    19.10s Find the StaticText (First Match)
+    t =    19.15s Waiting 5.0s for StaticText (First Match) to exist
+    t =    20.21s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    20.21s         Checking existence of `StaticText (First Match)`
+    t =    20.26s Find the StaticText (First Match)
+    t =    20.32s Find the "Safe area: host top=64 bottom=83 Compose top=64 bottom=83" StaticText
+    t =    20.36s Find the "Consumer native navigation" StaticText
+    t =    20.39s Find the "Home" NavigationBar
+    t =    20.55s Added attachment named '01-consumer-home-light'
+    t =    20.55s Requesting snapshot of accessibility hierarchy for app with pid 17928
+    t =    20.68s Requesting snapshot of accessibility hierarchy for app with pid 17928
+    t =    20.70s Added attachment named '01-home-light-native-ui-tree'
+    t =    20.71s Find the Button (First Match)
+    t =    20.77s Tap "Compose tap" Button
+    t =    20.77s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    20.77s     Find the "Compose tap" Button
+    t =    20.83s     Check for interrupting elements affecting "Compose tap" Button
+    t =    20.85s     Synthesize event
+    t =    21.14s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    21.15s Waiting 8.0s for StaticText (First Match) to exist
+    t =    22.19s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    22.19s         Checking existence of `StaticText (First Match)`
+    t =    22.25s Tap Button (First Match)
+    t =    22.26s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    22.26s     Find the Button (First Match)
+    t =    22.31s     Check for interrupting elements affecting "Toggle theme" Button
+    t =    22.34s     Synthesize event
+    t =    22.63s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    23.42s Waiting 8.0s for StaticText (First Match) to exist
+    t =    24.46s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    24.46s         Checking existence of `StaticText (First Match)`
+    t =    26.43s Checking existence of `StaticText (First Match)`
+    t =    26.49s Find the StaticText (First Match)
+    t =    26.54s Waiting 5.0s for Button (First Match) to exist
+    t =    27.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    27.58s         Checking existence of `Button (First Match)`
+    t =    27.63s Tap Button (First Match)
+    t =    27.63s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    27.64s     Find the Button (First Match)
+    t =    27.69s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    27.71s     Synthesize event
+    t =    28.01s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    28.22s Checking existence of `StaticText (First Match)`
+    t =    28.28s Find the StaticText (First Match)
+    t =    28.33s Find the "Home" Button
+    t =    28.42s Added attachment named '02-consumer-home-dark'
+    t =    28.42s Tap Button (First Match)
+    t =    28.42s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    28.43s     Find the Button (First Match)
+    t =    28.48s     Check for interrupting elements affecting "Toggle theme" Button
+    t =    28.50s     Synthesize event
+    t =    28.79s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    28.80s Waiting 8.0s for StaticText (First Match) to exist
+    t =    29.85s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    29.85s         Checking existence of `StaticText (First Match)`
+    t =    30.69s Checking existence of `StaticText (First Match)`
+    t =    30.75s Find the StaticText (First Match)
+    t =    30.80s Waiting 5.0s for Button (First Match) to exist
+    t =    31.86s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    31.86s         Checking existence of `Button (First Match)`
+    t =    31.91s Tap Button (First Match)
+    t =    31.91s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    31.91s     Find the Button (First Match)
+    t =    31.97s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    31.99s     Synthesize event
+    t =    32.28s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    32.49s Checking existence of `StaticText (First Match)`
+    t =    32.54s Find the StaticText (First Match)
+    t =    32.60s Tap Button (First Match)
+    t =    32.60s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    32.60s     Find the Button (First Match)
+    t =    32.67s     Check for interrupting elements affecting "Open detail" Button
+    t =    32.69s     Synthesize event
+    t =    33.51s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    35.77s Waiting 8.0s for StaticText (First Match) to exist
+    t =    36.81s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    36.81s         Checking existence of `StaticText (First Match)`
+    t =    38.24s Waiting 8.0s for "Detail" NavigationBar to exist
+    t =    39.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =    39.28s         Checking existence of `"Detail" NavigationBar`
+    t =    40.58s Checking existence of `StaticText (First Match)`
+    t =    40.65s Waiting 5.0s for Button (First Match) to exist
+    t =    41.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    41.70s         Checking existence of `Button (First Match)`
+    t =    41.76s Tap Button (First Match)
+    t =    41.76s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    41.76s     Find the Button (First Match)
+    t =    41.82s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    41.85s     Synthesize event
+    t =    42.14s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    42.35s Checking existence of `StaticText (First Match)`
+    t =    42.41s Find the StaticText (First Match)
+    t =    42.54s Added attachment named '03-consumer-home-detail'
+    t =    42.54s Requesting snapshot of accessibility hierarchy for app with pid 17928
+    t =    42.69s Requesting snapshot of accessibility hierarchy for app with pid 17928
+    t =    42.72s Added attachment named '03-home-detail-native-ui-tree'
+    t =    42.72s Tap Button (First Match)
+    t =    42.72s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    42.72s     Find the Button (First Match)
+    t =    42.78s     Check for interrupting elements affecting "Open nested detail" Button
+    t =    42.80s     Synthesize event
+    t =    43.10s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    43.44s Waiting 8.0s for StaticText (First Match) to exist
+    t =    44.47s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    44.48s         Checking existence of `StaticText (First Match)`
+    t =    44.54s Waiting 8.0s for "Detail" NavigationBar to exist
+    t =    45.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =    45.58s         Checking existence of `"Detail" NavigationBar`
+    t =    46.51s Checking existence of `StaticText (First Match)`
+    t =    46.57s Waiting 5.0s for Button (First Match) to exist
+    t =    47.63s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    47.63s         Checking existence of `Button (First Match)`
+    t =    47.69s Tap Button (First Match)
+    t =    47.69s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    47.69s     Find the Button (First Match)
+    t =    47.75s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    47.78s     Synthesize event
+    t =    48.08s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    48.28s Checking existence of `StaticText (First Match)`
+    t =    48.34s Find the StaticText (First Match)
+    t =    48.40s Checking existence of `Button (First Match)`
+    t =    48.43s Tap Button (First Match)
+    t =    48.43s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    48.43s     Find the Button (First Match)
+    t =    48.46s     Check for interrupting elements affecting "BackButton" Button
+    t =    48.48s     Synthesize event
+    t =    48.88s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    49.20s Waiting 8.0s for StaticText (First Match) to exist
+    t =    50.23s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    50.28s         Checking existence of `StaticText (First Match)`
+    t =    51.33s Tap Button (First Match)
+    t =    51.33s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    51.33s     Find the Button (First Match)
+    t =    51.39s     Check for interrupting elements affecting "Compose tap" Button
+    t =    51.41s     Synthesize event
+    t =    51.71s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    51.71s Waiting 8.0s for StaticText (First Match) to exist
+    t =    52.74s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    52.75s         Checking existence of `StaticText (First Match)`
+    t =    52.80s Tap Button (First Match)
+    t =    52.80s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    52.80s     Find the Button (First Match)
+    t =    52.86s     Check for interrupting elements affecting "Toggle theme" Button
+    t =    52.88s     Synthesize event
+    t =    53.18s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    54.05s Waiting 8.0s for StaticText (First Match) to exist
+    t =    55.08s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    55.08s         Checking existence of `StaticText (First Match)`
+    t =    55.73s Tap Button (First Match)
+    t =    55.73s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    55.74s     Find the Button (First Match)
+    t =    55.79s     Check for interrupting elements affecting "Toggle theme" Button
+    t =    55.82s     Synthesize event
+    t =    56.12s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    57.00s Waiting 8.0s for StaticText (First Match) to exist
+    t =    58.04s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    58.04s         Checking existence of `StaticText (First Match)`
+    t =    58.90s Checking existence of `StaticText (First Match)`
+    t =    58.96s Find the StaticText (First Match)
+    t =    59.02s Waiting 5.0s for Button (First Match) to exist
+    t =    60.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    60.08s         Checking existence of `Button (First Match)`
+    t =    60.14s Tap Button (First Match)
+    t =    60.14s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    60.14s     Find the Button (First Match)
+    t =    60.20s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    60.25s     Synthesize event
+    t =    60.54s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    60.75s Checking existence of `StaticText (First Match)`
+    t =    60.81s Find the StaticText (First Match)
+    t =    60.87s Tap "Gallery" Button
+    t =    60.87s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    60.87s     Find the "Gallery" Button
+    t =    60.89s     Check for interrupting elements affecting "Gallery" Button
+    t =    60.92s     Synthesize event
+    t =    61.22s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    62.72s Waiting 8.0s for StaticText (First Match) to exist
+    t =    63.74s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    63.74s         Checking existence of `StaticText (First Match)`
+    t =    63.80s Waiting 8.0s for "Gallery" NavigationBar to exist
+    t =    64.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Gallery" NavigationBar`
+    t =    64.84s         Checking existence of `"Gallery" NavigationBar`
+    t =    64.86s Tap Button (First Match)
+    t =    64.86s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    64.86s     Find the Button (First Match)
+    t =    64.91s     Check for interrupting elements affecting "Open detail" Button
+    t =    64.93s     Synthesize event
+    t =    65.23s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    66.05s Waiting 8.0s for StaticText (First Match) to exist
+    t =    67.12s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    67.12s         Checking existence of `StaticText (First Match)`
+    t =    67.18s Waiting 8.0s for "Detail" NavigationBar to exist
+    t =    68.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =    68.23s         Checking existence of `"Detail" NavigationBar`
+    t =    69.17s Checking existence of `StaticText (First Match)`
+    t =    69.23s Waiting 5.0s for Button (First Match) to exist
+    t =    70.28s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    70.28s         Checking existence of `Button (First Match)`
+    t =    70.34s Tap Button (First Match)
+    t =    70.34s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    70.34s     Find the Button (First Match)
+    t =    70.40s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    70.43s     Synthesize event
+    t =    70.73s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    70.93s Checking existence of `StaticText (First Match)`
+    t =    70.99s Find the StaticText (First Match)
+    t =    71.05s Tap "Home" Button
+    t =    71.05s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    71.05s     Find the "Home" Button
+    t =    71.08s     Check for interrupting elements affecting "Home" Button
+    t =    71.10s     Synthesize event
+    t =    71.40s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    72.83s Waiting 8.0s for StaticText (First Match) to exist
+    t =    73.84s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    73.84s         Checking existence of `StaticText (First Match)`
+    t =    75.10s Waiting 8.0s for "Detail" NavigationBar to exist
+    t =    76.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =    76.16s         Checking existence of `"Detail" NavigationBar`
+    t =    76.19s Tap Button (First Match)
+    t =    76.19s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    76.19s     Find the Button (First Match)
+    t =    76.25s     Check for interrupting elements affecting "Compose tap" Button
+    t =    76.27s     Synthesize event
+    t =    76.57s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    76.57s Waiting 8.0s for StaticText (First Match) to exist
+    t =    77.58s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    77.58s         Checking existence of `StaticText (First Match)`
+    t =    77.70s Added attachment named '04-consumer-tab-stacks'
+    t =    77.70s Checking existence of `StaticText (First Match)`
+    t =    77.75s Find the StaticText (First Match)
+    t =    77.80s Waiting 5.0s for Button (First Match) to exist
+    t =    78.84s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    78.84s         Checking existence of `Button (First Match)`
+    t =    78.90s Tap Button (First Match)
+    t =    78.90s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    78.90s     Find the Button (First Match)
+    t =    78.96s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    78.98s     Synthesize event
+    t =    79.52s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    79.73s Checking existence of `StaticText (First Match)`
+    t =    79.79s Find the StaticText (First Match)
+    t =    79.84s Tap "Home" Button
+    t =    79.84s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    79.85s     Find the "Home" Button
+    t =    79.87s     Check for interrupting elements affecting "Home" Button
+    t =    79.89s     Synthesize event
+    t =    80.18s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    82.34s Waiting 8.0s for StaticText (First Match) to exist
+    t =    83.38s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    83.38s         Checking existence of `StaticText (First Match)`
+    t =    83.44s Checking existence of `StaticText (First Match)`
+    t =    83.52s Find the StaticText (First Match)
+    t =    83.58s Waiting 5.0s for Button (First Match) to exist
+    t =    84.63s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    84.63s         Checking existence of `Button (First Match)`
+    t =    84.68s Tap Button (First Match)
+    t =    84.69s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    84.69s     Find the Button (First Match)
+    t =    84.74s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    84.77s     Synthesize event
+    t =    85.40s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    85.61s Checking existence of `StaticText (First Match)`
+    t =    85.67s Find the StaticText (First Match)
+    t =    85.73s Tap Button (First Match)
+    t =    85.73s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    85.73s     Find the Button (First Match)
+    t =    85.79s     Check for interrupting elements affecting "Pop via host" Button
+    t =    85.81s     Synthesize event
+    t =    86.11s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    86.45s Waiting 8.0s for StaticText (First Match) to exist
+    t =    87.50s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    87.50s         Checking existence of `StaticText (First Match)`
+    t =    87.54s Waiting 8.0s for "Home" NavigationBar to exist
+    t =    88.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Home" NavigationBar`
+    t =    88.58s         Checking existence of `"Home" NavigationBar`
+    t =    89.60s Checking existence of `StaticText (First Match)`
+    t =    89.65s Find the StaticText (First Match)
+    t =    89.70s Waiting 5.0s for Button (First Match) to exist
+    t =    90.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    90.74s         Checking existence of `Button (First Match)`
+    t =    90.80s Tap Button (First Match)
+    t =    90.80s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    90.80s     Find the Button (First Match)
+    t =    90.85s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    90.87s     Synthesize event
+    t =    91.17s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    91.38s Checking existence of `StaticText (First Match)`
+    t =    91.43s Find the StaticText (First Match)
+    t =    91.48s Tap "Gallery" Button
+    t =    91.48s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    91.48s     Find the "Gallery" Button
+    t =    91.50s     Check for interrupting elements affecting "Gallery" Button
+    t =    91.52s     Synthesize event
+    t =    91.82s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    93.22s Waiting 8.0s for StaticText (First Match) to exist
+    t =    94.26s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    94.26s         Checking existence of `StaticText (First Match)`
+    t =    95.32s Tap Button (First Match)
+    t =    95.32s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    95.32s     Find the Button (First Match)
+    t =    95.38s     Check for interrupting elements affecting "Compose tap" Button
+    t =    95.40s     Synthesize event
+    t =    95.70s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    95.70s Waiting 8.0s for StaticText (First Match) to exist
+    t =    96.74s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    96.75s         Checking existence of `StaticText (First Match)`
+    t =    96.81s Checking existence of `StaticText (First Match)`
+    t =    96.86s Find the StaticText (First Match)
+    t =    96.92s Waiting 5.0s for Button (First Match) to exist
+    t =    97.96s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    97.96s         Checking existence of `Button (First Match)`
+    t =    98.01s Tap Button (First Match)
+    t =    98.01s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    98.02s     Find the Button (First Match)
+    t =    98.07s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    98.10s     Synthesize event
+    t =    98.39s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    98.60s Checking existence of `StaticText (First Match)`
+    t =    98.66s Find the StaticText (First Match)
+    t =    98.72s Tap Button (First Match)
+    t =    98.72s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    98.73s     Find the Button (First Match)
+    t =    98.79s     Check for interrupting elements affecting "Pop via host" Button
+    t =    98.81s     Synthesize event
+    t =    99.11s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    99.31s Waiting 8.0s for StaticText (First Match) to exist
+    t =   100.36s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   100.36s         Checking existence of `StaticText (First Match)`
+    t =   100.42s Waiting 8.0s for "Gallery" NavigationBar to exist
+    t =   101.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Gallery" NavigationBar`
+    t =   101.44s         Checking existence of `"Gallery" NavigationBar`
+    t =   102.47s Checking existence of `StaticText (First Match)`
+    t =   102.54s Waiting 5.0s for Button (First Match) to exist
+    t =   103.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   103.58s         Checking existence of `Button (First Match)`
+    t =   103.64s Tap Button (First Match)
+    t =   103.64s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   103.64s     Find the Button (First Match)
+    t =   103.70s     Check for interrupting elements affecting "Inspect native host" Button
+    t =   103.72s     Synthesize event
+    t =   104.02s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   104.23s Checking existence of `StaticText (First Match)`
+    t =   104.30s Find the StaticText (First Match)
+    t =   104.37s Tap Button (First Match)
+    t =   104.37s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   104.37s     Find the Button (First Match)
+    t =   104.43s     Check for interrupting elements affecting "Open detail" Button
+    t =   104.45s     Synthesize event
+    t =   104.75s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   105.57s Waiting 8.0s for StaticText (First Match) to exist
+    t =   106.61s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   106.61s         Checking existence of `StaticText (First Match)`
+    t =   106.67s Waiting 8.0s for "Detail" NavigationBar to exist
+    t =   107.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =   107.73s         Checking existence of `"Detail" NavigationBar`
+    t =   108.66s Tap Button (First Match)
+    t =   108.66s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   108.66s     Find the Button (First Match)
+    t =   108.72s     Check for interrupting elements affecting "Pop via host" Button
+    t =   108.74s     Synthesize event
+    t =   109.05s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   109.35s Waiting 8.0s for StaticText (First Match) to exist
+    t =   110.38s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   110.38s         Checking existence of `StaticText (First Match)`
+    t =   110.43s Waiting 8.0s for "Gallery" NavigationBar to exist
+    t =   111.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Gallery" NavigationBar`
+    t =   111.49s         Checking existence of `"Gallery" NavigationBar`
+    t =   112.51s Tap Button (First Match)
+    t =   112.51s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   112.52s     Find the Button (First Match)
+    t =   112.57s     Check for interrupting elements affecting "Open detail" Button
+    t =   112.59s     Synthesize event
+    t =   112.88s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   113.70s Waiting 8.0s for StaticText (First Match) to exist
+    t =   114.76s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   114.76s         Checking existence of `StaticText (First Match)`
+    t =   114.82s Waiting 8.0s for "Detail" NavigationBar to exist
+    t =   115.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =   115.84s         Checking existence of `"Detail" NavigationBar`
+    t =   116.77s Tap Button (First Match)
+    t =   116.77s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   116.77s     Find the Button (First Match)
+    t =   116.83s     Check for interrupting elements affecting "Pop via host" Button
+    t =   116.86s     Synthesize event
+    t =   117.15s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   117.47s Waiting 8.0s for StaticText (First Match) to exist
+    t =   118.48s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   118.48s         Checking existence of `StaticText (First Match)`
+    t =   118.52s Waiting 8.0s for "Gallery" NavigationBar to exist
+    t =   119.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Gallery" NavigationBar`
+    t =   119.58s         Checking existence of `"Gallery" NavigationBar`
+    t =   120.60s Checking existence of `StaticText (First Match)`
+    t =   120.67s Find the StaticText (First Match)
+    t =   120.72s Waiting 5.0s for Button (First Match) to exist
+    t =   121.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   121.73s         Checking existence of `Button (First Match)`
+    t =   121.78s Tap Button (First Match)
+    t =   121.78s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   121.78s     Find the Button (First Match)
+    t =   121.83s     Check for interrupting elements affecting "Inspect native host" Button
+    t =   121.85s     Synthesize event
+    t =   122.15s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   122.36s Checking existence of `StaticText (First Match)`
+    t =   122.41s Find the StaticText (First Match)
+    t =   122.47s Tap Button (First Match)
+    t =   122.47s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   122.47s     Find the Button (First Match)
+    t =   122.53s     Check for interrupting elements affecting "Open detail" Button
+    t =   122.55s     Synthesize event
+    t =   122.84s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   123.65s Waiting 8.0s for StaticText (First Match) to exist
+    t =   124.70s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   124.70s         Checking existence of `StaticText (First Match)`
+    t =   125.71s Tap Button (First Match)
+    t =   125.71s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   125.71s     Find the Button (First Match)
+    t =   125.82s     Check for interrupting elements affecting "Toggle theme" Button
+    t =   125.85s     Synthesize event
+    t =   126.14s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   127.12s Waiting 8.0s for StaticText (First Match) to exist
+    t =   128.18s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   128.19s         Checking existence of `StaticText (First Match)`
+    t =   129.16s Checking existence of `StaticText (First Match)`
+    t =   129.23s Waiting 5.0s for Button (First Match) to exist
+    t =   130.28s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   130.28s         Checking existence of `Button (First Match)`
+    t =   130.34s Tap Button (First Match)
+    t =   130.34s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   130.34s     Find the Button (First Match)
+    t =   130.40s     Check for interrupting elements affecting "Inspect native host" Button
+    t =   130.43s     Synthesize event
+    t =   131.30s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   131.50s Checking existence of `StaticText (First Match)`
+    t =   131.58s Find the StaticText (First Match)
+    t =   131.66s Tap Button (First Match)
+    t =   131.66s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   131.66s     Find the Button (First Match)
+    t =   131.74s     Check for interrupting elements affecting "Rebuild host" Button
+    t =   131.79s     Synthesize event
+    t =   132.11s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   132.77s Waiting 8.0s for StaticText (First Match) to exist
+    t =   133.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   133.83s         Checking existence of `StaticText (First Match)`
+    t =   133.89s Waiting 8.0s for "Detail" NavigationBar to exist
+    t =   134.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =   134.89s         Checking existence of `"Detail" NavigationBar`
+    t =   135.93s Tap Button (First Match)
+    t =   135.93s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   135.93s     Find the Button (First Match)
+    t =   135.98s     Check for interrupting elements affecting "Compose tap" Button
+    t =   136.01s     Synthesize event
+    t =   136.30s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   136.30s Waiting 8.0s for StaticText (First Match) to exist
+    t =   137.35s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   137.35s         Checking existence of `StaticText (First Match)`
+    t =   137.40s Checking existence of `StaticText (First Match)`
+    t =   137.46s Waiting 5.0s for Button (First Match) to exist
+    t =   138.51s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   138.51s         Checking existence of `Button (First Match)`
+    t =   138.57s Tap Button (First Match)
+    t =   138.57s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   138.57s     Find the Button (First Match)
+    t =   138.63s     Check for interrupting elements affecting "Inspect native host" Button
+    t =   138.66s     Synthesize event
+    t =   138.95s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   139.15s Checking existence of `StaticText (First Match)`
+    t =   139.22s Find the StaticText (First Match)
+    t =   139.28s Find the "Gallery" Button
+    t =   139.30s Find the "Home" Button
+    t =   139.49s Added attachment named '05-consumer-rebuilt-gallery-detail-dark'
+    t =   139.49s Requesting snapshot of accessibility hierarchy for app with pid 17928
+    t =   139.64s Requesting snapshot of accessibility hierarchy for app with pid 17928
+    t =   139.67s Added attachment named '05-rebuilt-native-ui-tree'
+    t =   139.67s Tap Button (First Match)
+    t =   139.67s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   139.68s     Find the Button (First Match)
+    t =   139.73s     Check for interrupting elements affecting "Pop via host" Button
+    t =   139.76s     Synthesize event
+    t =   140.06s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   140.42s Waiting 8.0s for StaticText (First Match) to exist
+    t =   141.45s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   141.45s         Checking existence of `StaticText (First Match)`
+    t =   141.50s Waiting 8.0s for "Gallery" NavigationBar to exist
+    t =   142.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Gallery" NavigationBar`
+    t =   142.56s         Checking existence of `"Gallery" NavigationBar`
+    t =   143.58s Checking existence of `StaticText (First Match)`
+    t =   143.64s Waiting 5.0s for Button (First Match) to exist
+    t =   144.68s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   144.68s         Checking existence of `Button (First Match)`
+    t =   144.73s Tap Button (First Match)
+    t =   144.73s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   144.74s     Find the Button (First Match)
+    t =   144.79s     Check for interrupting elements affecting "Inspect native host" Button
+    t =   144.81s     Synthesize event
+    t =   145.11s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =   145.31s Checking existence of `StaticText (First Match)`
+    t =   145.51s Find the StaticText (First Match)
+    t =   145.56s Added attachment named '06-final-action-log'
+    t =   145.57s Tear Down
+    t =   145.57s     Added attachment named '-[ConsumerNavigationTests testConsumerNavigationIntegration]-action-log-teardown'
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationIntegration]' passed (146.682 seconds).
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]' started.
+    t =     0.00s Start Test at 2026-12-23 23:42:19.394
+    t =     0.62s Set Up
+    t =     0.62s Open moe.rinn.adaptiveglass.consumer.ios
+    t =     0.62s     Launch moe.rinn.adaptiveglass.consumer.ios
+    t =     0.62s         Terminate moe.rinn.adaptiveglass.consumer.ios:17928
+2026-12-23 23:42:22.049 xcodebuild[17906:139636] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 23:42:22.049 xcodebuild[17906:139636] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.08s         Setting up automation session
+    t =     4.67s         Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =     6.35s Waiting 30.0s for "Consumer native navigation" StaticText to exist
+    t =     7.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Consumer native navigation" StaticText`
+    t =     7.43s         Checking existence of `"Consumer native navigation" StaticText`
+    t =     7.51s Waiting 8.0s for StaticText (First Match) to exist
+    t =     8.56s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     8.56s         Checking existence of `StaticText (First Match)`
+    t =     8.61s Waiting 10.0s for TabBar (First Match) to exist
+    t =     9.65s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =     9.65s         Checking existence of `TabBar (First Match)`
+    t =     9.67s Tap "Gallery" Button
+    t =     9.67s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =     9.67s     Find the "Gallery" Button
+    t =     9.69s     Check for interrupting elements affecting "Gallery" Button
+    t =     9.71s     Synthesize event
+    t =    10.01s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    11.37s Waiting 8.0s for StaticText (First Match) to exist
+    t =    12.39s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.39s         Checking existence of `StaticText (First Match)`
+    t =    13.25s Tap Button (First Match)
+    t =    13.25s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    13.25s     Find the Button (First Match)
+    t =    13.84s     Check for interrupting elements affecting "Open detail" Button
+    t =    13.86s     Synthesize event
+    t =    14.16s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    15.07s Waiting 8.0s for StaticText (First Match) to exist
+    t =    16.09s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.09s         Checking existence of `StaticText (First Match)`
+    t =    17.07s Tap Button (First Match)
+    t =    17.07s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    17.07s     Find the Button (First Match)
+    t =    17.14s     Check for interrupting elements affecting "Toggle theme" Button
+    t =    17.17s     Synthesize event
+    t =    17.46s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    18.35s Waiting 8.0s for StaticText (First Match) to exist
+    t =    19.40s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.40s         Checking existence of `StaticText (First Match)`
+    t =    20.36s Checking existence of `StaticText (First Match)`
+    t =    20.43s Waiting 5.0s for Button (First Match) to exist
+    t =    21.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    21.47s         Checking existence of `Button (First Match)`
+    t =    21.53s Tap Button (First Match)
+    t =    21.53s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    21.53s     Find the Button (First Match)
+    t =    21.59s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    21.61s     Synthesize event
+    t =    21.89s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    22.10s Checking existence of `StaticText (First Match)`
+    t =    22.16s Find the StaticText (First Match)
+    t =    22.29s Added attachment named '07-consumer-before-relaunch'
+    t =    22.30s Terminate moe.rinn.adaptiveglass.consumer.ios:18059
+    t =    23.34s Open moe.rinn.adaptiveglass.consumer.ios
+    t =    23.34s     Launch moe.rinn.adaptiveglass.consumer.ios
+2026-12-23 23:42:42.730 xcodebuild[17906:139636] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 23:42:42.730 xcodebuild[17906:139636] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    23.55s         Setting up automation session
+    t =    24.43s         Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    25.77s Waiting 30.0s for "Consumer native navigation" StaticText to exist
+    t =    26.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Consumer native navigation" StaticText`
+    t =    26.81s         Checking existence of `"Consumer native navigation" StaticText`
+    t =    27.37s Waiting 20.0s for StaticText (First Match) to exist
+    t =    28.43s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    28.43s         Checking existence of `StaticText (First Match)`
+    t =    28.49s Waiting 10.0s for TabBar (First Match) to exist
+    t =    29.54s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =    29.54s         Checking existence of `TabBar (First Match)`
+    t =    29.56s Find the "Gallery" Button
+    t =    29.58s Find the "Home" Button
+    t =    29.60s Waiting 10.0s for "Detail" NavigationBar to exist
+    t =    30.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Detail" NavigationBar`
+    t =    30.65s         Checking existence of `"Detail" NavigationBar`
+    t =    31.70s Checking existence of `StaticText (First Match)`
+    t =    31.77s Waiting 5.0s for Button (First Match) to exist
+    t =    32.84s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    32.85s         Checking existence of `Button (First Match)`
+    t =    32.91s Tap Button (First Match)
+    t =    32.91s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    32.91s     Find the Button (First Match)
+    t =    32.97s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    32.99s     Synthesize event
+    t =    33.28s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    33.49s Checking existence of `StaticText (First Match)`
+    t =    33.55s Find the StaticText (First Match)
+    t =    33.68s Added attachment named '08-consumer-restored-after-relaunch'
+    t =    33.69s Requesting snapshot of accessibility hierarchy for app with pid 18069
+    t =    33.82s Requesting snapshot of accessibility hierarchy for app with pid 18069
+    t =    33.85s Added attachment named '08-restored-native-ui-tree'
+    t =    33.85s Tap Button (First Match)
+    t =    33.86s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    33.86s     Find the Button (First Match)
+    t =    33.91s     Check for interrupting elements affecting "Compose tap" Button
+    t =    33.94s     Synthesize event
+    t =    34.23s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    34.23s Waiting 8.0s for StaticText (First Match) to exist
+    t =    35.26s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    35.26s         Checking existence of `StaticText (First Match)`
+    t =    35.55s Tap Button (First Match)
+    t =    35.55s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    35.55s     Find the Button (First Match)
+    t =    35.60s     Check for interrupting elements affecting "Toggle theme" Button
+    t =    35.62s     Synthesize event
+    t =    35.92s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    36.82s Waiting 8.0s for StaticText (First Match) to exist
+    t =    37.87s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    37.87s         Checking existence of `StaticText (First Match)`
+    t =    38.73s Checking existence of `StaticText (First Match)`
+    t =    38.78s Find the StaticText (First Match)
+    t =    38.83s Waiting 5.0s for Button (First Match) to exist
+    t =    39.86s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    39.86s         Checking existence of `Button (First Match)`
+    t =    40.01s Tap Button (First Match)
+    t =    40.01s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    40.01s     Find the Button (First Match)
+    t =    40.51s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    40.54s     Synthesize event
+    t =    40.83s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    41.04s Checking existence of `StaticText (First Match)`
+    t =    41.34s Find the StaticText (First Match)
+    t =    41.40s Tap Button (First Match)
+    t =    41.40s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    41.40s     Find the Button (First Match)
+    t =    41.46s     Check for interrupting elements affecting "Pop via host" Button
+    t =    41.48s     Synthesize event
+    t =    41.79s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    42.15s Waiting 8.0s for StaticText (First Match) to exist
+    t =    43.20s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    43.20s         Checking existence of `StaticText (First Match)`
+    t =    43.26s Waiting 8.0s for "Gallery" NavigationBar to exist
+    t =    44.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Gallery" NavigationBar`
+    t =    44.30s         Checking existence of `"Gallery" NavigationBar`
+    t =    45.33s Checking existence of `StaticText (First Match)`
+    t =    45.39s Waiting 5.0s for Button (First Match) to exist
+    t =    46.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    46.44s         Checking existence of `Button (First Match)`
+    t =    46.50s Tap Button (First Match)
+    t =    46.50s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    46.50s     Find the Button (First Match)
+    t =    46.55s     Check for interrupting elements affecting "Inspect native host" Button
+    t =    46.57s     Synthesize event
+    t =    46.86s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =    47.08s Checking existence of `StaticText (First Match)`
+    t =    47.13s Find the StaticText (First Match)
+    t =    47.18s Added attachment named '09-restored-pop-action-log'
+    t =    47.18s Tear Down
+    t =    47.18s     Added attachment named '-[ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]-action-log-teardown'
+Test Case '-[DistributionConsumerUITests.ConsumerNavigationTests testConsumerNavigationRestoresStateAcrossRelaunch]' passed (47.426 seconds).
+Test Suite 'ConsumerNavigationTests' passed at 2026-12-23 23:43:06.819.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 194.107 (194.109) seconds
+Test Suite 'DistributionConsumerUITests.xctest' passed at 2026-12-23 23:43:06.820.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 194.107 (194.110) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 23:43:06.820.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 194.107 (194.111) seconds
+2026-12-23 23:43:07.786 xcodebuild[17906:139636] [MT] IDETestOperationsObserverDebug: 227.805 elapsed -- Testing started completed.
+2026-12-23 23:43:07.786 xcodebuild[17906:139636] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:43:07.786 xcodebuild[17906:139636] [MT] IDETestOperationsObserverDebug: 227.805 sec, +227.805 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/rin96-distribution-evidence/ios26-consumer-navigation.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,143 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "7167AB6B-3898-4BDA-B62D-A01F4612163C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "native-phase-b_0_B24D6240-EFDF-41A6-9670-D6531A46E371.png",
+        "timestamp" : 1798096579.125
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "F08D0EEC-9BDA-4109-BFF5-A8653EAE46CB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "native-phase-a_0_156A3446-B045-4848-9E5F-E9471C79B694.png",
+        "timestamp" : 1798096578.382
+      }
+    ],
+    "testIdentifier" : "GlassProbeTests/testNativeReference()",
+    "testIdentifierURL" : "test://com.apple.xcode/AdaptiveGlass/AdaptiveGlassUITests/GlassProbeTests/testNativeReference"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "829C3E53-75C3-4B5D-9F5C-12A16B3DB19C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "cmp-underlay_0_3DEF5B21-DF78-4B1D-9F81-A0722B9F1414.png",
+        "timestamp" : 1798096588.366
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "63B3F0FB-3B51-4E8B-ADAD-552C39A27A39.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "cmp-scroll_0_84711F11-8EB9-488A-9B5E-221292ABD0B3.png",
+        "timestamp" : 1798096586.892
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "A65270BE-377F-4779-96A4-E78755C028FB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "cmp-phase-b_0_280E865A-9095-4832-9672-6FEE69F53A77.png",
+        "timestamp" : 1798096585.194
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "98D41CCC-7D92-4E52-96A8-B34D4BB8D2BC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "cmp-phase-a_0_F36912B7-637C-4002-AFDD-7C51A03BA619.png",
+        "timestamp" : 1798096584.426
+      }
+    ],
+    "testIdentifier" : "GlassProbeTests/testSampling()",
+    "testIdentifierURL" : "test://com.apple.xcode/AdaptiveGlass/AdaptiveGlassUITests/GlassProbeTests/testSampling"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "8AAA92F9-3429-423A-B320-EBDA6EC1F3C9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-recreated_0_55E2B7C5-B795-4225-963B-9DB39E80E16F.png",
+        "timestamp" : 1798096601.792
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "23648D18-3AE3-4BAA-B657-27DC7CC3FFF7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-removed_0_7FA2798F-C7DF-444C-B519-CE16863CBB09.png",
+        "timestamp" : 1798096599.552
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "5F93814F-146C-4AB1-811F-A3554BB3974F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-enlarged_0_0A8CAA8D-CDF0-4315-B3E3-69ACB7C18942.png",
+        "timestamp" : 1798096597.745
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "4E409415-09F4-4E93-A646-81CDC124D72F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-phase-b_0_C49F16A5-9259-46C7-9903-207EBE1A3E0C.png",
+        "timestamp" : 1798096593.87
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "A116FDD5-C3AB-4D2D-8C34-FFFD34AD2CAC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-phase-a_0_15F3EA13-E09D-443B-AC6F-DE05E67A9DB2.png",
+        "timestamp" : 1798096593.465
+      }
+    ],
+    "testIdentifier" : "GlassSurfaceTests/testSurfaceOverlay()",
+    "testIdentifierURL" : "test://com.apple.xcode/AdaptiveGlass/AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "8E4C952C-6F54-4FB7-AB69-69068454E664.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "showcase-dark-scene1_0_DA378331-383B-4A40-89FE-219560C77312.png",
+        "timestamp" : 1798096616.362
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "BD2243F0-4384-42F5-9281-D8321176982F",
+        "deviceName" : "AdaptiveGlass 26.4",
+        "exportedFileName" : "6FDC89FE-B41F-4BC7-9A54-51D4ACD2E5CF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "showcase-dark-scene0_0_A36975C7-19C8-48B4-BB51-B5932955A046.png",
+        "timestamp" : 1798096613.959
+      }
+    ],
+    "testIdentifier" : "ShowcaseTests/testShowcaseDarkAppearance()",
+    "testIdentifierURL" : "test://com.apple.xcode/AdaptiveGlass/AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance"
+  }
+]

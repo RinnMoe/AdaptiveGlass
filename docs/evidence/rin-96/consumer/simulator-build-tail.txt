@@ -1,0 +1,20 @@
+RegisterExecutionPolicyException /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphonesimulator/DistributionConsumerUITests-Runner.app/PlugIns/DistributionConsumerUITests.xctest (in target 'DistributionConsumerUITests' from project 'DistributionConsumer')
+    cd /tmp/rin96-distribution-consumer/iosApp
+    builtin-RegisterExecutionPolicyException /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphonesimulator/DistributionConsumerUITests-Runner.app/PlugIns/DistributionConsumerUITests.xctest
+
+CodeSign /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphonesimulator/DistributionConsumerUITests-Runner.app (in target 'DistributionConsumerUITests' from project 'DistributionConsumer')
+    cd /tmp/rin96-distribution-consumer/iosApp
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphonesimulator/DistributionConsumerUITests-Runner.app
+/tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphonesimulator/DistributionConsumerUITests-Runner.app: replacing existing signature
+
+Touch /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphonesimulator/DistributionConsumerUITests-Runner.app/PlugIns/DistributionConsumerUITests.xctest (in target 'DistributionConsumerUITests' from project 'DistributionConsumer')
+    cd /tmp/rin96-distribution-consumer/iosApp
+    /usr/bin/touch -c /tmp/rin96-distribution-consumer/iosApp/build/Build/Products/Debug-iphonesimulator/DistributionConsumerUITests-Runner.app/PlugIns/DistributionConsumerUITests.xctest
+
+note: Run script build phase 'Build Kotlin framework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'DistributionConsumer' from project 'DistributionConsumer')
+warning: Traditional headermap style is no longer supported; please migrate to using separate headermaps and set 'ALWAYS_SEARCH_USER_PATHS' to NO. (in target 'DistributionConsumerUITests' from project 'DistributionConsumer')
+** TEST BUILD SUCCEEDED **
+

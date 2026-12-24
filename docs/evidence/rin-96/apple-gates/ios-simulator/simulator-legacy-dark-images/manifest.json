@@ -1,0 +1,77 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8E387CE0-8ECE-4C27-9318-A6E5746AD559",
+        "deviceName" : "AdaptiveGlass legacy",
+        "exportedFileName" : "DEE68D8F-70AA-4C34-80F4-C7B7AD794EDA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-recreated_0_C1DA31AF-D3C7-4FF0-B977-660E29295DBD.png",
+        "timestamp" : 1798097150.907
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8E387CE0-8ECE-4C27-9318-A6E5746AD559",
+        "deviceName" : "AdaptiveGlass legacy",
+        "exportedFileName" : "EAC5B4FC-3EB1-4829-A738-A9316DCED564.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-removed_0_046B5B35-8398-4511-B467-7AE711562917.png",
+        "timestamp" : 1798097148.757
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8E387CE0-8ECE-4C27-9318-A6E5746AD559",
+        "deviceName" : "AdaptiveGlass legacy",
+        "exportedFileName" : "9DFC0814-A63D-4250-93C4-142FF5371262.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-enlarged_0_248660A9-BFEC-40F6-BC72-0E304AC2D54A.png",
+        "timestamp" : 1798097147.009
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8E387CE0-8ECE-4C27-9318-A6E5746AD559",
+        "deviceName" : "AdaptiveGlass legacy",
+        "exportedFileName" : "ED270E07-D314-419E-8A0C-FBF1EAE46BBE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-phase-b_0_DD136450-A49E-4E9E-883F-1514984737AD.png",
+        "timestamp" : 1798097143.155
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8E387CE0-8ECE-4C27-9318-A6E5746AD559",
+        "deviceName" : "AdaptiveGlass legacy",
+        "exportedFileName" : "379A7631-F909-4C80-A084-F5A510F0D61B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "surface-phase-a_0_071573B9-9FAA-4C61-9B39-B9B9745B012B.png",
+        "timestamp" : 1798097142.772
+      }
+    ],
+    "testIdentifier" : "GlassSurfaceTests/testSurfaceOverlay()",
+    "testIdentifierURL" : "test://com.apple.xcode/AdaptiveGlass/AdaptiveGlassUITests/GlassSurfaceTests/testSurfaceOverlay"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8E387CE0-8ECE-4C27-9318-A6E5746AD559",
+        "deviceName" : "AdaptiveGlass legacy",
+        "exportedFileName" : "0AE1E8F9-20B2-4208-992D-6A63349B08A8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "showcase-dark-scene1_0_4642AB68-D9E5-4F84-ACC3-4FA62C09A9CD.png",
+        "timestamp" : 1798097164.323
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8E387CE0-8ECE-4C27-9318-A6E5746AD559",
+        "deviceName" : "AdaptiveGlass legacy",
+        "exportedFileName" : "BEA1A20B-23FC-4734-B5D7-A6D7453F2255.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "showcase-dark-scene0_0_2E544F90-E07A-4899-862D-656F6FE6BEBB.png",
+        "timestamp" : 1798097162.36
+      }
+    ],
+    "testIdentifier" : "ShowcaseTests/testShowcaseDarkAppearance()",
+    "testIdentifierURL" : "test://com.apple.xcode/AdaptiveGlass/AdaptiveGlassUITests/ShowcaseTests/testShowcaseDarkAppearance"
+  }
+]

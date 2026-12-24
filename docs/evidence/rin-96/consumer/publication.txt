@@ -1,0 +1,73 @@
+/var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/tmp57w72kxg/GlassEffect.o:
+Load command 1
+      cmd LC_BUILD_VERSION
+  cmdsize 24
+ platform IOS
+    minos 17.5
+      sdk 26.5
+   ntools 0
+                 (undefined) weak external _OBJC_CLASS_$_UIGlassEffect
+/var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/tmpkcfg4x9j/GlassEffect.o:
+Load command 1
+      cmd LC_BUILD_VERSION
+  cmdsize 24
+ platform IOSSIMULATOR
+    minos 17.5
+      sdk 26.5
+   ntools 0
+                 (undefined) weak external _OBJC_CLASS_$_UIGlassEffect
+AUDIT adaptiveglass-core 0.0.0-rin67.1: jar=9ffc936b414479e61db4504f37e74eeb99c8d7abcab7ecd203934f0dda4897a3 licenses=fca75974524c147538759ffd871dfad8cf3c7b2509fc66da710b6f8e3a0c3d58 apple=verified
+AUDIT adaptiveglass-material3 0.0.0-rin67.1: jar=5a6a8b4fc6567d82bafabf0d33ce3cff060891f9915a6fb94a0c01cc8f4fb24b licenses=fca75974524c147538759ffd871dfad8cf3c7b2509fc66da710b6f8e3a0c3d58 apple=verified
+fca75974524c147538759ffd871dfad8cf3c7b2509fc66da710b6f8e3a0c3d58  moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1-licenses.zip
+7eb5216ad92aafa5c6586d423c41eb3fb3276e20a9d3b5e4583255c00d85a144  moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1-sources.jar
+9ffc936b414479e61db4504f37e74eeb99c8d7abcab7ecd203934f0dda4897a3  moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1.jar
+db29b63282996180e7ed344985605b0c84a436cf2908f477ca861de295f42ad6  moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1.module
+a74eb8c11bed742226541ff25359b404911f5ec28934a8d707a1b84915203307  moe/rinn/adaptiveglass/adaptiveglass-core/0.0.0-rin67.1/adaptiveglass-core-0.0.0-rin67.1.pom
+6e75e5bea1f3b9eba5126dd046b9ea774c777d22b9dd68fbe5108d51af68fcb5  moe/rinn/adaptiveglass/adaptiveglass-core/maven-metadata.xml
+2a624f1c63a450ba43c50587e864c2af6baa09633dfed0512caa07fbc111b68d  moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1-sources.jar
+ce6023a2e4f87f5cb302afdd82631ea4207175f8468d6bcfe574b9c476d88372  moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1.aar
+1f3235d81d6b02340989b0f6ec64e1a4f60b951a6e3c8785f272c4d0e576d6b9  moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1.module
+69a430efdf1e1e05d1f1a713f924283a0b5c96be56df6beff53041e05a48c94a  moe/rinn/adaptiveglass/adaptiveglass-core-android/0.0.0-rin67.1/adaptiveglass-core-android-0.0.0-rin67.1.pom
+ed194ebe6acd267a3b4c5b6c5432f39be929439f1a16611ba585f113d8b457a4  moe/rinn/adaptiveglass/adaptiveglass-core-android/maven-metadata.xml
+185c431c6e79980006cd8014bf0f71442e88fb0d9c3872342ed0747fc03cb8ec  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.0.0-rin67.1/adaptiveglass-core-iosarm64-0.0.0-rin67.1-cinterop-glassEffect.klib
+6db1c0b5cc71fb98ab6de6aaf645dd4059acb814c613d324a2563cbca92eb868  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.0.0-rin67.1/adaptiveglass-core-iosarm64-0.0.0-rin67.1-kotlin_resources.kotlin_resources.zip
+b7513d0d9f546fd1b298d605387e4a5dfdb8736465072ef92ff66882417ea070  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.0.0-rin67.1/adaptiveglass-core-iosarm64-0.0.0-rin67.1-metadata.jar
+de4bc1649ae4c08b337bdc02a75686c3088bbb8a2dda9b50ec044e4d57ebcb68  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.0.0-rin67.1/adaptiveglass-core-iosarm64-0.0.0-rin67.1-sources.jar
+9e275ed37068198db23bbe5e27436ff9a0db43fec70cdf43fc33f2bb6e08bf11  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.0.0-rin67.1/adaptiveglass-core-iosarm64-0.0.0-rin67.1.klib
+fd8d24de0d7e50be95a0e981ac401a4b35d836614c64f81c7c9caff3146671ff  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.0.0-rin67.1/adaptiveglass-core-iosarm64-0.0.0-rin67.1.module
+8126b481eb46f12c7df6171245f98e0df11e41309c955227d23f9082243c8233  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/0.0.0-rin67.1/adaptiveglass-core-iosarm64-0.0.0-rin67.1.pom
+63b85191b3485a3734caa7ed9fc5e09f10f3a3dd4b7cbbd2f976df859d279b9d  moe/rinn/adaptiveglass/adaptiveglass-core-iosarm64/maven-metadata.xml
+10f88a9994b6b1bfb7314c6271162bf9a82018da5d6539b9f4983615f9bebdfa  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1-cinterop-glassEffect.klib
+6db1c0b5cc71fb98ab6de6aaf645dd4059acb814c613d324a2563cbca92eb868  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1-kotlin_resources.kotlin_resources.zip
+b7513d0d9f546fd1b298d605387e4a5dfdb8736465072ef92ff66882417ea070  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1-metadata.jar
+de4bc1649ae4c08b337bdc02a75686c3088bbb8a2dda9b50ec044e4d57ebcb68  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1-sources.jar
+db16a8e1697e55481614fe48dc8776463c9073f28d9fc1b54adac6c834e25b12  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1.klib
+bcf83ddb49b77a4c73b1dfa8ca12b4dda4d542a0aded033b5f8a31c2e46f4de9  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1.module
+ecc027fd7d3844d88d2d82dc58a3eed8b5dc4efa125b387cb21ee360f8dc0ac3  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-core-iossimulatorarm64-0.0.0-rin67.1.pom
+fbe3df610152bce1dbcd2bd200bba867032faf469aba5892150abe593025a8af  moe/rinn/adaptiveglass/adaptiveglass-core-iossimulatorarm64/maven-metadata.xml
+fca75974524c147538759ffd871dfad8cf3c7b2509fc66da710b6f8e3a0c3d58  moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1-licenses.zip
+62904de1eaa07e24eba3c001026197e6c5fc5c828aafc1ca1f1669bbe92579cb  moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1-sources.jar
+5a6a8b4fc6567d82bafabf0d33ce3cff060891f9915a6fb94a0c01cc8f4fb24b  moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1.jar
+1d49c63a5fdd1ec97a60fa693a3cbf909c315c43bcc638368b0465417c146eeb  moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1.module
+bbb0ec2f0be8bcd305cd710c6a29fb511acc137fd96dbb1e243cf3dc8238656c  moe/rinn/adaptiveglass/adaptiveglass-material3/0.0.0-rin67.1/adaptiveglass-material3-0.0.0-rin67.1.pom
+78b3004fb16dd4179db47aef3300a97cb1e8cefad5029b7ff69261eaf9b7c341  moe/rinn/adaptiveglass/adaptiveglass-material3/maven-metadata.xml
+a2d922798b9794929f4b288e4a8883354388e058701f7781196b274f1410a9b7  moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1-sources.jar
+8ca71c0ba4bb46f2bd7cc6e41fe0e1a74ab01e1b2f94d72473b7859f51811d1e  moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1.aar
+76152d5a732d959176d3c9d156fa50c9d073fdb16bb7ee1fb4c50163401aa122  moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1.module
+3d352a6b3c2a069d7a5cfb07f5055dff0f5deb8db74e59afaba42d4a80175bc6  moe/rinn/adaptiveglass/adaptiveglass-material3-android/0.0.0-rin67.1/adaptiveglass-material3-android-0.0.0-rin67.1.pom
+72aecf8eddde62722233db77ea44dfed4faa80574eb135efa1f9a4dea5cdd669  moe/rinn/adaptiveglass/adaptiveglass-material3-android/maven-metadata.xml
+b8816e6f50e730b19f4c8e897bbf36ae3c613d8562e33509877f6c641e085610  moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.0.0-rin67.1/adaptiveglass-material3-iosarm64-0.0.0-rin67.1-kotlin_resources.kotlin_resources.zip
+37377900d1a552e45ac9104b9875882f8e70b46070371344bd8ff05dbab21405  moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.0.0-rin67.1/adaptiveglass-material3-iosarm64-0.0.0-rin67.1-metadata.jar
+67964865aad447dbd9153717c4daf56c0496150927ff5a41e80adb3a5a6b96c3  moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.0.0-rin67.1/adaptiveglass-material3-iosarm64-0.0.0-rin67.1-sources.jar
+e8dadf908d4ad5136ff494591e2fa04f0c310d90b9c62f0b8e5ced89c43bbe10  moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.0.0-rin67.1/adaptiveglass-material3-iosarm64-0.0.0-rin67.1.klib
+446303523e808294003b903db3854f0667cb0acbd3d2e3a6739f29c7d7f38694  moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.0.0-rin67.1/adaptiveglass-material3-iosarm64-0.0.0-rin67.1.module
+c4325af419b4d094c8248abd967205c351b14c951402c738117a7ddceb426a38  moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/0.0.0-rin67.1/adaptiveglass-material3-iosarm64-0.0.0-rin67.1.pom
+c81f74166941dc834e090ec901b280088b7d2305540c2a03e534e77ca1519b38  moe/rinn/adaptiveglass/adaptiveglass-material3-iosarm64/maven-metadata.xml
+b8816e6f50e730b19f4c8e897bbf36ae3c613d8562e33509877f6c641e085610  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-material3-iossimulatorarm64-0.0.0-rin67.1-kotlin_resources.kotlin_resources.zip
+37377900d1a552e45ac9104b9875882f8e70b46070371344bd8ff05dbab21405  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-material3-iossimulatorarm64-0.0.0-rin67.1-metadata.jar
+67964865aad447dbd9153717c4daf56c0496150927ff5a41e80adb3a5a6b96c3  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-material3-iossimulatorarm64-0.0.0-rin67.1-sources.jar
+c35c3abf8014167a8ede1884faf7de06abb1adbbfac69125568b35865f744611  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-material3-iossimulatorarm64-0.0.0-rin67.1.klib
+171b5157d863bc93c9f985a2bdb8b77cc1f98ca1b749a40b117465c1fc263a64  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-material3-iossimulatorarm64-0.0.0-rin67.1.module
+58394f23a0fb67dfcd7e88c8a46a624391663f113df4b789be48c529a6a84b79  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.0.0-rin67.1/adaptiveglass-material3-iossimulatorarm64-0.0.0-rin67.1.pom
+9d9d9f68d6a2e92e1ae1f24dad7298728366c4080de3d130cee616639cba6302  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/maven-metadata.xml
+PASS publication audit: 0.0.0-rin67.1 (apple)

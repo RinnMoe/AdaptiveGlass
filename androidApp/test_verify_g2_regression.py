@@ -51,6 +51,12 @@ class StateAndMetricTest(unittest.TestCase):
         self.assertEqual(verify_g2.parse_scroll_values(logs), [0, 128, 45])
         self.assertEqual(verify_g2.parse_scroll_values("no scroll lines"), [])
 
+    def test_stage_scroll_swipe_uses_stage_bounds(self):
+        self.assertEqual(verify_g2.stage_scroll_swipe((33, 400, 1047, 1600)), (540, 1300, 800))
+        self.assertEqual(verify_g2.stage_scroll_swipe((0, 100, 720, 900)), (360, 700, 366))
+        with self.assertRaises(AssertionError):
+            verify_g2.stage_scroll_swipe((10, 20, 10, 40))
+
     def test_parse_gfxinfo_filters_invalid_rows_and_keeps_summary(self):
         text = "\n".join([
             "Total frames rendered: 200",

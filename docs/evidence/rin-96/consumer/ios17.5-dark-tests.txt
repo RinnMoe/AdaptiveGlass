@@ -1,0 +1,64 @@
+Command line invocation:
+    /Applications/Xcode-26.6.app/Contents/Developer/usr/bin/xcodebuild -xctestrun iosApp/build/Build/Products/DistributionConsumer_iphonesimulator26.5-arm64.xctestrun -destination "platform=iOS Simulator,id=A4B49636-8C55-4FC9-8F31-697626ED7607,arch=arm64" -destination-timeout 120 -parallel-testing-enabled NO "-only-testing:DistributionConsumerUITests/DistributionTests/testDarkAppearance" -resultBundlePath /tmp/rin96-distribution-evidence/ios17.5-dark.xcresult test-without-building
+
+2026-12-23 23:46:00.680 xcodebuild[18458:151017] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Writing result bundle at path:
+	/tmp/rin96-distribution-evidence/ios17.5-dark.xcresult
+
+2026-12-23 23:46:00.687 xcodebuild[18458:151017] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:46:01.700 xcodebuild[18458:151017] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:46:04.180667-0800 DistributionConsumerUITests-Runner[18471:151397] [Default] Running tests...
+Test Suite 'Selected tests' started at 2026-12-23 23:46:05.420.
+Test Suite 'DistributionConsumerUITests.xctest' started at 2026-12-23 23:46:05.421.
+Test Suite 'DistributionTests' started at 2026-12-23 23:46:05.421.
+Test Case '-[DistributionConsumerUITests.DistributionTests testDarkAppearance]' started.
+    t =     0.00s Start Test at 2026-12-23 23:46:05.422
+    t =     0.02s Set Up
+    t =     0.03s Open moe.rinn.adaptiveglass.consumer.ios
+    t =     0.03s     Launch moe.rinn.adaptiveglass.consumer.ios
+2026-12-23 23:46:05.494 xcodebuild[18458:151017] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 23:46:05.494 xcodebuild[18458:151017] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.49s         Setting up automation session
+    t =     1.17s         Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =     2.43s Waiting 30.0s for "Glass +1" Button to exist
+    t =     3.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Glass +1" Button`
+    t =     3.48s         Checking existence of `"Glass +1" Button`
+    t =     3.51s Find the "Add drop" Button
+    t =     3.54s Tap "Glass +1" Button
+    t =     3.54s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =     3.54s     Find the "Glass +1" Button
+    t =     3.56s     Check for interrupting elements affecting "Glass +1" Button
+    t =     3.57s     Synthesize event
+    t =     3.87s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =     3.96s Tap "Add drop" Button
+    t =     3.96s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =     3.96s     Find the "Add drop" Button
+    t =     3.98s     Check for interrupting elements affecting "Add drop" Button
+    t =     4.00s     Synthesize event
+    t =     4.30s     Wait for moe.rinn.adaptiveglass.consumer.ios to idle
+    t =     4.31s Waiting 5.0s for "Taps: 1" StaticText to exist
+    t =     5.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Taps: 1" StaticText`
+    t =     5.37s         Checking existence of `"Taps: 1" StaticText`
+    t =     5.46s Waiting 5.0s for "Icon taps: 1" StaticText to exist
+    t =     6.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Icon taps: 1" StaticText`
+    t =     6.52s         Checking existence of `"Icon taps: 1" StaticText`
+    t =     7.04s Find the Target Application 'moe.rinn.adaptiveglass.consumer.ios'
+    t =     7.12s Added attachment named 'dark'
+    t =     7.12s Tear Down
+Test Case '-[DistributionConsumerUITests.DistributionTests testDarkAppearance]' passed (7.334 seconds).
+Test Suite 'DistributionTests' passed at 2026-12-23 23:46:12.756.
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.334 (7.335) seconds
+Test Suite 'DistributionConsumerUITests.xctest' passed at 2026-12-23 23:46:12.757.
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.334 (7.336) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 23:46:12.757.
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.334 (7.337) seconds
+2026-12-23 23:46:13.034 xcodebuild[18458:151017] [MT] IDETestOperationsObserverDebug: 11.330 elapsed -- Testing started completed.
+2026-12-23 23:46:13.034 xcodebuild[18458:151017] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:46:13.034 xcodebuild[18458:151017] [MT] IDETestOperationsObserverDebug: 11.330 sec, +11.330 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/rin96-distribution-evidence/ios17.5-dark.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,168 @@
+> Task :adaptiveglass-core:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :adaptiveglass-core:androidPreBuild UP-TO-DATE
+> Task :adaptiveglass-core:preAndroidMainBuild UP-TO-DATE
+> Task :adaptiveglass-core:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :adaptiveglass-core:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :adaptiveglass-core:packageAndroidMainResources UP-TO-DATE
+> Task :adaptiveglass-core:parseAndroidMainLocalResources UP-TO-DATE
+> Task :adaptiveglass-core:generateAndroidMainRFile UP-TO-DATE
+> Task :adaptiveglass-core:generateComposeResClass SKIPPED
+> Task :adaptiveglass-core:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:checkIosArm64MainComposeLibrariesCompatibility
+> Task :adaptiveglass-core:compileGlassFactoryIosArm64 UP-TO-DATE
+> Task :adaptiveglass-core:cinteropGlassEffectIosArm64 UP-TO-DATE
+> Task :adaptiveglass-core:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :adaptiveglass-core:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForAppleMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForIosMain SKIPPED
+> Task :adaptiveglass-core:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForNativeMain SKIPPED
+> Task :adaptiveglass-core:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :adaptiveglass-core:compileKotlinIosArm64
+> Task :adaptiveglass-core:checkIosSimulatorArm64MainComposeLibrariesCompatibility
+> Task :adaptiveglass-core:compileGlassFactoryIosSimulatorArm64 UP-TO-DATE
+> Task :adaptiveglass-core:cinteropGlassEffectIosSimulatorArm64 UP-TO-DATE
+> Task :adaptiveglass-core:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-core:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-core:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-core:generateResourceAccessorsForIosSimulatorArm64Main SKIPPED
+> Task :adaptiveglass-core:generateActualResourceCollectorsForIosSimulatorArm64Main SKIPPED
+> Task :adaptiveglass-core:compileAndroidMain
+> Task :adaptiveglass-core:compileKotlinIosSimulatorArm64
+> Task :adaptiveglass-core:iosArm64ResolveResourcesFromDependencies UP-TO-DATE
+> Task :adaptiveglass-core:assembleIosArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64AggregateResources UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64ProcessResources UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64MainKlibrary
+> Task :adaptiveglass-core:iosSimulatorArm64ResolveResourcesFromDependencies UP-TO-DATE
+> Task :adaptiveglass-core:assembleIosSimulatorArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-core:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-core:iosSimulatorArm64AggregateResources UP-TO-DATE
+> Task :adaptiveglass-core:iosSimulatorArm64ProcessResources UP-TO-DATE
+> Task :adaptiveglass-core:iosSimulatorArm64MainKlibrary
+> Task :adaptiveglass-core:internalDumpKotlinAbi
+> Task :adaptiveglass-core:checkKotlinAbi
+> Task :adaptiveglass-core:bundleAndroidMainClassesToCompileJar
+> Task :adaptiveglass-material3:kmpPartiallyResolvedDependenciesChecker
+> Task :adaptiveglass-material3:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForCommonMain SKIPPED
+> Task :adaptiveglass-material3:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :adaptiveglass-material3:generateComposeResClass SKIPPED
+> Task :adaptiveglass-material3:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :adaptiveglass-core:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :adaptiveglass-material3:checkIosArm64MainComposeLibrariesCompatibility
+> Task :adaptiveglass-material3:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :adaptiveglass-material3:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForAppleMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForIosMain SKIPPED
+> Task :adaptiveglass-material3:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForNativeMain SKIPPED
+> Task :adaptiveglass-material3:generateActualResourceCollectorsForIosArm64Main SKIPPED
+
+> Task :adaptiveglass-material3:compileKotlinIosArm64
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassButton.ios.kt:80:6 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassContainer.ios.kt:115:38 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassContainer.ios.kt:132:17 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassFloatingActionButton.ios.kt:90:6 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:5:14 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:5:52 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:6:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:6:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:6:15 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:7:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:7:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:7:15 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:8:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:8:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:8:15 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassToolbar.ios.kt:92:6 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+
+> Task :adaptiveglass-core:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :adaptiveglass-material3:checkIosSimulatorArm64MainComposeLibrariesCompatibility
+> Task :adaptiveglass-material3:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :adaptiveglass-material3:generateResourceAccessorsForIosSimulatorArm64Main SKIPPED
+> Task :adaptiveglass-material3:generateActualResourceCollectorsForIosSimulatorArm64Main SKIPPED
+
+> Task :adaptiveglass-material3:compileKotlinIosSimulatorArm64
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassButton.ios.kt:80:6 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassContainer.ios.kt:115:38 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassContainer.ios.kt:132:17 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassFloatingActionButton.ios.kt:90:6 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:5:14 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:5:52 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:6:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:6:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:6:15 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:7:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:7:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:7:15 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:8:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:8:5 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassGlyph.ios.kt:8:15 This declaration needs opt-in. Its usage should be marked with '@moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi' or '@OptIn(moe.rinn.adaptiveglass.ExperimentalAdaptiveGlassApi::class)'
+w: file:///Users/lume/agent/repos/AdaptiveGlass/adaptiveglass-material3/src/iosMain/kotlin/moe/rinn/adaptiveglass/material3/GlassToolbar.ios.kt:92:6 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+
+> Task :adaptiveglass-core:iosArm64CopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-core:iosArm64ZipMultiplatformResourcesForPublication UP-TO-DATE
+> Task :adaptiveglass-material3:iosArm64ResolveResourcesFromDependencies UP-TO-DATE
+> Task :adaptiveglass-material3:assembleIosArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosArm64AggregateResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosArm64ProcessResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosArm64MainKlibrary
+> Task :adaptiveglass-core:iosSimulatorArm64CopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-core:iosSimulatorArm64ZipMultiplatformResourcesForPublication UP-TO-DATE
+> Task :adaptiveglass-material3:iosSimulatorArm64ResolveResourcesFromDependencies UP-TO-DATE
+> Task :adaptiveglass-material3:assembleIosSimulatorArm64MainResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosSimulatorArm64AggregateResources UP-TO-DATE
+> Task :adaptiveglass-material3:compileAndroidMain
+> Task :adaptiveglass-material3:iosSimulatorArm64ProcessResources UP-TO-DATE
+> Task :adaptiveglass-material3:iosSimulatorArm64MainKlibrary
+> Task :adaptiveglass-material3:internalDumpKotlinAbi
+> Task :adaptiveglass-material3:checkKotlinAbi
+
+BUILD SUCCESSFUL in 4s
+54 actionable tasks: 17 executed, 37 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
