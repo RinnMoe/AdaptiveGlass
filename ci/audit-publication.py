@@ -121,8 +121,16 @@ class PublicationAudit:
             fail(f"{artifact} POM has wrong license URL")
         if document.findtext("m:licenses/m:license/m:distribution", namespaces=POM_NS) != "repo":
             fail(f"{artifact} POM has wrong license distribution")
-        if not document.findtext("m:developers/m:developer/m:id", namespaces=POM_NS):
-            fail(f"{artifact} POM has no developer id")
+        if document.findtext("m:developers/m:developer/m:id", namespaces=POM_NS) != "Rinn":
+            fail(f"{artifact} POM has unexpected developer id")
+        if document.findtext("m:developers/m:developer/m:name", namespaces=POM_NS) != "Rinn":
+            fail(f"{artifact} POM has unexpected developer name")
+        if document.findtext("m:developers/m:developer/m:email", namespaces=POM_NS) != "dev@rinn.moe":
+            fail(f"{artifact} POM has unexpected developer email")
+        if document.findtext("m:developers/m:developer/m:url", namespaces=POM_NS) != (
+            "https://github.com/RinnMoe"
+        ):
+            fail(f"{artifact} POM has unexpected developer url")
         if not document.findtext("m:scm/m:connection", namespaces=POM_NS):
             fail(f"{artifact} POM has no SCM connection")
         return {

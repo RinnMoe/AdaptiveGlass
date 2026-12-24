@@ -149,8 +149,9 @@ publishing {
             }
             developers {
                 developer {
-                    id = "RinnMoe"
+                    id = "Rinn"
                     name = "Rinn"
+                    email = "dev@rinn.moe"
                     url = "https://github.com/RinnMoe"
                 }
             }
