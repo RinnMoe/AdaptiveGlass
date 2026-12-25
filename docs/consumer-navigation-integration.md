@@ -6,8 +6,8 @@
 实现位于 [`experiments/distribution-consumer`](../experiments/distribution-consumer)，仍由
 原有 External Distribution Experiment 复制到仓库外并用隔离 Maven 仓库构建。消费者依赖的是
 `moe.rinn.adaptiveglass:adaptiveglass-material3:0.1.0` 及其传递依赖，没有
-`project(":adaptiveglass-*")` 依赖，也没有从源码目录引用实现。`0.1.0` 尚未上传
-Maven Central；独立消费者从隔离的文件系统 Maven 仓库解析该坐标。
+`project(":adaptiveglass-*")` 依赖，也没有从源码目录引用实现。`0.1.0` 已发布到
+Maven Central；本实验的独立消费者仍从隔离的文件系统 Maven 仓库解析该坐标。
 
 ## 1. 制品、依赖与隔离消费
 
@@ -245,4 +245,4 @@ Simulator 通过：
   Type、真实 VoiceOver/Reduce Motion/Reduce Transparency、系统动态切换外观、取消的交互式
   drag 等不在本消费者增量验收范围；保留 RIN-53 对应限制。
 - 物理 iPhone、真实 TalkBack/VoiceOver、长时 soak、性能/GPU 时间等仍未验证，
-  见 [0.1.0 Release Notes](release-notes-0.1.0.md) 的已知限制。`0.1.0` 尚未公开发布。
+  见 [0.1.0 Release Notes](release-notes-0.1.0.md) 的已知限制。`0.1.0` 已发布到 Maven Central。

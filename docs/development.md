@@ -275,9 +275,10 @@ includes both upstream files from the core AAR under `assets/licenses/liquidglas
 ## Local Maven and external consumer
 
 The checked-in preview version is `0.1.0` for both formal modules. That
-version is not on Maven Central. The commands below use a filesystem Maven
-repository and a copied consumer with a separate Gradle user home. Start
-with an empty scratch directory.
+version is published to Maven Central. The commands below still use a
+filesystem Maven repository for isolated local verification, with a copied
+consumer and a separate Gradle user home. Start with an empty scratch
+directory.
 
 ```sh
 scratch=$(mktemp -d)
@@ -369,7 +370,7 @@ promise.
 ## Signed release dry-run and compliance
 
 The checked-in version is the single `adaptiveglassVersion` property in
-`gradle.properties` (currently the unpublished `0.1.0` preview candidate).
+`gradle.properties` (currently the published `0.1.0` preview).
 Local and CI signed-publication rehearsals use only a filesystem Maven
 repository and throwaway test keys:
 

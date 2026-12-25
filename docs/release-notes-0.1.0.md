@@ -1,8 +1,8 @@
 # AdaptiveGlass `0.1.0` Preview Release Notes
 
-> The signed tag `0.1.0` and GitHub prerelease exist. Maven Central upload
-> has not completed, so these coordinates are still unavailable from
-> `mavenCentral()`.
+> The signed tag `0.1.0`, GitHub prerelease, and Maven Central publication
+> exist. Resolve `moe.rinn.adaptiveglass:adaptiveglass-material3:0.1.0`
+> from `mavenCentral()`.
 
 AdaptiveGlass `0.1.0` is an **experimental preview** for Compose Multiplatform
 on Android API 24+ and iOS 17.5+. It is not a `1.0.0` stable release. Most UI
@@ -33,17 +33,12 @@ implementation("moe.rinn.adaptiveglass:adaptiveglass-material3:0.1.0")
 also resolves `dev.shayxo.liquidglass:liquidglass-android:1.0.0` and
 `liquidglass-material3-android:1.0.0`.
 
-These coordinates are **not** available from Maven Central yet. Resolve them
-from the repository that actually contains the `0.1.0` publication: a local
-filesystem Maven repository, a composite/source dependency, or a private
-Maven repository. Adding only `mavenCentral()` will not find AdaptiveGlass
-until a maintainer uploads the release. Most UI entry points require
-`@OptIn(ExperimentalAdaptiveGlassApi::class)` or the equivalent compiler
-setting.
+These coordinates are available from Maven Central. Most UI entry points
+require `@OptIn(ExperimentalAdaptiveGlassApi::class)` or the equivalent
+compiler setting.
 
-The checked-in repository version is the `0.1.0` preview candidate. The
-signed tag `0.1.0` points at commit `9c84753e4243e7c9fdce303fc821e7c3e57af03b`.
-Maven Central upload is a separate publication step.
+The checked-in repository version is the `0.1.0` preview. The signed tag
+`0.1.0` points at commit `9c84753e4243e7c9fdce303fc821e7c3e57af03b`.
 
 ## Tested baseline
 
@@ -72,16 +67,15 @@ See [0.1.0-publication-prep.md](0.1.0-publication-prep.md) and
 1. Change the consumer coordinate from `0.0.0-rin67.1` to `0.1.0`.
 2. Keep the pinned toolchain above. This preview does not change public API/ABI.
 3. Continue opting in to `@ExperimentalAdaptiveGlassApi` where required.
-4. Rebuild against the repository that actually contains `0.1.0`. Neither
-   `0.0.0-rin67.1` nor `0.1.0` is on Maven Central until a maintainer
-   authorizes the upload.
+4. Rebuild against Maven Central `0.1.0`. `0.0.0-rin67.1` remains a local
+   pilot coordinate and is not published.
 
 ## Rollback
 
 1. Pin the consumer back to `0.0.0-rin67.1` or the previous local pilot
    coordinate.
 2. Refresh dependency resolution and rebuild.
-3. After a future public upload, rollback means changing the consumer pin.
+3. After this public upload, rollback means changing the consumer pin.
    Published Central versions are not deleted.
 
 ## Known limitations
@@ -107,6 +101,5 @@ and SwiftPM-only consumers.
 
 ## Publication gate
 
-The signed tag and GitHub prerelease are published. Maven Central upload of
-the verified staging bytes is still pending; see
-[release credentials](release-credentials.md).
+The signed tag, GitHub prerelease, and Maven Central publication are
+complete. See [release credentials](release-credentials.md).

@@ -15,12 +15,12 @@ and their original evidence remain in the linked component documents and
 | Modules | `adaptiveglass-core`, `adaptiveglass-material3` |
 | Current checked-in candidate | `0.1.0` (preview candidate) |
 | License | Apache-2.0; upstream notices are preserved verbatim |
-| Public release status | Signed tag `0.1.0` and GitHub prerelease exist; not uploaded to Maven Central |
-| How to resolve today | Local filesystem Maven, composite/source dependency, or a private Maven repository |
+| Public release status | Signed tag `0.1.0`, GitHub prerelease, and Maven Central `0.1.0` |
+| How to resolve today | `mavenCentral()`; local filesystem Maven remains available for development |
 
 The Maven group is syntactically valid under the `rinn.moe` reverse-domain
 namespace. The maintainer confirmed Portal namespace verification. Public
-Maven Central upload is still pending; see
+Maven Central publication of `0.1.0` is complete; see
 [release credentials and decisions](release-credentials.md).
 
 ## Tested producer/consumer baseline
