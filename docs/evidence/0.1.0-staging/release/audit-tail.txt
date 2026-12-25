@@ -1,0 +1,8 @@
+b8816e6f50e730b19f4c8e897bbf36ae3c613d8562e33509877f6c641e085610  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-kotlin_resources.kotlin_resources.zip
+37377900d1a552e45ac9104b9875882f8e70b46070371344bd8ff05dbab21405  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-metadata.jar
+67964865aad447dbd9153717c4daf56c0496150927ff5a41e80adb3a5a6b96c3  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0-sources.jar
+c35c3abf8014167a8ede1884faf7de06abb1adbbfac69125568b35865f744611  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.klib
+f0174b6511366c93b370d2ff0882194f07eb6ef08392493c24fd6305b0ea7c63  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.module
+9547f7a9434b17839b63c5d1849e859bfbdef751ab19b6859c7df7bbd500575d  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/0.1.0/adaptiveglass-material3-iossimulatorarm64-0.1.0.pom
+bb9c6f08fe2a93bc941a1ed2d38434d0a4e30bf3f1d4bc505c40bbbdaf07e00a  moe/rinn/adaptiveglass/adaptiveglass-material3-iossimulatorarm64/maven-metadata.xml
+PASS publication audit: 0.1.0 (apple)

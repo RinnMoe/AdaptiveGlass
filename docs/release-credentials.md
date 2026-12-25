@@ -1,48 +1,42 @@
 # Release credentials, external configuration and maintainer decisions
 
-Status: **prerequisites not yet supplied or verified in this repository**.
+Status: **signed tag `0.1.0` and GitHub prerelease created; Maven Central
+upload is still pending** (2026-12-25).
 No secret material has been requested via chat, fabricated, committed or
-embedded in CI. RIN-55 validates only the local/staging path with throwaway
-test keys. The entries below are owned by the maintainer (or a delegated
-release owner) and must be confirmed before any public release.
+embedded in CI. Staging used the production key from the process environment
+and wrote only a local filesystem repository.
 
 ## External ownership and namespace
 
-- [ ] **Domain control evidence for `rinn.moe`.** Identify who can edit the
-  authoritative DNS zone and produce/retain the Central Portal verification
-  TXT record (or confirm an already verified parent namespace). The `rinn.moe`
-  delegation and a previous public lookup were observed historically; this is
-  not proof of current operational control.
-- [ ] **Maven Central Portal account and `moe.rinn` namespace.** Confirm the
-  account owner and that `moe.rinn` (or `moe.rinn.adaptiveglass`) is verified
-  for the intended publisher. Record the Portal namespace/profile, groupId
-  status and who may publish. Do not claim the group is reserved until the
-  Portal shows it.
-- [ ] **Maven Central publishing credential format.** Choose Portal user token
-  or approved publishing-plugin credential; store it outside Git, for example
-  in a protected GitHub environment or the release owner's secret manager.
-  Do not put credentials in `gradle.properties`, workflow files or build logs.
-  The current repo intentionally has no upload task, so a separate approved
-  publishing integration/command is needed when public release is authorized.
+- [x] **Domain control evidence for `rinn.moe`.** The maintainer confirmed
+  Cloudflare DNS control and completed Central Portal TXT verification for
+  the `rinn.moe` / `moe.rinn` namespace.
+- [x] **Maven Central Portal account and `moe.rinn` namespace.** The
+  maintainer confirmed Portal verification of `moe.rinn`. The maintainer
+  approved upload of the verified `0.1.0` staging bytes.
+- [x] **Maven Central publishing credential format.** The maintainer saved a
+  Portal user token outside Git. The token is not in this repository, CI, or
+  agent chat. The current repo still has no upload task.
 
 ## Signing and release authorization
 
-- [ ] **Production OpenPGP signing key.** Generate or select a dedicated
-  release key (not the ephemeral dry-run key), record its public key
-  fingerprint and revocation/rotation owner, and keep the armored private key
-  plus passphrase in a protected secret store. Export the public key to the
-  approved keyserver(s)/release documentation as required by Central. Provide
-  only `ADAPTIVEGLASS_SIGNING_KEY` and `ADAPTIVEGLASS_SIGNING_PASSWORD` to the
-  staging/upload process environment. Do not reuse personal keys without an
-  explicit ownership decision.
-- [ ] **GitHub protected environment/branch/tag policy.** If staging/upload is
-  automated later, require a GitHub environment with required reviewers,
-  restrict secret access and protect release tags. These repository settings
-  are external to this checkout and are not configured by RIN-55.
-- [ ] **Release approval record.** Explicit maintainer approval of the exact
-  commit, version, channel, release notes and public publication. A draft PR
-  or passing CI is not approval to tag, merge or publish. `1.0.0` and
-  production MyCHU enablement remain expressly out of scope.
+- [x] **Production OpenPGP signing key.** Dedicated release key fingerprint
+  `866280B3A0ECBDD07A00C752FD87FFBB0484B0A2`, UID
+  `Rinn (merryxmas) <dev@rinn.moe>`. The public key is published on
+  `keyserver.ubuntu.com`. Staging on commit
+  `9c84753e4243e7c9fdce303fc821e7c3e57af03b` verified 54/54 signatures with
+  this fingerprint. Private key and passphrase remain in the maintainer
+  secret store and Cloud Agent runtime secrets only.
+- [ ] **GitHub protected environment/branch/tag policy.** Required only if
+  upload is automated later. Manual Portal upload does not need a publishing
+  workflow in this repository.
+- [x] **Release approval record.** The maintainer approved commit
+  `9c84753e4243e7c9fdce303fc821e7c3e57af03b`, version `0.1.0`, preview
+  channel, confirmed release notes, and public publication. A signed
+  annotated tag `0.1.0` and GitHub prerelease were created from that
+  commit. Maven Central upload still needs the Portal user token in the
+  publishing environment. `1.0.0` and production MyCHU enablement remain
+  expressly out of scope.
 
 ## Metadata, legal and policy decisions
 
@@ -50,40 +44,34 @@ release owner) and must be confirmed before any public release.
   developer identity: id `Rinn`, name `Rinn`, email `dev@rinn.moe`, GitHub
   profile `https://github.com/RinnMoe`. Project and SCM URLs remain
   `https://github.com/RinnMoe/AdaptiveGlass`.
-- [ ] **Copyright attribution/legal review.** Confirm "AdaptiveGlass
-  contributors" in the root NOTICE and any organization-specific copyright
-  wording. An independent compliance/legal reviewer should confirm Apache-2.0
-  obligations, third-party attribution completeness and how the upstream
-  LiquidGlass LICENSE/NOTICE must accompany downstream app distributions.
-  This task records and audits files; it is not a legal opinion.
-- [ ] **Version/channel and ABI policy sign-off.** The maintainer confirmed
-  the next public candidate is the `0.1.0` preview, not `1.0.0`. The
-  checked-in version on this preparation change is `0.1.0`.
-  Tagging and upload still need a separate explicit publication approval.
-  Confirm the SemVer/binary compatibility policy in
-  [release engineering](release-engineering.md). `1.0.0` requires a separate
-  stable-readiness review and explicit maintainer decision.
-- [ ] **External consumer confirmation.** Decide which additional consumer
-  toolchain/OS combinations (for example Kotlin patch releases, AGP 9.3.2+,
-  Gradle 9.8.x, physical iOS devices, additional Android OEM GPUs) need
-  qualification before claiming broader compatibility than the matrix.
-- [ ] **Publishing integration choice.** Choose whether actual upload will be
-  a maintainer-run Central Portal manual bundle upload or a separately
-  reviewed Gradle publishing plugin/workflow. That integration must be
-  supplied credentials through protected secrets, preserve the verified
-  local-staging artifacts, and never run on untrusted pull requests or as an
-  implicit branch/tag push in this task.
+- [x] **Copyright attribution/legal review.** The maintainer confirmed the
+  root NOTICE copyright line `Copyright 2026 AdaptiveGlass contributors`,
+  Apache-2.0 distribution, and retention of the upstream LiquidGlass
+  LICENSE/NOTICE in published artifacts and downstream redistributions.
+  This record is a maintainer confirmation, not an independent legal opinion.
+- [x] **Version/channel and ABI policy sign-off.** The next public candidate
+  is the `0.1.0` preview, not `1.0.0`. The checked-in version is `0.1.0`.
+  The maintainer confirmed the current SemVer/binary compatibility policy
+  and the notes in [release-notes-0.1.0.md](release-notes-0.1.0.md).
+  The signed tag and GitHub prerelease now exist. Maven Central upload
+  remains a separate publishing step.
+- [x] **External consumer confirmation.** The maintainer confirmed that this
+  `0.1.0` preview keeps the current compatibility matrix and does not add
+  extra Kotlin/AGP/Gradle, OEM, or physical-device qualification claims.
+- [x] **Publishing integration choice.** Default prepared path is a
+  maintainer-run Central Portal manual bundle upload of the verified staging
+  bytes. A separately reviewed Gradle publishing plugin/workflow is not
+  selected. The maintainer approved that upload path.
 
-## What RIN-55 can verify without those inputs
+## What this repository can verify
 
 - Public API/ABI baseline and negative drift behavior on the pinned macOS CI
   toolchain; manifest self-tests locally.
-- Local filesystem signed publication with a temporary throwaway key,
-  signature verification and artifact/license/namespace/path audit.
-- Byte-for-byte reproducibility of two clean publications (Android locally
-  and in the release dry-run workflow; Apple in the macOS dry-run job).
-- No remote upload, no real key use and no public release or tag.
+- Local filesystem signed publication, signature verification and
+  artifact/license/namespace/path audit.
+- Byte-for-byte reproducibility of two clean publications.
+- Production-key staging evidence for `0.1.0` is in
+  [evidence/0.1.0-staging](evidence/0.1.0-staging/README.md).
 
-The absence of these external inputs is not a CI failure; it is an explicit
-release gate. Maintainer completion of this checklist is required before any
-future public release action.
+The remaining release gate is uploading the verified staging bytes through
+Central Portal. See [0.1.0 publication prep](0.1.0-publication-prep.md).

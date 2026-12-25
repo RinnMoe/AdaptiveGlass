@@ -13,14 +13,14 @@ and their original evidence remain in the linked component documents and
 | GitHub repository | `RinnMoe/AdaptiveGlass` |
 | Maven group / Kotlin root package | `moe.rinn.adaptiveglass` |
 | Modules | `adaptiveglass-core`, `adaptiveglass-material3` |
-| Current checked-in candidate | `0.1.0` (preview candidate, not published) |
+| Current checked-in candidate | `0.1.0` (preview candidate) |
 | License | Apache-2.0; upstream notices are preserved verbatim |
-| Public release status | Not tagged, not released, not uploaded to Maven Central |
+| Public release status | Signed tag `0.1.0` and GitHub prerelease exist; not uploaded to Maven Central |
 | How to resolve today | Local filesystem Maven, composite/source dependency, or a private Maven repository |
 
 The Maven group is syntactically valid under the `rinn.moe` reverse-domain
-namespace. DNS delegation and the Central Portal account are external facts.
-Ownership and publishing permission remain a maintainer prerequisite; see
+namespace. The maintainer confirmed Portal namespace verification. Public
+Maven Central upload is still pending; see
 [release credentials and decisions](release-credentials.md).
 
 ## Tested producer/consumer baseline
